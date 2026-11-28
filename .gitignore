@@ -338,3 +338,8 @@ appendonly.aof.*
 
 # Locked pytest temp workspaces (Permission denied for git)
 .pytest_tmp*
+
+# Production-readiness secret & evidence guard (SIR_GHOST)
+03_VAULT/runtime_state/consolidation/
+**/firebase-applet-config.json
+**/local_modal.toml
