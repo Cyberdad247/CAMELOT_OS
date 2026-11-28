@@ -39,6 +39,7 @@ FLEET_NODES = [
     "desktop_primary",
     "vashawns_s26_ultra",
     "cybertronia",
+    "fothers_camelot",
     "cancunn_edge",
     "cardputer_nano",
 ]

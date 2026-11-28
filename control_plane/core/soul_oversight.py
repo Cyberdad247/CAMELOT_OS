@@ -188,12 +188,24 @@ async def pre_execute(job: Any) -> GateDecision:
 
     if tier == "HUMAN_GATE":
         token = os.environ.get("CAMELOT_DASHBOARD_OPERATOR_TOKEN")
-        if not token:
-            checkpoint = _suspend(job)
-            return GateDecision(False, "SUSPENDED",
-                                "operator token not configured — job suspended",
-                                checkpoint=checkpoint)
-        return GateDecision(True, "HUMAN_GATE", f"operator token accepted ({token[:6]}***)")
+        if token:
+            return GateDecision(True, "HUMAN_GATE", f"operator token accepted ({token[:6]}***)")
+
+        # Titanium Law III: Check for approved SMS Nonce on job or triage
+        sms_nonce = getattr(job, "sms_nonce", None) or getattr(triage, "sms_nonce", None)
+        if sms_nonce:
+            try:
+                from control_plane.security.hitl_sms_gate import HitlSmsGate
+                gate = HitlSmsGate()
+                if gate.check_status(sms_nonce) == "APPROVED":
+                    return GateDecision(True, "HUMAN_GATE", f"SMS nonce accepted ({sms_nonce})")
+            except Exception:
+                pass
+
+        checkpoint = _suspend(job)
+        return GateDecision(False, "SUSPENDED",
+                            "operator token not configured — job suspended",
+                            checkpoint=checkpoint)
 
     return GateDecision(False, "BLOCKED", f"unknown hitl_tier: {tier}")
 

@@ -30,6 +30,7 @@ _ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from control_plane.infra.mesh_topology import ip_of
 from control_plane.security.warp_gate import (
     AlexandriaKeypassVault,
     WarpGateCryptographicSwitch,
@@ -42,7 +43,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] [%(n
 
 # Device Profiles
 TARGET_DEVICE_ID = "vashawns_s26_ultra"
-TARGET_TAILSCALE_IP = "100.106.246.126"
+TARGET_TAILSCALE_IP = ip_of(TARGET_DEVICE_ID)
 TARGET_SOC = "Snapdragon 8 Elite (SM8750)"
 TARGET_GPU = "Qualcomm Adreno 840"
 TARGET_DISPLAY_REFRESH_HZ = 120

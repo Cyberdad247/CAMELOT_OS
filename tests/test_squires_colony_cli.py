@@ -115,3 +115,22 @@ def test_coldvault_cli(capsys, tmp_path):
     assert "status" in data
 
 
+def test_ghost_and_scan_multi_path(capsys, tmp_path):
+    d1 = tmp_path / "dir1"
+    d2 = tmp_path / "dir2"
+    d1.mkdir()
+    d2.mkdir()
+    (d1 / "test1.py").write_text("# TODO: fix me\n", encoding="utf-8")
+    (d2 / "test2.py").write_text("# NOTE: clean note\n", encoding="utf-8")
+
+    # Multi-path scan
+    colony.main(["scan", str(d1), str(d2)])
+    scan_out = capsys.readouterr().out
+    assert "Total: 2 files" in scan_out
+
+    # Multi-path ghost
+    colony.main(["ghost", str(d1), str(d2)])
+    ghost_out = capsys.readouterr().out
+    assert "2 targets" in ghost_out or "Summary" in ghost_out
+
+

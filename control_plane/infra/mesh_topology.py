@@ -131,6 +131,14 @@ MESH_NODES: tuple[MeshNode, ...] = (
         scarcity="MOBILE_ARM64",
         governing_knight="SIR_HEIMDALL",
     ),
+    MeshNode(
+        id="muse",
+        name="muse",
+        ip="100.80.15.18",
+        role="OpenMuse Autonomous Agent Computer & React Native Copilot Surface",
+        scarcity="AGENT_COMPUTER",
+        governing_knight="LUKAS_OMEGA",
+    ),
 )
 
 # Named in AGENTS.md Rule 5 historically but absent from the live tailnet.
@@ -164,6 +172,11 @@ def node_by_id(node_id: str) -> Optional[MeshNode]:
     for node in MESH_NODES:
         if node_id in (node.id, node.name):
             return node
+    # Support camelot-host alias resolution to the Sovereign VPS Hub
+    if node_id in ("camelot-host", "camelot_host"):
+        for node in MESH_NODES:
+            if node.id == HUB_NODE_ID:
+                return node
     return None
 
 

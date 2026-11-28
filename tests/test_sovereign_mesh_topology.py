@@ -75,6 +75,7 @@ def test_sovereign_mesh_topology_structure():
     assert "macbook_pro_3" in nodes
     assert "motorola_moto_g_power" in nodes
     assert "vps_hub_kvm563" in nodes
+    assert "muse" in nodes
 
     # These two are absent from the tailnet. They must not be published as active
     # nodes: a node that cannot be reached can only report OFFLINE, which masks a

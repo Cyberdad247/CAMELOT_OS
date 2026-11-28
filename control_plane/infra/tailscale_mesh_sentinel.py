@@ -42,13 +42,15 @@ _ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP, ip_of
+
 LOG = logging.getLogger("TailscaleMeshSentinel")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] [%(name)s] %(message)s")
 
-PEER_S26_TAILSCALE_IP = "100.106.246.126"
+PEER_S26_TAILSCALE_IP = ip_of("vashawns_s26_ultra")
 PEER_S26_WIFI_IP = "192.168.88.2"
 PEER_ADB_PORT = 5555
-PEER_VPS_HUB_IP = "100.110.180.18"
+PEER_VPS_HUB_IP = HUB_TAILSCALE_IP
 HEARTBEAT_FILE = _ROOT / "03_VAULT" / "runtime_state" / "mesh_heartbeats.json"
 
 

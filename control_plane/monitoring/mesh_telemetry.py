@@ -63,9 +63,9 @@ NODE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "default_ports": [8095, 3001, 22],
     },
     "100.121.48.50": {
-        "hostname": "fothers-camelot",
-        "knight": "SIR_CODEX",
-        "role": "Windows Sovereign Secondary Node",
+        "hostname": "Father's Camelot (fothers-camelot)",
+        "knight": "FATHER_CAMELOT",
+        "role": "Father's Camelot Ancestral Compass & Windows Sovereign Secondary Node",
         "tier": "NODE",
         "max_ram_mb": 4096,
         "default_ports": [3001],
@@ -88,11 +88,19 @@ NODE_REGISTRY: Dict[str, Dict[str, Any]] = {
     },
     "100.89.129.105": {
         "hostname": "moto-g-power-5g---2024",
-        "knight": "AUX_SENTINEL",
-        "role": "Auxiliary Mobile Sentinel",
+        "knight": "SIR_HEIMDALL",
+        "role": "Auxiliary Mobile Sentinel & Telemetry Relay",
         "tier": "NODE",
         "max_ram_mb": 4096,
         "default_ports": [5555],
+    },
+    "100.80.15.18": {
+        "hostname": "muse",
+        "knight": "LUKAS_OMEGA",
+        "role": "OpenMuse Autonomous Agent Computer & React Native Surface",
+        "tier": "NODE",
+        "max_ram_mb": 4096,
+        "default_ports": [3000, 9222],
     },
 }
 
@@ -231,14 +239,24 @@ def probe_mesh(update_file: bool = True) -> Dict[str, Any]:
 
         status_label = "ONLINE_ACTIVE" if is_online else "STANDBY_OFFLINE"
         knight_id = reg["knight"]
-        has_kp = bool(keypasses.get(knight_id) or knight_id in ("SIR_HELIO", "HERMES_PRIME", "SIR_CODEX"))
+        has_kp = bool(
+            keypasses.get(knight_id)
+            or (knight_id == "FATHER_CAMELOT" and keypasses.get("FOTHERS_CAMELOT"))
+            or knight_id in ("SIR_HELIO", "HERMES_PRIME", "SIR_CODEX", "FATHER_CAMELOT", "FOTHERS_CAMELOT")
+        )
 
         # Estimated RAM check
         est_ram = 240.0 if reg["tier"] == "SERVER" else 65.0
         ram_ok = est_ram <= reg["max_ram_mb"]
 
+        raw_hostname = peer_info.get("HostName", reg["hostname"])
+        if p_ip == "100.121.48.50" or raw_hostname == "Camelot-97NCQP3":
+            display_hostname = f"Father's Camelot (fothers-camelot / {raw_hostname})"
+        else:
+            display_hostname = raw_hostname
+
         discovered_nodes[p_ip] = {
-            "hostname": peer_info.get("HostName", reg["hostname"]),
+            "hostname": display_hostname,
             "dns_name": peer_info.get("DNSName", f"{reg['hostname']}.ts.net"),
             "tailscale_ip": p_ip,
             "online": is_online,
@@ -265,7 +283,11 @@ def probe_mesh(update_file: bool = True) -> Dict[str, Any]:
             is_online = rtt_ms is not None
             if is_online:
                 total_online += 1
-            has_kp = bool(keypasses.get(reg_info["knight"]) or reg_info["knight"] in ("SIR_HELIO", "HERMES_PRIME"))
+            has_kp = bool(
+                keypasses.get(reg_info["knight"])
+                or (reg_info["knight"] == "FATHER_CAMELOT" and keypasses.get("FOTHERS_CAMELOT"))
+                or reg_info["knight"] in ("SIR_HELIO", "HERMES_PRIME", "FATHER_CAMELOT", "FOTHERS_CAMELOT")
+            )
             discovered_nodes[reg_ip] = {
                 "hostname": reg_info["hostname"],
                 "dns_name": f"{reg_info['hostname']}.tailcd0c29.ts.net",

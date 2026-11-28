@@ -6,6 +6,7 @@ param (
     [double]$Threshold = 80.0,
     [string]$HeartbeatPath = "03_VAULT\runtime_state\pagekeeper_heartbeat.json",
     [string]$LogPath = "03_VAULT\runtime_state\pagekeeper_daemon.log",
+    [string]$LogErrPath = "03_VAULT\runtime_state\pagekeeper_daemon.err.log",
     [string]$PidPath = "03_VAULT\runtime_state\pagekeeper_daemon.pid"
 )
 
@@ -13,6 +14,7 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $BinaryPath = Join-Path $RepoRoot "target\release\squires_rs.exe"
 $HeartbeatFullPath = Join-Path $RepoRoot $HeartbeatPath
 $LogFullPath = Join-Path $RepoRoot $LogPath
+$LogErrFullPath = Join-Path $RepoRoot $LogErrPath
 $PidFullPath = Join-Path $RepoRoot $PidPath
 
 function Get-DaemonProcess {
@@ -64,7 +66,7 @@ if ($Action -eq "start") {
     Write-Host "    Log file:    $LogPath" -ForegroundColor Gray
 
     $procArgs = @("daemon", "--interval", "$Interval", "--threshold", "$Threshold", "--heartbeat", "$HeartbeatFullPath")
-    $proc = Start-Process -FilePath $BinaryPath -ArgumentList $procArgs -WorkingDirectory $RepoRoot -WindowStyle Hidden -PassThru
+    $proc = Start-Process -FilePath $BinaryPath -ArgumentList $procArgs -WorkingDirectory $RepoRoot -RedirectStandardOutput $LogFullPath -RedirectStandardError $LogErrFullPath -WindowStyle Hidden -PassThru
     $procId = $proc.Id
     $procId | Out-File -FilePath $PidFullPath -Encoding ascii -Force
     Write-Host "[OK] PageKeeper Rust Daemon started successfully with PID $procId" -ForegroundColor Green

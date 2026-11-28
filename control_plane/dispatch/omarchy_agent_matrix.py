@@ -65,7 +65,7 @@ OMARCHY_KNIGHT_MATRIX: Dict[str, AgentMapping] = {
     "hermes": AgentMapping(
         omarchy_cmd="hermes",
         knight_id="HERMES_PRIME",
-        engine="Hermes Agent v0.20.5 (VPS Docker :8642/:9119)",
+        engine="Hermes Agent v0.21.3 (VPS Bare-Metal Systemd :8642)",
         rune_alias="//HERMES",
         role="Autonomous Recursive Execution & Dialectic Synthesis",
         proxy_target="vps://162.35.107.134:8642",

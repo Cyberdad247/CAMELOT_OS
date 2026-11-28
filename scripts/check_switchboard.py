@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "control_plane"))
-from switchboard import get_manifest, probe_all
+from dispatch.switchboard import get_manifest, probe_all
 
 asyncio.run(probe_all())
 manifest = get_manifest()

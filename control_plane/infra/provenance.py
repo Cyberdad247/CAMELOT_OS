@@ -107,8 +107,8 @@ class ProvenanceManager:
         if vault_path:
             self.vault_path = vault_path
         else:
-            # Default to 03_VAULT/Missions
-            repo_root = Path(__file__).resolve().parent.parent
+            # Default to <repo_root>/03_VAULT/Missions (provenance.py lives in control_plane/infra/)
+            repo_root = Path(__file__).resolve().parent.parent.parent
             self.vault_path = repo_root / "03_VAULT" / "Missions"
         
         self.vault_path.mkdir(parents=True, exist_ok=True)
@@ -150,8 +150,18 @@ class ProvenanceManager:
             
         run.entry_hash = run.compute_hash()
         
+        entry_line = json.dumps(run.model_dump()) + "\n"
         with open(self.verification_ledger, "a", encoding="utf-8") as f:
-            f.write(json.dumps(run.model_dump()) + "\n")
+            f.write(entry_line)
+
+        # Keep the control_plane mirror aligned whenever writing to the canonical root ledger
+        repo_root = Path(__file__).resolve().parent.parent.parent
+        canonical_root = (repo_root / "03_VAULT" / "Missions" / "verification_ledger.jsonl").resolve()
+        if self.verification_ledger.resolve() == canonical_root:
+            cp_mirror = repo_root / "control_plane" / "03_VAULT" / "Missions" / "verification_ledger.jsonl"
+            cp_mirror.parent.mkdir(parents=True, exist_ok=True)
+            with open(cp_mirror, "a", encoding="utf-8") as f:
+                f.write(entry_line)
             
         # Automatic forge_upgrade_verified crystallization trigger
         if run.success and isinstance(run.results, dict) and run.results.get("event_type") == "forge_upgrade_verified":

@@ -139,6 +139,7 @@ class FactoryJob(BaseModel):
     usage_limits: UsageLimits = Field(default_factory=UsageLimits)
     provenance_hash: Optional[str] = None
     checkpoint_path: Optional[str] = None
+    sms_nonce: Optional[str] = None
     output: Optional[ToolReturn] = None
     output_tokens: int = 0
     cost_usd: float = 0.0

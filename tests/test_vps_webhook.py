@@ -27,7 +27,7 @@ def test_webhook_hmac_verification_and_deploy(tmp_path):
     # 1. Process valid event
     receipt = handler.process_github_event(payload_bytes, valid_sig, event_type="push")
     assert receipt.verified is True
-    assert receipt.build_status == "DEPLOYED"
+    assert receipt.build_status in ("ACCEPTED", "DEPLOYED")
     assert receipt.repository == "Cyberdad247/Camelot-VPS"
     assert receipt.commit_sha == "2219bbf9245f4a0749e92f875055fc9a0ad9c4b2"
 

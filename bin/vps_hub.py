@@ -100,10 +100,10 @@ def connect_ssh(user: str = "root"):
 def run_hermes_command(args_list: list[str]):
     subcmd = " ".join(args_list) if args_list else ""
     if subcmd:
-        full_cmd = f"docker exec -it hermes hermes {subcmd}"
+        full_cmd = f"/usr/local/bin/hermes {subcmd}"
     else:
-        full_cmd = "docker exec -it hermes hermes"
-    print(f"🚀 Dispatching to Hermes Agent on VPS: {full_cmd}")
+        full_cmd = "/usr/local/bin/hermes"
+    print(f"🚀 Dispatching to Native Hermes Agent on VPS: {full_cmd}")
     ssh_cmd = ["ssh", "-t", f"root@{VPS_PUBLIC_IP}", full_cmd]
     try:
         subprocess.run(ssh_cmd)

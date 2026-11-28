@@ -150,6 +150,14 @@ def test_lady_apis_conductor_interface(bio_kinetic_module, tmp_path):
     assert cloudbrain_sync["cloudbrain_node_uuid"] == "ba87d454-9335-4f2f-bf9f-f3845a8c6948"
 
 
+def test_bio_horde_ambient_tick_drains_outbox(bio_kinetic_module, tmp_path):
+    engine = bio_kinetic_module.BioHordeEngine(base_dir=tmp_path)
+    engine.set_mode(bio_kinetic_module.HordeMode.SWARM)
+    tick_res = engine.tick()
+    assert tick_res["mode"] == "SWARM"
+    assert "tasks_processed" in tick_res
+
+
 def test_runic_router_reverse_engineering_routes():
     # Test //REVERSE_ENGINEER
     r1 = route_rune("//REVERSE_ENGINEER test_path", {})

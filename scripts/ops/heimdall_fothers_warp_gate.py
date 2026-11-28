@@ -25,6 +25,7 @@ _ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from control_plane.infra.mesh_topology import ip_of
 from control_plane.security.warp_gate import (
     AlexandriaKeypassVault,
     HEIMDALL_SPARK_ID,
@@ -36,7 +37,7 @@ LOG = logging.getLogger("OmegaHeimdall")
 
 NODE_ID = "FOTHERS_CAMELOT"
 NODE_HOSTNAME = "Camelot-97NCQP3"
-NODE_TAILSCALE_IP = "100.121.48.50"
+NODE_TAILSCALE_IP = ip_of("fothers_camelot")
 
 
 def provision_fothers_warp_gate() -> dict:

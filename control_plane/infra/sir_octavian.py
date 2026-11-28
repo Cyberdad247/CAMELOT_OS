@@ -19,9 +19,19 @@ import asyncio
 import json
 import os
 import re
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+if sys.platform == "win32":
+    try:
+        if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        if sys.stderr and hasattr(sys.stderr, "reconfigure"):
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 HOME = Path(os.environ.get("CAMELOT_OS_HOME", Path.home() / "CAMELOT_OS")).resolve()
 QUEUE_PATH    = HOME / "logs" / "harness_queue.jsonl"
@@ -29,8 +39,10 @@ MANIFEST_PATH = HOME / "logs" / "switchboard_manifest.json"
 LEDGER_PATH   = HOME / "PROVENANCE_LEDGER.md"
 METRICS_PATH  = HOME / "logs" / "metrics.json"
 METRICS_PORT  = 8400
+WASM_SANDBOX_DIR = HOME / "03_VAULT" / "runtime_state" / "wasm_sandbox"
 
 THROUGHPUT_WINDOW_S = 3600  # tasks per hour window
+
 
 
 # ── Collectors ────────────────────────────────────────────────────────────────
@@ -90,12 +102,34 @@ def _throughput_tasks_per_hour() -> float:
     return round((lines / age_s) * THROUGHPUT_WINDOW_S, 1)
 
 
+def _collect_wasm_sandbox() -> dict:
+    telemetry_file = WASM_SANDBOX_DIR / "netwasm_telemetry.json"
+    if not telemetry_file.exists():
+        return {
+            "status": "ready",
+            "runtime": "Wasmtime 14.0 / WASI 0.2",
+            "netwasm_enabled": True,
+            "executions": 0,
+            "strategies": {},
+            "recent_runs": [],
+        }
+    try:
+        data = json.loads(telemetry_file.read_text(encoding="utf-8"))
+        data["status"] = "active"
+        data["runtime"] = "Wasmtime 14.0 / WASI 0.2"
+        data["netwasm_enabled"] = True
+        return data
+    except Exception:
+        return {"status": "error", "netwasm_enabled": True}
+
+
 def collect_metrics() -> dict:
     ts = datetime.now(timezone.utc).isoformat()
     queue    = _collect_queue()
     ledger   = _collect_ledger()
     terminals = _collect_terminals()
     throughput = _throughput_tasks_per_hour()
+    wasm_sandbox = _collect_wasm_sandbox()
 
     return {
         "ts": ts,
@@ -104,10 +138,12 @@ def collect_metrics() -> dict:
         "queue": queue,
         "terminals": terminals,
         "ledger": ledger,
+        "wasm_sandbox": wasm_sandbox,
         "health": "green" if terminals["dark"] == 0 else (
             "yellow" if terminals["live"] > terminals["dark"] else "red"
         ),
     }
+
 
 
 def snapshot(print_output: bool = True) -> dict:
@@ -133,6 +169,10 @@ def _print_metrics(m: dict) -> None:
     if t["dark"] > 0:
         dark_names = [k for k, v in t["terminals"].items() if v == "dark"]
         print(f"  Dark nodes  : {', '.join(dark_names)}")
+    w = m.get("wasm_sandbox", {})
+    w_runs = w.get("executions", 0)
+    w_stat = w.get("status", "ready").upper()
+    print(f"  WASM/NetWasm: {w_stat} ({w_runs} executions, runtime: {w.get('runtime', 'Wasmtime')})")
 
 
 # ── HTTP server ───────────────────────────────────────────────────────────────
@@ -148,15 +188,25 @@ async def _serve(port: int = METRICS_PORT) -> None:
             content_type="application/json",
         )
 
+    async def handle_wasm(req: web.Request) -> web.Response:
+        data = _collect_wasm_sandbox()
+        return web.Response(
+            text=json.dumps(data, indent=2),
+            content_type="application/json",
+        )
+
     app = web.Application()
     app.router.add_get("/metrics", handle_metrics)
     app.router.add_get("/", handle_metrics)  # convenience alias
+    app.router.add_get("/wasm/metrics", handle_wasm)
+    app.router.add_get("/wasm/status", handle_wasm)
     runner = web.AppRunner(app)
     await runner.setup()
     site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
-    print(f"[OCTAVIAN] Metrics server ::{port} ONLINE  (GET /metrics)")
+    print(f"[OCTAVIAN] Metrics server ::{port} ONLINE  (GET /metrics, GET /wasm/metrics)")
     await asyncio.Event().wait()
+
 
 
 async def _watch(interval: int) -> None:

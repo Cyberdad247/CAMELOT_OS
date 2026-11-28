@@ -43,7 +43,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal, Optional
 
-CartridgeName = Literal["ANT", "BEAVER", "SPIDER", "EAGLE", "OCTOPUS", "BIO_SWARM", "INVISIONED_AGENCY", "DEFAULT"]
+CartridgeName = Literal["ANT", "BEAVER", "SPIDER", "EAGLE", "OCTOPUS", "BIO_SWARM", "INVISIONED_AGENCY", "HEADARTWORKS_NEXUS", "DEFAULT"]
 
 CARTRIDGES: dict[str, dict[str, Any]] = {
     "ANT": {
@@ -97,6 +97,18 @@ CARTRIDGES: dict[str, dict[str, Any]] = {
         "skills": ["brand-strategy", "geo-optimization", "kinetic-web", "voice-receptionist", "airgap-security", "living-orbit"],
         "preferred_models": ["gemini-3.1-pro-preview", "claude-haiku-4-5-20251001"],
         "cloudbrain_id": "e6374819-50ce-41cf-b6b3-99924ca6ab90",
+    },
+    "HEADARTWORKS_NEXUS": {
+        "title": "HeadArtworks Omni-Channel Architecture",
+        "domain": "luxury minimalist brutalism / cold-process sensory goods / GEO sovereignty / WebMCP",
+        "lead_knight": "lady_aurelia_omega",
+        "co_lead": "merlin_omega",
+        "skills": ["sensory-microdata", "webmcp-registry", "shop-by-ritual", "atomic-bundle-checkout", "candle-glow-shader"],
+        "preferred_models": ["gemini-3.8-flash", "gemini-3.1-pro-preview"],
+        "cloudbrain_id": "cc426848-2130-437b-aed9-ed1e6515f38d",
+        "cartridge_path": "cartridges/headartworks-omnichannel",
+        "location_anchor": "Cleveland, OH",
+        "version": "1000.5.0-ASCENDED",
     },
     "DEFAULT": {
         "title": "Round Table Baseline",

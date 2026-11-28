@@ -163,8 +163,15 @@ class BioKineticSwarmCoordinator:
         return cell
 
     def execute_cell_task(self, cell: BioKineticCell, task_fn: Callable[[], Any], code_payload: str = "") -> Any:
-        """Runs task inside cellular diode with nanobot fault interception."""
+        """Runs task inside cellular diode with nanobot fault interception and PageKeeper memory governance."""
         start_time = time.time()
+        start_mem = 0.0
+        try:
+            from squires.pagekeeper import SquirePageKeeper
+            start_mem = SquirePageKeeper.get_process_memory()
+        except Exception:
+            pass
+
         try:
             # Execute kinetic task
             result = task_fn()
@@ -191,7 +198,20 @@ class BioKineticSwarmCoordinator:
                 cell.status = "ISOLATED_FAILURE"
                 return {"healed": False, "error": err_msg}
         finally:
-            cell.memory_used_mb = round((time.time() - start_time) * 4.2, 2)
+            try:
+                from squires.pagekeeper import SquirePageKeeper
+                end_mem = SquirePageKeeper.get_process_memory()
+                if start_mem > 0:
+                    cell.memory_used_mb = max(0.01, round(end_mem - start_mem, 2))
+                else:
+                    cell.memory_used_mb = round((time.time() - start_time) * 4.2, 2)
+                
+                # Check for memory ceiling violations per Global Law 03
+                if end_mem > cell.memory_limit_mb * 64:  # If process memory surges
+                    LOG.warning(f"Cell [{cell.cell_id}] memory pressure detected ({end_mem:.1f} MB); triggering proactive trim")
+                    SquirePageKeeper().trim_self()
+            except Exception:
+                cell.memory_used_mb = round((time.time() - start_time) * 4.2, 2)
 
     def dispatch_parallel_knights(self, tasks: list[dict[str, Any]]) -> dict[str, Any]:
         """Dispatches multiple Knight development tasks in parallel using ThreadPoolExecutor."""
@@ -238,7 +258,13 @@ class BioKineticSwarmCoordinator:
         """Apoptosis protocol: terminates completed cells and reclaims context memory."""
         cleared_count = len(self.active_cells)
         self.active_cells.clear()
-        LOG.info(f"Apoptosis complete: {cleared_count} cells recycled, memory reclaimed.")
+        reclaimed_mb = 0.0
+        try:
+            from squires.pagekeeper import SquirePageKeeper
+            reclaimed_mb = SquirePageKeeper().trim_self()
+        except Exception:
+            pass
+        LOG.info(f"Apoptosis complete: {cleared_count} cells recycled, {reclaimed_mb:.2f} MB memory reclaimed.")
 
     def persist_state(self, results: dict[str, Any]) -> None:
         """Records the bio-kinetic swarm execution telemetry."""

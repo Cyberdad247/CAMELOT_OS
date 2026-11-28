@@ -494,6 +494,59 @@ def boot_bifrost_go_sidecar(home: Path) -> tuple[bool, str]:
         return False, f"Bifrost Go Sidecar launch failed: {type(exc).__name__}: {exc}"
 
 
+def boot_worldtree_watcher(home: Path) -> tuple[bool, str]:
+    """Bootstrap the Native Rust WorldTree Watcher Daemon (<8.0MB RSS)."""
+    candidates = [
+        home / "crates" / "camelot-worldtree-watcher" / "worldtree-watcher-rs.exe",
+        home / "target" / "release" / "worldtree-watcher-rs.exe",
+        home / "target" / "debug" / "worldtree-watcher-rs.exe",
+        home / "bin" / "worldtree-watcher-rs.exe",
+    ]
+    binary = next((c for c in candidates if c.exists()), None)
+    if binary is None:
+        return False, "worldtree-watcher-rs.exe not compiled"
+
+    log_dir = home / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    pid_file = log_dir / "worldtree_watcher.pid"
+
+    if pid_file.exists():
+        try:
+            pid = int(pid_file.read_text().strip())
+            if platform.system() == "Windows":
+                import ctypes
+
+                PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+                handle = ctypes.windll.kernel32.OpenProcess(
+                    PROCESS_QUERY_LIMITED_INFORMATION,
+                    0,
+                    pid,
+                )
+                if handle:
+                    ctypes.windll.kernel32.CloseHandle(handle)
+                    return True, f"Native Rust Watcher already running PID={pid} (<8.0MB RSS)"
+                raise OSError("Process not found")
+            os.kill(pid, 0)
+            return True, f"Native Rust Watcher already running PID={pid} (<8.0MB RSS)"
+        except (OSError, ValueError, SystemError):
+            pid_file.unlink(missing_ok=True)
+
+    try:
+        kwargs = _child_spawn_kwargs(cwd=str(home))
+        with (log_dir / "worldtree_watcher.out.log").open("ab") as stdout, (
+            log_dir / "worldtree_watcher.err.log"
+        ).open("ab") as stderr:
+            proc = subprocess.Popen([str(binary)], stdout=stdout, stderr=stderr, **kwargs)
+        pid = proc.pid
+        pid_file.write_text(str(pid), encoding="ascii")
+        time.sleep(0.3)
+        if proc.poll() is not None:
+            return False, f"Watcher exited immediately with code {proc.returncode}"
+        return True, f"Native Rust Watcher spawned PID={pid} (<8.0MB RSS, notify 7.0)"
+    except Exception as exc:
+        return False, f"Watcher launch failed: {type(exc).__name__}: {exc}"
+
+
 def boot_harness(home: Path):
     harness_py = home / "control_plane" / "infra" / "harness.py"
     if not harness_py.exists():
@@ -1400,6 +1453,7 @@ def run_boot(
         {"name": "Sir Octavian  :8400", "required": False, "fn": lambda: boot_sir_octavian(home)},
         {"name": "Morgana Bridge :8001", "required": True, "fn": lambda: boot_morgana_bridge(home)},
         {"name": "Bifrost Sidecar:8011", "required": False, "fn": lambda: boot_bifrost_go_sidecar(home)},
+        {"name": "WorldTree Watcher :rust", "required": False, "fn": lambda: boot_worldtree_watcher(home)},
         {"name": "OmniRoute    :20128", "required": False, "fn": lambda: boot_omniroute_gateway(home)},
         {"name": "Hermes OmniRoute", "required": False, "fn": lambda: boot_hermes_omniroute_orchestrator(home)},
         {"name": "VPS Hermes_Prime", "required": False, "fn": lambda: boot_vps_hermes_prime(home)},

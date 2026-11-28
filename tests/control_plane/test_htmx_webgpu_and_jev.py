@@ -58,8 +58,41 @@ def test_htmx_server_contains_hateoas_endpoints():
     assert 'hx-get="/docs/eleventh-law"' in CANONICAL_INDEX_HTML
     assert 'hx-get="/docs/tri-pane"' in CANONICAL_INDEX_HTML
     assert 'hx-get="/docs/worldtree-graph"' in CANONICAL_INDEX_HTML
+    assert 'hx-get="/docs/minerva"' in CANONICAL_INDEX_HTML
+    assert 'hx-get="/docs/living-nervous-system"' in CANONICAL_INDEX_HTML
+    assert 'hx-get="/docs/vps-cloudbrain"' in CANONICAL_INDEX_HTML
+    assert 'hx-get="/docs/telephony-fabric"' in CANONICAL_INDEX_HTML
     assert 'hx-post="/api/cloudbrain/search"' in CANONICAL_INDEX_HTML
     assert 'hx-post="/api/mcp"' in CANONICAL_INDEX_HTML
+
+
+def test_htmx_server_serves_vps_cloudbrain_mesh():
+    """Verify that the HTMX server serves the Sovereign VPS Hub & CloudBrain Always-On mesh."""
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/vps-cloudbrain"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+
+    # 1. Primary endpoint
+    handler = DummyHandler("/docs/vps-cloudbrain")
+    CanonicalHTMXHandler.do_GET(handler)
+    assert handler.status == 200
+    assert "VPS Hub &amp; CloudBrain Mesh" in handler.response
+    assert "Sovereign VPS Hub (KVM563)" in handler.response
+    assert "CloudBrain Cognitive Mesh" in handler.response
+    assert "74 / 74 NODES" in handler.response
+    assert "Resilient Outbox &amp; WAL" in handler.response
+    assert "CAP Theorem" in handler.response
+
+    # 2. Alias endpoint /docs/cloudbrain
+    handler_alias = DummyHandler("/docs/cloudbrain")
+    CanonicalHTMXHandler.do_GET(handler_alias)
+    assert handler_alias.status == 200
+    assert "VPS Hub &amp; CloudBrain Mesh" in handler_alias.response
 
 
 def test_htmx_server_serves_worldtree_webgpu_graph_canvas():
@@ -93,6 +126,105 @@ def test_htmx_server_serves_worldtree_webgpu_graph_canvas():
     CanonicalHTMXHandler.do_GET(handler_alias)
     assert handler_alias.status == 200
     assert "WorldTree WebGPU Graph Canvas" in handler_alias.response
+
+
+def test_htmx_server_serves_minerva_scientific_engine():
+    """Verify that the HTMX server serves the Project Minerva Scientific Engine Cockpit and sub-documents."""
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/minerva"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+
+    # 1. Main Minerva Cockpit
+    handler = DummyHandler("/docs/minerva")
+    CanonicalHTMXHandler.do_GET(handler)
+    assert handler.status == 200
+    assert "Project Minerva Scientific Engine" in handler.response
+    assert "PRISMA-2020" in handler.response
+    assert "hx-get=\"/docs/minerva/plan\"" in handler.response
+    assert "minerva-display" in handler.response
+
+    # 2. Minerva Sub-document (Research Plan)
+    handler_plan = DummyHandler("/docs/minerva/plan")
+    CanonicalHTMXHandler.do_GET(handler_plan)
+    assert handler_plan.status == 200
+    assert "ResearchPlan.md" in handler_plan.response
+    assert "Research Plan" in handler_plan.response
+
+
+def test_htmx_server_serves_living_nervous_system():
+    """Verify that the HTMX server serves the Living Nervous System Cockpit."""
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/living-nervous-system"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+
+    # 1. Primary endpoint /docs/living-nervous-system
+    handler = DummyHandler("/docs/living-nervous-system")
+    CanonicalHTMXHandler.do_GET(handler)
+    assert handler.status == 200
+    assert "Living Nervous System Architecture" in handler.response
+    assert "CloudBrain Outbox" in handler.response
+    assert "Z3 SMT Theorem Prover" in handler.response
+    assert "Midas Loop Lead Qualification" in handler.response
+    assert "Zero-Copy OS Memory Ring" in handler.response
+    assert "College Sophomore Pedagogy" in handler.response
+
+    # 2. Alias endpoint /docs/nervous-system
+    handler_alias = DummyHandler("/docs/nervous-system")
+    CanonicalHTMXHandler.do_GET(handler_alias)
+    assert handler_alias.status == 200
+    assert "Living Nervous System Architecture" in handler_alias.response
+
+
+def test_htmx_server_serves_telephony_fabric():
+    """Verify that the HTMX server serves the Telephony & Cellular Fabric Cockpit."""
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/telephony-fabric"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+            self.json_data = None
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+        def _send_json(self, data: dict, status: int = 200) -> None:
+            self.json_data = data
+            self.status = status
+
+    # 1. Primary endpoint /docs/telephony-fabric
+    handler = DummyHandler("/docs/telephony-fabric")
+    CanonicalHTMXHandler.do_GET(handler)
+    assert handler.status == 200
+    assert "Telephony &amp; Cellular Fabric" in handler.response
+    assert "Port 443 ALPN Multiplexer" in handler.response
+    assert "Asterisk 22 AudioSocket Bridge" in handler.response
+    assert "Reya Barge-In &amp; Luhn Scythe" in handler.response
+    assert "Cellular Out-of-Band SMS Gateway" in handler.response
+    assert "College Sophomore Pedagogy" in handler.response
+
+    # 2. Alias endpoint /docs/telephony
+    handler_alias = DummyHandler("/docs/telephony")
+    CanonicalHTMXHandler.do_GET(handler_alias)
+    assert handler_alias.status == 200
+    assert "Telephony &amp; Cellular Fabric" in handler_alias.response
+
+    # 3. JSON status endpoint /api/telephony/status
+    handler_api = DummyHandler("/api/telephony/status")
+    CanonicalHTMXHandler.do_GET(handler_api)
+    assert handler_api.status == 200
+    assert handler_api.json_data is not None
+    assert handler_api.json_data.get("telephony_fabric_enabled") is True
+    assert handler_api.json_data.get("alpn_port") == 443
+    assert handler_api.json_data.get("audiosocket_port") == 8791
 
 
 def test_htmx_server_serves_worldtree_topology_api():
@@ -422,4 +554,161 @@ def test_htmx_server_serves_graph_diagnostics_api():
     assert "spatial_grid_hashing" in data
     assert "cdp_trace_metrics" in data
     assert data["cdp_trace_metrics"]["frame_rate_fps"] == 60.0
+
+
+def test_htmx_server_serves_cartridges_and_100_hubs():
+    """Verify that /docs/cartridges and /api/cartridges/status return valid HATEOAS & JSON."""
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/cartridges"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+        def _send_json(self, data: Any, status: int = 200) -> None:
+            self.response = json.dumps(data)
+            self.status = status
+
+    # 1. HTML Fragment check
+    handler_html = DummyHandler("/docs/cartridges")
+    CanonicalHTMXHandler.do_GET(handler_html)
+    assert handler_html.status == 200
+    assert "Web5 Enterprise Cartridges &amp; 100-Hub Topology" in handler_html.response
+    assert "100 Master Hubs" in handler_html.response
+    assert "30,000 Source Ceiling" in handler_html.response
+
+    # 2. Aliases check
+    handler_alias = DummyHandler("/docs/100-hubs")
+    CanonicalHTMXHandler.do_GET(handler_alias)
+    assert handler_alias.status == 200
+
+    # 3. JSON API check
+    handler_api = DummyHandler("/api/cartridges/status")
+    CanonicalHTMXHandler.do_GET(handler_api)
+    assert handler_api.status == 200
+    api_data = json.loads(handler_api.response)
+    assert api_data["status"] == "ALPHA_OMEGA_100_HUB_SINGULARITY_LOCKED"
+    assert api_data["total_hubs"] == 100
+    assert api_data["web5_enterprise_cartridges"] == 17
+    assert api_data["system_source_capacity"] == 30000
+    assert api_data["quarantined_absorbed_count"] == 159
+
+
+def test_htmx_server_serves_studio_and_audio_briefs():
+    """Verify that /docs/studio and /api/studio/status return valid HATEOAS & JSON."""
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/studio"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+        def _send_json(self, data: Any, status: int = 200) -> None:
+            self.response = json.dumps(data)
+            self.status = status
+
+    # 1. HTML Fragment check
+    handler_html = DummyHandler("/docs/studio")
+    CanonicalHTMXHandler.do_GET(handler_html)
+    assert handler_html.status == 200
+    assert "WorldTree Studio &amp; Audio Briefs" in handler_html.response
+    assert "68 Synthetic Artifacts" in handler_html.response
+    assert "Aoede S2S Duplex" in handler_html.response
+
+    # 2. Aliases check
+    handler_alias = DummyHandler("/docs/audio-briefs")
+    CanonicalHTMXHandler.do_GET(handler_alias)
+    assert handler_alias.status == 200
+
+    # 3. JSON API check
+    handler_api = DummyHandler("/api/studio/status")
+    CanonicalHTMXHandler.do_GET(handler_api)
+    assert handler_api.status == 200
+    api_data = json.loads(handler_api.response)
+    assert api_data["status"] == "STUDIO_SYNTHESIS_ACTIVE"
+    assert api_data["total_cartridges"] == 17
+    assert api_data["total_artifacts"] == 68
+    assert "AUDIO_OVERVIEW_SCRIPT" in api_data["artifact_types"]
+
+
+def test_htmx_server_serves_worldtree_watchers():
+    """Verify that HTMX server serves WorldTree Watchers (Rust/Go) telemetry."""
+    from control_plane.infra.htmx_server import CanonicalHTMXHandler
+
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/worldtree-watchers"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+        def _send_json(self, data: Any, status: int = 200) -> None:
+            self.response = json.dumps(data)
+            self.status = status
+
+    # HTML check
+    h = DummyHandler("/docs/worldtree-watchers")
+    CanonicalHTMXHandler.do_GET(h)
+    assert h.status == 200
+    assert "WorldTree Dual Watchers" in h.response
+    assert "Rust notify 7.0 Primary" in h.response
+
+    # Alias check
+    h_alias = DummyHandler("/docs/watchers")
+    CanonicalHTMXHandler.do_GET(h_alias)
+    assert h_alias.status == 200
+
+    # JSON API check
+    h_api = DummyHandler("/api/watchers/status")
+    CanonicalHTMXHandler.do_GET(h_api)
+    assert h_api.status == 200
+    d = json.loads(h_api.response)
+    assert d["status"] == "WATCHERS_OPERATIONAL"
+    assert "worldtree-watcher-rs.exe" in d["primary_daemon"]
+    assert d["rule_7_compliant"] is True
+
+
+def test_htmx_server_serves_chameleon_titan_bridge():
+    """Verify that HTMX server serves Chameleon Voice & Titan Prompt Engine Bridge telemetry."""
+    from control_plane.infra.htmx_server import CanonicalHTMXHandler
+
+    class DummyHandler:
+        def __init__(self, path: str = "/docs/chameleon-titan"):
+            self.path = path
+            self.response = ""
+            self.status = 0
+        def _send_html(self, html_content: str, status: int = 200) -> None:
+            self.response = html_content
+            self.status = status
+        def _send_json(self, data: Any, status: int = 200) -> None:
+            self.response = json.dumps(data)
+            self.status = status
+
+    # HTML check
+    h = DummyHandler("/docs/chameleon-titan")
+    CanonicalHTMXHandler.do_GET(h)
+    assert h.status == 200
+    assert "Chameleon Voice &amp; Titan Prompt Engine Bridge" in h.response
+    assert "SIR_CODEX" in h.response
+    assert "PAL" in h.response
+
+    # Alias check
+    h_alias = DummyHandler("/docs/chameleon")
+    CanonicalHTMXHandler.do_GET(h_alias)
+    assert h_alias.status == 200
+
+    # JSON API check
+    h_api = DummyHandler("/api/chameleon/status")
+    CanonicalHTMXHandler.do_GET(h_api)
+    assert h_api.status == 200
+    d = json.loads(h_api.response)
+    assert d["status"] == "CHAMELEON_TITAN_BRIDGE_ACTIVE"
+    assert "SIR_CODEX" in d["mapped_knights"]
+    assert d["softmax_temperature"] == 0.35
+
+
+
 

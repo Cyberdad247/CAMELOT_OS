@@ -112,6 +112,13 @@ def _fabric_link(
             "engine": terminal.engine if terminal else None,
             "capability": list(terminal.capability) if terminal else [],
         },
+        "telephony_fabric": {
+            "alpn_port": 443,
+            "audiosocket_port": 8791,
+            "cellular_sms_gateway": "http://100.106.246.126:8080",
+            "luhn_redaction_enabled": True,
+            "barge_in_energy_gate": True,
+        },
         "secret_values_serialized": False,
     }
 
@@ -140,6 +147,10 @@ def build_hermes_commander_fabric(*, root: Path | None = None) -> dict[str, Any]
             "all_knight_coordination",
             "cloudbrain_tethering",
             "vfs_synthesis",
+            "telephony_alpn_multiplex",
+            "audiosocket_bridge",
+            "cellular_oob_gateway",
+            "luhn_privacy_scythe",
         ],
         "target_count": len(knight_links),
         "knight_links": knight_links,

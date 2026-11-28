@@ -182,11 +182,18 @@ def graphiti_stats(knight_id: str) -> dict:
 @mcp_server.tool()
 def cloudbrain_status() -> dict:
     """Check the health and integration status of NotebookLM and Worldtree Cloudbrain."""
+    possible_auth_paths = [
+        Path.home() / ".notebooklm" / "profiles" / "default" / "storage_state.json",
+        Path.home() / ".notebooklm" / "storage_state.json",
+        Path(r"C:\Users\vizio\.notebooklm\profiles\default\storage_state.json"),
+        Path(r"C:\Users\vizio\.notebooklm\storage_state.json"),
+    ]
+    auth_exists = any(p.exists() for p in possible_auth_paths)
     return {
         "notebooklm_library_available": NOTEBOOKLM_AVAILABLE,
         "registered_nodes_count": len(KNIGHT_NOTEBOOKS),
         "active_uuid_nodes_count": len(list_all_notebooks()),
-        "auth_state_exists": Path(r"C:\Users\vizio\.notebooklm\storage_state.json").exists(),
+        "auth_state_exists": auth_exists,
         "graphiti_engine_partitioned_knights": len(KNIGHT_NOTEBOOKS),
     }
 
