@@ -1,0 +1,22 @@
+## TOON Spec v3.3 -- UKG_CYBERTRONIA_NODE_V10001
+Crystal_ID: "Ω_CYBERTRONIA_NODE_PROFILE_V10001"
+Context_URI: "https://camelot-os.dev/ukg/v10001/cybertronia_node"
+Identity: "CYBERTRONIA_PRIMARY_HEAVY_NODE"
+Location: "Cleveland, Ohio (Local Server Hardware)"
+Tailscale_IP: "100.118.224.52"
+Hardware_Profile: "High-Density x86/ARM Server Rig // Unconstrained Thermal & Compute Baseline"
+
+Allocation_Policy: items[3]{role,node,domain}:
+  heavy_compute,Cybertronia_Server_VPS_Hub,Compilation_&_Database_&_Heavy_Swarm
+  edge_actuation,Samsung_S26_Termux_aarch64,Voice_Ingestion_&_PWA_&_Mobile_CLI
+  mesh_interconnect,Tailscale_Bifrost_Bridge,Zero_Trust_mTLS_Syncing_Both_Nodes
+
+Core_Responsibilities: items[4]{domain,system,specification}:
+  persistent_storage,SQLite_SurrealDB_Firnflow,WAL2_journals_&_NVMe_cache_mirroring
+  heavy_compilation,Bare_Metal_Toolchains,Rust_Go_WASM_clusters_without_Docker_drag
+  local_inference,Ouroboros_SSM_Ollama,1.58b_ternary_quantized_state_space_models
+  mesh_anchor,Bifrost_Bridge_Static_Root,Tailscale_tsnet_zero_trust_mTLS_gateway
+
+Kinetic_Runes: items[2]{rune,action}:
+  //WAKE_CYBERTRONIA,Attest_remote_telemetry_&_sync_local_VFS_backplane
+  //AUDIT_CYBERTRONIA,Run_cgroups_v2_resource_checks_&_verify_MemoryMax=7.2G

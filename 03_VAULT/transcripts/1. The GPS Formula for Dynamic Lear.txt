@@ -1,0 +1,75 @@
+1. The GPS Formula for Dynamic Learning and Analysis:
+    ◦ This formula—[Mode] + [Topic] + [Output Style]—provides a structured way to guide your AI's thinking and output. It's ideal for systematic research and development.
+    ◦ Modes (formerly Lens) define how the AI system should think or process information. For a research and development expert, relevant modes include:
+        ▪ BreakDownInfo: To explain something step-by-step or in a granular manner.
+        ▪ ExplainSystem: To provide a big-picture understanding of how things connect or function.
+        ▪ AnalyzeCase: To perform event-based analysis or layered examination of causes and effects.
+        ▪ HyperModel: To simulate scenarios, create dynamic models, or use analogies.
+        ▪ HyperFocusOn: To concentrate intensely on a specific aspect or detail.
+    ◦ Output Styles (formerly Command String) dictate how results are delivered. For research, useful styles include:
+        ▪ stepByStep (logicSnap): For ordered instructions or a logical flow, essential for detailing methodologies or processes.
+        ▪ bluePrint (archMind): To provide structural big-picture mapping, useful for system design.
+        ▪ linkGrid / metaWeb: For connection mapping between concepts or showing how concepts connect, valuable for understanding interdependencies in systems.
+        ▪ coreRoot: To identify root causes, crucial for debugging and improving systems.
+        ▪ compareSet: For side-by-side comparisons, excellent for evaluating different prompt engineering techniques or models.
+        ▪ metricBoard: For a dashboard of metrics, vital for tracking performance in R&D.
+        ▪ edgeScan: To scan for weak points or risks, important for identifying limitations and potential security vulnerabilities.
+
+--------------------------------------------------------------------------------------------------
+
+2. Prompt Engineering Frameworks & Techniques:
+    ◦ COSTAR (Context, Objective, Style, Tone, Audience, Response): This framework provides a structured approach for designing prompts by considering all critical elements, ensuring the AI understands the task and delivers the desired output.
+    ◦ CRISPE (Capacity/role, Insight, Statement, Personality, Experiment): Balances analytical thinking with experimental exploration, allowing you to define the model's role as an "expert analyst" and then iterate on outputs.
+    ◦ Tree of Thought (ToT): Generalizes Chain-of-Thought by exploring multiple reasoning paths in parallel, backtracking, and ranking options, which is powerful for complex problem-solving and troubleshooting in R&D.
+    ◦ Prompt Chaining: Breaking down complex tasks into subtasks and using the response from one prompt as input for the next, enhancing transparency, controllability, and reliability. This is particularly useful for multi-stage research workflows.
+    ◦ Iterative Refinement: Continuously adjusting prompts based on generated outputs to improve quality and align with desired outcomes.
+    ◦ Negative Prompts: Explicitly instructing the AI on what to exclude from its response, which is crucial for refining results and mitigating unwanted elements or biases. For example, --no watermark --no warped face
+---------------------------------------------------------------------------------------------------
+3. "ChatGPT Genius Mode" Tips:
+    ◦ "ask me clarifying questions until you're 95% confident you can complete the task successfully": This fosters a more interactive and precise understanding of complex research queries.
+    ◦ "what would a top 0.1% person in this field think": Encourages the AI to adopt a high-level, expert perspective, pushing for innovative and thorough analysis.
+    ◦ "reframe this in a way that changes how I see the problem": Promotes critical thinking and challenges assumptions, a core aspect of advanced R&D.
+4. Steve Jobs-inspired AI Prompts:
+    ◦ Prompts like "How can I reimagine this project to make it radically simpler and more delightful?" or "Where should I drill down to reach true insight or breakthrough?" can drive innovation and deep analysis in your R&D. These help in adopting a "clean slate" approach and obsessing over end-to-end experience.
+Framework for Creating a Knowledge Graph Indexing 
+Indexing a website like https://www.promptingguide.ai/ to create a knowledge graph falls under Context Engineering, specifically leveraging Retrieval-Augmented Generation (RAG), and for structured relationships, Graph RAG. The goal is to build a dynamic system that provides relevant information and tools in the right format for an LLM to accomplish tasks related to the website's content.
+Here's a framework:
+1. Foundational Pattern: Retrieval-Augmented Generation (RAG):
+    ◦ Ingestion & Chunking:
+        ▪ Load Data: Access the content from https://www.promptingguide.ai/. This would involve loading various pages, articles, and examples.
+        ▪ Chunking Strategy: Break down the raw data into smaller, semantically meaningful "chunks". Considerations:
+            • Chunks that are too small might lack sufficient context.
+            • Chunks that are too large can introduce noise.
+            • Consider sentence-aware splitting or schema-aware chunking to maintain coherence and structure.
+    ◦ Indexing & Embedding:
+        ▪ Embedding Model: Each text chunk is converted into a high-dimensional dense vector (embedding) using an embedding model.
+        ▪ Vector Database: These embeddings, along with the original text chunks and associated metadata (e.g., URL, section headings, topic tags from promptingguide.ai), are stored in a specialized vector database for efficient retrieval. Examples include Pinecone or Weaviate.
+    ◦ Retrieval & Augmentation:
+        ▪ When a query related to promptingguide.ai is made, the query is embedded, and the vector database is searched to find the most similar top-k document chunks.
+        ▪ These retrieved chunks are then formatted and prepended to the user's original query and the system prompt, forming the augmented context for the LLM.
+2. Advanced Frontier: Graph RAG and Structured Knowledge:
+    ◦ Knowledge Graph Construction:
+        ▪ Beyond just retrieving text, Graph RAG traverses a knowledge graph to retrieve interconnected entities and their relationships. This would involve structuring the content of promptingguide.ai into nodes (concepts, techniques, tools, examples) and edges (relationships like "uses," "is a type of," "applies to").
+        ▪ An LLM can be used to generate this knowledge graph from the unstructured text of the website.
+    ◦ Integration with Retrieval:
+        ▪ Instead of retrieving disconnected text chunks, the system would traverse the knowledge graph to fetch structured insights. For example, if a user asks about "Chain-of-Thought prompting," the graph could retrieve its definition, examples, related techniques (e.g., Tree-of-Thought), and applications.
+        ▪ This approach combines searching across both unstructured and structured data for expanded context and improved ranking.
+3. Context Engineering Techniques for Optimization:
+    ◦ Contextual Memory Architectures: Implement long-term memory by embedding user preferences or learned facts (e.g., common questions about promptingguide.ai) into a vector database for personalization.
+    ◦ Advanced Retrieval and Filtering:
+        ▪ Query Transformations: Use an LLM to break down complex questions about promptingguide.ai into multiple sub-queries or generate a "hypothetical answer" to improve retrieval relevance.
+        ▪ Re-ranking: After an initial broad retrieval, use a more powerful cross-encoder to re-rank the candidate documents, ensuring the most relevant content from promptingguide.ai is passed to the LLM.
+    ◦ Context Compression:
+        ▪ Summarization: Use a smaller LLM to summarize long documents or complex sections of promptingguide.ai before adding them to the context window, especially for large articles on prompt techniques.
+        ▪ Structured Extraction: Extract key information (e.g., prompt templates, best practices, definitions) into token-efficient JSON format.
+    ◦ Context Isolation: For multi-turn interactions or different aspects of research, ensure that unrelated information streams don't interfere with each other, preventing "context confusion" or "context clash".
+4. Implementing an Agentic System (as exemplified in GraphAgent):
+    ◦ Design a graph-structured AI agent where nodes are responsible for specific functions.
+    ◦ Planner Node: Breaks down complex tasks (e.g., "Summarize prompt chaining techniques and provide examples") into subtasks.
+    ◦ Router Node: Dynamically selects between different actions, such as "research" (querying the promptingguide.ai knowledge graph) or "write" (synthesizing an answer).
+    ◦ Research Node: Generates focused search queries for the indexed promptingguide.ai content and retrieves relevant evidence.
+    ◦ Writer Node: Synthesizes the final answer using the retrieved evidence, citing sources from the website.
+    ◦ Critic Node: Critiques and improves the answer for factuality, missing steps, and clarity, allowing for iterative refinement.
+5. Output Constraints and Format:
+    ◦ Ensure the agent is instructed to output valid JSON with specific keys and structures for extracted information (e.g., defining how prompt techniques, examples, or frameworks are represented). This facilitates further programmatic use and ensures consistency.
+By adopting this integrated approach, you can effectively define an expert persona and build a robust, searchable knowledge graph from the promptingguide.ai content, providing precise, context-rich, and structured answers to complex queries.

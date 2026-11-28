@@ -1,0 +1,30 @@
+{
+  "crystal_id": "CRYSTAL_20261109_183655_WORLD_TREE",
+  "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+  "target_knight": "WORLD_TREE",
+  "target_notebook_uuid": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+  "l0_flash_summary": "# WorldTree Living Assimilation Protocol vMAX //GO\nRoot Anchor: a0a4bfb9-e847-4c38-be39-7aee398f0795\nExecution of 5-Lane Batch Assimilation DAG (Lane A: Cognitive Agents, Lane B: Kernel Low-Level, Lane C: Bio-Swarm Security, Lane D: Real-Time Voice, Lane E: Sensory Commerce). 117 Master Hubs locked,",
+  "l1_semantic_outline": [
+    "WorldTree Living Assimilation Protocol vMAX //GO"
+  ],
+  "l2_knowledge_triplets": [
+    {
+      "head": "# WorldTree",
+      "relation": "living",
+      "tail": "Assimilation Protocol vMAX //GO"
+    },
+    {
+      "head": "117 Master Hubs",
+      "relation": "locked",
+      "tail": "3889 sources ingested 31211 source headroom remaining 17/17 Cartridges seeded with 3-Pillar sources and 68 Studio artifacts"
+    },
+    {
+      "head": "All systems",
+      "relation": "verified",
+      "tail": "under 4GB Node RAM ceiling"
+    }
+  ],
+  "full_markdown_source": "# \ud83d\udd2e WorldTree Living Assimilation Protocol vMAX //GO Execution\n**Crystal ID:** `CRYSTAL_20261109_183655_WORLD_TREE`  \n**Category:** `CAMELOT_SYSTEMS_ARCHITECTURE` | **Anchor Knight:** `WORLD_TREE`  \n**Target CloudBrain Node:** `a0a4bfb9-e847-4c38-be39-7aee398f0795`  \n**Timestamp:** `2026-11-09T23:36:55.117887+00:00`  \n\n---\n\n### \ud83d\udcdc Sovereign Constitution & Living System Axioms\n> # CAMELOT-OS \u2014 Agent Instructions\n> Sovereign agent OS. Polyglot monorepo: Python 3.13 control plane, Next.js 14 PWA, Node Bifrost gateway, Rust workspace, Prisma/Postgres. Windows host, PowerShell 5.1 shell.\n> ## Shell (Windows \u2014 agents get this wrong)\n> - Chain dependent commands with `; if ($?) { ... }`, never `&&` or `head`/`ls -la`.\n> - Quote paths with spaces; pass `workdir` instead of `cd`. Never use `bash` for file reads/edits \u2014 use dedicated file tools.\n> - Python lives at `.venv\\Scripts\\python.exe` (requires-python `>=3.13`). Node `>=20`, `npm@11.11.0`.\n> ## Commands\n> ```powershell\n> # Boot / dispatch (control_plane is the cognitive apex)\n> python bin/awaken.py --status --json [--snapshot] [--skip symbiotic,titan]\n> python -m control_plane.runes.runic_router --rune FORGE --task \"<task>\"\n> python -m control_plane.runes.runic_router --list\n> python -m control_plane.<module> --test   # per-module self-test (anya_gate, factory_lane, soul_oversight, colmad, firnflow, cartridge_manager, knight_agent, inspira_metrics)\n> # Squire colony scan (HITL pauses if risk >= 50 or secrets found; CI: add --auto-approve)\n> python -m squires.colony triage [path]\n> python -m squires.colony ghost [path]     # secret/privacy scan\n> # Python tests \u2014 ONLY these paths are canonical (pyproject testpaths)\n> .Venv\\Scripts\\python.exe -m pytest tests/<file>.py -x -q\n> .Venv\\Scripts\\python.exe -m pytest tests 03_VAULT/training/configs/tests\n> # CI env (verify_os.yml): $env:CAMELOT_NON_INTERACTIVE=\"true\"; $env:MEMPALACE_SECRET=\"c0da...34b\"\n> # Do NOT sweep the repo root: 1891 stray test_*.py (most under .camelot/staging/repos vendored clones, plus .worktrees) cause basename collisions. 01_KERNEL tests need uninstalled optional deps \u2014 run explicitly only.\n> # Node \u2014 npm workspaces (apps/*, packages/*), Turbo tasks: build, typecheck, dev\n> npm run lint            # Biome 1.9.4 (single/double-quote rules per biome.json), NOT eslint\n> npm run typecheck       # turbo\n> npm run test            # vitest (root config excludes .camelot/.agent/03_VAULT/99_ARCHIVE/data/.venv \u2014 only apps/*/src and packages/*/src hold first-party tests)\n\n---\n\n### \u26a1 L0 Flash Compression\n# WorldTree Living Assimilation Protocol vMAX //GO\nRoot Anchor: a0a4bfb9-e847-4c38-be39-7aee398f0795\nExecution of 5-Lane Batch Assimilation DAG (Lane A: Cognitive Agents, Lane B: Kernel Low-Level, Lane C: Bio-Swarm Security, Lane D: Real-Time Voice, Lane E: Sensory Commerce). 117 Master Hubs locked,\n\n### \ud83d\udccb L1 Semantic Outline\n- WorldTree Living Assimilation Protocol vMAX //GO\n\n### \ud83d\udd78\ufe0f L2 Knowledge Graph Triplets\n| Subject | Predicate | Object |\n| :--- | :---: | :--- |\n| # WorldTree | living | Assimilation Protocol vMAX //GO |\n| 117 Master Hubs | locked | 3889 sources ingested 31211 source headroom remaining 17/17 Cartridges seeded with 3-Pillar sources and 68 Studio artifacts |\n| All systems | verified | under 4GB Node RAM ceiling |\n\n---\n\n### \ud83d\udcd6 Full Grounded Document\n# WorldTree Living Assimilation Protocol vMAX //GO\nRoot Anchor: a0a4bfb9-e847-4c38-be39-7aee398f0795\nExecution of 5-Lane Batch Assimilation DAG (Lane A: Cognitive Agents, Lane B: Kernel Low-Level, Lane C: Bio-Swarm Security, Lane D: Real-Time Voice, Lane E: Sensory Commerce). 117 Master Hubs locked, 3889 sources ingested, 31211 source headroom remaining, 17/17 Cartridges seeded with 3-Pillar sources and 68 Studio artifacts. All systems verified under 4GB Node RAM ceiling.\n",
+  "created_at": "2026-11-09T23:36:55.117887+00:00",
+  "system_constitution_hash": "SHA256_CONSTITUTION_ACTIVE"
+}

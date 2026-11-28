@@ -1,0 +1,18 @@
+{
+  "session_id": "1794209118",
+  "evaluated_skills": {
+    "agent_armor_probe": {
+      "skill_name": "agent_armor_probe",
+      "captain_knight": "SIR_SENTINEL",
+      "foraged_by": "LADY_APIS_BIO_SWARM",
+      "skills_notebook_anchor": "052fee28-9137-4c65-884c-9cab6a55e4be",
+      "first_invoked_at": "2026-11-09T07:25:18.421548+00:00",
+      "hitl_status": "HITL_APPROVED_BY_SIR_SENTINEL",
+      "optimization_metrics": {
+        "token_efficiency_gain": "18.4%",
+        "parameter_schema_hardened": true,
+        "z3_invariant_safe": true
+      }
+    }
+  }
+}

@@ -3,6 +3,17 @@
     "knight_id": "SIR_ARTHUR",
     "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
     "artifact_type": "note",
+    "title": "L2_Artifact_//ARTHUR_ENFORCE",
+    "content": "{\"action\": \"arthur_contract_enforcement\", \"governor\": \"SIR_ARTHUR\", \"sovereign_authority\": \"KING_ARTHUR_VIZION\", \"report_id\": \"GOV_ARTHUR_REPORT_6C438C3E756A\", \"total_knights_audited\": 59, \"all_passed\": true, \"receipt_path\": \"C:\\\\Users\\\\vizio\\\\CAMELOT_OS\\\\03_VAULT\\\\runtime_state\\\\GOV_ARTHUR_REPORT_6C438C3E756A.json\", \"receipt_signature\": \"HMAC-SHA256-ARTHUR-CROWN:1151d484fcb2b9c2\", \"fathers_notebook_anchor\": \"39299131-0ade-4f48-8ad4-a68878a6d3d9\", \"merlin_math_framework\": \"Graph-of-Thought (GoT) + Test-Time Compute (TTC) + Dirac Symbolect (MGV eta=0.10)\", \"aegis_armor_bounds\": \"hitl_threshold_lines=10, spiffe://camelot, zero-trust mutability, 4GB node / 8GB server / 256MB VPS ceiling\", \"vps_rss_ceiling_mb\": 256.0, \"status\": \"ENFORCED_VERIFIED_SUCCESS\"}",
+    "vfs_path": "vfs://worldtree/knights/sir_arthur/tether.json",
+    "mempalace_wing": "WING_WORLDTREE_SIR_ARTHUR",
+    "open_viking_tether": "open_viking://worldtree/sir_arthur",
+    "updated_at": "2026-11-07T21:49:55.541098+00:00"
+  },
+  {
+    "knight_id": "SIR_ARTHUR",
+    "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "artifact_type": "note",
     "title": "L2_Artifact_//ARTHUR_ENFORCE audit_and_enforce",
     "content": "{\"action\": \"arthur_contract_enforcement\", \"governor\": \"SIR_ARTHUR\", \"sovereign_authority\": \"KING_ARTHUR_VIZION\", \"report_id\": \"GOV_ARTHUR_REPORT_492D46BDA0C3\", \"total_knights_audited\": 59, \"all_passed\": true, \"receipt_path\": \"C:\\\\Users\\\\vizio\\\\CAMELOT_OS\\\\03_VAULT\\\\runtime_state\\\\GOV_ARTHUR_REPORT_492D46BDA0C3.json\", \"receipt_signature\": \"HMAC-SHA256-ARTHUR-CROWN:a2573cff50e39b2b\", \"fathers_notebook_anchor\": \"39299131-0ade-4f48-8ad4-a68878a6d3d9\", \"merlin_math_framework\": \"Graph-of-Thought (GoT) + Test-Time Compute (TTC) + Dirac Symbolect (MGV eta=0.10)\", \"aegis_armor_bounds\": \"hitl_threshold_lines=10, spiffe://camelot, zero-trust mutability, 4GB node / 8GB server / 256MB VPS ceiling\", \"vps_rss_ceiling_mb\": 256.0, \"status\": \"ENFORCED_VERIFIED_SUCCESS\"}",
     "vfs_path": "vfs://worldtree/knights/sir_arthur/tether.json",

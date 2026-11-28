@@ -1,0 +1,34 @@
+Based on the **Real Estate Cartridge** specifications [Source 1264] and the **Deal Analysis Protocols** [Source 218, 239], running a Title Search is a forensic process designed to prove "Unencumbered Ownership."
+
+You can execute this manually or orchestrate it via the **Lady Apis** agent using the **"Iron Chain Protocol."** Here is the step-by-step procedure:
+
+### 🏛️ The Title Search Protocol (The "Iron Chain")
+
+A Title Search verifies the **Chain of Title** to ensure no "Ghost Claims" or hidden debts exist before you close a deal [Source 23].
+
+#### **PHASE 1: THE IDENTIFICATION (The Pin)**
+You must first verify the legal identity of the property in the **County Assessor’s Database** [Source 218].
+*   **Target:** Verify the **Owner of Record**. Does the name on the tax bill match the person selling it?
+*   **Extract:** The **Legal Description** (e.g., *Lot 4, Block 9, NCB 12345*) and the **APN** (Assessor Parcel Number).
+*   **Check:** Is the owner a Trust, LLC, or Individual? If it is an LLC, you must verify who has "Signatory Authority" [Source 19].
+
+#### **PHASE 2: THE LIEN SWEEP (The Debt Check)**
+Search the **County Recorder** or **Clerk’s Office** (Grantor/Grantee Index) for financial encumbrances [Source 23, 1264].
+*   **Open Mortgages:** Look for **"Deeds of Trust"** or **"Mortgages."** Crucially, you must verify if there is a corresponding **"Release of Lien"** or **"Reconveyance"** recorded. If a Mortgage exists *without* a Release, it is an **Open Lien** that must be paid off [Source 20, 25].
+*   **Involuntary Liens:** Search for **Mechanic’s Liens** (unpaid contractors), **Tax Liens** (IRS/County), or **Abstracts of Judgment** (court debts).
+*   **Lis Pendens:** A "Suit Pending" notice indicating active litigation involving the property.
+
+#### **PHASE 3: THE CHAIN OF TITLE (The History)**
+Map the ownership transfer backward for **40 Years** (the statutory search period).
+*   **The Logic:** `A -> sold to -> B -> sold to -> C`.
+*   **The Glitch Check:** If `B` sold to `C`, but `A` never legally signed a **Warranty Deed** to `B`, there is a "Break in the Chain" (Cloud on Title) that prevents you from obtaining Title Insurance [Source 24, 1264].
+
+### 🛠️ Execution: Agentic vs. Manual
+
+| Method | Action | Source |
+| :--- | :--- | :--- |
+| **Manual** | Visit the County Clerk's online portal. Search by "Grantor" (Seller Name). Filter by document type (Deed, Lien, Release). | [Source 219] |
+| **Agentic** | Command **Lady Apis** to scrape the County Recorder using **Firecrawl/Browser Use**. Request a "Preliminary Title Report" output identifying unreleased liens. | [Source 1264] |
+| **Professional** | Pay a Title Company or Real Estate Attorney ($300-$500) to perform a certified abstract of title. | [Source 239] |
+
+**[WARNING]:** Standard Title Insurance companies will *not* insure a property if the underlying mortgage is not paid off (e.g., in a "Subject To" transaction), requiring you to perform this search yourself to assess risk [Source 24, 25].

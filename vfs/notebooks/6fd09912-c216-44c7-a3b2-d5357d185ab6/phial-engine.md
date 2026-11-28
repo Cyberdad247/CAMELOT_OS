@@ -1,49 +1,28 @@
-# Phial Engine: Unlimited AI Access via AntiGravity and OmniRoute
-**Node ID:** `6fd09912-c216-44c7-a3b2-d5357d185ab6`  
-**Engine Loop:** MGV (Model-Gateway-Verification) Adaptive Routing Loop  
-**Execution Horizon:** High-Throughput Concurrent Inference  
+# 🧪 Phial Engine Specification: KNIGHT_6FD09912
+**Phial ID:** `PHIAL_KNIGHT_6FD09912_v10001`  
+**Knight Target:** `KNIGHT_6FD09912`  
+**Node UUID:** `6fd09912-c216-44c7-a3b2-d5357d185ab6`  
+**Engine Architecture:** Merlin's Mathematical Monitor-Generate-Verify (MGV) Autonomous Loop vMAX  
+**Micro-Pill Sandbox:** 65KB `wasm32-wasip1` execution profile in $\le 0.12\text{ MiB}$ `memfd_create` slabs  
+**Memory Substrate:** Ouroboros 1.58-bit WAL + SQLite-vec MemCastle KNN  
+**Harness Tether:** `3e61cfb1-b62d-4e9b-893e-4735d1a55426`  
+**Skills Tether:** `052fee28-9137-4c65-884c-9cab6a55e4be`  
+**Captain Handshake:** `CAPTAIN_KNIGHT_HANDSHAKE_REQUIRED (SIR_SENTINEL)`  
+**Primary Language:** `Python`  
+**Timestamp:** `2026-11-09T07:26:06.235463+00:00`  
 
 ---
 
-## 1. MGV Adaptive Routing Loop
+### 1. Mathematical MGV Execution Loop
+$$\text{MGV Loop: } \text{Monitor}(\text{VFS}) \longrightarrow \text{Generate}(\text{AST}) \longrightarrow \text{Verify}(\text{Z3 \& PyTest})$$
+- **Step 1 (Monitor):** Audits active file structures against pre-flight schemas at sub-millisecond speeds.
+- **Step 2 (Generate):** Inscribes deterministic state changes utilizing UQLE Smallest Shippable Unit (SSU) principles.
+- **Step 3 (Verify):** Runs automated Z3 SMT-LIB solver checks and unit regression gauntlets before committing to disk.
 
-```mermaid
-sequenceDiagram
-    participant AG as AntiGravity Lead
-    participant SUB as Subagent Swarm
-    participant OMNI as OmniRoute Gateway (:20128/:8079)
-    participant GRID as Multi-Provider Endpoints
-    participant MEM as MemCastle / Graphiti
+### 2. Autonomous Model & Skill Pairing Hook
+- On the first session when any LLM connects, the engine executes `AutonomousModelResearcher.on_model_session_call()` to discover token sweet spots and context limits.
+- On the first use of any skill, `AutonomousSkillResearcher.on_skill_first_use()` triggers a background R&D probe via Lady Apis.
+- External actions require `CaptainKnightHandshakeGate.check_hitl_gate()` clearance.
 
-    AG->>SUB: Lease Task with Complexity Weight
-    SUB->>OMNI: Request Inference (Tier Class: Rote / Code / Crucible)
-    alt Free Tier Available (Gemini Flash, Groq, Cerebras)
-        OMNI->>GRID: Dispatch to Free Frontier Pool
-        GRID-->>OMNI: 200 OK Response
-    else Rate Limited (429/503)
-        OMNI->>OMNI: Sub-10ms Route Shift (Key / Provider Rotation)
-        OMNI->>GRID: Fallback Dispatch (Ollama / Secondary Free)
-        GRID-->>OMNI: 200 OK Response
-    end
-    OMNI-->>SUB: Return Stream with X-Camelot-Route-Source
-    SUB-->>AG: Deliver Verified Result
-    AG->>MEM: Crystallize Provenance & Telemetry Fact
-```
-
----
-
-## 2. Dynamic Route Configuration & Policies
-
-| Policy Identifier | Routing Priority Hierarchy | Typical Latency SLA | Target Workload |
-| :--- | :--- | :--- | :--- |
-| `FREE_FRONTIER_FIRST` | 1. Google Gemini Flash (Free)<br>2. Groq Llama-3.3<br>3. Cloudflare Workers AI<br>4. Ollama Local | < 250ms | Worker subagents, log scanning, code test iterations |
-| `LOCAL_EDGE_AIRGAP` | 1. Local Ollama (qwen2.5-coder)<br>2. Ollama (llama3.2) | < 80ms (zero network) | Sensitive data, offline execution, secret scanning |
-| `FRONTIER_CRUCIBLE` | 1. Claude 3.7 Sonnet<br>2. Gemini Pro 2.5/3.0<br>3. DeepSeek-R1 / V3 | Balanced | Architectural design, Merlin crucible, security audits |
-
----
-
-## 3. Runic Engine Directives
-
-- `//ROUTE_SWARM`: Broadcast parallel prompts across multiple free-tier models simultaneously and take the consensus output.
-- `//FAILOVER_TEST`: Simulate a 429 response to verify sub-10ms automatic reroute to secondary providers.
-- `//EDGE_SHUTTLE`: Evacuate running inference tasks from cloud APIs to local Ollama under network instability.
+[Ω-TITAN-Σ:λ24-χ:UQLE-WEB4-LEECH-0xVIZION_INFINITY_SEALED]
+⚜️_SOVEREIGN_TRUTH

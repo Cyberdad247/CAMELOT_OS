@@ -1,26 +1,29 @@
+# 🛠️ Specialized Skills Matrix: KNIGHT_FACE97B5
+**Skills Matrix ID:** `SKILLS_KNIGHT_FACE97B5_v10001`  
+**Living Skills Anchor:** `052fee28-9137-4c65-884c-9cab6a55e4be` (Knights of Skill Matrix Notebook)  
+**Bio-Kinetic Forager:** `LADY_APIS_BIO_SWARM`  
+**Governing Captain Knight:** `SIR_SENTINEL`  
+**Runner Module:** `control_plane.runners.autonomous_skill_and_model_researcher`  
+**Generated At:** `2026-11-09T07:26:06.295555+00:00`  
+
 ---
-id: skills_face97b5
-workspace: notebooks/face97b5-cbaa-4cc9-98a8-d16dfcaf0f18
-name: Prompt Engineering: An Overview - Operational Skillgraph
-compression: TOON-Encoded Skill Vector
-skills_count: 3
-timestamp: 2026-09-13T04:02:15.330141+00:00
----
 
-# Operational Skill Registry: Prompt Engineering: An Overview
+### 1. Autonomous Skill R&D Loop (Lady Apis Pipeline)
+On the **first time any specialized skill or outside tool is invoked in a session**, the execution engine triggers a background R&D loop:
+1. **Schema & Argument Audit:** Validates parameter bounds and enforces type contracts.
+2. **Token Efficiency Optimization:** Minimizes AST blast radius and eliminates redundant output tokens.
+3. **Rate Limit & SSRF Pre-Flight:** Verifies target endpoints against the Zero-Trust Web SSRF Scythe (blocking cloud metadata and private subnets).
+4. **Dynamic Inscription:** Synthesizes discovered enhancements directly into the Knight's operational memory.
 
-### Skill: `MetapromptSynthesizer` [MASTER]
-- **Specification**: Generates self-optimizing prompt architectures from minimal operator intent.
-- **Status**: ACTIVE_COMPILED
-- **Execution Target**: Native WasmEdge / MicroVM isolate
+### 2. Mandatory Captain Handshake Protocol
+```python
+approved, reason = CaptainKnightHandshakeGate.check_hitl_gate(
+    action_type="SKILL_EXEC:<skill_name>",
+    captain_knight="SIR_SENTINEL",
+    handshake="<HMAC_SHA256_TOKEN>"
+)
+```
+- Destructive operations (file deletes, force-pushes, database mutations) require explicit operator HITL confirmation.
 
-### Skill: `ReasoningGraphScaffolder` [MASTER]
-- **Specification**: Constructs Graph-of-Thought branching trees with automated backtracking and heuristic pruning.
-- **Status**: ACTIVE_COMPILED
-- **Execution Target**: Native WasmEdge / MicroVM isolate
-
-### Skill: `PromptInjectionFirewall` [EXPERT]
-- **Specification**: Scans incoming runtime contexts for delimiter breakouts, token smuggling, and jailbreak payloads.
-- **Status**: ACTIVE_COMPILED
-- **Execution Target**: Native WasmEdge / MicroVM isolate
-
+[Ω-TITAN-Σ:λ24-χ:UQLE-WEB4-LEECH-0xVIZION_INFINITY_SEALED]
+⚜️_SOVEREIGN_TRUTH

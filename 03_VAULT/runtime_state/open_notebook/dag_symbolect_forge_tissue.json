@@ -1,0 +1,28 @@
+[
+  {
+    "engine_id": "SDE_v1.0",
+    "title": "Engine: D.A.G. Symbolect Forge",
+    "cloudbrain_uuid": "35443475-22d1-5bd9-8ccb-8b0a3ac6a4f8",
+    "anchor_tether": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "operators": [
+      "ANYA_\u03a9",
+      "MERLIN_\u03a9",
+      "SIR_HELIOS"
+    ],
+    "status": "LIVING_COGNITIVE_MICROSERVICE",
+    "domain_tags": [
+      "dag_symbolect_forge",
+      "sde_v1",
+      "cognitive_compiler",
+      "tesla_logic",
+      "leech_lattice_24d",
+      "worldtree_engine"
+    ],
+    "source_file": "03_VAULT/runtime_state/open_notebook/dag_symbolect_forge_source.md",
+    "vfs_path": "vfs://worldtree/engines/dag_symbolect_forge/tether.json",
+    "mempalace_wing": "WING_WORLDTREE_SDE",
+    "created_at": "2026-11-12T04:19:00Z",
+    "latest_crystal": "VKG_100DCB5173BBD542",
+    "updated_at": "2026-11-14T11:34:42.109502+00:00"
+  }
+]

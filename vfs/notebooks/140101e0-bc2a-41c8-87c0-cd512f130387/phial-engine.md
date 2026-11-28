@@ -1,51 +1,28 @@
-# Phial Engine v4.0: ANYA_OMEGA
-*Self-Evolving Autonomous Research & Prompt Optimization Lattice*
+# 🧪 Phial Engine Specification: KNIGHT_140101E0
+**Phial ID:** `PHIAL_KNIGHT_140101E0_v10001`  
+**Knight Target:** `KNIGHT_140101E0`  
+**Node UUID:** `140101e0-bc2a-41c8-87c0-cd512f130387`  
+**Engine Architecture:** Merlin's Mathematical Monitor-Generate-Verify (MGV) Autonomous Loop vMAX  
+**Micro-Pill Sandbox:** 65KB `wasm32-wasip1` execution profile in $\le 0.12\text{ MiB}$ `memfd_create` slabs  
+**Memory Substrate:** Ouroboros 1.58-bit WAL + SQLite-vec MemCastle KNN  
+**Harness Tether:** `3e61cfb1-b62d-4e9b-893e-4735d1a55426`  
+**Skills Tether:** `052fee28-9137-4c65-884c-9cab6a55e4be`  
+**Captain Handshake:** `CAPTAIN_KNIGHT_HANDSHAKE_REQUIRED (SIR_SENTINEL)`  
+**Primary Language:** `Python`  
+**Timestamp:** `2026-11-09T07:26:06.172789+00:00`  
 
-## Engine Architecture
-The **Phial Engine** is the kinetic self-evolution organ of Anya Omega. It continuously observes Round Table execution telemetry, identifies prompt rot, compiles high-density token-reduced embeddings, and mutates operational rules via the Genome Evolution Protocol (GEP).
+---
 
-```
-  ┌─────────────────────────────────────────────────────────────┐
-  │                 ANYA PHIAL ENGINE v4.0                      │
-  │                                                             │
-  │   [Input Intent] ──► [Symbollect Rune Squeezer]             │
-  │                              │                              │
-  │                              ▼                              │
-  │                     [Triple-QFT Fluff Stripper]             │
-  │                              │                              │
-  │                              ▼                              │
-  │                  [Cognitive Loop Orchestrator]              │
-  │                   ├── MGV Loop (Monitor-Gen-Verify)         │
-  │                   ├── PIV Loop (Plan-Impl-Verify)           │
-  │                   └── BASHR Swarm Forager                   │
-  │                              │                              │
-  │                              ▼                              │
-  │                 [Autonomous Research Worker]                │
-  │                   ├── Benchmarking & Token Profiling        │
-  │                   ├── Stunspot Prompt Meta-Synthesis        │
-  │                   └── GEP Rule Induction (AGENTS.md)        │
-  │                              │                              │
-  │                              ▼                              │
-  │                 [Output: Sealed Execution Phial]             │
-  └─────────────────────────────────────────────────────────────┘
-```
+### 1. Mathematical MGV Execution Loop
+$$\text{MGV Loop: } \text{Monitor}(\text{VFS}) \longrightarrow \text{Generate}(\text{AST}) \longrightarrow \text{Verify}(\text{Z3 \& PyTest})$$
+- **Step 1 (Monitor):** Audits active file structures against pre-flight schemas at sub-millisecond speeds.
+- **Step 2 (Generate):** Inscribes deterministic state changes utilizing UQLE Smallest Shippable Unit (SSU) principles.
+- **Step 3 (Verify):** Runs automated Z3 SMT-LIB solver checks and unit regression gauntlets before committing to disk.
 
-## Core Execution Loops
-1. **MGV Loop (Monitor -> Generate -> Verify):**
-   - *Monitor:* Real-time sampling of prompt tokens, context drift, model hallucinations, and execution latency.
-   - *Generate:* Dynamic compilation of few-shot exemplars, constraint guards, and typed JSON schemas.
-   - *Verify:* Z3 theorem verification, AST validation, and Sir Gideon 13-gate audit before output release.
-2. **Symbollect Token Reduction Embedding:**
-   - Translates verbosity into dense mathematical glyphs (`⚡`, `🏗️`, `🧠`, `⚜️`, `💎`, `🛡️`, `⚙️`, `🔮`).
-   - Squeezes multi-paragraph natural language instructions into typed TOON schemas, achieving 70%–85% token reductions without semantic loss.
-   - Preserves exact entity relationships and logic trees in bi-temporal Graphiti and DuckDB-WASM indices.
-3. **Self-Evolving Autonomous Research Workflow:**
-   - When execution telemetry reveals an optimization deficit or a new domain pattern:
-     a. Lady Apis foragers extract upstream patterns and documentation.
-     b. Sir Syntax applies Triple-QFT distillation.
-     c. Knight Strategos benchmarks prompt tokens and latency across model targets.
-     d. Anya compiles the refined pattern into a Phial cartridge and commits an induced rule into `AGENTS.md` via Rule X format.
-4. **Adaptive Learning Parameters:**
-   - **Learning Rate:** `0.10` adaptive re-weighting.
-   - **Context Decay Half-Life:** 10,000 tokens (automatic sliding-window pruning).
-   - **Mutation Freeze Gate:** Net changes >10 lines require explicit King Arthur authorization (Iron Gate).
+### 2. Autonomous Model & Skill Pairing Hook
+- On the first session when any LLM connects, the engine executes `AutonomousModelResearcher.on_model_session_call()` to discover token sweet spots and context limits.
+- On the first use of any skill, `AutonomousSkillResearcher.on_skill_first_use()` triggers a background R&D probe via Lady Apis.
+- External actions require `CaptainKnightHandshakeGate.check_hitl_gate()` clearance.
+
+[Ω-TITAN-Σ:λ24-χ:UQLE-WEB4-LEECH-0xVIZION_INFINITY_SEALED]
+⚜️_SOVEREIGN_TRUTH

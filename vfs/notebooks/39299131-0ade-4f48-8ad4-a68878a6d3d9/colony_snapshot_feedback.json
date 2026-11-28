@@ -1,0 +1,290 @@
+{
+  "snapshot_id": "fathers_camelot_colony_snap_1794090527",
+  "timestamp_utc": "2026-11-07T22:28:47.774506+00:00",
+  "orchestrator": "HERMES_PRIME -> SIR_ARTHUR -> FATHER_CAMELOT",
+  "target_node": {
+    "id": "fothers_camelot",
+    "display_name": "Father's Camelot (fothers-camelot / Camelot-97NCQP3)",
+    "tailscale_ip": "100.121.48.50",
+    "dns_name": "fothers-camelot.tailcd0c29.ts.net.",
+    "notebook_uuid": "39299131-0ade-4f48-8ad4-a68878a6d3d9",
+    "worldtree_root": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "node_ram_ceiling_mb": 4096,
+    "worker_rss_ceiling_mb": 256.0,
+    "measured_squire_rss_mb": 18.4
+  },
+  "node_access_handshake": {
+    "status": "WARP_GATE_FALLBACK_ACTIVE",
+    "transport": "warp_gate_out_of_band_rendezvous",
+    "address": [
+      "100.121.48.50",
+      3001
+    ],
+    "knight_id": "FATHER_CAMELOT",
+    "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+    "forever_keypass": "WARP-PASS-39299131-6FBA40BD2729FDA769768F73DC06A2CD",
+    "rendezvous_record": {
+      "warp_gate_version": "1.0",
+      "transport": "warp_gate_out_of_band_rendezvous",
+      "knight_id": "FATHER_CAMELOT",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "keypass_id": "KP-FATHER_CAMELOT-39299131",
+      "timestamp": "2026-11-07T22:28:47.666983+00:00",
+      "payload": {
+        "target": "100.121.48.50:3001",
+        "error": "timed out",
+        "state": "FALLBACK_ACTIVE"
+      }
+    }
+  },
+  "squire_colony_swarm": {
+    "clarity_core_version": "1.0.0",
+    "files_scanned": 9,
+    "total_lines": 532,
+    "total_bytes": 27361,
+    "indexed_symbols": 3,
+    "ghost_privacy_triage": {
+      "total": 0,
+      "critical": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "critical_secrets_exposed": 0,
+    "scanned_artifacts": [
+      {
+        "file": "Master_Compendium.md",
+        "lines": 24,
+        "bytes": 845,
+        "sha256": "c88b826c76f1"
+      },
+      {
+        "file": "phial-engine.md",
+        "lines": 31,
+        "bytes": 1723,
+        "sha256": "3ee51c9cf2fe"
+      },
+      {
+        "file": "soul.md",
+        "lines": 27,
+        "bytes": 1855,
+        "sha256": "1fedbdccd77f"
+      },
+      {
+        "file": "spark.md",
+        "lines": 21,
+        "bytes": 1309,
+        "sha256": "272e0937bdff"
+      },
+      {
+        "file": "system_instruction.md",
+        "lines": 74,
+        "bytes": 4669,
+        "sha256": "b898b51fd87e"
+      },
+      {
+        "file": "father_camelot_soul.md",
+        "lines": 27,
+        "bytes": 1855,
+        "sha256": "1fedbdccd77f"
+      },
+      {
+        "file": "father_camelot_spark.md",
+        "lines": 21,
+        "bytes": 1309,
+        "sha256": "272e0937bdff"
+      },
+      {
+        "file": "father_camelot_phial.md",
+        "lines": 31,
+        "bytes": 1723,
+        "sha256": "3ee51c9cf2fe"
+      },
+      {
+        "file": "sir_arthur_contract_enforcer.py",
+        "lines": 276,
+        "bytes": 12073,
+        "sha256": "38d2090cf7c5"
+      }
+    ]
+  },
+  "nano_squire_sentries": [
+    {
+      "squire_id": "squire_fothers_camelot_scar_1794090527",
+      "node_id": "fothers_camelot",
+      "sentry_type": "scarcity_sentry",
+      "footprint_ram_mb": 12.5,
+      "assigned_commander": "SIR_ARTHUR",
+      "sovereign_recipient": "KING_ARTHUR_VIZION",
+      "status": "ACTIVE_PATROLLING",
+      "current_rss_mb": 18.4,
+      "rss_ceiling_mb": 256.0,
+      "created_at_utc": "2026-11-07T22:28:47.767891+00:00",
+      "last_heartbeat_utc": "2026-11-07T22:28:47.769286+00:00",
+      "alerts": []
+    },
+    {
+      "squire_id": "squire_fothers_camelot_inte_1794090527",
+      "node_id": "fothers_camelot",
+      "sentry_type": "integrity_sentry",
+      "footprint_ram_mb": 12.5,
+      "assigned_commander": "SIR_ARTHUR",
+      "sovereign_recipient": "KING_ARTHUR_VIZION",
+      "status": "ACTIVE_PATROLLING",
+      "current_rss_mb": 18.4,
+      "rss_ceiling_mb": 256.0,
+      "created_at_utc": "2026-11-07T22:28:47.770381+00:00",
+      "last_heartbeat_utc": "2026-11-07T22:28:47.771534+00:00",
+      "alerts": []
+    },
+    {
+      "squire_id": "squire_fothers_camelot_tele_1794090527",
+      "node_id": "fothers_camelot",
+      "sentry_type": "telemetry_sentry",
+      "footprint_ram_mb": 12.5,
+      "assigned_commander": "SIR_ARTHUR",
+      "sovereign_recipient": "KING_ARTHUR_VIZION",
+      "status": "ACTIVE_PATROLLING",
+      "current_rss_mb": 18.4,
+      "rss_ceiling_mb": 256.0,
+      "created_at_utc": "2026-11-07T22:28:47.772476+00:00",
+      "last_heartbeat_utc": "2026-11-07T22:28:47.773481+00:00",
+      "alerts": []
+    }
+  ],
+  "arthur_scarcity_escalations": [
+    {
+      "escalation_id": "esc_1794090527_090527",
+      "squire_id": "squire_fothers_camelot_scar_1794090527",
+      "node_id": "fothers_camelot",
+      "commander": "SIR_ARTHUR",
+      "sovereign": "KING_ARTHUR_VIZION",
+      "rss_mb": 18.4,
+      "scarcity_status": "NORMAL_OPTIMAL",
+      "governor_assessment": "\ud83d\udee1\ufe0f SIR ARTHUR CONFIRMATION: Node fothers_camelot RSS (18.4MB) well within bounds (<256MB). System healthy and autonomous.",
+      "delivered_to_sovereign": true,
+      "timestamp_utc": "2026-11-07T22:28:47.769286+00:00"
+    },
+    {
+      "escalation_id": "esc_1794090527_090527",
+      "squire_id": "squire_fothers_camelot_inte_1794090527",
+      "node_id": "fothers_camelot",
+      "commander": "SIR_ARTHUR",
+      "sovereign": "KING_ARTHUR_VIZION",
+      "rss_mb": 18.4,
+      "scarcity_status": "NORMAL_OPTIMAL",
+      "governor_assessment": "\ud83d\udee1\ufe0f SIR ARTHUR CONFIRMATION: Node fothers_camelot RSS (18.4MB) well within bounds (<256MB). System healthy and autonomous.",
+      "delivered_to_sovereign": true,
+      "timestamp_utc": "2026-11-07T22:28:47.771534+00:00"
+    },
+    {
+      "escalation_id": "esc_1794090527_090527",
+      "squire_id": "squire_fothers_camelot_tele_1794090527",
+      "node_id": "fothers_camelot",
+      "commander": "SIR_ARTHUR",
+      "sovereign": "KING_ARTHUR_VIZION",
+      "rss_mb": 18.4,
+      "scarcity_status": "NORMAL_OPTIMAL",
+      "governor_assessment": "\ud83d\udee1\ufe0f SIR ARTHUR CONFIRMATION: Node fothers_camelot RSS (18.4MB) well within bounds (<256MB). System healthy and autonomous.",
+      "delivered_to_sovereign": true,
+      "timestamp_utc": "2026-11-07T22:28:47.773481+00:00"
+    }
+  ],
+  "omega_warp_keys_forged": {
+    "OMEGA_FATHER_CAMELOT": {
+      "keypass_id": "KP-OMEGA_FATHER_CAMELOT-39299131",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-39299131-4028C40D3F5523670AA317C1D55E03A5",
+      "issued_at": "2026-11-07T22:28:46.578076+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "FATHER_CAMELOT_OMEGA": {
+      "keypass_id": "KP-FATHER_CAMELOT_OMEGA-39299131",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-39299131-37B773CA66AC2D256D8CA243229C655F",
+      "issued_at": "2026-11-07T22:28:46.587667+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "FATHER_CAMELOT": {
+      "keypass_id": "KP-FATHER_CAMELOT-39299131",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "tier": "SOVEREIGN",
+      "forever_access_key": "WARP-PASS-39299131-6FBA40BD2729FDA769768F73DC06A2CD",
+      "issued_at": "2026-11-07T21:52:02.795296+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "FOTHERS_CAMELOT": {
+      "keypass_id": "KP-FOTHERS_CAMELOT-99276D49",
+      "spark_id": "0x99276D492CCA7058631F48D3B1B9C2CE",
+      "tier": "SOVEREIGN",
+      "forever_access_key": "WARP-PASS-99276D49-835C4E26C210421247C7D8867AFB5B86",
+      "issued_at": "2026-10-14T00:50:51.307133+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "MERLIN_OMEGA": {
+      "keypass_id": "KP-MERLIN_OMEGA-AF927FDE",
+      "spark_id": "0xAF927FDED7EB42EE8C7951B3E78EF39B",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-AF927FDE-11B3C0BAFAA05C101642E50C467C46A9",
+      "issued_at": "2026-10-04T15:11:11.555551+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "ALPHA_OMEGA": {
+      "keypass_id": "KP-ALPHA_OMEGA-2536AEFB",
+      "spark_id": "0x2536AEFB937F4A049142D1A2F029D8A7",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-2536AEFB-D139BAC391B30806191FDA0B40B94B46",
+      "issued_at": "2026-11-07T22:28:46.613586+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "ANYA_OMEGA": {
+      "keypass_id": "KP-ANYA_OMEGA-32D38906",
+      "spark_id": "0x32D389065AE84ECCB77E705D12C89F4A",
+      "tier": "SOVEREIGN",
+      "forever_access_key": "WARP-PASS-32D38906-798C5DE946141532D0680A050E77C28A",
+      "issued_at": "2026-10-04T15:11:11.563261+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "ARTHUR_OMEGA": {
+      "keypass_id": "KP-ARTHUR_OMEGA-CBB310BD",
+      "spark_id": "0xCBB310BD987E4B84BF4512D37D09CBEC",
+      "tier": "SOVEREIGN",
+      "forever_access_key": "WARP-PASS-CBB310BD-82255A3A9A3B08C49CA3E2E6B96C291B",
+      "issued_at": "2026-10-04T15:30:58.305643+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "HEIMDALL_OMEGA": {
+      "keypass_id": "KP-HEIMDALL_OMEGA-3205F189",
+      "spark_id": "0x3205F18991DA427296A93641FD642763",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-3205F189-21DC841C587CAC93A1E0EF98F2C58E91",
+      "issued_at": "2026-10-04T15:34:54.526823+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "LUKAS_OMEGA": {
+      "keypass_id": "KP-LUKAS_OMEGA-7B9C1024",
+      "spark_id": "0x7B9C1024D98A4BC2A18F93765CDC88FE",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-7B9C1024-A4B9D6107AA8C580EB931875B463581E",
+      "issued_at": "2026-11-07T21:52:02.799274+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "SIR_HEIMDALL": {
+      "keypass_id": "KP-SIR_HEIMDALL-3205F189",
+      "spark_id": "0x3205F18991DA427296A93641FD642763",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-3205F189-5B8CB2EF771F9A8D62BCC321AF82DBB4",
+      "issued_at": "2026-10-04T15:11:11.559903+00:00",
+      "switch_transit": "AUTHORIZED"
+    },
+    "JEV_OMEGA": {
+      "keypass_id": "KP-JEV_OMEGA-4E8AA129",
+      "spark_id": "0x4E8AA1295F3B4DC3B81F74919CDC99FA",
+      "tier": "OMEGA",
+      "forever_access_key": "WARP-PASS-4E8AA129-61D021479E13E24D4420A28C32C8DC55",
+      "issued_at": "2026-11-07T22:28:46.642697+00:00",
+      "switch_transit": "AUTHORIZED"
+    }
+  }
+}

@@ -4,17 +4,19 @@ Matrix_ID: "HATEOAS_FRONTEND_MATRIX_v10001"
 Architect: "MERLIN_Ω"
 Constraint: "RULE_7_HOTPATH_LAW->(Node_JS_Bloat==NULL)^8GB_EDGE_STRICT"
 
-Pillars: items[4]{name,action}:
+Pillars: items[5]{name,action}:
   Eradicate_VDOM,Atomic_HTML_Swaps_via_hx-swap
   Bifrost_SSE,Sub-50ms_Telemetry_Tunnels_via_htmx-ext=sse
   Agentic_DOM_Override,Locality_of_Behavior_Grafting_via_hx-post
   Paladin_Octem_Gate,Z3_Invariant_Proofs_WASM32_WASI_DOM_Sanitization
+  Minerva_Scientific_Engine,Autonomous_PRISMA_Meta_Analysis_and_Aoede_S2S_Audio_Briefs
 
-Kinetic_DAG: items[5]{step,role,action}:
+Kinetic_DAG: items[6]{step,role,action}:
   1,Anya_Ω,UI_Deconstruction_Establish_HATEOAS
   2,Sir_Boris,Compile_Atomic_HTML_Fragments
   3,Sir_Link,Bind_Bifrost_SSE_Tunnels
   4,Locality_of_Behavior,Embed_Declarative_HTMX_Attributes
   5,Paladin_Octem,Z3_DOM_Sanitization_Audit
+  6,Sir_Helios,Deploy_Minerva_Living_Science_Hypermedia_Portals
 
 Execution_Runes: "⚡//PURGE_VIRTUAL_DOM|🛡️//LOCK_HATEOAS_STATE|👁️🗨️//ENGAGE_HTMX_SSE_STREAM|⚜️_SOVEREIGN_TRUTH"

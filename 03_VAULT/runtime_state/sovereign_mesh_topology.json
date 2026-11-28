@@ -68,6 +68,16 @@
       "assigned_agent": "HERMES_PRIME",
       "co_governor": "SIR_HEIMDALL",
       "status": "CONNECTED"
+    },
+    "muse": {
+      "designation": "OPENMUSE_AGENT_COMPUTER",
+      "role": "OpenMuse Autonomous Agent Computer & React Native Copilot Surface",
+      "tailscale_ip": "100.80.15.18",
+      "hostname": "muse",
+      "status": "CONNECTED",
+      "active_ports": { "agent_computer": 3000, "browser_worker": 9222, "ssh_tunnel": 2222 },
+      "ssh_access_authorized": true,
+      "governing_knight": "LUKAS_OMEGA"
     }
   },
   "absent_nodes": {

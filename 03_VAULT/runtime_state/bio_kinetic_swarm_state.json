@@ -1,42 +1,16 @@
 {
-  "timestamp": 1791739836.4411473,
+  "timestamp": 1793619567.0106134,
   "governor": "BIO_KINETIC_SWARM",
   "cloudbrain_uuid": "93b21c40-10ff-4e89-a212-08f37b1297e1",
   "cellular_diode_enforced": true,
   "nanobots_active": true,
-  "tasks_executed": 3,
+  "tasks_executed": 1,
   "results": {
-    "cell_sir_forge_7f9a1a": {
-      "knight_id": "SIR_FORGE",
-      "domain": "Parallel_Task_2_Failing",
-      "status": "ISOLATED_FAILURE",
-      "payload": {
-        "healed": false,
-        "error": "Unrecoverable failure"
-      },
-      "reports": [
-        {
-          "nanobot_id": "nano_5c60e1",
-          "sentry_type": "AST_SYNTAX",
-          "status": "FAULT_DETECTED",
-          "diagnostics": "Unhandled error trapped in cellular diode: Unrecoverable failure",
-          "repaired_code": null,
-          "timestamp": 1791739836.4406059
-        }
-      ]
-    },
-    "cell_sir_syntax_570d0b": {
-      "knight_id": "SIR_SYNTAX",
-      "domain": "Parallel_Task_3",
+    "cell_test_knight_0d7e08": {
+      "knight_id": "TEST_KNIGHT",
+      "domain": "TEST",
       "status": "NOMINAL",
-      "payload": "Task 3 Success",
-      "reports": []
-    },
-    "cell_sir_codex_0916ae": {
-      "knight_id": "SIR_CODEX",
-      "domain": "Parallel_Task_1",
-      "status": "NOMINAL",
-      "payload": "Task 1 Success",
+      "payload": "OK",
       "reports": []
     }
   }

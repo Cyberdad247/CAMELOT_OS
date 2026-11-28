@@ -1,0 +1,31 @@
+{
+  "notebook_id": "5a557a2a-6cad-57f7-82a9-3048ae651c4f",
+  "title": "Camelot-OS communication",
+  "crystal_id": "VKG_E50EB8EB353D828E",
+  "created_at": 1793910875.0,
+  "authors": [
+    "SIR_HELIOS",
+    "LADY_MNEMOSYNE",
+    "ARTHUR_OMEGA"
+  ],
+  "tethers": {
+    "worldtree_root": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "sir_helios_workspace": "28d49148-28db-438d-a299-61456fdfdefc",
+    "lady_mnemosyne_tissue": "03_VAULT/runtime_state/open_notebook/lady_mnemosyne_tissue.json",
+    "chimera_cloudbrain_uuid": "ba87d454-9335-4f2f-bf9f-f3845a8c6948"
+  },
+  "modules": [
+    "control_plane/mesh/android_sms_transceiver.py",
+    "control_plane/mesh/batch_sms_dispatcher.py",
+    "control_plane/mesh/inbound_sms_router.py",
+    "control_plane/mesh/sentinel_watchdog.py",
+    "control_plane/mesh/muse_frontier_bridge.py",
+    "control_plane/mesh/sir_muse_veil.py",
+    "control_plane/mesh/heimdall_muse_handshake.py",
+    "control_plane/mesh/muse_tailscale_transport.py",
+    "apps/bifrost/src/frontier_muse.ts",
+    "apps/bifrost/src/sms_gateway_adapter.ts"
+  ],
+  "handshake_receipt": "03_VAULT/runtime_state/handshakes/heimdall_muse_twin_handshake.json",
+  "cryptographic_seal": "[Ω-TITAN-Σ:λ24-χ:CAMELOT-OS-COMMUNICATION-0x5A557A2A-SEALED]"
+}

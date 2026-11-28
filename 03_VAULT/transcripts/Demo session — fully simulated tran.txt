@@ -1,0 +1,110 @@
+Demo session — fully simulated transcript
+
+Below is a play-by-play transcript of how a user interacts with the system and how Agno orchestrates Merlin, Lukas, 3 domain experts, aggregator, and HITL confirmations. This is written as a human-readable simulation to guide integration/testing.
+
+User: "Draft a short PRD for a chat-voice feature — 3 bullets per section. Keep within resources (≤8GB)."
+
+Agno (receives goal) → creates session s-abc123.
+
+Agno → Merlin: instantiate_personas(goal="draft prd chat-voice", constraints={"ram":"<=8GB"})
+
+Merlin replies: Created personas: merlin, lukas, ux_expert, sec_expert, qa_agent, aggregator.
+
+Status: PERSONAS registered.
+
+Agno → Lukas: define_plan(personas=..., goal="draft prd chat-voice", constraints={"ram":"<=8GB"})
+
+Lukas (ReAct + ToT):
+
+Evaluates options (single-pass PRD vs iterative); decides iterative Plan: Draft PRD -> UX proposals -> Security constraints -> QA checklist -> Create PR.
+
+Complexity: low to medium.
+
+Outputs: plan with 4 steps and recommended LLM usage: local-quant for generation; cloud optional for heavy reasoning (not needed here).
+
+Stores Plan in session.
+
+Agno → LangGraph.define(plan)
+
+Returns graph nodes: instantiate_personas(n1), define_plan(n2), parallel proposals(n3), aggregator(n4), human_approval(n5), lightagent_execute(n6).
+
+Agno executes nodes in order:
+
+n1: (Merlin already done)
+
+n2: (Lukas already done)
+
+n3 (parallel): Agno fires parallel jobs:
+
+Agno → ux_expert: propose_solution(goal="chat-voice")
+
+ux_expert returns:
+{"summary":"Modal chat with voice toggle; 3 screens: chat, settings, transcript", "bullets":["User taps mic to speak","Fallback to text input","Save transcript to user profile"]}
+
+Agno → sec_expert: propose_solution(goal="chat-voice")
+
+sec_expert returns:
+{"summary":"CSP + origin checks; rate-limit voice endpoints; sanitize audio uploads", "bullets":["CSP header","Rate limit 5 req/min","Validate audio metadata"]}
+
+Agno → qa_agent: propose_solution(goal="chat-voice")
+
+qa_agent returns:
+{"summary":"E2E tests for voice flow; unit tests for TTS fallback; load test minimal", "bullets":["E2E: record-playback","Unit: mock TTS","Integration: mock MCP calls"]}
+
+n4 aggregator: Agno → aggregator_synthesize([ux,sec,qa])
+
+Aggregator returns merged summary:
+
+{
+  "synthesis":"Modal chat w/ voice toggle; secure by CSP + rate-limits; QA requires E2E + unit tests.",
+  "bullets": ["Modal chat + transcript", "CSP + rate limit + audio validation", "E2E + unit test checklist"]
+}
+
+
+Agno stores a preview object and sets session status to awaiting_hitl.
+
+Frontend shows preview to the user with HITL modal:
+
+Preview content: Merged PRD summary with bullets and a quick risk note: "No cloud LLM needed. Local quant 8B is sufficient."
+
+User inspects preview and clicks Approve (HITL).
+
+Frontend → /hitl/approve: {session_id: s-abc123, item_id: n5, approve: true}
+
+Agno (resume):
+
+Executes final LightAgent step n6:
+
+LightAgent: create branch + PR (MCP call)
+
+mcp_call(github-mcp-server, create_branch_and_pr, args={repo:"org/repo", branch:"feat/chat-voice", patch:"..."} , require_approval=True)
+
+Because MCP call requires approval, it's added to MCP_PENDING and would again present a review to the user before commit. (In this demo the system auto-approves because the user already approved the plan.)
+
+After "execute", LightAgent returns success: pr_url: https://example.com/org/repo/pull/42.
+
+Agno sets session done and returns final result to frontend:
+
+{
+  "status":"done",
+  "result": {
+    "pr_url":"https://example.com/org/repo/pull/42",
+    "merged_synthesis": { ... },
+    "node_results": { ... }
+  }
+}
+
+
+User receives final result and PR link. The audit log contains every persona invocation, the TAL block used (PRD generator), and the HITL approval trace (user id + timestamp).
+
+Notes & Implementation Tips
+
+The skeleton demonstrates the control flow: Agno → Merlin → Lukas → LangGraph → parallel domain experts → Aggregator → HITL → LightAgent → MCP call.
+
+Replace llm_mgr.generate with your favorite LLM integration (Ollama, OpenAI, Anthropic, TogetherAI). Use the choose_model logic to dynamically route.
+
+Replace mcp_call_stub with secure MCP adapters that return previews when require_approval=True.
+
+For production, persist sessions to DB, use Redis for inter-process coordination, and secure HITL with auth/roles.
+
+Add LangGraph real adapter to serialize/deserialize complex graphs and resume execution at paused nodes (instead of naive restart used in the stub).

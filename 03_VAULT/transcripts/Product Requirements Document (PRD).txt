@@ -1,0 +1,145 @@
+Product Requirements Document (PRD)
+Cognitive Council v.3.0 (Court of Camelot / Global Optimality Engine)
+Version: 1.0 Date: October 28, 2025
+
+1. Introduction
+1.1 Purpose
+This document defines the product requirements for the Cognitive Council v.3.0 (Court of Camelot / Global Optimality Engine). It outlines the project's vision, goals, target users, features, and success criteria for creating a web-based, multi-agent AI ecosystem designed to assist users with complex cognitive tasks.
+
+1.2 Goals
+Democratize Complex AI: Provide a user-friendly web interface ("Merlin Forge Console") allowing non-expert users to leverage advanced multi-agent AI capabilities for planning, research, persona creation, and problem-solving.
+
+Automate Cognitive Workflows: Orchestrate specialized AI agents (Planner, Executor, Scribe, Knights) to handle multi-step cognitive tasks autonomously, transforming high-level user intent ("Quests") into polished outputs ("Artifacts").
+
+Ensure Quality & Reliability: Implement robust verification (Scribe, Auditor), governance (Trust Scores, HITL), and self-optimization mechanisms (Flow-GRPO, Reflexion) to deliver high-quality, trustworthy, and continuously improving results.
+
+Maintain Flexibility & Extensibility: Build upon a modular architecture (AGENTFLOW/PEER, Hybrid Engine Model, ULKG) that allows for easy integration of new agents, tools, knowledge sources, and LLMs.
+
+1.3 Target Audience
+Primary: Individuals or small teams needing assistance with complex research, planning, content creation, or persona development tasks who may lack deep AI expertise (e.g., strategists, researchers, creators, developers prototyping ideas).
+
+Secondary: System operators managing the platform and ensuring its smooth operation.
+
+Future: Developers integrating the Council's capabilities via API into other applications.
+
+1.4 Scope
+In Scope: Core multi-agent framework (Planner, Executor, Scribe, Bard, Knights, Mythosmith), core engines (CSE, MSPE/ACA, ULKG, SkillGraph4, Symbolect), defined tool suite (Royal Armory), learning/optimization loops, governance/oversight layer, web-based UI ("Merlin Forge Console") for primary user interaction and HITL, basic API gateway (FastAPI).
+
+Out of Scope (v1.0): Advanced API features for external developers, mobile application, extensive third-party tool integrations beyond the Royal Armory, highly specialized domain-specific agent packs (beyond examples like Vizion Wealth), complex UI visualizations beyond basic status/results.
+
+2. User Stories & Use Cases
+2.1 User Stories
+As a strategist, I want to input a complex business problem, so that the Cognitive Council can apply relevant mental models and generate a structured action plan. (Leverages Anya 📐 with CSE/MMAP).
+
+As a content creator, I want to describe a desired AI persona (e.g., "a witty 18th-century historian"), so that the Council can forge a detailed, consistent persona definition (BCF) with appropriate skills and knowledge. (Leverages Merlin 🌐 delegating to Mythosmith v.3 using MSPE).
+
+As a researcher, I want to provide a list of URLs, so that the Council (Nova) can crawl them, extract key information, and build a queryable knowledge graph. (Leverages Nova executing the KG Engine tool).
+
+As a user, I want the system to ask clarifying questions when my request is ambiguous, so that the final output accurately reflects my intent. (Leverages Anya 📐's CSE clarification stage).
+
+As a system operator, I want to review the Provenance Ledger, so that I can audit agent actions and ensure compliance. (Leverages Governance Layer and Graph DB).
+
+As a user, I want to be prompted for approval (HITL) before the system takes critical actions, so that I maintain control over sensitive operations. (Leverages Governance Layer and HITLPanel).
+
+2.2 Use Cases
+Strategic Planning: Generating business plans, marketing strategies, project roadmaps.
+
+Research & Synthesis: Compiling literature reviews, market analyses, technical summaries from web sources or documents.
+
+Persona Development: Creating detailed, consistent AI characters for chatbots, creative writing, or simulations.
+
+Complex Problem Solving: Applying structured reasoning frameworks (Mental Models, CSE) to multifaceted challenges.
+
+Knowledge Base Creation: Automatically building structured knowledge graphs from unstructured data.
+
+3. Features
+3.1 Core Agentic Workflow (PEER Cycle)
+F-PLAN-01: Intelligent Planning: System accepts natural language "Quests," clarifies intent, applies cognitive models (CSE), selects optimal prompting frameworks (Internal Catalog), and generates a structured, multi-step execution plan.
+
+F-EXEC-01: Multi-Agent Execution: System orchestrates specialized agents (Knights, Mythosmith) based on the plan, managing dependencies and parallel execution where appropriate.
+
+F-EXEC-02: Tool Integration: Agents can utilize the defined "Royal Armory" tool suite (Search, Crawl, KG Build, Code, Model Forge).
+
+F-REVIEW-01: Automated Verification: System automatically evaluates intermediate and final outputs using the Scribe function (Anya 📐) based on defined metrics and rubrics, generating evaluation metadata.
+
+F-EXPRESS-01: Polished Output Generation: System synthesizes verified results into a coherent, human-readable artifact presented via the UI (Bard✍️).
+
+3.2 Persona Subsystem
+F-PERS-01: Persona Forging (MSPE): Ability to generate complex personas with fused personality models, cultural nuances, skills (SkillGraph4), and ethical constraints, outputting a BCF. Includes "MAKE IT SO" mode for rapid generation.
+
+F-PERS-02: Persona Stabilization (ACA): Runtime mechanisms (Layered Prompts, CLVC) to ensure personas remain consistent visually, behaviorally, and semantically across interactions and modalities.
+
+3.3 Knowledge & Learning
+F-KNOW-01: Universal Knowledge Graph (ULKG): Central graph database storing system entities, relationships, and provenance using a canonical schema. Supports hybrid vector/graph search for RAG.
+
+F-KNOW-02: Automated KG Creation: Nova agent can build KGs from web sources or documents.
+
+F-LEARN-01: Self-Optimization: System learns from experience by updating planner policies (Flow-GRPO), adapting to failures (Reflexion), and refining internal knowledge (Internal Catalog grades, MCO scores).
+
+3.4 Governance & User Interface
+F-GOV-01: Governance Controls: Implements Trust Scoring, HITL gateways, Auditor/Watchdog agents, RBAC, and a Failsafe mechanism.
+
+F-GOV-02: Provenance Ledger: Maintains an immutable audit trail of all significant system actions.
+
+F-UI-01: Merlin Forge Console: Web-based interface for submitting Quests, viewing results, managing HITL tasks, and (for operators) monitoring system status. Uses Symbolect glyphs for status/workflow representation.
+
+4. Design & Architecture
+Follows AGENTFLOW/PEER pattern orchestrated via LangGraph principles.
+
+Utilizes a Hybrid Engine model with a central core and dynamic persona modules.
+
+Employs ULKG for unified knowledge representation.
+
+Web-based architecture: Next.js frontend, FastAPI backend, containerized services (Kubernetes), specified databases (Postgres/pgvector, Neo4j, Milvus/Weaviate, Redis).
+
+Incorporates Symbolect v2.0 for efficient communication.
+
+Implements QERE principles for model routing and prompt optimization.
+
+Includes ACA for persona stabilization.
+
+Integrates robust Governance and Oversight layer.
+
+5. Release Criteria & Success Metrics
+5.1 Release Criteria (MVP)
+Core PEER workflow (Plan, Execute, Review, Express) is functional for at least one complex use case (e.g., persona generation or KG building from URLs).
+
+Anya (Planner/Scribe), Merlin (Executor), Bard, Mythosmith, and Nova agents are implemented.
+
+ULKG basic structure is in place with core entities represented.
+
+MSPE persona generation produces BCFs.
+
+Basic web UI ("Merlin Forge Console") allows Quest submission and displays final Artifacts.
+
+HITL functionality is implemented for at least one critical gate.
+
+Basic Provenance Ledger is functional.
+
+5.2 Success Metrics
+Task Success Rate: Percentage of Quests completed successfully without critical errors or requiring Failsafe rollback (Target: >85% post-tuning). Measured via Scribe verdicts and system logs.
+
+Output Quality Score: Average response_quality_score generated by the Scribe (Target: >0.85).
+
+User Satisfaction: Qualitative feedback from early users; reduction in required HITL interventions over time.
+
+System Stability: Uptime of core services; frequency of errors requiring manual intervention.
+
+Learning Effectiveness: Measurable improvement in Planner policy performance (e.g., reduced steps, higher success rate) over time due to Flow-GRPO/Reflexion.
+
+6. Future Considerations (Post-MVP)
+Expansion of the Royal Armory tool suite.
+
+Development of more specialized Knight agents.
+
+Full implementation of the Model Forge.
+
+Advanced UI visualizations (e.g., interactive ULKG explorer, real-time agent state).
+
+Public API for third-party developers.
+
+Enhanced personalization based on user history stored in ULKG.
+
+Integration with collaborative platforms (e.g., Slack, Notion).
+
+Deployment optimization (e.g., full GCP migration, edge computing).

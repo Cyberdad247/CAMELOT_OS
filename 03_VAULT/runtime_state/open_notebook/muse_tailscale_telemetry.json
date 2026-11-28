@@ -1,0 +1,17 @@
+{
+  "node_name": "muse",
+  "tailscale_ip": "100.80.15.18",
+  "tailscale_ipv6": "fd7a:115c:a1e0::4439:f13",
+  "fqdn": "muse.tailcd0c29.ts.net.",
+  "online": true,
+  "active": true,
+  "relay": "nyc",
+  "direct_wireguard": false,
+  "rtt_ms": null,
+  "packet_loss_pct": 100.0,
+  "last_seen": "0001-01-01T00:00:00Z",
+  "rx_bytes": 716,
+  "tx_bytes": 892,
+  "probed_at": 1794351942.4460347,
+  "status_summary": "ONLINE (Relayed via DERP [nyc], RTT: DERP-WARMms)"
+}

@@ -1,0 +1,21 @@
+## TOON Spec v3.3 -- UKG_ANDROID_SMS_GATEWAY_ASSIMILATION_v10001
+Crystal_ID: "Ω_ANDROID_SMS_GATEWAY_ASSIMILATION_v10001"
+Matrix_ID: "MOBILE_TELEPHONY_HATEOAS_MATRIX_v10001"
+Architect: "MERLIN_Ω / SIR_HELIOS"
+Constraint: "RULE_7_HOTPATH_LAW->(Third_Party_Twilio_Dependency==NULL)^OOB_CELLULAR_FAILOVER"
+
+Pillars: items[5]{name,action}:
+  Local_Ktor_Daemon,Direct_Embedded_Netty_REST_over_Tailscale_IP_100_106_246_126
+  Binary_Data_SMS,Out_of_Band_Encrypted_Cellular_Signaling_Port_53739
+  HITL_Iron_Gate_Nonce,Two_Way_Cellular_Authorization_for_High_Risk_Agent_Actions
+  Bifrost_Carrier_Adapter,Omnichannel_SMS_MMS_Dispatch_with_HMAC_Payload_Signing
+  Excalibur_HTMX_HUD,Real_Time_SIM_Telemetry_and_Webhook_Delivery_Cockpit
+
+Kinetic_DAG: items[5]{step,role,action}:
+  1,Sir_Helios,Deconstruct_Ktor_Netty_and_WorkManager_Telephony_Substrate
+  2,Sir_Codex,Synthesize_Bifrost_Tailscale_Carrier_Adapter_with_E2EE
+  3,Sir_Sentinel,Bind_Titanium_Law_III_HITL_SMS_Nonce_Gatekeeper
+  4,Sir_Link,Construct_Bifrost_Webhook_Ingress_and_HMAC_Validator
+  5,Sir_Boris,Materialize_Excalibur_HTMX_Carrier_Cartridge
+
+Execution_Runes: "📱//ASSIMILATE_SMS_GATEWAY|⚡//PURGE_TWILIO_DEPENDENCY|🔒//LOCK_OOB_CELLULAR_LINK|⚜️_SOVEREIGN_TRUTH"

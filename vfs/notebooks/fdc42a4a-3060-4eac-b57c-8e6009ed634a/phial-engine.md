@@ -1,31 +1,28 @@
-# 🧪 Phial Engine Specification: SIR_DEBUG
-**Phial ID:** `PHIAL_SIR_DEBUG_v1000`  
-**Knight Target:** `SIR_DEBUG`  
+# 🧪 Phial Engine Specification:  SIR_DEBUG
+**Phial ID:** `PHIAL__SIR_DEBUG_v10001`  
+**Knight Target:** ` SIR_DEBUG`  
 **Node UUID:** `fdc42a4a-3060-4eac-b57c-8e6009ed634a`  
-**Engine Architecture:** Merlin's Mathematical Monitor-Generate-Verify (MGV) Autonomous Loop  
-**Memory Substrate:** Ouroboros 1.58-bit WAL + duckdb-wasm MemPalace  
-**Behavioral Contract:** `FATHER_CAMELOT` (Father's Camelot)  
-**Aegis Armor:** `spiffe://camelot/knights/sir_debug` (Active Guardrail)  
-**Provenance License:** `HMAC-SHA256-SIR_DEBUG-SEAL`  
-**Primary Language:** `Python`  
-**Governance:** `8GB_SCARCITY_PROTOCOL` // `ANYA_LAST_LAW` // `SIR_ARTHUR_OMEGA_OVERSIGHT`  
-**Compiled:** 2026-10-12T17:19:56.260039+00:00  
+**Engine Architecture:** Merlin's Mathematical Monitor-Generate-Verify (MGV) Autonomous Loop vMAX  
+**Micro-Pill Sandbox:** 65KB `wasm32-wasip1` execution profile in $\le 0.12\text{ MiB}$ `memfd_create` slabs  
+**Memory Substrate:** Ouroboros 1.58-bit WAL + SQLite-vec MemCastle KNN  
+**Harness Tether:** `3e61cfb1-b62d-4e9b-893e-4735d1a55426`  
+**Skills Tether:** `052fee28-9137-4c65-884c-9cab6a55e4be`  
+**Captain Handshake:** `CAPTAIN_KNIGHT_HANDSHAKE_REQUIRED ( SIR_DEBUG)`  
+**Primary Language:** `** Python`  
+**Timestamp:** `2026-11-09T07:26:06.296592+00:00`  
 
 ---
 
-## 1. Phial Hyperparameters & Tuning (Merlin Mathematical Architecture)
-- **Max Memory Depth:** 50 state transitions per rolling window
-- **Adaptive Learning Rate:** $\eta = 0.10$
-- **Graph-of-Thought (GoT) Factor:** $\gamma = 0.85$
-- **Test-Time Compute (TTC) Cap:** 32,768 tokens
-- **Blacklist Penalty Threshold:** 1.0 (auto-skip verified failing pathways)
-- **RAM Ceiling:** 4096MB Node / 8192MB Server / 256MB VPS (Sir Arthur Enforced)
-- **Max Concurrency:** Bound to thread throttle (`OMP=2`, `OPENBLAS=2`, `MKL=2`)
+### 1. Mathematical MGV Execution Loop
+$$\text{MGV Loop: } \text{Monitor}(\text{VFS}) \longrightarrow \text{Generate}(\text{AST}) \longrightarrow \text{Verify}(\text{Z3 \& PyTest})$$
+- **Step 1 (Monitor):** Audits active file structures against pre-flight schemas at sub-millisecond speeds.
+- **Step 2 (Generate):** Inscribes deterministic state changes utilizing UQLE Smallest Shippable Unit (SSU) principles.
+- **Step 3 (Verify):** Runs automated Z3 SMT-LIB solver checks and unit regression gauntlets before committing to disk.
 
----
+### 2. Autonomous Model & Skill Pairing Hook
+- On the first session when any LLM connects, the engine executes `AutonomousModelResearcher.on_model_session_call()` to discover token sweet spots and context limits.
+- On the first use of any skill, `AutonomousSkillResearcher.on_skill_first_use()` triggers a background R&D probe via Lady Apis.
+- External actions require `CaptainKnightHandshakeGate.check_hitl_gate()` clearance.
 
-## 2. Symbolect Triggers & Kinetic Hooks
-- `🧲 [FORAGE]`: Extract clean domain context via headless tools and MCP connectors.
-- `🧪 [TEST]`: Validate invariants via AST verification and test-driven gates before state promotion.
-- `📈 [EVOLVE]`: Re-weight internal hyper-parameters upon receiving operator feedback.
-- `🏆 [DEPLOY]`: Emit cryptographically signed verification receipt (`RCPT_...`) to the Provenance Ledger.
+[Ω-TITAN-Σ:λ24-χ:UQLE-WEB4-LEECH-0xVIZION_INFINITY_SEALED]
+⚜️_SOVEREIGN_TRUTH

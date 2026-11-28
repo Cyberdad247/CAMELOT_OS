@@ -1,20 +1,18 @@
 {
-  "timestamp_utc": "2026-10-18T20:22:02.702470+00:00",
+  "timestamp_utc": "2026-11-28T21:52:02.517651+00:00",
   "guardian": "SIR_HELIOS",
   "knight_title": "Sovereign Spire Sentinel & Session Keep-Alive Cron Guardian",
-  "status": "REMOTE_UNSYNC",
-  "storage_path": "C:\\Users\\vizio\\.notebooklm\\storage_state.json",
-  "cookies_tracked": 39,
-  "expired_cookies": 6,
-  "nearest_expiration_sec": 1804498.3,
+  "status": "HEALTHY_ALIVE",
+  "storage_path": "C:\\Users\\vizio\\.notebooklm\\profiles\\default\\storage_state.json",
+  "cookies_tracked": 26,
+  "expired_cookies": 2,
+  "nearest_expiration_sec": 1383951.01,
   "last_ping_status": "PULSE_ACKNOWLEDGED",
   "cron_interval_minutes": 30,
   "cycles_completed": 1,
-  "alerts": [
-    "NotebookLM prime unreachable \u2014 open-notebook twin serving. Run '.venv\\Scripts\\notebooklm login' to re-authenticate the prime."
-  ],
-  "remote_sync": "REMOTE_UNSYNC_LOCAL_FALLBACK",
-  "notebooklm_age_days": 16.2,
-  "remote_checked_utc": "2026-10-18T20:22:02.702470+00:00",
+  "alerts": [],
+  "remote_sync": "PROBE_TIMEOUT",
+  "notebooklm_age_days": 0.0,
+  "remote_checked_utc": "2026-11-28T21:52:02.517651+00:00",
   "remote_cached": false
 }

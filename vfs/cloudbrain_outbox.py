@@ -150,10 +150,12 @@ class CloudBrainOutbox:
             for item in entries:
                 success = False
                 try:
-                    if item["item_type"] == "NOTE":
-                        success = await push_note_async(item["knight_id"], item["title"], item["content"])
-                    elif item["item_type"] in ("SOURCE", "GRAPH_DELTA"):
-                        success = await push_source_async(item["knight_id"], item["title"], item["content"])
+                    target = item.get("target_notebook_id") or item["knight_id"]
+                    itype = str(item.get("item_type", "")).upper()
+                    if itype == "NOTE":
+                        success = await push_note_async(target, item["title"], item["content"])
+                    elif itype in ("SOURCE", "GRAPH_DELTA"):
+                        success = await push_source_async(target, item["title"], item["content"])
                 except Exception as e:
                     LOG.error(f"[OUTBOX] Flush error for {item['id']}: {e}")
                     success = False

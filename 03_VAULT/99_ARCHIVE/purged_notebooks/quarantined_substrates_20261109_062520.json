@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-09T06:25:20.791351+00:00",
+  "operator_authorization": "King Arthur (Vision) [HITL_CONFIRMED: implement recommendations]",
+  "quarantined_count": 8,
+  "candidates": [
+    {
+      "id": "18ef4da2-0a2a-473c-a337-0a9e6770f371",
+      "title": "Dynamic Website Creation Using Open Source Tools",
+      "reason": "TUTORIAL_FLUFF_ABSORBED_BY_NB03"
+    },
+    {
+      "id": "e4575743-81f2-4f56-b295-4119b0ecccd3",
+      "title": "Seven Levels of Building Websites with Claude Fable 5",
+      "reason": "TUTORIAL_FLUFF_ABSORBED_BY_NB03"
+    },
+    {
+      "id": "4ebf7115-1aa8-4ec5-9cd2-53893e561b92",
+      "title": "The YouTube Money Machine: From Views to Profits",
+      "reason": "GENERIC_MARKETING_ABSORBED_BY_NB16"
+    },
+    {
+      "id": "07496331-a899-4c97-a0dc-983638705a54",
+      "title": "Building Without Code: The Grok 4.5 Agentic Workflow",
+      "reason": "NO_CODE_TOY_ABSORBED_BY_NB02"
+    },
+    {
+      "id": "d8c07571-1351-4b74-8ffb-9b8313cb7fac",
+      "title": "Gemini 3.0: Building Autonomous AI Client Acquisition Systems",
+      "reason": "SINGLE_MODEL_PROMPT_ABSORBED_BY_NB16"
+    },
+    {
+      "id": "b40c070b-9d9b-44f5-9986-a42a15ec9bf1",
+      "title": "Mastering AI Music Video Production with VidMuse",
+      "reason": "CONSUMER_APP_ABSORBED_BY_NB09"
+    },
+    {
+      "id": "24305459-51ec-4bae-8290-f3475c4f4533",
+      "title": "Architectures of Control: The Mechanics of Dark Psychology",
+      "reason": "THEORETICAL_PROSE_ABSORBED_BY_NB06"
+    },
+    {
+      "id": "dfbbceac-ecb6-49af-a298-53d070ad2bc1",
+      "title": "DMX: Who We Be",
+      "reason": "CULTURAL_SCRATCHPAD_ABSORBED_BY_NB16"
+    }
+  ]
+}

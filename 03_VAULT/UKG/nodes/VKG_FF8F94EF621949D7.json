@@ -1,0 +1,105 @@
+{
+  "crystal_id": "VKG_FF8F94EF621949D7",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+  "knight": "SIR_HELIOS",
+  "title": "LayerFS & OASIS Dual Assimilation Blueprint",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:LayerFS|OASIS|Dual|Assimilation|Blueprint|LayerFS|OASIS|Dual|Assimilation|Blueprint|Cyberdad247/layerfs|Cyberdad247/OASIS|Subsystem|LayerFS|Rust|Native|License|Core|Substrate|Ephemeral|Workspaces|Durable|Shared|History|chunking|Btrfs/zstd|19.9x|compression|Architecture|Rust|crates|`layerfs-content`|`layerfs-storage`|`layerfs-workspace`|`layerfs-overlay`|`layerfs-sandbox`|`layerfs-fuse`|`sdk/js/native`|Camelot-OS|Mapping|Directly|elevates|Camelot|`vfs://worldtree/`|into|conten\u27e9",
+  "anchor_tokens": [
+    "LayerFS",
+    "OASIS",
+    "Dual",
+    "Assimilation",
+    "Blueprint",
+    "LayerFS",
+    "OASIS",
+    "Dual",
+    "Assimilation",
+    "Blueprint",
+    "Cyberdad247/layerfs",
+    "Cyberdad247/OASIS",
+    "Subsystem",
+    "LayerFS",
+    "Rust",
+    "Native",
+    "License",
+    "Core",
+    "Substrate",
+    "Ephemeral",
+    "Workspaces",
+    "Durable",
+    "Shared",
+    "History",
+    "chunking",
+    "Btrfs/zstd",
+    "19.9x",
+    "compression",
+    "Architecture",
+    "Rust",
+    "crates",
+    "`layerfs-content`",
+    "`layerfs-storage`",
+    "`layerfs-workspace`",
+    "`layerfs-overlay`",
+    "`layerfs-sandbox`",
+    "`layerfs-fuse`",
+    "`sdk/js/native`",
+    "Camelot-OS",
+    "Mapping",
+    "Directly",
+    "elevates",
+    "Camelot",
+    "`vfs://worldtree/`",
+    "into",
+    "conten"
+  ],
+  "sources_count": 1,
+  "manifest_sha256": "937495a4464fb96add3e11390b725dfa0a487da78f58dc8ee95944afb535a97b",
+  "triplets": [
+    {
+      "head": "- Core Substrate Ephemeral Workspaces & Durable",
+      "relation": "shared",
+      "tail": "History CAS chunking Btrfs/zstd 19.9x compression"
+    },
+    {
+      "head": "- Camelot-OS",
+      "relation": "mapping",
+      "tail": "Directly elevates Camelot VFS vfs://worldtree/ into a content-addressed CoW filesystem for Sir Codex and Sir Boris replacing heavy git worktrees with sub-millisecond ephemeral sandboxes strictly bounded within the 4.0 GB node ceiling"
+    },
+    {
+      "head": "- Camelot-OS",
+      "relation": "mapping",
+      "tail": "Harmonizes with Lady Mnemosyne's multi-tier living memory Merlin's DAG execution loop and the WebGPU spatial 3D canvas via native C FFI"
+    },
+    {
+      "head": "- Invariant Law Constitutional Root",
+      "relation": "cause",
+      "tail": "only \u2014 no hacks fallbacks or workarounds directly reinforces Anya First/Last Law"
+    },
+    {
+      "head": "## Integration Topology &",
+      "relation": "wire",
+      "tail": "Guardrails"
+    },
+    {
+      "head": "- LayerFS",
+      "relation": "serve",
+      "tail": "L1/L2 kinetic filesystem engine underneath Camelot-OS nodes"
+    },
+    {
+      "head": "- OASIS",
+      "relation": "serve",
+      "tail": "L4 multi-chain and decentralized storage federation layer behind Bifrost"
+    },
+    {
+      "head": "-",
+      "relation": "licensing",
+      "tail": "isolation LayerFS MIT integrates directly into Rust workspace 04_KINETIC/"
+    }
+  ],
+  "triplet_count": 8,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_ff8f94ef621949d7.vkg",
+  "created_at": "2026-10-25T02:30:02.398128+00:00",
+  "finalized_content": "# LayerFS & OASIS Dual Assimilation Blueprint (Cyberdad247/layerfs \u00b7 Cyberdad247/OASIS)\n\n## Subsystem 1: LayerFS (Rust Native \u00b7 MIT License)\n- Core Substrate: Ephemeral Workspaces & Durable Shared History (CAS chunking, Btrfs/zstd 19.9x compression).\n- Architecture: 14 Rust crates (`layerfs-content`, `layerfs-storage`, `layerfs-workspace`, `layerfs-overlay`, `layerfs-sandbox`, `layerfs-fuse`, `sdk/js/native`).\n- Camelot-OS Mapping: Directly elevates Camelot VFS (`vfs://worldtree/`) into a content-addressed CoW filesystem for Sir Codex and Sir Boris, replacing heavy git worktrees with sub-millisecond ephemeral sandboxes strictly bounded within the 4.0 GB node ceiling.\n\n## Subsystem 2: OASIS (Universal Web4/Web5 \u00b7 HoloSource License)\n- Core Substrate: Universal auto-failover data fabric across 222 providers (Web2 clouds + Web3 blockchains + Holochain P2P).\n- Architecture: STAR ODK, STAR CLI, HoloNET ORM, native C `star_api.h`/`star_api.so`, and OASIS Omniverse (ODOOM / OQuake).\n- Camelot-OS Mapping: Harmonizes with Lady Mnemosyne's multi-tier living memory, Merlin's DAG execution loop, and the WebGPU spatial 3D canvas via native C FFI.\n- Invariant Law: Constitutional \"Root cause only \u2014 no hacks, fallbacks, or workarounds\" directly reinforces Anya First/Last Law.\n\n## Integration Topology & Wire Guardrails\n- LayerFS serves as the L1/L2 kinetic filesystem engine underneath Camelot-OS nodes.\n- OASIS serves as the L4 multi-chain and decentralized storage federation layer behind Bifrost.\n- Licensing isolation: LayerFS (MIT) integrates directly into Rust workspace (`04_KINETIC/`); OASIS bridges across Bifrost mTLS / gRPC / C FFI sockets."
+}

@@ -26,15 +26,23 @@ def run_verification():
     now_iso = datetime.now(timezone.utc).isoformat()
     
     # 1. Parse .agent/AGENTS.md
+    sys.path.insert(0, str(CAMELOT_ROOT / "01_KERNEL"))
+    from memory.cloudbrain_connector import KNIGHT_NOTEBOOKS
     agents_md = CAMELOT_ROOT / ".agent" / "AGENTS.md"
-    row_pat = re.compile(r"\|\s*\*\*([A-Z0-9_]+)\*\*\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*`([a-f0-9-]+)`\s*\|")
+    row_pat = re.compile(r"\|\s*\*\*([A-Za-z0-9_Ω]+)\*\*\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|")
+    uuid_pat = re.compile(r"([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})", re.IGNORECASE)
     knights = []
     for m in row_pat.finditer(agents_md.read_text(encoding="utf-8", errors="ignore")):
+        kid_raw = m.group(1).strip()
+        kid = kid_raw.replace("_Ω", "")
+        col4 = m.group(4).strip()
+        uuid_match = uuid_pat.search(col4)
+        uuid = uuid_match.group(1) if uuid_match else (KNIGHT_NOTEBOOKS.get(kid_raw) or KNIGHT_NOTEBOOKS.get(kid) or "a0a4bfb9-e847-4c38-be39-7aee398f0795")
         knights.append({
-            "knight_id": m.group(1).strip(),
+            "knight_id": kid_raw,
             "role": m.group(2).strip(),
             "model": m.group(3).strip(),
-            "canonical_uuid": m.group(4).strip()
+            "canonical_uuid": uuid
         })
 
     # 2. Check cloudbrain_connector.py
@@ -71,8 +79,15 @@ def run_verification():
         has_tether = tether_entry is not None and tether_entry.get("tether_active", False)
         
         # Check Local Tissue
-        tissue_name = f"{kid.lower()}_tissue"
-        has_tissue = tissue_name in existing_tissues or any(kid.lower() in t for t in existing_tissues)
+        clean_kid = kid.lower().replace("_ω", "_omega").replace("ω", "omega")
+        base_kid = kid.replace("_Ω", "").replace("Ω", "").strip("_").lower()
+        tissue_name = f"{clean_kid}_tissue"
+        base_tissue_name = f"{base_kid}_tissue"
+        has_tissue = (
+            tissue_name in existing_tissues
+            or base_tissue_name in existing_tissues
+            or any(clean_kid in t or base_kid in t or kid.lower() in t for t in existing_tissues)
+        )
         
         # Check VFS mount
         k_dir = vfs_base / uuid

@@ -1,0 +1,93 @@
+# LyricSync Storyboard System: A Limitation-Aware Pipeline for Consistent AI-Generated Music Videos
+
+This system is explicitly designed to mitigate the core limitations of current AI video/image generation tools: inconsistent character appearance, misinterpretation of abstract lyrical language, style drift, jarring scene transitions, and sequential narrative breakdown. The pipeline prioritizes locking in consistency parameters upfront and translating lyrical intent into AI-friendly, granular prompts that minimize ambiguity.
+
+## Core Design Principles (Tied to Limitation Mitigation)
+1. **Anchor First, Storyboard Later**: Critical consistency assets (characters, style, lighting) are defined before any visual drafting to prevent drift.
+2. **Concretize Abstraction**: Lyrical metaphors are translated into explicit, repeatable visual beats to avoid AI misinterpretation.
+3. **Sequential Continuity Guards**: Every frame prompt references the previous frame’s key elements to maintain flow.
+4. **Minimize AI Burden**: Avoid asking AI to generate complex, unguided transitions or character changes that it cannot reliably execute.
+
+---
+
+## Full Pipeline Workflow
+
+### Stage 1: Consistency Anchor Setup (Non-Negotiable for Character Continuity)
+Current AI models cannot reliably generate the same character across frames without explicit, high-fidelity reference assets. This stage creates a "consistency kit" reused across every storyboard frame.
+
+#### Sub-Steps:
+1. **Character Core Definition**: The user inputs 3-5 non-negotiable traits (e.g., "20s Indigenous woman with braided black hair, beaded choker, well-worn flannel shirt, quiet, steady gaze") + 1-2 signature mannerisms (e.g., "twists a braid when nervous").
+2. **Reference Asset Generation**: The system guides the user to generate 2-3 "anchor images" using a tightly constrained prompt template optimized for consistency:
+   > Prompt Template: `[Character traits], facing camera, neutral expression, soft natural lighting, plain neutral background, photorealistic style, no extra elements --ar 1:1 --style raw`
+   These anchors are saved as the primary character reference and uploaded to AI tools (e.g., Pika Labs, Runway ML Gen-2) as style/reference inputs for every frame.
+3. **Style & Lighting Lock**: The user selects a fixed visual style (e.g., "1970s folk film grain, warm golden hour lighting, muted earthy color palette") and the system saves these parameters as a "style seed" appended to every prompt.
+
+### Stage 2: Lyric Parsing & Ambiguity Resolution
+Lyrical language is often abstract, which leads to AI misinterpretation. This stage translates lyrics into concrete, visualizable beats aligned to the song’s tempo.
+
+#### Sub-Steps:
+1. **Lyric Segmentation**: The system splits the lyric into 2-4 second "visual beats" (e.g., 1 beat per verse line, 2 beats per chorus line) to match the song’s pacing.
+2. **Metaphor Grounding**: For every line with abstract language (e.g., "I packed my heart in a suitcase"), the system presents 3 pre-vetted concrete visual interpretations for the user to select:
+   > Example options:
+   > A) Close-up of the character tucking a folded handwritten letter into a scuffed brown suitcase
+   > B) The character zipping the suitcase while staring at a photo of a childhood home on the bed
+   > C) A shot of the suitcase sitting on a porch step as the character slings a backpack over their shoulder
+3. **Narrative Continuity Check**: The system flags any visual beats that would require a jarring jump (e.g., "character in a bedroom" → "character on a mountain" in 1 frame) and suggests a transitional beat (e.g., "character looking out a bedroom window at a distant mountain range").
+
+### Stage 3: Storyboard Frame Design (AI-Optimized Prompt Structure)
+Each storyboard frame uses a standardized prompt template that explicitly references the consistency kit and previous frame to avoid drift.
+
+#### Standardized Frame Prompt Template:
+```
+[Reference: Anchor Image X]
+[Character traits] + [current action from lyric beat]
+[Setting: tied to previous frame’s setting if transitional]
+[Locked style parameters]
+[Camera angle/shot type: e.g., "medium shot, eye level, slow pan left"]
+[Negative prompt: e.g., "no extra people, no changes to character appearance, no harsh shadows"]
+```
+
+#### Example Frame Prompt (for the lyric "I packed my heart in a suitcase last night"):
+> Reference: Anchor Image 1
+> 20s Indigenous woman with braided black hair, beaded choker, flannel shirt, tucking a handwritten letter into a scuffed brown suitcase
+> Setting: Small bedroom, late evening, warm lamp light
+> Style: 1970s folk film grain, muted earthy color palette
+> Camera: Medium shot, eye level, static
+> Negative: No extra people, no changes to character hair/choker, no bright neon lighting
+
+### Stage 4: Transition Mapping (Minimizing Jarring Shifts)
+Current AI video tools struggle with abrupt scene changes. This stage designs transitions that AI can generate consistently:
+
+#### Supported AI-Friendly Transition Types:
+1. **Cut to Matching Element**: Transition by centering the same object across frames (e.g., frame 1: character holding the suitcase → frame 2: suitcase on a train seat)
+2. **Slow Pan/Zoom**: Gradual camera movement that AI can execute without drift
+3. **Color Match**: Transition by maintaining the same lighting/color palette across frames
+4. **Action Continuity**: Transition by continuing the character’s action (e.g., frame 1: character opening a train door → frame 2: character stepping through the door)
+
+### Stage 5: Validation & Iteration Checkpoint
+Before full generation, the system runs a consistency audit:
+1. All frames reference the same character traits and style parameters
+2. Transitions are aligned to AI-friendly types
+3. No ambiguous prompts are present
+The user can preview a low-resolution draft of 2-3 consecutive frames to check for consistency before full generation.
+
+### Stage 6: Generation & Light Post-Processing
+The system exports the storyboard as a prompt list compatible with major AI tools (MidJourney, Pika Labs, Runway ML) and provides guidance for minimal post-processing:
+- Use simple cuts instead of AI-generated transitions (which are often inconsistent)
+- Adjust brightness/color grading across frames to unify the style
+- Sync frames to the song’s audio track to tie visual elements together
+
+---
+
+## Example Workflow for a Sample Lyric
+### Lyric: "I packed my heart in a suitcase last night / Took the train to the edge of the light / Where the stars don't shine so bright / But I can finally breathe right"
+
+1. **Consistency Anchor**: 20s Indigenous woman with braided black hair, beaded choker, flannel shirt; anchor images generated with the standardized prompt.
+2. **Metaphor Grounding**: User selects "character tucking a handwritten letter into a scuffed suitcase" for the first line.
+3. **Storyboard Frames**:
+   - Frame 1: Character tucking the letter into the suitcase in her bedroom
+   - Frame 2: Character carrying the suitcase through a train station (transition: cut to matching suitcase)
+   - Frame 3: Character sitting on the train, staring out the window (transition: slow pan from suitcase to character’s face)
+   - Frame 4: Character standing at a quiet bus stop under dim streetlights (transition: color match to warm train interior lighting)
+4. **Validation**: System confirms all frames reference the same character and style; user previews 2 frames to check consistency.
+5. **Generation**: Prompts exported to Pika Labs for video generation; post-processing adds subtle color grading to unify frames.

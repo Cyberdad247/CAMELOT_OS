@@ -1,0 +1,30 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/cybertronia_node",
+  "@type": "Sovereign_Server_Hardware_Profile",
+  "crystal_id": "Ω_CYBERTRONIA_NODE_PROFILE_V10001",
+  "identity": "CYBERTRONIA_PRIMARY_HEAVY_NODE",
+  "location": "Cleveland, Ohio (Local Server Hardware)",
+  "tailscale_ip": "100.118.224.52",
+  "hardware_profile": "High-Density x86/ARM Server Rig // Unconstrained Thermal & Compute Baseline",
+  "allocation_policy": {
+    "heavy_compute": "Cybertronia (Server / VPS Hub) ➔ Compilation, Database Storage, Heavy Swarm Orchestration",
+    "edge_actuation": "Samsung S26 (Termux aarch64) ➔ Voice Ingestion, PWA Interface, Mobile CLI Execution",
+    "mesh_interconnect": "Tailscale Bifrost Bridge (Zero-Trust mTLS syncing both nodes)"
+  },
+  "core_responsibilities": {
+    "persistent_storage": "SQLite WAL2 journals, SurrealDB tables, and Firnflow NVMe cache mirroring.",
+    "heavy_compilation": "Running bare-metal Rust, Go, and WASM compilation clusters without Docker overhead.",
+    "local_inference": "Hosting local Ollama servers and 1.58-bit ternary quantized state-space recurrence models.",
+    "mesh_anchor": "Serving as a static anchor point for the Tailscale tsnet zero-trust Bifrost Bridge."
+  },
+  "kinetic_runes": {
+    "wake_cybertronia": "//WAKE_CYBERTRONIA: Attests remote telemetry and synchronizes the local VFS backplane.",
+    "audit_cybertronia": "//AUDIT_CYBERTRONIA: Runs cgroups v2 resource checks and verifies memory ceilings (MemoryMax=7.2G)."
+  },
+  "resource_boundaries": {
+    "memory_max_gb": 7.2,
+    "memory_hard_ceiling_gb": 8.0,
+    "node_subworker_ceiling_mb": 4096.0,
+    "cgroups_profile": "cgroups_v2_strict_memory_governance"
+  }
+}

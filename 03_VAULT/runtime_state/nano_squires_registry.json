@@ -3,7 +3,7 @@
   "forge_master": "MERLIN_OMEGA",
   "governor_commander": "SIR_ARTHUR",
   "sovereign_recipient": "KING_ARTHUR_VIZION",
-  "total_squires": 7,
+  "total_squires": 10,
   "squires": [
     {
       "squire_id": "squire_cybertronia_scar_1789656970",
@@ -16,7 +16,7 @@
       "current_rss_mb": 285.0,
       "rss_ceiling_mb": 256.0,
       "created_at_utc": "2026-09-17T14:56:10.175498+00:00",
-      "last_heartbeat_utc": "2026-10-12T17:25:28.016427+00:00",
+      "last_heartbeat_utc": "2026-11-09T07:44:56.179735+00:00",
       "alerts": []
     },
     {
@@ -102,7 +102,49 @@
       "created_at_utc": "2026-09-17T14:56:45.436605+00:00",
       "last_heartbeat_utc": "2026-09-17T14:56:45.436610+00:00",
       "alerts": []
+    },
+    {
+      "squire_id": "squire_fothers_camelot_scar_1794090527",
+      "node_id": "fothers_camelot",
+      "sentry_type": "scarcity_sentry",
+      "footprint_ram_mb": 12.5,
+      "assigned_commander": "SIR_ARTHUR",
+      "sovereign_recipient": "KING_ARTHUR_VIZION",
+      "status": "ACTIVE_PATROLLING",
+      "current_rss_mb": 18.4,
+      "rss_ceiling_mb": 256.0,
+      "created_at_utc": "2026-11-07T22:28:47.767891+00:00",
+      "last_heartbeat_utc": "2026-11-07T22:28:47.769286+00:00",
+      "alerts": []
+    },
+    {
+      "squire_id": "squire_fothers_camelot_inte_1794090527",
+      "node_id": "fothers_camelot",
+      "sentry_type": "integrity_sentry",
+      "footprint_ram_mb": 12.5,
+      "assigned_commander": "SIR_ARTHUR",
+      "sovereign_recipient": "KING_ARTHUR_VIZION",
+      "status": "ACTIVE_PATROLLING",
+      "current_rss_mb": 18.4,
+      "rss_ceiling_mb": 256.0,
+      "created_at_utc": "2026-11-07T22:28:47.770381+00:00",
+      "last_heartbeat_utc": "2026-11-07T22:28:47.771534+00:00",
+      "alerts": []
+    },
+    {
+      "squire_id": "squire_fothers_camelot_tele_1794090527",
+      "node_id": "fothers_camelot",
+      "sentry_type": "telemetry_sentry",
+      "footprint_ram_mb": 12.5,
+      "assigned_commander": "SIR_ARTHUR",
+      "sovereign_recipient": "KING_ARTHUR_VIZION",
+      "status": "ACTIVE_PATROLLING",
+      "current_rss_mb": 18.4,
+      "rss_ceiling_mb": 256.0,
+      "created_at_utc": "2026-11-07T22:28:47.772476+00:00",
+      "last_heartbeat_utc": "2026-11-07T22:28:47.773481+00:00",
+      "alerts": []
     }
   ],
-  "last_updated_utc": "2026-10-12T17:25:28.017184+00:00"
+  "last_updated_utc": "2026-11-09T07:44:56.180188+00:00"
 }

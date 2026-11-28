@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_GIDEON_V10001",
+  "knight_id": "sir_gideon",
+  "knight_name": "Sir Gideon",
+  "tier": "TIER_II",
+  "spark_id": "0x06IDEON0000000000000000000000006",
+  "cloudbrain_uuid": "e0110853-14ef-403f-8def-bf3a5123986f",
+  "memory_rss_ceiling_mb": 20,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.audit.test",
+    "wasm.coverage.verify",
+    "wasm.evidence.validate",
+    "wasm.regression.check",
+    "wasm.receipt.sign"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.580714+00:00",
+  "expires_at": "2027-11-11T03:33:52.580714+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0x06ideon000000000deadbeefcafebabe0000000000000006"
+}

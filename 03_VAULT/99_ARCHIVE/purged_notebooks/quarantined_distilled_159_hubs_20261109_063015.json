@@ -1,0 +1,1124 @@
+{
+  "timestamp": "2026-11-09T06:30:15.598011+00:00",
+  "operator_authorization": "King Arthur (Vision) [HITL_CONFIRMED: implement next tasks]",
+  "protocol": "//ALPHA_OMEGA_DISTILLER_vMAX",
+  "quarantined_count": 159,
+  "target_system_active_hubs": 100,
+  "pro_subscription_capacity_per_hub": 300,
+  "system_total_capacity_sources": 30000,
+  "distillation_archive": [
+    {
+      "id": "3925e761-0283-4391-9efc-5e596b7b25c3",
+      "title": "SuperAGI: Autonomous AI Agents",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "052fee28-9137-4c65-884c-9cab6a55e4be",
+      "title": "Skills",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "59a102b9-632d-41aa-90cd-cfca7030184f",
+      "title": "Merlin's softwARE Development agenyc",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "ba4ab991-b0b8-4a43-8584-c7fc7f6a52b4",
+      "title": "Ouroboros: The Evolution of the Self-Coding AI Harness",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "876f30c4-efce-415d-8098-cad500de159c",
+      "title": "Mastering the AI File and Folder Agent System",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "dd7cc61f-3b4f-457b-b312-41838ac96c1c",
+      "title": "Pi: The NeoVim of Coding Agents",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "f4ec645e-ab54-404f-a6c9-d2c2ac1f21bf",
+      "title": "Google Anti-Gravity 2.0: The Dawn of Multi-Agent AI Orchestration",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "ba87d454-9335-4f2f-bf9f-f3845a8c6948",
+      "title": "Ancestral Chimera Research Swarm Protocol v400.0",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "b7bea1ea-4da4-4914-a4fb-9f4b940f73ea",
+      "title": "Ancestral Chimera Research Swarm",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "a53f146b-6def-4643-870a-5c2bbf543b2c",
+      "title": "Dwarf Star: Running Massive Models on Local Hardware",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "05f1985d-e356-45d9-85b8-d101013a90b8"
+    },
+    {
+      "id": "4f1a957e-8900-48a8-a133-d5f0b3002bcc",
+      "title": "Pocket Workstation: Linux and AI Agents on Android",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "1824a9bd-77ec-48c2-aad3-1b3a01f9822b",
+      "title": "Mastering Codex: Building Advanced AI Agents and Automations",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "cc5f6c4f-efb6-4b69-99bb-66f705d385fd",
+      "title": "Monetizing Mobile Compute: The Acurast AI Mining Guide",
+      "category": "MARKETING_WEALTH_BRAND",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "0a973aca-26bf-490a-b004-3c1b1ee29d36",
+      "title": "AI System Prompts and Tools Repository",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "02c1bca9-43e0-4fb9-8007-5a9e0c1f48ce",
+      "title": "The Voice of the Terminal: Integrating Claude Code with VoIP",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "05f1985d-e356-45d9-85b8-d101013a90b8"
+    },
+    {
+      "id": "3998d4b5-b826-43b1-823e-1d4240b349f3",
+      "title": "Unlocking GPT-6 Astra: Access and Website Development Guide",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "8e5c64e2-b447-43d1-b38d-21d9715d0ed3",
+      "title": "GitHub Repositories That Replace Expensive Creator Subscriptions",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "0223660d-cae6-4bee-b2d1-6ac5177985b7",
+      "title": "Architecting Intelligence: A Comprehensive Guide to AI Engineering",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "a602b569-16aa-444b-8c88-9e86d8e24a9e",
+      "title": "The Agent Web: Monetizing the Future of AI Resources",
+      "category": "MARKETING_WEALTH_BRAND",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "8b2850c8-edcb-4ba0-967d-6adcfbbe0a8b",
+      "title": "Running High-Capacity Local AI Models for Free on Kaggle",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "bf6c4ea0-1637-4f5b-a0e8-9534a27ec965",
+      "title": "The Engineering Blueprint for Agentic Software Factories",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "d5dc71e2-b16e-4e55-8897-1d4ef0b0d4a8",
+      "title": "Resonance",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "259b796f-fdd0-48c0-a68e-607dd2053d22",
+      "title": "The Universal Lyrical Cipher Engine 4.0 Architecture",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "b8b47040-7945-4570-bfbf-d4073274f9a5",
+      "title": "The 1VIZION A.I. Artist Forge and Lyrical Cipher Engine",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e1ee0134-1a3a-47d7-b1d4-d06fc2db9c7f",
+      "title": "The Week in AI: Agents, Tools, and Wearable Innovation",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "33561481-900f-4b2e-b4e0-c1461230500a",
+      "title": "Camelot-OS: The 1Vizion Records Neural Production Cartridge",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "1ed589d4-6552-4940-851e-b06cdab3d8cc",
+      "title": "5 Free Ways To Make Money With AI In 2026",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "06e2137c-9b7d-435d-9d83-d5daa1677ccc",
+      "title": "The SocialPulse+ Architectural Blueprint",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "32f24478-ee9c-4f14-a632-597b4f0d611b",
+      "title": "The Agency: Hiring Your Starter Squad of 232 AI Specialists",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "85376165-6f16-4444-908a-243e920608c0",
+      "title": "The Independent Music Business Blueprint",
+      "category": "MARKETING_WEALTH_BRAND",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e8dfbd26-c6ee-430a-a83e-94384f90d3cd",
+      "title": "HiveIDE-aka Inspira (Cleaned Copy)",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "bc5e8416-28e1-459f-b0bb-bc6ae55e4d0d",
+      "title": "Escaping the Print on Demand Profit Trap",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "ba124b29-11d0-4119-9f4f-f5b49d3ae828",
+      "title": "CAMELOT-OS: Sir Heimdall (The Bifrost Guardian)",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "6f332304-5b74-4637-83b8-2df34df0076a",
+      "title": "The Alfred v3 Cognitive Architecture and Operational Matrix",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "636487dd-e6e6-4b25-bece-0c754d27ba89",
+      "title": "The Spectrum of Self: Decoding 16 Human Archetypes",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "95ecc265-5b98-41d6-a24d-d8a92146379e",
+      "title": "The Art of Interpretable Context: AI Without Frameworks",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "3f3022e9-a98e-4ab4-8e7c-0c3be8a1d0ad",
+      "title": "Building a Portable AI Brain for Universal Context",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "bafb451c-3efb-4a99-8904-34e9df780876",
+      "title": "The Neuroscience of Communicating After Death",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "ed83ffc0-e0e0-412e-9aea-e1f3c4649c03",
+      "title": "The Sovereign Audit Team: Full-Stack Architecture Review",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "a36a9ee5-51b4-4841-b9aa-3a45faaff87a",
+      "title": "Tactical Advantage: The Art of Strategic Negotiation",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "6115bbc2-cea2-46f2-89b9-9440699ea658",
+      "title": "The Art of Thinking Backwards: Solving Problems Through Inversion",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "2071e838-dab6-4611-8b7d-4b068902f092",
+      "title": "The ADHD Advantage: Navigating the New Era of AI Connection",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "2ac1b3cf-ad5b-47d6-b0f7-a8691cdf75b5",
+      "title": "The Psychology of Strategic Foresight",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "69ab6126-bc7d-4c3f-8739-f1861e03e184",
+      "title": "The Strategic Art of Self-Deception",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "5ffaf13c-4db5-4619-9d6d-4bb1f660e91a",
+      "title": "Mastering Professional UI/UX",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "fda12458-4196-47ab-9cb6-2a489c7063b5",
+      "title": "Mastering Viral AI Video Creation and Monetization",
+      "category": "MARKETING_WEALTH_BRAND",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "fe87c2d5-8e0e-4885-a510-05d2fa97cd6a",
+      "title": "Sir Sonus: The Audio Physics of AI Record Labels",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "9ad4a888-9442-4225-bc6f-c7809b6b3796",
+      "title": "The Breakout Boys EMO Fusion Persona",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "65174514-c152-4c5b-9b92-b731fbbf68b2",
+      "title": "The Omega Titan Audio Orchestration Protocol",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "56820318-bb91-451f-aac4-4b46424898cf"
+    },
+    {
+      "id": "b0781259-e1f4-41d4-8945-b550efdfe85e",
+      "title": "Mike: OSS AI Legal Platform Project Overview",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "c5478caa-5ffb-4f52-8ba0-82fe50ec109a",
+      "title": "40 Is the New 20: AI Dad Content Strategy",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "9d01662a-201e-4c11-b558-846aea7af891",
+      "title": "The Architecture of Iterative AI Agent Loops",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "3d90aabc-065a-4c48-beaf-692445aba107",
+      "title": "NEW CAMELOT-OS",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "af680369-825c-4b50-9ed9-c9c3b29af0b9",
+      "title": "Fable 5 Optimization: Maximum Impact in a Six-Day Window",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "2c4b898c-44a4-46b1-8f6b-49173d0aef92",
+      "title": "The Digital Oracle: AI Unlocks the Prime Number Pattern",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "efd05be8-ac3b-4616-9433-eb5c2f886679",
+      "title": "The Cybertronia PWA Cartridge Operational Protocol \u269c\ufe0f",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "faadeb9d-7521-474e-bab1-57e48c7c8a4c",
+      "title": "Mastering DeepSeek V4: A Complete Feature and Strategy Guide",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "4f4a7151-80a6-4272-b94d-854962b87a93",
+      "title": "Turning Expertise Into Digital Products With AI",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "3ba2d7f2-5bfd-4024-a97a-e7bac691b794",
+      "title": "No-Code Web Scraping with Nilma AI Agent",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "58130cac-8415-4ab9-918e-fa76b1ad66cd",
+      "title": "Camelot-OS: The Alpha Omega Distillation Protocol",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "29fad830-ce19-4703-9592-981809e40559",
+      "title": "AI Image Generation Gold Rush",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "01d4b690-9e71-4c3f-b8f9-2c803ea3e2cd",
+      "title": "The Phoenix Protocol: Defragmenting the Human Illusion",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "16950cde-7caa-453a-bc6f-ec070e888ea6",
+      "title": "Rise of the Phoenix: The Illusion Revealed Presentation Guide",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "5e0e241e-5c4a-4c77-8a9b-f6da43638ce5",
+      "title": "Unlocking Free Access to Claude via GitLab Duo",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "2bd77b7a-a376-459f-b401-65e7c1350936",
+      "title": "The Sovereign Architecture of Newsletter Forge V1",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "b5bb2abd-0178-4c2e-9c3d-a25148fe229b",
+      "title": "The Art and Science of Aesthetic QR Code Generation",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "05f1985d-e356-45d9-85b8-d101013a90b8"
+    },
+    {
+      "id": "29e93e30-8564-480e-85f5-46a7f0db25eb",
+      "title": "The PR Protocol: Rebuilding Muscle and Reducing Visceral Fat",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "19f90acf-6731-4ba3-bf87-1310b1c97564",
+      "title": "Camelot OS v57.0 Master Bootstrap Protocol",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "28bca096-1ba2-4e47-8b92-aa88e90be210",
+      "title": "Camelot-OS v.999.3",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "d02cc716-d235-4d34-9185-a07860ec5272",
+      "title": "Camelot-OS v.700.0",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "bcaadfdd-1654-487d-9c4c-111f7dea120e",
+      "title": "Living Camelot-OS v.400",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "6fd09912-c216-44c7-a3b2-d5357d185ab6",
+      "title": "Unlimited AI Access via AntiGravity and OmniRoute",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "a236cbc6-72ef-43ee-8747-df4c4fac1bee",
+      "title": "Ethical Dual-Role AI Persona: Analyst & Hacker",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "2acce5b0-c623-4d64-88f1-eda6c0436d83",
+      "title": "The Chimera Engine Edge Deployment Optimization",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "df6f65a1-1157-4cee-ace2-2ef26984dc83",
+      "title": "Infini-attention: Scaling Transformers for Infinite Context Length",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "8972c340-fd55-4b56-9112-44c3abe5f57a",
+      "title": "The Chime Referral Distiller Protocol",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "97c4c0a8-24c1-400e-aa5b-33a422acf260",
+      "title": "The Absolute TOON Architecture of Merlin-Omega",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "2043b878-0f13-40c3-be1d-e08d022b5832",
+      "title": "The Gilded Sun: Architecting the Global Glow",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "99b7e121-0707-4128-b372-c3c83b95de3a",
+      "title": "Elite Survival Guide for Palworld 1.0",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "469e5d08-3eac-4b37-a728-afd1e574bdf4",
+      "title": "Ride the Tiger: Survival in a Dissolving Age",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "f7496b87-968a-4373-88ad-d7bced14c9f8",
+      "title": "The Heimdall UKG Nano Sovereign",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "3352cb76-ca55-4a2a-9b7f-17b34d52dcd8",
+      "title": "Architectural Mechanics of Creative Real Estate Financing",
+      "category": "PERSONAL_FINANCE_REALESTATE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "c940302e-2817-4b43-a472-9f3c87848a7f"
+    },
+    {
+      "id": "4ec48135-eee7-4d9c-b10c-9fdc90c3bdbd",
+      "title": "Viral ASMR Layered Paper Craft Generator",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "d3e34c85-7f71-41b6-b08f-fb2aef81f5de",
+      "title": "The Three Best Free AI Video Generation Tools",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "1624400a-46f8-4ae4-adf3-caab81d5e912",
+      "title": "The Architect of Truth: Reclaiming Power from Narcissistic Control",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "4e5cf6df-f216-4029-82b5-669f941d969d",
+      "title": "Modern Market Research: The Five-Question Framework for Growth",
+      "category": "MARKETING_WEALTH_BRAND",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "18c546ec-978a-4020-b94b-306b9f5595e5",
+      "title": "The Digital Puzzle: Mastering OSINT Techniques and Online Privacy",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "51aa88ab-5c04-43c5-ba45-d1f3900eb65b",
+      "title": "Qwen3 Multimodal Embeddings: The Future of Visual RAG Systems",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "a9109641-116a-4589-a867-2e0d27ee5536",
+      "title": "Camelot GDE Universal Orchestrator Protocol",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "38096a21-e19d-4f91-b48f-e92c2adbd879",
+      "title": "Camelot OS: Universal Knowledge Glyph and System State Ledger",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "ae1da39c-01b5-4dc4-8f22-b2fc7e9d56b9",
+      "title": "AEGIS: Distributed Architecture for Sovereign General Intelligence",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "f9ea0508-0b1b-45b1-8780-1bc709a22f09",
+      "title": "Pydantic AI: Developing Robust and Interoperable Agentic Systems",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "f08d5223-3f8f-42a0-b216-79b611041b3f",
+      "title": "Old-School Essentials Vagabond Character Sheet",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e7de6cdd-f947-4fc3-bc12-42d9a3c8e42e",
+      "title": "The Quantum Code: A 90-Day Protocol for Structural Intelligence",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "05f1985d-e356-45d9-85b8-d101013a90b8"
+    },
+    {
+      "id": "b3b9f907-a256-4351-a0a4-31f6ddd82c4a",
+      "title": "The Camelot-OS Ascension Manifest and System Architecture shadow",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "14815272-1722-4ba1-89d9-d43f173eba60",
+      "title": "Evolution of the AI Architect: Engineering to Executive Leadership",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "4b7c6c48-92cf-407f-b8be-2afa4a654c2a",
+      "title": "WebAI-to-API: Modular LLM Access Without API Keys",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "a53713c1-37a1-4e76-a146-a0972aa5973f",
+      "title": "Apex Allocation Agency Operating System Prompt",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "5abc4b41-280b-4ab5-8d2e-ad43087d4ef4",
+      "title": "The AI-Native Career: Mastering Agentic Workflows for 2026",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "48fe69c2-35c7-4337-9af5-6dafd83ac881",
+      "title": "The Ronin Architect: Kenji Sato Global Optimality Engine",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "3c040d8b-8723-4957-9c63-31dfb999fd04",
+      "title": "The Hive Mind as Collective Reinforcement Learning",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "45e9798c-bae8-453f-9090-fed64fb7bbd5",
+      "title": "The Sovereign Lattice: S.I.T. Loop Execution Flow",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "482222a1-f7e6-4a36-8f4f-cad872b9f511",
+      "title": "G.E.M. Universal Blueprint: Nexus Core and Agent Orchestration",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "dc697315-e126-41b9-9f6c-6f9cc72e3ab1",
+      "title": "OpenStrike: Cross-Platform Rust and JavaScript FPS Engine",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "05f1985d-e356-45d9-85b8-d101013a90b8"
+    },
+    {
+      "id": "feb0933e-7d77-4f03-82ff-3e9070541a13",
+      "title": "Knights of the round application",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "b2ef1f3b-8f14-47c6-bf27-8d8c5f76d1b8",
+      "title": "war room of camelot",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "d7a12150-4ac1-417f-a062-2e9987c278c4",
+      "title": "Command Line AI: Maximum Control and Multi-Agent Workflow",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "b854aa9e-d57f-4a76-9539-f94e10f792c0",
+      "title": "The Aether-Agency Multi-Tenant Automation Matrix",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "26d1e28c-062a-4fdd-a2ed-e390f7513d48",
+      "title": "Cognitive Council Nexus Blueprint v4.0",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "cba23363-811a-4204-9bcf-f55bd0b15a9b",
+      "title": "Genkit AI Image Generation with Firebase and Flutter",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "4dae2ae2-b881-45f3-b9d8-9bbecd83b29c",
+      "title": "The Tesla Code: Mathematical Keys to the Universe",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "05f1985d-e356-45d9-85b8-d101013a90b8"
+    },
+    {
+      "id": "37d61e41-f336-4489-8d57-616928630bcb",
+      "title": "The Shoggoth's Bloodline: How AI Inherits Hidden Malice",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "e0b3c81c-4544-4047-ba4d-4939bbd29050",
+      "title": "The X Ecosystem: Elon Musk\u2019s New Creator Economy Playbook",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "b55270dd-4e49-4da0-8044-668143c3e120",
+      "title": "Phoenix Portal - Email Automation Sequence",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "b90d1d33-09f6-4ed3-891b-47adba94e199",
+      "title": "Kickbox Audio (KBA) Services Node",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "56820318-bb91-451f-aac4-4b46424898cf"
+    },
+    {
+      "id": "dd53a098-557f-4bb3-a54b-4b160c5a6904",
+      "title": "Pydantic AI",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "f0df27ee-5f12-4947-be49-1a6b60540b41",
+      "title": "The Tactical Node: Sovereign AI Ignition and Hybrid Architecture",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "e80432bf-4446-44a6-a5bf-ddf2cf4fe5c9",
+      "title": "The Absolute Omega UKG Nano Crystal Architecture",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "517375e3-210d-4690-8a6b-632d06107863",
+      "title": "The Heimdall UKG Nano Sovereign Logic Protocol",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "81f74080-19e9-4de6-8f5c-2cb5ad06b443",
+      "title": "The Genius Method for Starting Your Own Record Label",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "f7c400ef-542b-4051-a76c-6684d41fc584",
+      "title": "Beyond the Base: Sega's Add-on Era Explained",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "06c093d4-5e00-456e-bc8b-83110b4f410f",
+      "title": "DJ Premier's Stop-and-Go Sampling Technique",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e699156b-f280-4ac6-8ae0-23a236d7130e",
+      "title": "The Price of Control: How Berry Gordy Failed Motown\u2019s Legends",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "37106afc-2020-49a3-8b2a-f2e63fdfade3",
+      "title": "The Laptop Home Server Conversion Guide",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "9d298f8c-ecf1-4d19-9596-b0c530e7c755",
+      "title": "Mastering OSINT: Seven Essential Tools for Digital Investigation",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "484e66be-8553-4798-b770-e3983358fb89",
+      "title": "16 Trending Self-Hosted Developer Projects on GitHub",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "148dff66-8b61-4866-9f38-1bf4a8d54d4a",
+      "title": "Boring Certifications That Unlock High-Paying Remote Jobs",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "fb366456-e405-4b6a-ab33-78c9672cdf8a",
+      "title": "Micro Habits for Macro Life Transformations",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "5246cbb6-f7e4-417a-a73c-5618ba9b4e4c",
+      "title": "StoryForge OS: The Universal Book Creation System",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e0e963de-858c-4834-860b-26fe6a268b92",
+      "title": "Rise of Phoenix book",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "900b3431-6c7e-4758-b996-44dae540776b",
+      "title": "The Phygital Genesis Protocol: NFC Syndicate Integration",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "a371681d-43ce-4235-851c-a3060e8232a3",
+      "title": "Zero-Human Companies: A Guide to Paperclip AI Orchestration",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "f7b1fc66-94f0-4c2d-a798-08e0b4f2ce58",
+      "title": "High-Ticket AI Growth Consulting: A Roadmap to $20k Systems",
+      "category": "MARKETING_WEALTH_BRAND",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "c49c4337-5a0e-4f5a-b8df-4c8033e39ca1",
+      "title": "Unchained Music Distribution and Artist Services Guide",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "fc8ec0c3-8511-4b00-931e-412881ec7b0b",
+      "title": "Lisa\u2019s Custom Keychains: Strategic Social Media Launch Plan",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "84d23b92-986b-429f-965e-0391b3c59bac",
+      "title": "CodeGraph: Semantic Knowledge Graph for AI Code Agents",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "4b4f5c67-733e-484e-be5f-9eb008fd6927",
+      "title": "The AI Research and Development Intelligence Tracker",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "83d5db98-9933-4664-9c5a-83ba65342282",
+      "title": "The Mirror Principle: Three Reflections of Your Inner Reality",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "6e9d37f5-cbd3-4e90-a3e5-c0cf187a4baa",
+      "title": "Google Account Authentication Gateway",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "856136e4-3090-44eb-a41d-117c3870e052",
+      "title": "FreeBuff: The Guide to a Zero-Cost Unlimited Coding Agent",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "b7454711-f464-4ca6-bc81-e2ed7e205087",
+      "title": "The Agentic Web: Google Chrome\u2019s Gemini AI Evolution",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "397dca54-1511-4157-b6f2-f94f834c1562",
+      "title": "Pyrefly v1.0.0: The Evolution of Python Static Type Checking",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e5e97929-fe92-42b4-812d-1add79891102",
+      "title": "Outsmarting Narcissists: Philosophy's Guide to Power and Freedom",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "9cc957e7-89a0-44c0-8e91-be52e836df08",
+      "title": "The Sovereign Forge Resume Engineering Protocol",
+      "category": "SOVEREIGN_ROUND_TABLE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "95321102-3ace-4b62-9c06-c15c42ccd4f0",
+      "title": "Celestial Shapeshifter: The Ethereal Sound of Iniko",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "56820318-bb91-451f-aac4-4b46424898cf"
+    },
+    {
+      "id": "6159e6e3-abb6-445f-a2b3-ab4b8feb82cf",
+      "title": "Tracy's Trinkets Social Media Strategy and Presentation Playbook",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "c940302e-2817-4b43-a472-9f3c87848a7f"
+    },
+    {
+      "id": "f396756b-f3bc-490a-8172-bdd0568b94fa",
+      "title": "Mastering Passive Income with Canva and Digital Products",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "44cb5dd0-bd66-4a03-a5a9-8578f849a0d7",
+      "title": "The 2026 Firestick Jailbreak and Downloader Guide",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "e1d3220b-fa7c-4e22-8d80-f6a4ecfde1c5",
+      "title": "Untitled notebook",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "7b3afc93-f4d8-42cb-a212-e33fad9145ab",
+      "title": "The Hidden History of Humanity: The Evolution of Consciousness",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "d201f199-306f-4ff4-9e47-83f4b498fc52",
+      "title": "William Shatner: Beyond Captain Kirk",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "979e20d4-e9d7-4edf-b356-2647fa138009",
+      "title": "Wholesale Real Estate: Making $10,000 in 30 Days",
+      "category": "PERSONAL_FINANCE_REALESTATE",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e2fab19a-b7e1-4bf7-8672-5162a54ffcf4",
+      "title": "Top 5 Pay-Per-Click Affiliate Programs for 2025",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "b2c822a8-4ff6-4846-910b-25cbf757011f",
+      "title": "Building Intelligent Agents with Python",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "815a437f-70b1-4f81-aaa2-dd94e5389aae",
+      "title": "The Architect of Forever",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    },
+    {
+      "id": "e32a909b-3bad-4ee0-a8f1-10f86d700333",
+      "title": "Profiting from Custom Notion Templates via Claude AI",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "00e7df0e-2ddc-4ba2-9ab7-b81a24e21be5",
+      "title": "Gamer\u2019s Lair Digital Presence and GEO Strategy Audit",
+      "category": "CODEBASES_DEV_TOOLING",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "589bd8ca-2a81-49c9-9a73-c69f84f1303a",
+      "title": "The Empire of AI: Corporate Myth and Human Exploitation",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e"
+    },
+    {
+      "id": "95b1fce4-7d6b-46df-ab73-a80dbd80642c",
+      "title": "Mugifier Documents",
+      "category": "SPECIALIZED_SUBSTRATES",
+      "source_count": 0,
+      "absorbed_into_hub_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e"
+    }
+  ]
+}

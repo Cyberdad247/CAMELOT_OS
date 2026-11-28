@@ -1,0 +1,42 @@
+How do I implement a hybrid search engine for tools?
+What are the specific steps to install Cribo and Rotel?How do I implement recursive self-improving reasoning graphs locally?
+Explain the Agent Scheduler's time-slicing logic in the AIOS Kernel.
+How does Triple-QFT transform vague prompts into Titan instructions?How do I implement Renormalized Adversarial Consensus locally?
+Can I use the NDR+S protocol with 8GB RAM?
+What is the role of Merlin in the AIOS architecture?
+How do I implement the Lady Apis Ant Mode script?
+Explain the Triple-QFT renormalization process for local command parsing.
+How do Data Cartridges prevent context rot in 8GB systems?
+How do I define personas using the PCB alternate format?
+What are the security constraints for the Chimera 11-agent swarm?
+Can I deploy the Aegis Defense Grid within 8GB RAM?
+How do I implement the self-correcting TDR+Synthesis reasoning loops?
+Can you provide the JSON schema for machine-readable reasoning traces?
+How can I deploy a reasoning API using Modal?
+How do I deploy a 11-agent Chimera research swarm?
+Show me the Pydantic model for NDR+S agent integration.
+How can Triple-QFT prevent 'Type III Errors' in OS instructions?
+What are the specific Runic Commands for the Swarm?
+How do I define a custom Persona Simulation profile?
+Show me the 11-agent parallel execution swarm in action.
+How do I implement Persona-Context Binding in the OS?
+Can you generate a Pydantic model for agent persona definitions?
+What are the specific boundary enforcement rules for these personas?
+How do I implement Machine Personality Inventory vectors for Knights?
+Can we integrate the 11-agent Chimera Swarm into Merlin's Kernel?
+Show me how to use Triple-QFT to filter user prompts.
+How do I implement Persona-Context Binding in the system prompt?
+Can you provide the Terraform main.tf and variables.tf files?
+How does the alternate prompting format differ from standard roleplay?
+How do Proteus MPI Vectors differ from simple character prompts?
+Explain how TDR+Synthesis upgrades the Swarm's collaborative reasoning paths.
+Can we deploy the Modal script using the Terraform instructions?
+How do I implement the multi-level memory and dedicated executor?
+Explain how the 'Hermes Agent' architecture fixes AI forgetfulness.
+How can I deploy the Modal FastAPI server using Terraform?
+How do we combine Knight personalities with Neurosymbolic reasoning?
+Can we simulate these personas using the Modal API script?
+Show me a demo of the persona switching in action.
+How do I implement Terraform for Modal with persona switching?
+Tell me more about the Persona-Context Binding (PCB) logic.
+Can you generate a React frontend for this API?1-/

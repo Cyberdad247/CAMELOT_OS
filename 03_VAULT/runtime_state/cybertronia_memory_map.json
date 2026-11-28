@@ -1,125 +1,125 @@
 {
-  "timestamp": "2026-10-16T12:34:55.042062+00:00",
+  "timestamp": "2026-11-15T02:47:38.988525+00:00",
   "total_physical_mb": 7895.87,
-  "free_physical_mb": 1581.91,
-  "used_physical_mb": 6313.96,
-  "utilization_pct": 80.0,
-  "commit_total_mb": 13543.06,
+  "free_physical_mb": 1742.09,
+  "used_physical_mb": 6153.78,
+  "utilization_pct": 77.9,
+  "commit_total_mb": 11682.72,
   "commit_limit_mb": 16087.87,
   "categories": {
-    "SECURITY_AV": 353.45,
-    "WINDOWS_CORE_SYSTEM": 928.68,
-    "OTHER_USER_APPS": 531.31,
-    "CAMELOT_AGENTIC_SUITE": 69.18,
-    "HARDWARE_OEM_UTILITIES": 111.67,
-    "BROWSERS_WEBVIEW": 22.04
+    "WINDOWS_CORE_SYSTEM": 1901.4,
+    "SECURITY_AV": 297.76,
+    "OTHER_USER_APPS": 1062.91,
+    "HARDWARE_OEM_UTILITIES": 167.2,
+    "CAMELOT_AGENTIC_SUITE": 64.26,
+    "BROWSERS_WEBVIEW": 7.64
   },
   "top_processes": [
     {
-      "pid": 5040,
-      "name": "MsMpEng",
-      "working_set_mb": 326.68,
-      "private_mb": 466.03,
-      "category": "SECURITY_AV"
-    },
-    {
-      "pid": 2908,
+      "pid": 2916,
       "name": "Memory Compression",
-      "working_set_mb": 184.54,
-      "private_mb": 3.63,
+      "working_set_mb": 819.75,
+      "private_mb": 2.88,
       "category": "WINDOWS_CORE_SYSTEM"
     },
     {
-      "pid": 34144,
-      "name": "powershell",
-      "working_set_mb": 73.85,
-      "private_mb": 61.8,
+      "pid": 5048,
+      "name": "MsMpEng",
+      "working_set_mb": 256.17,
+      "private_mb": 391.76,
+      "category": "SECURITY_AV"
+    },
+    {
+      "pid": 6848,
+      "name": "remoting_network",
+      "working_set_mb": 122.04,
+      "private_mb": 119.59,
       "category": "OTHER_USER_APPS"
+    },
+    {
+      "pid": 61188,
+      "name": "powershell",
+      "working_set_mb": 74.03,
+      "private_mb": 61.75,
+      "category": "OTHER_USER_APPS"
+    },
+    {
+      "pid": 62960,
+      "name": "remoting_desktop",
+      "working_set_mb": 64.07,
+      "private_mb": 41.37,
+      "category": "OTHER_USER_APPS"
+    },
+    {
+      "pid": 4488,
+      "name": "warp-svc",
+      "working_set_mb": 64.07,
+      "private_mb": 143.8,
+      "category": "HARDWARE_OEM_UTILITIES"
     },
     {
       "pid": 1996,
       "name": "dwm",
-      "working_set_mb": 52.43,
-      "private_mb": 184.17,
+      "working_set_mb": 55.56,
+      "private_mb": 170.9,
       "category": "WINDOWS_CORE_SYSTEM"
-    },
-    {
-      "pid": 31680,
-      "name": "agy",
-      "working_set_mb": 43.56,
-      "private_mb": 358.71,
-      "category": "CAMELOT_AGENTIC_SUITE"
-    },
-    {
-      "pid": 188,
-      "name": "Secure System",
-      "working_set_mb": 43.07,
-      "private_mb": 0.17,
-      "category": "WINDOWS_CORE_SYSTEM"
-    },
-    {
-      "pid": 4364,
-      "name": "warp-svc",
-      "working_set_mb": 36.77,
-      "private_mb": 91.91,
-      "category": "HARDWARE_OEM_UTILITIES"
-    },
-    {
-      "pid": 7924,
-      "name": "tailscaled",
-      "working_set_mb": 32.62,
-      "private_mb": 90.68,
-      "category": "HARDWARE_OEM_UTILITIES"
     },
     {
       "pid": 232,
       "name": "Registry",
-      "working_set_mb": 30.21,
-      "private_mb": 7.2,
+      "working_set_mb": 51.63,
+      "private_mb": 6.9,
       "category": "OTHER_USER_APPS"
     },
     {
-      "pid": 6088,
+      "pid": 4228,
       "name": "svchost",
-      "working_set_mb": 27.93,
-      "private_mb": 20.74,
+      "working_set_mb": 50.88,
+      "private_mb": 12.45,
       "category": "WINDOWS_CORE_SYSTEM"
     },
     {
-      "pid": 1428,
-      "name": "svchost",
-      "working_set_mb": 27.4,
-      "private_mb": 16.55,
+      "pid": 23776,
+      "name": "tailscaled",
+      "working_set_mb": 45.66,
+      "private_mb": 94.81,
+      "category": "HARDWARE_OEM_UTILITIES"
+    },
+    {
+      "pid": 188,
+      "name": "Secure System",
+      "working_set_mb": 42.98,
+      "private_mb": 0.17,
       "category": "WINDOWS_CORE_SYSTEM"
     },
     {
-      "pid": 34132,
-      "name": "python",
-      "working_set_mb": 25.62,
-      "private_mb": 15.35,
+      "pid": 14652,
+      "name": "agy",
+      "working_set_mb": 38.7,
+      "private_mb": 492.23,
       "category": "CAMELOT_AGENTIC_SUITE"
     },
     {
-      "pid": 33980,
-      "name": "svchost",
-      "working_set_mb": 24.38,
-      "private_mb": 3.82,
-      "category": "WINDOWS_CORE_SYSTEM"
+      "pid": 34708,
+      "name": "tailscaled",
+      "working_set_mb": 37.68,
+      "private_mb": 57.84,
+      "category": "HARDWARE_OEM_UTILITIES"
     },
     {
-      "pid": 25904,
-      "name": "svchost",
-      "working_set_mb": 22.82,
-      "private_mb": 9.58,
-      "category": "WINDOWS_CORE_SYSTEM"
+      "pid": 10388,
+      "name": "SearchIndexer",
+      "working_set_mb": 33.86,
+      "private_mb": 35.62,
+      "category": "OTHER_USER_APPS"
     },
     {
-      "pid": 4332,
+      "pid": 1432,
       "name": "svchost",
-      "working_set_mb": 22.81,
-      "private_mb": 45.02,
+      "working_set_mb": 28.34,
+      "private_mb": 19.81,
       "category": "WINDOWS_CORE_SYSTEM"
     }
   ],
-  "trimmed_reclaimed_mb": 555.61
+  "trimmed_reclaimed_mb": 433.76
 }

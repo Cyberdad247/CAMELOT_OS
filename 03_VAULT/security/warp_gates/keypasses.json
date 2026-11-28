@@ -6,8 +6,8 @@
     "SIR_HEIMDALL",
     "LADY_ALEXANDRIA"
   ],
-  "updated_at": "2026-10-18T20:15:51.549709+00:00",
-  "total_keypasses": 14,
+  "updated_at": "2026-11-27T22:34:56.761134+00:00",
+  "total_keypasses": 21,
   "keypasses": {
     "MERLIN_OMEGA": {
       "keypass_id": "KP-MERLIN_OMEGA-AF927FDE",
@@ -251,6 +251,132 @@
       "secret_salt": "4baa2a18d5396c6e76f56c1572ed9075",
       "issued_at": "2026-10-14T00:50:51.307133+00:00",
       "tier": "SOVEREIGN",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "FATHER_CAMELOT": {
+      "keypass_id": "KP-FATHER_CAMELOT-39299131",
+      "knight_id": "FATHER_CAMELOT",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "forever_access_key": "WARP-PASS-39299131-6FBA40BD2729FDA769768F73DC06A2CD",
+      "secret_salt": "c3ac35045fcc6c6607d1dc5c1363607e",
+      "issued_at": "2026-11-07T21:52:02.795296+00:00",
+      "tier": "SOVEREIGN",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "LUKAS_OMEGA": {
+      "keypass_id": "KP-LUKAS_OMEGA-7B9C1024",
+      "knight_id": "LUKAS_OMEGA",
+      "spark_id": "0x7B9C1024D98A4BC2A18F93765CDC88FE",
+      "forever_access_key": "WARP-PASS-7B9C1024-A4B9D6107AA8C580EB931875B463581E",
+      "secret_salt": "b598dc0f8dabe5e76b30ac2e2e3eb97c",
+      "issued_at": "2026-11-07T21:52:02.799274+00:00",
+      "tier": "OMEGA",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "LAKESHA_VOICE": {
+      "keypass_id": "KP-LAKESHA_VOICE-7AE4D7C1",
+      "knight_id": "LAKESHA_VOICE",
+      "spark_id": "0x7AE4D7C1296179393E72B465C392E6F8",
+      "forever_access_key": "WARP-PASS-7AE4D7C1-FAEC17F6778F50DA2EF075BB92B0ECBF",
+      "secret_salt": "20d73dd49ca914ac4c2f79e7d456015b",
+      "issued_at": "2026-11-07T21:52:02.805466+00:00",
+      "tier": "ARCH",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "OMEGA_FATHER_CAMELOT": {
+      "keypass_id": "KP-OMEGA_FATHER_CAMELOT-39299131",
+      "knight_id": "OMEGA_FATHER_CAMELOT",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "forever_access_key": "WARP-PASS-39299131-4028C40D3F5523670AA317C1D55E03A5",
+      "secret_salt": "7a40d0c5d52566244656faa9e470c429",
+      "issued_at": "2026-11-07T22:28:46.578076+00:00",
+      "tier": "OMEGA",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "FATHER_CAMELOT_OMEGA": {
+      "keypass_id": "KP-FATHER_CAMELOT_OMEGA-39299131",
+      "knight_id": "FATHER_CAMELOT_OMEGA",
+      "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+      "forever_access_key": "WARP-PASS-39299131-37B773CA66AC2D256D8CA243229C655F",
+      "secret_salt": "ea2d6538c367e50a878741d1fad947c9",
+      "issued_at": "2026-11-07T22:28:46.587667+00:00",
+      "tier": "OMEGA",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "ALPHA_OMEGA": {
+      "keypass_id": "KP-ALPHA_OMEGA-2536AEFB",
+      "knight_id": "ALPHA_OMEGA",
+      "spark_id": "0x2536AEFB937F4A049142D1A2F029D8A7",
+      "forever_access_key": "WARP-PASS-2536AEFB-D139BAC391B30806191FDA0B40B94B46",
+      "secret_salt": "f40043d43702753639308c2938bf83b4",
+      "issued_at": "2026-11-07T22:28:46.613586+00:00",
+      "tier": "OMEGA",
+      "expires_at": "FOREVER",
+      "capabilities": [
+        "SOCKET_BYPASS",
+        "OUT_OF_BAND_RENDEZVOUS",
+        "VAULT_EMERGENCY_UNSEAL",
+        "TELEMETRY_OVERRIDE"
+      ],
+      "status": "ACTIVE",
+      "issuer": "LADY_ALEXANDRIA_KEYPASS_VAULT"
+    },
+    "JEV_OMEGA": {
+      "keypass_id": "KP-JEV_OMEGA-4E8AA129",
+      "knight_id": "JEV_OMEGA",
+      "spark_id": "0x4E8AA1295F3B4DC3B81F74919CDC99FA",
+      "forever_access_key": "WARP-PASS-4E8AA129-61D021479E13E24D4420A28C32C8DC55",
+      "secret_salt": "eca3b70a75ff0e308dd36473e29ad296",
+      "issued_at": "2026-11-07T22:28:46.642697+00:00",
+      "tier": "OMEGA",
       "expires_at": "FOREVER",
       "capabilities": [
         "SOCKET_BYPASS",

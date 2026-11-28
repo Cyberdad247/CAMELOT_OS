@@ -3,6 +3,28 @@
     "knight_id": "SIR_BORIS",
     "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
     "artifact_type": "note",
+    "title": "L2_Artifact_//STATUS",
+    "content": "{\"action\": \"system_status\", \"detail\": \"run: python -m control_plane.harness --status\"}",
+    "vfs_path": "vfs://worldtree/knights/sir_boris/tether.json",
+    "mempalace_wing": "WING_WORLDTREE_SIR_BORIS",
+    "open_viking_tether": "open_viking://worldtree/sir_boris",
+    "updated_at": "2026-10-24T22:55:51.949610+00:00"
+  },
+  {
+    "knight_id": "SIR_BORIS",
+    "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "artifact_type": "note",
+    "title": "L2_Artifact_//STATUS",
+    "content": "{\"action\": \"system_status\", \"detail\": \"run: python -m control_plane.harness --status\"}",
+    "vfs_path": "vfs://worldtree/knights/sir_boris/tether.json",
+    "mempalace_wing": "WING_WORLDTREE_SIR_BORIS",
+    "open_viking_tether": "open_viking://worldtree/sir_boris",
+    "updated_at": "2026-10-24T22:36:56.079334+00:00"
+  },
+  {
+    "knight_id": "SIR_BORIS",
+    "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "artifact_type": "note",
     "title": "L2_Artifact_Omega_KERNEL status",
     "content": "Kernel-level OS operations",
     "vfs_path": "vfs://worldtree/knights/sir_boris/tether.json",

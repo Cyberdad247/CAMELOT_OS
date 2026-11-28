@@ -181,7 +181,7 @@
   },
   {
     "id": "efd05be8-ac3b-4616-9433-eb5c2f886679",
-    "title": "The Cybertronia PWA Cartridge Operational Protocol ⚜️",
+    "title": "The Cybertronia PWA Cartridge Operational Protocol \u269c\ufe0f",
     "source_count": 0
   },
   {
@@ -216,7 +216,7 @@
   },
   {
     "id": "6b49cc67-ea71-4bdb-9955-bc12d05d35cf",
-    "title": "Cybertronia Universal Empirical Architecture: The Sovereign Bifröst Topology",
+    "title": "Cybertronia Universal Empirical Architecture: The Sovereign Bifr\u00f6st Topology",
     "source_count": 0
   },
   {
@@ -256,7 +256,7 @@
   },
   {
     "id": "dcf677ea-c5af-4e6d-8b6b-ae2c957560c8",
-    "title": "The Romantic High: VaShawn’s Tickle Love Test Results",
+    "title": "The Romantic High: VaShawn\u2019s Tickle Love Test Results",
     "source_count": 0
   },
   {
@@ -636,7 +636,7 @@
   },
   {
     "id": "bebdf3e3-bbb0-455b-9c02-1469202baf74",
-    "title": "Lukas Müller v3.0: The Ultimate Cognitive Forge Persona",
+    "title": "Lukas M\u00fcller v3.0: The Ultimate Cognitive Forge Persona",
     "source_count": 0
   },
   {
@@ -721,7 +721,7 @@
   },
   {
     "id": "e0b3c81c-4544-4047-ba4d-4939bbd29050",
-    "title": "The X Ecosystem: Elon Musk’s New Creator Economy Playbook",
+    "title": "The X Ecosystem: Elon Musk\u2019s New Creator Economy Playbook",
     "source_count": 0
   },
   {
@@ -916,7 +916,7 @@
   },
   {
     "id": "c499f2a8-e246-496e-b21d-20456a1540ab",
-    "title": "Sir Lumière and the Signal in the Noise",
+    "title": "Sir Lumi\u00e8re and the Signal in the Noise",
     "source_count": 0
   },
   {
@@ -956,7 +956,7 @@
   },
   {
     "id": "e699156b-f280-4ac6-8ae0-23a236d7130e",
-    "title": "The Price of Control: How Berry Gordy Failed Motown’s Legends",
+    "title": "The Price of Control: How Berry Gordy Failed Motown\u2019s Legends",
     "source_count": 0
   },
   {
@@ -1041,7 +1041,7 @@
   },
   {
     "id": "fc8ec0c3-8511-4b00-931e-412881ec7b0b",
-    "title": "Lisa’s Custom Keychains: Strategic Social Media Launch Plan",
+    "title": "Lisa\u2019s Custom Keychains: Strategic Social Media Launch Plan",
     "source_count": 0
   },
   {
@@ -1121,7 +1121,7 @@
   },
   {
     "id": "b7454711-f464-4ca6-bc81-e2ed7e205087",
-    "title": "The Agentic Web: Google Chrome’s Gemini AI Evolution",
+    "title": "The Agentic Web: Google Chrome\u2019s Gemini AI Evolution",
     "source_count": 0
   },
   {
@@ -1281,7 +1281,7 @@
   },
   {
     "id": "00e7df0e-2ddc-4ba2-9ab7-b81a24e21be5",
-    "title": "Gamer’s Lair Digital Presence and GEO Strategy Audit",
+    "title": "Gamer\u2019s Lair Digital Presence and GEO Strategy Audit",
     "source_count": 0
   },
   {
@@ -1331,7 +1331,7 @@
   },
   {
     "id": "c940302e-2817-4b43-a472-9f3c87848a7f",
-    "title": "Proprius-Ω: The Autonomous Real Estate Synthetic Enterprise Asset",
+    "title": "Proprius-\u03a9: The Autonomous Real Estate Synthetic Enterprise Asset",
     "source_count": 0
   },
   {
@@ -1373,5 +1373,141 @@
     "id": "95b1fce4-7d6b-46df-ab73-a80dbd80642c",
     "title": "Mugifier Documents",
     "source_count": 0
+  },
+  {
+    "id": "c330e90e-74de-4f1c-b578-9431f219273e",
+    "title": "Living Camelot-OS [NB_00]: Master Compendium & Supreme Sovereign Architecture",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/c330e90e-74de-4f1c-b578-9431f219273e",
+    "category": "CARTRIDGE_NB_00",
+    "is_living_camelot": true
+  },
+  {
+    "id": "7a750a58-0ab5-4250-a231-26bc84dd0759",
+    "title": "Living Camelot-OS [NB_01]: Systems Architecture & Process Topology",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/7a750a58-0ab5-4250-a231-26bc84dd0759",
+    "category": "CARTRIDGE_NB_01",
+    "is_living_camelot": true
+  },
+  {
+    "id": "a3ab668d-671c-4c4e-9e2f-f15e7bb52f4a",
+    "title": "Living Camelot-OS [NB_02]: AI Architecture, CMUX & Ouroboros SSM",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/a3ab668d-671c-4c4e-9e2f-f15e7bb52f4a",
+    "category": "CARTRIDGE_NB_02",
+    "is_living_camelot": true
+  },
+  {
+    "id": "e8f397e0-c25f-4d81-b9ab-a7b537030eb1",
+    "title": "Living Camelot-OS [NB_03]: Foundational Rust, Go HotPath & WASM Micro-Pills",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/e8f397e0-c25f-4d81-b9ab-a7b537030eb1",
+    "category": "CARTRIDGE_NB_03",
+    "is_living_camelot": true
+  },
+  {
+    "id": "6677d4c9-fda4-4153-8865-9f56372d57e4",
+    "title": "Living Camelot-OS [NB_04]: W3C DIDs, Ed25519 Cryptographic Custody",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/6677d4c9-fda4-4153-8865-9f56372d57e4",
+    "category": "CARTRIDGE_NB_04",
+    "is_living_camelot": true
+  },
+  {
+    "id": "a5ffec73-237e-4f73-b155-50a16cc93d6f",
+    "title": "Living Camelot-OS [NB_05]: Decentralized Web Nodes, CRDT Sync & Encrypted Store",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/a5ffec73-237e-4f73-b155-50a16cc93d6f",
+    "category": "CARTRIDGE_NB_05",
+    "is_living_camelot": true
+  },
+  {
+    "id": "2d2d07b0-3330-47a0-abc9-7917987baaf7",
+    "title": "Living Camelot-OS [NB_06]: Trust Officer, AgentArmor v2.0 & Cloudflare WAF",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/2d2d07b0-3330-47a0-abc9-7917987baaf7",
+    "category": "CARTRIDGE_NB_06",
+    "is_living_camelot": true
+  },
+  {
+    "id": "788ef406-ccbf-493c-844b-a836497ae5f9",
+    "title": "Living Camelot-OS [NB_07]: Smart Contracts, Deterministic Edge Execution",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/788ef406-ccbf-493c-844b-a836497ae5f9",
+    "category": "CARTRIDGE_NB_07",
+    "is_living_camelot": true
+  },
+  {
+    "id": "4315da9d-a9a6-412d-98f0-912a58578735",
+    "title": "Living Camelot-OS [NB_08]: Sovereign Consulting & Institutional Governance",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/4315da9d-a9a6-412d-98f0-912a58578735",
+    "category": "CARTRIDGE_NB_08",
+    "is_living_camelot": true
+  },
+  {
+    "id": "cf358ecd-2cc6-457b-b344-88d003c39541",
+    "title": "Living Camelot-OS [NB_09]: Bifrost Bridge, Excalibur S26 Ultra Cockpit",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/cf358ecd-2cc6-457b-b344-88d003c39541",
+    "category": "CARTRIDGE_NB_09",
+    "is_living_camelot": true
+  },
+  {
+    "id": "77a7f880-3f20-4be7-99fe-1233bbd3bdfc",
+    "title": "Living Camelot-OS [NB_10]: Computational Arch, 24D Leech Lattice Lambda24",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/77a7f880-3f20-4be7-99fe-1233bbd3bdfc",
+    "category": "CARTRIDGE_NB_10",
+    "is_living_camelot": true
+  },
+  {
+    "id": "cbca130f-f487-4eea-b11e-b2e03efd38d4",
+    "title": "Living Camelot-OS [NB_11]: Bio-Kinetic Swarm, NullClaw & BASHR Foraging",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/cbca130f-f487-4eea-b11e-b2e03efd38d4",
+    "category": "CARTRIDGE_NB_11",
+    "is_living_camelot": true
+  },
+  {
+    "id": "daeca530-45aa-4c5f-8156-c58d91bb1960",
+    "title": "Living Camelot-OS [NB_12]: Verification Bureau, Z3 SMT-LIB & Lean 4 Proofs",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/daeca530-45aa-4c5f-8156-c58d91bb1960",
+    "category": "CARTRIDGE_NB_12",
+    "is_living_camelot": true
+  },
+  {
+    "id": "3d214462-d2b8-44a7-a8c7-88d3a6a6b3ba",
+    "title": "Living Camelot-OS [NB_13]: Economic Orchestration, WebMCP Commerce, Zero-CLS",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/3d214462-d2b8-44a7-a8c7-88d3a6a6b3ba",
+    "category": "CARTRIDGE_NB_13",
+    "is_living_camelot": true
+  },
+  {
+    "id": "81a6c9f1-eb88-46bf-8324-9a8372ffda16",
+    "title": "Living Camelot-OS [NB_14]: Enterprise Legacy Migration & AST Transformation",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/81a6c9f1-eb88-46bf-8324-9a8372ffda16",
+    "category": "CARTRIDGE_NB_14",
+    "is_living_camelot": true
+  },
+  {
+    "id": "d49b4455-5e51-4ba6-af57-f9161fd6a139",
+    "title": "Living Camelot-OS [NB_15]: Sovereign Treasury, Proprius-Omega Real Estate Reserves",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/d49b4455-5e51-4ba6-af57-f9161fd6a139",
+    "category": "CARTRIDGE_NB_15",
+    "is_living_camelot": true
+  },
+  {
+    "id": "2082eb6d-00a6-45d6-9205-1710b8da0f4c",
+    "title": "Living Camelot-OS [NB_16]: Invisioned Marketing Inc., Luxora Gold Luxury Brutalism",
+    "sourceCount": 5,
+    "url": "https://notebook.google.com/notebook/2082eb6d-00a6-45d6-9205-1710b8da0f4c",
+    "category": "CARTRIDGE_NB_16",
+    "is_living_camelot": true
   }
 ]

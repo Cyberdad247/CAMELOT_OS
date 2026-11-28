@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-10-18T20:16:17.833983+00:00",
+  "timestamp": "2026-11-27T22:35:10.960506+00:00",
   "host_tailscale_ip": "100.118.224.52",
   "tailscale_service_running": true,
-  "cloudflare_warp_active": false,
+  "cloudflare_warp_active": true,
   "active_routing_path": "OUT_OF_BAND_WARP_GATE_RENDEZVOUS",
   "paths": {
     "wifi_direct": {
@@ -25,7 +25,7 @@
       "name": "VPS_HUB_RELAY",
       "target": "100.110.180.18:8095",
       "reachable": true,
-      "latency_ms": 32.83,
+      "latency_ms": 47.47,
       "protocol": "mTLS/Bifrost",
       "notes": "Hermes Prime cloud control plane & rendezvous"
     }
@@ -33,6 +33,7 @@
   "android_always_on_configured": false,
   "overall_status": "DEGRADED_DISCONNECTED",
   "recommendations": [
-    "Ensure target device is powered on and ADB listener is active."
+    "Ensure target device is powered on and ADB listener is active.",
+    "Cloudflare WARP detected; dual-stack routing prefers direct IPv4."
   ]
 }

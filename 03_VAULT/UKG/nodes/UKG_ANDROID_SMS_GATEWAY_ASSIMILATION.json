@@ -1,0 +1,48 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/sms_gateway_assimilation",
+  "@type": "Sovereign_Assimilation_Payload",
+  "crystal_id": "Ω_ANDROID_SMS_GATEWAY_ASSIMILATION_v10001",
+  "matrix_id": "MOBILE_TELEPHONY_HATEOAS_MATRIX_v10001",
+  "upstream_repo": "https://github.com/Cyberdad247/android-sms-gateway.git",
+  "prime_directive": {
+    "root": "MERLIN_Ω",
+    "role": "MOBILE_TELEPHONY_HYPERVISOR",
+    "constraint": "RULE_7_HOTPATH_LAW ➔ (Third_Party_Twilio_Dependency == NULL) ∧ OOB_CELLULAR_FAILOVER",
+    "strategy": "Assimilate embedded Ktor Netty daemon and binary Data-SMS to establish sovereign out-of-band cellular telecommunications for Camelot-OS nodes and Excalibur mobile sentinel."
+  },
+  "architectural_pillars": [
+    {
+      "pillar": "Local Ktor Netty Substrate",
+      "mechanics": "Direct REST API execution over Tailscale mesh (100.106.246.126:8080) on Excalibur S26 Ultra, bypassing commercial SMS cloud gateways."
+    },
+    {
+      "pillar": "Binary Data-SMS Out-of-Band Channel",
+      "mechanics": "Transmission and reception of encrypted raw ByteArrays over cellular telephony port 53739 for air-gapped node synchronization and dead-man heartbeats."
+    },
+    {
+      "pillar": "HITL Iron Gate SMS Nonce Bridge",
+      "mechanics": "Automated dispatch of high-risk action confirmation tokens via SMS; operator replies //GO or YES [NONCE] to unlock Titanium Law III gates out-of-band."
+    },
+    {
+      "pillar": "Bifrost Carrier Adapter & Webhook Ingress",
+      "mechanics": "Universal Express/TypeScript carrier bridge with HMAC SHA-256 webhook verification, exponential backoff, and multi-SIM round-robin routing."
+    },
+    {
+      "pillar": "Excalibur Command Center HTMX Cartridge",
+      "mechanics": "Real-time hypermedia cockpit displaying cellular carrier state, SIM slot selection, message queue depths, and incoming SMS streams."
+    }
+  ],
+  "kinetic_flow_dag": [
+    "Step_1|DECONSTRUCT_TELEPHONY|Sir_Helios ➔ Audit Ktor Netty, Room SQLite queue, and WorkManager background workers.",
+    "Step_2|BIFROST_ADAPTER|Sir_Codex ➔ Build TypeScript client binding Bifrost to Excalibur's local Ktor server over Tailscale.",
+    "Step_3|HITL_GATEKEEPER|Sir_Sentinel ➔ Integrate two-way SMS nonces into soul_oversight.pre_execute gatekeeper.",
+    "Step_4|WEBHOOK_INGRESS|Sir_Link ➔ Mount /api/v1/sms/webhook with HMAC SHA-256 signature verification in Bifrost.",
+    "Step_5|HTMX_CARTRIDGE|Sir_Boris ➔ Inscribe SmsGatewayCartridge in Excalibur Command Center."
+  ],
+  "execution_symbolects": [
+    "📱|//ASSIMILATE_SMS_GATEWAY",
+    "⚡|//PURGE_TWILIO_DEPENDENCY",
+    "🔒|//LOCK_OOB_CELLULAR_LINK",
+    "⚜️_SOVEREIGN_TRUTH"
+  ]
+}

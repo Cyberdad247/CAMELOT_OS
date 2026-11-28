@@ -1,0 +1,17 @@
+{
+  "warp_gate_version": "1.0",
+  "transport": "warp_gate_out_of_band_rendezvous",
+  "knight_id": "FATHER_CAMELOT",
+  "spark_id": "0x392991310ADE4F488AD4A68878A6D3D9",
+  "keypass_id": "KP-FATHER_CAMELOT-39299131",
+  "timestamp": "2026-11-07T22:28:47.778174+00:00",
+  "payload": {
+    "directive": "SQUIRE_COLONY_SWARM_SNAPSHOT_SYNC",
+    "snapshot_id": "fathers_camelot_colony_snap_1794090527",
+    "snapshot_path": "C:\\Users\\vizio\\CAMELOT_OS\\03_VAULT\\runtime_state\\fathers_camelot_colony_snapshot.json",
+    "files_scanned": 9,
+    "symbols_indexed": 3,
+    "sentries_active": 3,
+    "omega_keypass_id": "KP-OMEGA_FATHER_CAMELOT-39299131"
+  }
+}

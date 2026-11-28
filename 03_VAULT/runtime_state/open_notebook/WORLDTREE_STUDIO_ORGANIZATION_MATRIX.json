@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0-STUDIO-ORGANIZATION",
+  "timestamp": "2026-11-09T07:26:06.297816+00:00",
+  "arch_librarian": "LADY_MNEMOSYNE_\u03a9",
+  "bio_kinetic_forager": "LADY_APIS",
+  "harness_notebook_anchor": {
+    "title": "Living Ouroboros Universal Harness Notebook",
+    "uuid": "3e61cfb1-b62d-4e9b-893e-4735d1a55426",
+    "role": "Universal multi-model adapter and 1st-session research hub"
+  },
+  "skills_notebook_anchor": {
+    "title": "Knights of Skill Universal Matrix Notebook",
+    "uuid": "052fee28-9137-4c65-884c-9cab6a55e4be",
+    "role": "Universal specialized skills and autonomous R&D loop hub"
+  },
+  "total_active_hubs": 100,
+  "studio_allocation_matrix": {
+    "web5_enterprise_cartridges": {
+      "count": 17,
+      "artifacts_per_hub": 4,
+      "total_artifacts": 68,
+      "pipeline": "Executive Briefs, Technical Syllabi, Diagnostic FAQs, Aoede S2S Audio Scripts"
+    },
+    "sovereign_knights_workspaces": {
+      "count": 46,
+      "artifacts_per_hub": 4,
+      "total_artifacts": 184,
+      "pipeline": "Soul Matrices, Phial Engines, Universal Harnesses, Autonomous Skills"
+    },
+    "high_density_research_substrates": {
+      "count": 37,
+      "artifacts_per_hub": 2,
+      "total_artifacts": 74,
+      "pipeline": "Deep Scientific Briefs, Mathematical Invariant Proofs"
+    }
+  },
+  "total_managed_studio_artifacts": 326
+}

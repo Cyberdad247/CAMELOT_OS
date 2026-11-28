@@ -25,6 +25,10 @@
     {
       "pillar": "Paladin Octem Security Gate",
       "mechanics": "Z3 invariant proofs audit outbound HTML fragments at WASM32-WASI boundary, aborting microVMs if unverified script tags or XSS vectors appear."
+    },
+    {
+      "pillar": "Living Scientific Evidence (Project Minerva)",
+      "mechanics": "Mount continuous PRISMA-compliant literature synthesis surfaces (/htmx/minerva and /docs/minerva) rendering dynamic SVG forest plots, Z3 degrees-of-freedom invariant audits, and Aoede S2S multi-speaker audio debates."
     }
   ],
   "kinetic_flow_dag": [
@@ -32,7 +36,8 @@
     "Step_2|FRAGMENT_FORGE|Sir_Boris ➔ Compile endpoints to return atomic HTML fragments (e.g., <div id='telemetry'>...</div>).",
     "Step_3|BIFROST_SSE_BIND|Sir_Link ➔ Establish hx-ext='sse' tunnels for sub-50ms HUD telemetry streaming.",
     "Step_4|LOCALITY_OF_BEHAVIOR|Embed hx-get, hx-post, and hx-swap directly into DOM nodes, eliminating client-side state managers.",
-    "Step_5|Z3_DOM_SANITIZATION|Paladin_Octem ➔ Execute strict XSS audits on all outbound HTML payloads before transmission over Bifrost."
+    "Step_5|Z3_DOM_SANITIZATION|Paladin_Octem ➔ Execute strict XSS audits on all outbound HTML payloads before transmission over Bifrost.",
+    "Step_6|MINERVA_SCIENCE_SURFACE|Sir_Helios ➔ Materialize living scientific paper analysis cockpits on Bifrost (:3001) and HTMX Server (:8096)."
   ],
   "execution_symbolects": [
     "⚡|//PURGE_VIRTUAL_DOM",

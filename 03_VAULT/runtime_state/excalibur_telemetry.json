@@ -1,7 +1,7 @@
 {
   "schema": "excalibur.telemetry/v1000.0.0",
   "profile": "cybertronia-win",
-  "timestamp_utc": "2026-10-18T20:15:51.231769+00:00",
+  "timestamp_utc": "2026-11-27T22:34:56.026226+00:00",
   "platform": {
     "vendor": "Windows",
     "product": "Cybertronia",
@@ -11,19 +11,19 @@
   "cpu": {
     "arch": "AMD64",
     "model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
-    "kernel": "10.0.26200",
+    "kernel": "10.0.26300",
     "cores": 12
   },
   "memory_mb": {
     "total": 7895,
-    "used": 6934,
-    "available": 961
+    "used": 6542,
+    "available": 1353
   },
   "storage_mb": {
     "mount": "C:\\",
     "total": 487084,
-    "used": 343540,
-    "free": 143544
+    "used": 352846,
+    "free": 134238
   },
   "kernel_features": {
     "btf_ebpf": false

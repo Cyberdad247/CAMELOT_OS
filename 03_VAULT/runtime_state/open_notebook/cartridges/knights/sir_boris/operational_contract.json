@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_BORIS_V10001",
+  "knight_id": "sir_boris",
+  "knight_name": "Sir Boris",
+  "tier": "TIER_III",
+  "spark_id": "0xF7707DAA2D104DB88FDABE4661A27793",
+  "cloudbrain_uuid": "f7707daa-2d10-4db8-8fda-be4661a27793",
+  "memory_rss_ceiling_mb": 32,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.ooda.conduct",
+    "wasm.worktree.isolate",
+    "wasm.patch.apply",
+    "wasm.crucible.verify",
+    "wasm.git.branch_merge"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.600162+00:00",
+  "expires_at": "2027-11-11T03:33:52.600162+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0xf7707daa2d104db8deadbeefcafebabe8fdabe4661a27793"
+}

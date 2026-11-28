@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_LADY_APIS_V10001",
+  "knight_id": "lady_apis",
+  "knight_name": "Lady Apis",
+  "tier": "TIER_II",
+  "spark_id": "0x378D6049FFC34ED3A9E74FFC5C0AC3F",
+  "cloudbrain_uuid": "378d6049-ffc3-4ed3-a9e7-47ffc5c0ac3f",
+  "memory_rss_ceiling_mb": 28,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.swarm.forage",
+    "wasm.token.condense",
+    "wasm.scraper.isolate",
+    "wasm.feed.ingest",
+    "wasm.summary.emit"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.590684+00:00",
+  "expires_at": "2027-11-11T03:33:52.590684+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0x378d6049ffc34ed3deadbeefcafebabea9e74ffc5c0ac3f"
+}

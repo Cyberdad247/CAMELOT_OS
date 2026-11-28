@@ -1,0 +1,52 @@
+{
+  "crystal_id": "VKG_1028EC9333C16E10",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+  "knight": "SIR_HELIOS",
+  "title": "HeadArtworks and Invisioned Marketing Vercel Global Production Deployment",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Invisioned|Marketing|Vercel|Global|Production|Deployment|Linked|deployed|apps/invisioned-marketing|Vercel|production|under|scope|invisionedmarketing|Successfully|built|Next.js|14.2.35|aliased|https://invisioned-marketing.vercel.app|https://invisioned-marketing.vercel.app/headartworks|HTTP\u27e9",
+  "anchor_tokens": [
+    "HeadArtworks",
+    "Invisioned",
+    "Marketing",
+    "Vercel",
+    "Global",
+    "Production",
+    "Deployment",
+    "Linked",
+    "deployed",
+    "apps/invisioned-marketing",
+    "Vercel",
+    "production",
+    "under",
+    "scope",
+    "invisionedmarketing",
+    "Successfully",
+    "built",
+    "Next.js",
+    "14.2.35",
+    "aliased",
+    "https://invisioned-marketing.vercel.app",
+    "https://invisioned-marketing.vercel.app/headartworks",
+    "HTTP"
+  ],
+  "sources_count": 1,
+  "manifest_sha256": "2946c5b26fd2d31a0e68f1c880e3fe72c403da3d188a1525c390185b06a0fb4f",
+  "triplets": [
+    {
+      "head": "Linked and",
+      "relation": "deployed",
+      "tail": "apps/invisioned-marketing to Vercel production under scope invisionedmarketing"
+    },
+    {
+      "head": "Successfully built Next.js 14.2.35 and",
+      "relation": "aliased",
+      "tail": "https://invisioned-marketing.vercel.app and https://invisioned-marketing.vercel.app/headartworks with HTTP 200 OK"
+    }
+  ],
+  "triplet_count": 2,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_1028ec9333c16e10.vkg",
+  "created_at": "2026-10-23T12:36:41.208279+00:00",
+  "finalized_content": "Linked and deployed apps/invisioned-marketing to Vercel production under scope invisionedmarketing. Successfully built Next.js 14.2.35 and aliased to https://invisioned-marketing.vercel.app and https://invisioned-marketing.vercel.app/headartworks with HTTP 200 OK."
+}

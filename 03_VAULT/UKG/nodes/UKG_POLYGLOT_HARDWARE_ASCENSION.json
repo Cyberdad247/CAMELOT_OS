@@ -10,33 +10,32 @@
     "strategy": "Execute a multi-language hardware mapping. Bind each execution layer to its most thermodynamically efficient compiler."
   },
   "septem_regna_hardware_mapping": {
-    "L1_L2_Substrate_and_Kinetic": {
-      "languages": ["Zig", "C++"],
-      "mechanics": "C++ executes 1.58-bit ternary matrix additions (bitnet.cpp Atlas Engine). Zig manages ZeroClaw IPC and memfd_create shared memory slabs with explicit allocators and comptime."
-    },
     "L5_Security_and_MicroVM": {
       "languages": ["Rust"],
       "mechanics": "Wraps WASM32-WASI microVM sandboxes, Kyber-768 post-quantum cryptographic logic, and Z3 neurosymbolic proof validation with compile-time borrow checking."
     },
     "L4_Transport_and_Bridge": {
       "languages": ["Go"],
-      "mechanics": "Bifrost mTLS mesh, multivoice router, WebRTC audio streams, and HTMX SSE telemetry with <12ms latency via concurrent goroutines."
+      "mechanics": "Bifrost mTLS mesh, multivoice router, WebRTC audio streams, and HTMX SSE telemetry with <10ms latency via concurrent goroutines."
+    },
+    "L1_L2_Substrate_and_Kinetic": {
+      "languages": ["C++"],
+      "mechanics": "C++ executes 1.58-bit ternary matrix additions (bitnet.cpp Atlas Engine) with AVX-512 SIMD vectorization and zero-copy shared memory packing."
     },
     "L3_Cognitive_Kernel": {
       "languages": ["Mojo"],
       "mechanics": "Eradicates Python GIL in the Control Plane; compiles AI inference DAGs and System-2 pipelines down to MLIR with native hardware vectorization."
     },
     "L7_Ethereal_and_Acceleration": {
-      "languages": ["Vulkan", "WebGPU"],
-      "mechanics": "Cross-platform GPU compute offload without proprietary CUDA bloat; accelerates Ouroboros SSM recurrence and drives 120fps 3D AION-HUD."
+      "languages": ["Vulkan"],
+      "mechanics": "Vulkan 1.4 cross-platform GPU compute offload without proprietary CUDA bloat; accelerates Ouroboros SSM recurrence and drives 120fps 3D AION-HUD in VRAM."
     }
   },
   "kinetic_flow_dag": [
-    "Step_1|LOWER_MEMORY_ARENAS|Zig ➔ Manage absolute memory limits and ZeroClaw IPC via explicit allocators.",
-    "Step_2|TENSOR_COMPUTE|C++ ➔ Execute 1.58-bit ternary matrix additions (bitnet.cpp).",
-    "Step_3|SECURE_SANDBOXING|Rust ➔ Compile WASM32-WASI microVMs and execute Z3 theorem validations.",
-    "Step_4|CONCURRENT_ROUTING|Go ➔ Manage Bifrost mTLS, WebSocket telemetry, and multi-agent DAG dispatch via goroutines.",
-    "Step_5|AI_ORCHESTRATION|Mojo ➔ Eradicate Python GIL; compile MLIR pipelines for System-2 cognitive tasks.",
-    "Step_6|GPU_ACCELERATION|Vulkan/WebGPU ➔ Offload SSM recurrence & render 3D WorldTree in VRAM."
+    "Step_1|TENSOR_COMPUTE|C++ ➔ Execute 1.58-bit ternary matrix additions (bitnet.cpp).",
+    "Step_2|SECURE_SANDBOXING|Rust ➔ Compile WASM32-WASI microVMs and execute Z3 theorem validations.",
+    "Step_3|CONCURRENT_ROUTING|Go ➔ Manage Bifrost mTLS, WebSocket telemetry, and multi-agent DAG dispatch via goroutines.",
+    "Step_4|AI_ORCHESTRATION|Mojo ➔ Eradicate Python GIL; compile MLIR pipelines for System-2 cognitive tasks.",
+    "Step_5|GPU_ACCELERATION|Vulkan ➔ Offload SSM recurrence & render 3D WorldTree in VRAM."
   ]
 }

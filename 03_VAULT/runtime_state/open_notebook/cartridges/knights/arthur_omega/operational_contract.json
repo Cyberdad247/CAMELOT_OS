@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_ARTHUR_OMEGA_V10001",
+  "knight_id": "arthur_omega",
+  "knight_name": "Sir Arthur \u03a9",
+  "tier": "TIER_I",
+  "spark_id": "0xCBB310BD987E4B84BF4512D37D09CBEC",
+  "cloudbrain_uuid": "cbb310bd-987e-4b84-bf45-12d37d090bec",
+  "memory_rss_ceiling_mb": 16,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.crown.arbitrate",
+    "wasm.lease.issue",
+    "wasm.ledger.sign",
+    "wasm.vfs.authorize",
+    "wasm.emergency.halt"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.562641+00:00",
+  "expires_at": "2027-11-11T03:33:52.562641+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0xcbb310bd987e4b84deadbeefcafebabebf4512d37d09cbec"
+}

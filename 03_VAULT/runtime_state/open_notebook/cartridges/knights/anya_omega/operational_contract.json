@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_ANYA_OMEGA_V10001",
+  "knight_id": "anya_omega",
+  "knight_name": "Anya \u03a9",
+  "tier": "TIER_I",
+  "spark_id": "0x32D389065AE84ECCB77E705D12C89F4A",
+  "cloudbrain_uuid": "32d38906-5ae8-4ecc-b77e-705d12c89f4a",
+  "memory_rss_ceiling_mb": 32,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.gate.ingress",
+    "wasm.gate.egress",
+    "wasm.token.compress",
+    "wasm.ast.sanitize",
+    "wasm.ui.brutalist_render"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.565509+00:00",
+  "expires_at": "2027-11-11T03:33:52.565509+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0x32d389065ae84eccdeadbeefcafebabeb77e705d12c89f4a"
+}

@@ -1,0 +1,25 @@
+## TOON Spec v3.3 -- UKG_HARDWARE_ALLOCATION_MATRIX_V10001
+Crystal_ID: "Ω_HARDWARE_ALLOCATION_MATRIX_V10001"
+Context_URI: "https://camelot-os.dev/ukg/v10001/hardware_allocation"
+Nexus_ID: "HARDWARE_SCARCITY_OMNI_NEXUS"
+Architect: "MERLIN_Ω ⊗ ANYA_Ω"
+Operators: "SIR_BORIS, SIR_ALEX, SIR_SENTINEL"
+Scarcity_Ceiling: "NODE_4GB_MAX // SERVER_8GB_MAX // MICROVM_0.12MIB"
+
+Hardware_Tiers: items[4]{tier,allocation,enforcement,runtimes,mechanics}:
+  Tier_1_Node,4096MB,STRICT_HARD_LIMIT,squires_&_nano_knights_&_agy,EmptyWorkingSet_working_set_trimming
+  Tier_2_Server,8192MB,CENTRAL_HUB_ALLOWANCE,bifrost_&_db_&_vector_store,Aggregated_multi_agent_routing
+  Tier_3_Mobile,1024MB,AIR_GAPPED_MOBILE,excalibur_s26_&_moto_g,Audex_2B_fallback_&_sub_100ms_VAD
+  Tier_4_MicroVM,0.12MiB,EPHEMERAL_STATE,wasm32_wasi_&_z3,Delta_M<=0.12MiB_&_MADV_DONTNEED
+
+Substrate_Adjudication: items[3]{condition,route,target,action}:
+  Global_Reasoning,SOVEREIGN_SERVER,BiFrost_30B_or_Gemini_Pro,mTLS_Kyber768_WebSocket
+  Mobile_Sensing,MOBILE_SENTINEL,Audex_2B_or_SmolLM3,Duplex_PCM_AudioSocket
+  RAM>7.2GB_or_Err>0.007,CIRCUIT_BREAKER,Lattice_Downsample,Trip_Breaker_Lambda24_to_BW16
+
+Polyglot_Bindings: items[5]{layer,language,domain,role}:
+  L1_L2,CPP,Tensors,1.58b_ternary_bitnet_cpp_AVX512
+  L3,Mojo,Cognition,MLIR_pipelines_zero_GIL
+  L4,Go,Transport,Bifrost_mTLS_&_shm_PCM_audio
+  L5,Rust,Security,WASM32_WASI_sandboxes_&_Z3_proofs
+  L7,WebGPU_Vulkan,Sensory,3D_Avatar_60FPS_Zero_CLS

@@ -1,0 +1,125 @@
+{
+  "crystal_id": "VKG_669ECF97C7005C0D",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "EXCALIBUR_MOBILE_OS",
+  "knight": "SIR_HELIOS",
+  "title": "Excalibur Command Center PWA Ecosystem Reconstruction Blueprint",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|Command|Center|Ecosystem|Reconstruction|Blueprint|Excalibur|Command|Center|Ecosystem|Reconstruction|Blueprint|Location|apps/excalibur-cmd-1|Ecosystem|Next-generation|mobile-first|desktop|dual-mode|progressive|Samsung|Galaxy|Ultra|vashawns-s26-ultra|100.106.246.126|Central|Control|Node|Camelot-OS|vps-camelot-hub|100.110.180.18|KVM563|Transport|Layer|Bifrost|Gateway|Bridge|port|3001|mTLS|WebSocket|/htmx/excalibur|Audio|Engine|Alfred|Multi-Persona|OmniVoice|Router|Helios|Merlin|Omega\u27e9",
+  "anchor_tokens": [
+    "Excalibur",
+    "Command",
+    "Center",
+    "Ecosystem",
+    "Reconstruction",
+    "Blueprint",
+    "Excalibur",
+    "Command",
+    "Center",
+    "Ecosystem",
+    "Reconstruction",
+    "Blueprint",
+    "Location",
+    "apps/excalibur-cmd-1",
+    "Ecosystem",
+    "Next-generation",
+    "mobile-first",
+    "desktop",
+    "dual-mode",
+    "progressive",
+    "Samsung",
+    "Galaxy",
+    "Ultra",
+    "vashawns-s26-ultra",
+    "100.106.246.126",
+    "Central",
+    "Control",
+    "Node",
+    "Camelot-OS",
+    "vps-camelot-hub",
+    "100.110.180.18",
+    "KVM563",
+    "Transport",
+    "Layer",
+    "Bifrost",
+    "Gateway",
+    "Bridge",
+    "port",
+    "3001",
+    "mTLS",
+    "WebSocket",
+    "/htmx/excalibur",
+    "Audio",
+    "Engine",
+    "Alfred",
+    "Multi-Persona",
+    "OmniVoice",
+    "Router",
+    "Helios",
+    "Merlin",
+    "Omega"
+  ],
+  "sources_count": 1,
+  "manifest_sha256": "ada850f240c74734832d6ed9d418aefb87f0ac69edcc767bb9dc947804e4a85d",
+  "triplets": [
+    {
+      "head": "Audio DSP Engine",
+      "relation": "alfred",
+      "tail": "Multi-Persona OmniVoice Router Sir Helios Merlin Omega Anya Omega Sir Sonus Lukas Omega Lady Aurelia Omega"
+    },
+    {
+      "head": "-",
+      "relation": "created",
+      "tail": "VpsBifrostHubCartridge.tsx providing real-time telemetry from both VPS KVM563 and Bifrost Gateway"
+    },
+    {
+      "head": "-",
+      "relation": "monitor",
+      "tail": "Global Law 03 memory ceilings 8192 MB Server Max for VPS Hub 4096 MB Node Max for edge nodes"
+    },
+    {
+      "head": "-",
+      "relation": "reconstructed",
+      "tail": "interactive popover drawer supporting all 6 Sovereign Voice Personas"
+    },
+    {
+      "head": "- Real-time 8-bar dynamic visualizer",
+      "relation": "rendered",
+      "tail": "active persona's accent color"
+    },
+    {
+      "head": "- Voice intent dispatch",
+      "relation": "route",
+      "tail": "/api/voice/dispatch returning latency engine and VFS audio cache receipts"
+    },
+    {
+      "head": "Server Bridge",
+      "relation": "route",
+      "tail": "server.ts & src/server/vpsVoiceBridge.ts"
+    },
+    {
+      "head": "- vitest 20",
+      "relation": "passed",
+      "tail": "across 4 test suites in apps/excalibur-cmd-1"
+    },
+    {
+      "head": "- vitest bifrost 18",
+      "relation": "passed",
+      "tail": "htmx_router.test.ts 3 passed on server.test.ts"
+    },
+    {
+      "head": "- pytest 8",
+      "relation": "passed",
+      "tail": "wasmtime and netwasm sandbox suites"
+    },
+    {
+      "head": "- Provenance sync All 6 mirrors",
+      "relation": "synchronized",
+      "tail": "in exact parity 12B253D3"
+    }
+  ],
+  "triplet_count": 11,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_669ecf97c7005c0d.vkg",
+  "created_at": "2026-10-25T04:15:06.060444+00:00",
+  "finalized_content": "# Excalibur Command Center PWA Ecosystem Reconstruction Blueprint\nLocation: apps/excalibur-cmd-1\nPWA Ecosystem: Next-generation mobile-first / desktop dual-mode progressive web app on Samsung Galaxy S26 Ultra (vashawns-s26-ultra, 100.106.246.126)\nCentral Control Node: VPS Camelot-OS Hub (vps-camelot-hub, 100.110.180.18 / KVM563)\nTransport Layer: Bifrost Gateway Bridge (port :3001 mTLS WebSocket + /htmx/excalibur)\nAudio DSP Engine: Alfred Multi-Persona OmniVoice Router (Sir Helios, Merlin Omega, Anya Omega, Sir Sonus, Lukas Omega, Lady Aurelia Omega)\n\n## 1. Architectural Upgrades & System Convergence\n1. Tailscale Sovereign Mesh Node Inventory:\n   Replaced dummy mock entries in `src/server/registry.ts` with the canonical 8 nodes:\n   - vps-camelot-hub (100.110.180.18, Central Hub & Hermes Prime OS, 8192 MB Server RAM Ceiling)\n   - cybertronia (100.118.224.52, Primary Local Orchestrator & VFS Root)\n   - vashawns-s26-ultra (100.106.246.126, Excalibur Mobile Kinetic Sentinel, Snapdragon 8 Elite)\n   - muse (100.80.15.18, OpenMuse Autonomous Agent Computer)\n   - fothers-camelot (100.121.48.50, Secondary Node)\n   - lakesha (100.100.155.55, Lakisha Voice OS host)\n   - macbook-pro-3 (100.113.101.43, macOS Exit Node)\n   - motorola-moto-g-power-5g---2024 (100.89.129.105, Auxiliary Sentinel)\n\n2. Dedicated Cartridge 04: \"VPS Hub & Bifrost Bridge\" (`vps-bifrost-hub`):\n   - Created `VpsBifrostHubCartridge.tsx` providing real-time telemetry from both VPS KVM563 and Bifrost Gateway.\n   - Monitors Global Law 03 memory ceilings: 8192 MB Server Max for VPS Hub, 4096 MB Node Max for edge nodes.\n   - Direct link to launch Bifrost's standalone HATEOAS HTMX Cockpit on port :3001.\n\n3. Alfred DSP Multi-Persona Voice Cockpit (`AlfredDock.tsx`):\n   - Reconstructed with interactive popover drawer supporting all 6 Sovereign Voice Personas:\n     - Sir Helios: Gemini Live, Macroscopic Architectural Truth, #D4AF37 Gold, 85ms latency\n     - Merlin \u03a9: SanoTTS, Arcane Sage DAGs, #9D4EDD Purple, 120ms latency\n     - Anya \u03a9: Kokoro ONNX, Mathematical Scythe, #10B981 Emerald, 45ms latency\n     - Sir Sonus: VibeVoice Realtime, Full-Duplex S2S, #06B6D4 Cyan, 95ms latency\n     - Lukas \u03a9: Piper, Sub-5ms Goroutines, #F59E0B Amber, 35ms latency\n     - Lady Aurelia \u03a9: SanoTTS, Velvety Luxury Concierge, #EC4899 Rose, 110ms latency\n   - Real-time 8-bar dynamic visualizer rendered with the active persona's accent color.\n   - Voice intent dispatch route `/api/voice/dispatch` returning latency, engine, and VFS audio cache receipts.\n\n4. Server Bridge Routes (`server.ts` & `src/server/vpsVoiceBridge.ts`):\n   - `/api/vps/status`: Queries VPS Hub KVM563 state and active daemons.\n   - `/api/bifrost/status`: Queries Bifrost Gateway port 3001 bridge state.\n   - `/api/voice/personas`: Returns active persona registry.\n   - `/api/voice/dispatch`: Dispatches audio synthesis and transcript commands.\n\n## 2. Verification Receipts\n- vitest: 20 passed across 4 test suites in apps/excalibur-cmd-1.\n- tsc: 0 errors on strict TypeScript check.\n- vitest bifrost: 18 passed on htmx_router.test.ts, 3 passed on server.test.ts.\n- pytest: 8 passed on wasmtime and netwasm sandbox suites.\n- Provenance sync: All 6 mirrors synchronized in exact parity (12B253D3...).\n- Doc check: All documentation architecture checks passed.\n"
+}

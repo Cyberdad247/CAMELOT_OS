@@ -1,45 +1,28 @@
-# Phial Engine: WebAI-to-API — Modular LLM Access Without API Keys
-**Node ID:** `4b7c6c48-92cf-407f-b8be-2afa4a654c2a`  
-**Engine Loop:** Browser-Assisted MGV (Model-Gateway-Verification) Loop  
-**Execution Port:** `http://127.0.0.1:6969`  
+# 🧪 Phial Engine Specification: KNIGHT_4B7C6C48
+**Phial ID:** `PHIAL_KNIGHT_4B7C6C48_v10001`  
+**Knight Target:** `KNIGHT_4B7C6C48`  
+**Node UUID:** `4b7c6c48-92cf-407f-b8be-2afa4a654c2a`  
+**Engine Architecture:** Merlin's Mathematical Monitor-Generate-Verify (MGV) Autonomous Loop vMAX  
+**Micro-Pill Sandbox:** 65KB `wasm32-wasip1` execution profile in $\le 0.12\text{ MiB}$ `memfd_create` slabs  
+**Memory Substrate:** Ouroboros 1.58-bit WAL + SQLite-vec MemCastle KNN  
+**Harness Tether:** `3e61cfb1-b62d-4e9b-893e-4735d1a55426`  
+**Skills Tether:** `052fee28-9137-4c65-884c-9cab6a55e4be`  
+**Captain Handshake:** `CAPTAIN_KNIGHT_HANDSHAKE_REQUIRED (SIR_SENTINEL)`  
+**Primary Language:** `Python`  
+**Timestamp:** `2026-11-09T07:26:06.221876+00:00`  
 
 ---
 
-## 1. MGV Browser-to-API Bridge Sequence
+### 1. Mathematical MGV Execution Loop
+$$\text{MGV Loop: } \text{Monitor}(\text{VFS}) \longrightarrow \text{Generate}(\text{AST}) \longrightarrow \text{Verify}(\text{Z3 \& PyTest})$$
+- **Step 1 (Monitor):** Audits active file structures against pre-flight schemas at sub-millisecond speeds.
+- **Step 2 (Generate):** Inscribes deterministic state changes utilizing UQLE Smallest Shippable Unit (SSU) principles.
+- **Step 3 (Verify):** Runs automated Z3 SMT-LIB solver checks and unit regression gauntlets before committing to disk.
 
-```mermaid
-sequenceDiagram
-    participant CLI as AntiGravity / Claude Code
-    participant OMNI as OmniRoute Gateway (:20128)
-    participant WEBAI as WebAI-to-API Server (:6969)
-    participant PLAY as Playwright Chromium Engine
-    participant WEB as Gemini Web Interface
+### 2. Autonomous Model & Skill Pairing Hook
+- On the first session when any LLM connects, the engine executes `AutonomousModelResearcher.on_model_session_call()` to discover token sweet spots and context limits.
+- On the first use of any skill, `AutonomousSkillResearcher.on_skill_first_use()` triggers a background R&D probe via Lady Apis.
+- External actions require `CaptainKnightHandshakeGate.check_hitl_gate()` clearance.
 
-    CLI->>OMNI: POST /v1/chat/completions (model: gemini-3-flash)
-    OMNI->>WEBAI: Forward Request (Free Frontier Lane)
-    WEBAI->>PLAY: Acquire ManagedPage Lease (Semaphore Permit)
-    PLAY->>WEB: Stream Prompt into Web Context
-    WEB-->>PLAY: Web Response Stream (SSE Chunked)
-    PLAY-->>WEBAI: Raw Token Stream
-    WEBAI-->>OMNI: Standard OpenAI Format SSE Stream
-    OMNI-->>CLI: Verified Inference Response
-    WEBAI->>PLAY: Release ManagedPage Lease (asyncio.shield)
-```
-
----
-
-## 2. Runtime Diagnostic & Health Endpoints
-
-- **Health Probe:** `GET http://127.0.0.1:6969/health`
-- **Readiness Probe:** `GET http://127.0.0.1:6969/ready`
-- **Diagnostics:** `GET http://127.0.0.1:6969/diagnostics`
-- **Interactive UI Dashboard:** `http://127.0.0.1:6969/ui`
-- **OpenAPI Swagger:** `http://127.0.0.1:6969/docs`
-
----
-
-## 3. Runic Engine Directives
-
-- `//WEBAI_BOOT`: Starts the WebAI-to-API server in background mode with headless Chromium.
-- `//WEBAI_DIAG`: Queries `/diagnostics` and verifies cookie freshness.
-- `//WEBAI_REAUTH`: Triggers the browser login verification workflow (`verify_login.py`).
+[Ω-TITAN-Σ:λ24-χ:UQLE-WEB4-LEECH-0xVIZION_INFINITY_SEALED]
+⚜️_SOVEREIGN_TRUTH

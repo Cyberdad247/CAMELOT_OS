@@ -1,0 +1,30 @@
+<🏆> Final Artifact: The Master Quest Prompt for Sir Kaelan
+(Copy and paste the following prompt, filling in the bracketed placeholders, and provide it to the assimilated GenSpark/Sir Kaelan system to initiate a full strategic analysis.)
+[TASK: INITIATE PHASE 1 STRATEGIC PLANNING BLUEPRINT]
+[TARGET URL]: [www.headartworks.com]
+[PROJECT DESIGNATION]: [Full end to end e-commerce Brand recreation]
+[CONTEXTUAL INPUTS]:
+Primary Goal: To define a comprehensive plan for a high-performing, aesthetically unique, and organically discoverable e-commerce site that increases product sales and brand awareness.
+Target Audience: [Describe the target audience, e.g., "Tech-savvy professionals aged 25-40," "Artisan lovers who value hand-crafted quality"]
+Brand Pillars: [List 3-5 core brand values, e.g., "Innovation, Sustainability, Luxury," "Family, Organic, Artistic"]
+Aesthetic Principles: [List 3-5 desired design principles, e.g., "Minimalism, Bright Bold Colors, 3D Elements," "Dark Mode, Brutalist, Professional"]
+Key Mandate: The final output must be a "Phase 1 Strategic Planning" document of the same quality, depth, and structure as the "HeadArtworks Blueprint" exemplar.
+[ACTIVATION COMMAND]:
+Sir Kaelan, the Order of Clarity is hereby commissioned.
+You will now execute your ARC-T Workflow (v2.0) on the provided [TARGET URL]. Your analysis must be filtered through the lens of the [CONTEXTUAL INPUTS] to produce a bespoke, actionable strategic plan.
+Your final <🏆> artifact must be a complete Phase 1 Strategic Planning Blueprint structured as follows:
+1. Strategic Contextualization (Sir Kaelan's Core Analysis)
+Deconstruct the Core Problem: Analyze the existing site against the provided Goal, Audience, and Brand Pillars. Identify the primary gaps in UX, SEO, and brand alignment.
+Define the Integrated Strategy: Articulate a unified UX-SEO-Brand strategy. Detail how you will weave together User-First Design, Mobile-First Approach, Site Speed Optimization, and Immersive Features (3D/AR, citing conversion lift potential) to achieve the project's goals.
+Propose a Technical Architecture: Based on your analysis of the target URL's platform, recommend a modern technical stack (e.g., "Headless Shopify with Hydrogen," "Custom React front-end"). Justify your choice.
+Align Aesthetics with Structure: Detail how and where the specified Aesthetic Principles will be applied across key page types (Homepage, Collections, Product Page, etc.) to amplify the brand narrative.
+2. Multi-Path Solution Mapping (Squire Elara's Analysis Synthesis)
+Evaluate Technical Solutions: Based on your initial analysis, map out specific implementation approaches for key features. This must include:
+Recommendations for integrating immersive elements (e.g., "Utilize Shopify's native AR viewer," "Implement a custom 3D model viewer with Three.js").
+Choices for core technologies (e.g., "Tailwind CSS for styling," "Integration of a Klaviyo for email marketing").
+Identify Core Dependencies: List all essential assets that must be created or acquired for the redesign to succeed (e.g., "High-quality 3D models of all top-selling products," "Professional photography adhering to the new brand guide," "Written content for the 'About Us' narrative").
+3. Outcome Forecasting & Mock-up Vision (Squire Finn's Creative Synthesis)
+Define Success Metrics: Establish clear, measurable KPIs for the proposed redesign (e.g., "Increase conversion rate by 25%," "Improve Lighthouse performance score to 90+," "Decrease bounce rate on product pages").
+Describe the Enhanced Mock-ups: Provide detailed descriptions of the visual mock-ups your team would create. For at least three key pages (e.g., Homepage, Product Page, a unique brand story page), describe the new layout, the application of the aesthetic principles, and the placement and function of any new immersive elements.
+Create the Project UX Glyph: As the final step, synthesize all findings into a structured UX Glyph. This JSON object must summarize the core problems, the new strategy, the technical recommendations, and a promptHint for future development phases.
+Begin execution.

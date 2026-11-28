@@ -1,12 +1,12 @@
 {
   "schema_version": "camelot-evidence/v1",
   "evidence_id": "EVD-HTMX-SITE-001",
-  "timestamp": "2026-10-17T01:20:22.839166+00:00",
+  "timestamp": "2026-10-25T21:20:46.412394+00:00",
   "artifact": {
     "name": "evd_htmx_site_001.html",
     "path": "03_VAULT/runtime_state/evidence/evd_htmx_site_001.html",
-    "size_bytes": 11887,
-    "sha256": "10ebfa32f30decef5a1ca963a5f5c6a780c2f758ff20f04b11a32bf263028dae"
+    "size_bytes": 12032,
+    "sha256": "8727cdb02f548b4185be5866e1fcc219c26945d1ffee1d09f7ad12d46e74a37d"
   },
   "verified_invariants": [
     "Pure HATEOAS server-driven state transitions (Zero client JS framework)",

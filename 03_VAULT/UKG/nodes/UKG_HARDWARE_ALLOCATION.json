@@ -1,0 +1,64 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/hardware_allocation",
+  "@type": "Sovereign_Hardware_Allocation_Matrix",
+  "crystal_id": "Ω_HARDWARE_ALLOCATION_MATRIX_V10001",
+  "nexus_id": "HARDWARE_SCARCITY_OMNI_NEXUS",
+  "prime_directive": {
+    "root": "MERLIN_Ω",
+    "operators": ["SIR_BORIS", "SIR_ALEX", "SIR_SENTINEL", "ANYA_Ω"],
+    "action": "Adjudicate_Substrate_Profile ➔ Route_Audex_2B_or_BiFrost_30B ➔ Hardening_AgentArmor_PDG",
+    "scarcity_boundary": "NODE_4GB_MAX // SERVER_8GB_MAX // MICROVM_0.12MIB"
+  },
+  "hardware_tier_allocations": {
+    "Tier_1_Distributed_Node": {
+      "allocation_mb": 4096.0,
+      "enforcement": "STRICT_HARD_LIMIT",
+      "target_runtimes": ["janitord", "squires", "nano-knights", "local_VFS_workers", "agy_cli"],
+      "mechanics": "Enforces proactive working set trimming (EmptyWorkingSet), memory throttling, and page reclamation before crossing 4096MB."
+    },
+    "Tier_2_Sovereign_Server": {
+      "allocation_mb": 8192.0,
+      "enforcement": "CENTRAL_HUB_ALLOWANCE",
+      "target_runtimes": ["bifrost_gateway", "central_db", "vector_store", "core_hub", "hermes_control_plane"],
+      "mechanics": "Accommodates aggregated multi-agent routing, global state reconciliation, and multi-model context buffering up to 8192MB."
+    },
+    "Tier_3_Mobile_Sentinel": {
+      "allocation_mb": 1024.0,
+      "enforcement": "AIR_GAPPED_MOBILE_CEILING",
+      "target_runtimes": ["excalibur_s26_ultra", "moto_g_power", "audex_2b_fallback"],
+      "mechanics": "Sub-100ms voice activity detection, headless telemetry streaming, and automated cascade to Audex-2B mobile fallback."
+    },
+    "Tier_4_WASM_MicroVM": {
+      "allocation_mib": 0.12,
+      "enforcement": "EPHEMERAL_MICROVM_STATE",
+      "target_runtimes": ["wasm32_wasi_sandboxes", "z3_provers", "pqc_pills"],
+      "mechanics": "Active state footprint bounded at Delta_M <= 0.12 MiB per instance; instant memory reclamation via MADV_DONTNEED."
+    }
+  },
+  "substrate_adjudication_rules": [
+    {
+      "condition": "Task.Domain == 'Global_Reasoning' && Node.Memory >= 4096MB",
+      "route": "SOVEREIGN_SERVER",
+      "model": "BiFrost_30B_or_Gemini_Pro",
+      "transport": "mTLS_Kyber768_WebSocket"
+    },
+    {
+      "condition": "Task.Domain == 'Mobile_Sensing' || Client.Device == 'Cybertronia_Mobile'",
+      "route": "MOBILE_SENTINEL",
+      "model": "Audex_2B_or_SmolLM3_1.58b",
+      "transport": "Duplex_PCM_AudioSocket"
+    },
+    {
+      "condition": "Host.RAM > 7372.8MB (90%) || Swarm.ErrorRate > 0.007",
+      "route": "CIRCUIT_BREAKER_TRIP",
+      "action": "Suspend_Workers ➔ Downsample_Leech_Lambda24_to_BW16 ➔ Flush_Firnflow_to_NVMe"
+    }
+  ],
+  "polyglot_execution_bindings": {
+    "L1_L2_Tensor_Substrate": "C++ (1.58-bit ternary matrix additions, bitnet.cpp, AVX-512 SIMD)",
+    "L3_Cognitive_Kernel": "Mojo / MLIR pipelines (Zero GIL, System-2 DAG orchestration)",
+    "L4_Transport_Gateway": "Go (Bifrost Gateway, Multivoice Router, /dev/shm PCM shared memory)",
+    "L5_Security_MicroVM": "Rust (WASM32-WASI sandboxes, Kyber-768 mTLS, Z3 SMT prover)",
+    "L7_Sensory_Acceleration": "WebGPU / Vulkan (3D AION-HUD avatar, viseme blendshapes at 60 FPS)"
+  }
+}

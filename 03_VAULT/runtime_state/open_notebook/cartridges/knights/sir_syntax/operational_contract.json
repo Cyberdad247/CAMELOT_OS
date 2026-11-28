@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_SYNTAX_V10001",
+  "knight_id": "sir_syntax",
+  "knight_name": "Sir Syntax",
+  "tier": "TIER_III",
+  "spark_id": "0x05YNTAX0000000000000000000000005",
+  "cloudbrain_uuid": "91c5da8b-e2de-4a56-b7fd-c8b76c00afc7",
+  "memory_rss_ceiling_mb": 24,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.ast.parse",
+    "wasm.tree_sitter.query",
+    "wasm.syntax.refactor",
+    "wasm.grammar.validate",
+    "wasm.diff.structure"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.596601+00:00",
+  "expires_at": "2027-11-11T03:33:52.596601+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0x05yntax000000000deadbeefcafebabe0000000000000005"
+}

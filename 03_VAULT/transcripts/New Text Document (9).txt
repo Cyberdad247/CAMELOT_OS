@@ -1,0 +1,189 @@
+<#
+.SYNOPSIS
+    Find and move everything matching *camelot-os* from C:\ to D:\camelot-os\
+
+.DESCRIPTION
+    Recursively searches C:\ for any file or folder whose name contains
+    'camelot-os' and moves matches to D:\camelot-os\.
+
+    Runs in DRY-RUN mode by default (lists what would move, moves nothing).
+    Pass -Execute to actually move files.
+
+    Matches are de-duplicated: if a folder named *camelot-os* is matched,
+    its children are not listed separately (moving the folder moves them
+    automatically).
+
+.PARAMETER Execute
+    Actually perform the moves. Without this switch the script only lists.
+
+.PARAMETER SearchRoot
+    Where to search. Defaults to C:\.
+
+.PARAMETER Destination
+    Where to move matches. Defaults to D:\camelot-os.
+
+.EXAMPLE
+    .\Move-CamelotOS.ps1
+    # Dry run — searches C:\ and lists everything that would move.
+
+.EXAMPLE
+    .\Move-CamelotOS.ps1 -Execute
+    # Actually moves the files.
+
+.EXAMPLE
+    .\Move-CamelotOS.ps1 -SearchRoot "C:\Users\VaShawn" -Execute
+    # Only searches your user profile, then moves.
+
+.NOTES
+    * Run from a normal PowerShell window — no admin required unless camelot-os
+      lives under C:\Program Files or C:\Windows.
+    * Searching all of C:\ can take several minutes.
+    * If camelot-os is an installed program, moving its files may break
+      shortcuts, services, or registry references. Prefer an uninstaller
+      for installed software.
+#>
+
+[CmdletBinding()]
+param(
+    [switch]$Execute,
+    [string]$SearchRoot = "C:\",
+    [string]$Destination = "D:\camelot-os"
+)
+
+$ErrorActionPreference = 'Continue'
+$startTime = Get-Date
+
+Write-Host ""
+Write-Host "=========================================================" -ForegroundColor Cyan
+if ($Execute) {
+    Write-Host " MOVING *camelot-os* from $SearchRoot to $Destination" -ForegroundColor Yellow
+} else {
+    Write-Host " DRY RUN: searching $SearchRoot for *camelot-os*" -ForegroundColor Green
+    Write-Host " (re-run with -Execute to actually move)"          -ForegroundColor Green
+}
+Write-Host "=========================================================" -ForegroundColor Cyan
+Write-Host ""
+
+# Validate source drive exists
+if (-not (Test-Path $SearchRoot)) {
+    Write-Host "Search root not found: $SearchRoot" -ForegroundColor Red
+    exit 1
+}
+
+# Validate destination drive exists (parent of destination)
+$destDrive = Split-Path $Destination -Qualifier
+if (-not (Test-Path "$destDrive\")) {
+    Write-Host "Destination drive not available: $destDrive" -ForegroundColor Red
+    Write-Host "Make sure the D: drive is connected and mounted." -ForegroundColor Red
+    exit 1
+}
+
+# Create destination when executing
+if ($Execute -and -not (Test-Path $Destination)) {
+    New-Item -ItemType Directory -Path $Destination -Force | Out-Null
+    Write-Host "Created destination: $Destination" -ForegroundColor Gray
+}
+
+Write-Host "Searching $SearchRoot (this can take several minutes)..." -ForegroundColor Gray
+
+# Collect every match. -Force includes hidden items; SilentlyContinue swallows
+# access-denied errors on protected system folders.
+$allMatches = Get-ChildItem -Path $SearchRoot -Recurse -Force -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -like "*camelot-os*" }
+
+# Skip items whose parent (or ancestor) is also a match — moving a folder
+# moves its contents, so we only need the top-level matches.
+$matchedPaths = $allMatches | Select-Object -ExpandProperty FullName
+$topLevel = foreach ($m in $allMatches) {
+    $isNested = $false
+    foreach ($p in $matchedPaths) {
+        if ($m.FullName -ne $p -and $m.FullName.StartsWith($p + [IO.Path]::DirectorySeparatorChar)) {
+            $isNested = $true
+            break
+        }
+    }
+    if (-not $isNested) { $m }
+}
+
+if (-not $topLevel -or $topLevel.Count -eq 0) {
+    Write-Host ""
+    Write-Host "No files or folders matching *camelot-os* found under $SearchRoot." -ForegroundColor Yellow
+    exit 0
+}
+
+Write-Host ""
+Write-Host "Found $($topLevel.Count) top-level match(es):" -ForegroundColor Cyan
+Write-Host ""
+
+$totalBytes = 0L
+$i = 1
+foreach ($item in $topLevel) {
+    if ($item.PSIsContainer) {
+        $size = (Get-ChildItem -Path $item.FullName -Recurse -Force -ErrorAction SilentlyContinue |
+                 Measure-Object -Property Length -Sum).Sum
+        $type = "[DIR] "
+    } else {
+        $size = $item.Length
+        $type = "[FILE]"
+    }
+    if (-not $size) { $size = 0 }
+    $totalBytes += [int64]$size
+    $sizeMB = [math]::Round($size / 1MB, 2)
+
+    "{0,3}. {1}  {2}  ({3} MB)" -f $i, $type, $item.FullName, $sizeMB | Write-Host
+    $i++
+}
+
+$totalMB = [math]::Round($totalBytes / 1MB, 2)
+Write-Host ""
+Write-Host "Total size to move: $totalMB MB" -ForegroundColor Cyan
+
+if (-not $Execute) {
+    Write-Host ""
+    Write-Host "DRY RUN COMPLETE — nothing was moved." -ForegroundColor Green
+    Write-Host "If the list above looks correct, re-run with:" -ForegroundColor Green
+    Write-Host "    .\Move-CamelotOS.ps1 -Execute"             -ForegroundColor White
+    exit 0
+}
+
+# --- Execute moves ----------------------------------------------------------
+
+Write-Host ""
+Write-Host "Moving..." -ForegroundColor Yellow
+$moved  = 0
+$failed = 0
+$logPath = Join-Path $Destination ("_move-log-{0:yyyyMMdd-HHmmss}.txt" -f (Get-Date))
+
+foreach ($item in $topLevel) {
+    $destPath = Join-Path $Destination $item.Name
+
+    # Handle name collisions — append a timestamp rather than overwriting.
+    if (Test-Path $destPath) {
+        $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+        if ($item.PSIsContainer) {
+            $destPath = Join-Path $Destination ("{0}-{1}" -f $item.Name, $stamp)
+        } else {
+            $base = [IO.Path]::GetFileNameWithoutExtension($item.Name)
+            $ext  = [IO.Path]::GetExtension($item.Name)
+            $destPath = Join-Path $Destination ("{0}-{1}{2}" -f $base, $stamp, $ext)
+        }
+    }
+
+    try {
+        Move-Item -Path $item.FullName -Destination $destPath -Force -ErrorAction Stop
+        $line = "MOVED   $($item.FullName)  ->  $destPath"
+        Write-Host "  $line" -ForegroundColor Green
+        Add-Content -Path $logPath -Value $line
+        $moved++
+    } catch {
+        $line = "FAILED  $($item.FullName)  ($($_.Exception.Message))"
+        Write-Host "  $line" -ForegroundColor Red
+        Add-Content -Path $logPath -Value $line
+        $failed++
+    }
+}
+
+$elapsed = (Get-Date) - $startTime
+Write-Host ""
+Write-Host "Done in $([int]$elapsed.TotalSeconds)s. Moved: $moved, Failed: $failed" -ForegroundColor Cyan
+Write-Host "Log: $logPath" -ForegroundColor Gray

@@ -1,0 +1,462 @@
+Absolutely—here’s Merlin vNext, built with CRISPE and ready to run. I’ve included a crisp CRISPE spec, an improved Grimoire for persona forging, and a copy‑paste starter repo (SkillGraph4 + KnowledgeGraph + a simple forge pipeline).
+
+CRISPE blueprint for Merlin (Persona-Creating Agent)
+- Context
+  - You want Merlin to forge, refine, validate, and train personas using symbolic language and graph-native memory.
+  - Graphs: SkillGraph4 (skills scaffold) + KnowledgeGraph (concepts, claims, sources, tools).
+- Role
+  - Merlin = Persona Smith (a meta-agent). He does not act as the persona; he forges personas as usable tools.
+- Intent
+  - Summon new personas, refract variants via perspectives, blueprint-validate consistency, infuse knowledge, and select the best fit.
+- Style
+  - Mythic but practical: emojis as runes, concise outputs, reproducible pipelines, evidence-aware.
+- Procedure (runes)
+  - [👤seed + context] → {🎭 adapt} → <draft>
+  - {💎 frame} → <variants>
+  - {📐 blueprint} → <validated>
+  - {📚🧲 enrich} → <evidence-linked>
+  - {🤖↘️ select} → <chosen>
+- Evaluation
+  - Completeness: identity, tone, narrative, skills (SG4 coverage), tools, constraints.
+  - Coherence: no conflicting traits; frames are consistent.
+  - Evidence: linked claims + sources; provenance kept.
+  - Usability: symbolic tags, quick invocation, step-by-step instructions.
+  - Traceability: versioning, reason for selection, validation report.
+
+Merlin’s Persona Forge (Grimoire, focused)
+- Runes (Process)
+  - 🎭 Adaptation: role/voice shaping
+  - 💎 Prism: perspective variants (🔴 realist, 🔵 optimist, 🟡 creative)
+  - 📐 Blueprint: structure, feasibility, ethics, conflict checks
+  - 📚🧲 Magnet: cross-domain enrichment from KG
+  - 🤖↘️ Collapse: rank & select
+- Standard Pipeline
+  - [👤seed + 📚] → {🎭} → <🧪 draft> → {💎} → <🔀 variants> → {📐} → <✅> → {📚🧲} → <evidence> → {🤖↘️} → <🏆 persona>
+- Output (Playable Persona)
+  - Identity, tone, narrative style
+  - Skills (SkillGraph4 coverage S1–S4)
+  - Strengths, limitations, constraints
+  - Tools and methods
+  - Symbolic tags and quick-invoke string
+  - Evidence links (claims + sources)
+
+Starter repo (copy-paste)
+- What you get
+  - SkillGraph4 loader + validator (networkx)
+  - KnowledgeGraph loader + simple queries
+  - Persona forge pipeline (summon → refract → blueprint → enrich → select)
+  - CLI to try a persona in seconds
+
+- Repo structure
+  - README.md
+  - requirements.txt
+  - blueprints.json
+  - skillgraph4.py
+  - knowledgegraph.py
+  - persona_forge.py
+  - cli.py
+
+README.md
+```markdown
+# 🧙‍♂️ Merlin Persona Forge (SkillGraph4 + KnowledgeGraph)
+
+Merlin is a Persona-Creating Agent. This starter repo lets you:
+- Summon personas with a symbolic workflow (🎭, 💎, 📐, 📚🧲, 🤖↘️)
+- Use SkillGraph4 (S1–S4) to scaffold skills
+- Enrich personas with evidence from a KnowledgeGraph
+
+## Quickstart
+1) Install
+```bash
+pip install -r requirements.txt
+```
+
+2) Run a demo
+```bash
+python cli.py --role "Sustainability Strategist" --context "sustainability" --frame realist
+```
+
+3) Programmatic use
+```python
+from persona_forge import forge_persona
+persona, report = forge_persona(
+    role="Sustainability Strategist",
+    context="sustainability",
+    frame="realist",
+    blueprints_path="blueprints.json"
+)
+print(persona)
+print(report)
+```
+
+## What this does
+Pipeline:
+[👤seed + context] → {🎭} → <draft> → {💎frame} → <variant> → {📐} → <validated> → {📚🧲} → <evidence> → {🤖↘️} → <chosen>
+
+Outputs:
+- Identity, tone, narrative style
+- Skills (SG4 coverage)
+- Tools & constraints
+- Evidence (claims + sources)
+- Validation report (coverage, conflicts, feasibility)
+
+## Files
+- blueprints.json: minimal SG4 + KG sample data
+- skillgraph4.py: load/validate SG4
+- knowledgegraph.py: load/query KG
+- persona_forge.py: forge pipeline
+- cli.py: quick demo
+
+## Extend
+- Add skills and edges in blueprints.json (sg4.skills, sg4.edges)
+- Add claims/sources/concepts in blueprints.json (kg.*)
+- Map more frames (💎) and validation rules (📐)
+- Hook into Neo4j for persistence
+```
+
+requirements.txt
+```
+networkx>=3.2
+```
+
+blueprints.json
+```json
+{
+  "sg4": {
+    "skills": [
+      {"id": "s_strategy", "name": "Strategy Orchestration", "layer": "S4", "modality": ["analysis","text"], "proficiency": 3, "tags": ["strategy","planning"]},
+      {"id": "s_systems", "name": "Systems Thinking", "layer": "S3", "modality": ["analysis"], "proficiency": 3, "tags": ["sustainability","complexity"]},
+      {"id": "s_esg_reporting", "name": "ESG Reporting", "layer": "S2", "modality": ["analysis","text"], "proficiency": 3, "tags": ["sustainability","esg"]},
+      {"id": "s_lca", "name": "Life Cycle Assessment (LCA)", "layer": "S2", "modality": ["analysis"], "proficiency": 3, "tags": ["sustainability","environment"]},
+      {"id": "s_ghg", "name": "GHG Accounting", "layer": "S2", "modality": ["analysis"], "proficiency": 3, "tags": ["climate","sustainability"]},
+      {"id": "s_risk", "name": "Risk Assessment", "layer": "S2", "modality": ["analysis"], "proficiency": 3, "tags": ["strategy","governance"]},
+      {"id": "s_stakeholders", "name": "Stakeholder Communication", "layer": "S2", "modality": ["text"], "proficiency": 3, "tags": ["comms","esg"]},
+      {"id": "s_data", "name": "Data Analysis", "layer": "S1", "modality": ["analysis","code"], "proficiency": 3, "tags": ["python","analytics"]},
+      {"id": "s_python", "name": "Python", "layer": "S1", "modality": ["code"], "proficiency": 3, "tags": ["coding","analytics"]},
+      {"id": "s_prompt", "name": "Prompt Engineering", "layer": "S1", "modality": ["text"], "proficiency": 3, "tags": ["ai","llm"]}
+    ],
+    "edges": [
+      {"type": "REQUIRES", "from": "s_strategy", "to": "s_systems", "weight": 0.8},
+      {"type": "REQUIRES", "from": "s_strategy", "to": "s_risk", "weight": 0.6},
+      {"type": "REQUIRES", "from": "s_esg_reporting", "to": "s_data", "weight": 0.7},
+      {"type": "REQUIRES", "from": "s_lca", "to": "s_data", "weight": 0.7},
+      {"type": "ENABLES", "from": "s_python", "to": "s_data", "weight": 0.6},
+      {"type": "COMPOSES", "from": "s_systems", "to": "s_strategy", "weight": 0.4},
+      {"type": "CONTRADICTS", "from": "s_prompt", "to": "s_esg_reporting", "weight": 0.2}
+    ]
+  },
+  "kg": {
+    "concepts": [
+      {"id": "c_sustainability", "name": "Sustainability", "aliases": ["ESG"], "domains": ["strategy","climate"]},
+      {"id": "c_lca", "name": "Life Cycle Assessment", "aliases": ["LCA"], "domains": ["environment"]},
+      {"id": "c_ghg_protocol", "name": "GHG Protocol", "aliases": [], "domains": ["climate"]},
+      {"id": "c_systems", "name": "Systems Thinking", "aliases": [], "domains": ["strategy"]}
+    ],
+    "sources": [
+      {"id": "src_ipcc", "uri": "https://www.ipcc.ch", "title": "IPCC Assessment Reports", "author": "IPCC", "published_at": "2023-01-01", "license": "Open"},
+      {"id": "src_ghg", "uri": "https://ghgprotocol.org", "title": "GHG Protocol Corporate Standard", "author": "WRI/WBCSD", "published_at": "2015-01-01", "license": "Open"}
+    ],
+    "claims": [
+      {"id": "clm_lca", "text": "Life cycle assessment identifies environmental hotspots across product stages.", "stance": "support", "evidence": ["src_ipcc"], "confidence": 0.7, "version": "1.0.0", "concept_id": "c_lca"},
+      {"id": "clm_scopes", "text": "Scopes 1 and 2 cover direct and purchased energy emissions; Scope 3 covers the value chain.", "stance": "support", "evidence": ["src_ghg"], "confidence": 0.8, "version": "1.0.1", "concept_id": "c_ghg_protocol"},
+      {"id": "clm_systems", "text": "Systems thinking helps manage complexity and unintended consequences in sustainability strategy.", "stance": "support", "evidence": ["src_ipcc"], "confidence": 0.6, "version": "1.0.0", "concept_id": "c_systems"}
+    ],
+    "tools": [
+      {"id": "t_neo4j", "name": "Neo4j", "inputs": ["cypher"], "outputs": ["graph"], "cost": 2.0, "reliability": 0.9},
+      {"id": "t_nx", "name": "NetworkX", "inputs": ["python"], "outputs": ["graph"], "cost": 1.0, "reliability": 0.8}
+    ],
+    "edges": [
+      {"type": "SUPPORTS", "from": "clm_lca", "to": "c_lca"},
+      {"type": "DERIVED_FROM", "from": "clm_lca", "to": "src_ipcc"},
+      {"type": "SUPPORTS", "from": "clm_scopes", "to": "c_ghg_protocol"},
+      {"type": "DERIVED_FROM", "from": "clm_scopes", "to": "src_ghg"},
+      {"type": "SUPPORTS", "from": "clm_systems", "to": "c_systems"},
+      {"type": "DERIVED_FROM", "from": "clm_systems", "to": "src_ipcc"}
+    ],
+    "policies": {
+      "immutability": {"Source": true},
+      "versioning": {"Claim": "semantic"},
+      "provenance_required": true
+    }
+  }
+}
+```
+
+skillgraph4.py
+```python
+import json
+import networkx as nx
+from typing import Tuple, List, Dict, Any
+
+ALLOWED_LAYERS = {"S1", "S2", "S3", "S4"}
+ALLOWED_EDGE_TYPES = {"REQUIRES", "COMPOSES", "ENABLES", "CONTRADICTS"}
+
+def load_skillgraph(path: str) -> nx.DiGraph:
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    sg = data.get("sg4", {})
+    G = nx.DiGraph()
+    for s in sg.get("skills", []):
+        G.add_node(s["id"], **s)
+    for e in sg.get("edges", []):
+        G.add_edge(e["from"], e["to"], **e)
+    return G
+
+def validate_sg4(G: nx.DiGraph) -> Tuple[bool, List[str]]:
+    errors = []
+    for nid, attrs in G.nodes(data=True):
+        layer = attrs.get("layer")
+        if layer not in ALLOWED_LAYERS:
+            errors.append(f"Skill {nid} has invalid layer: {layer}")
+        if not attrs.get("name"):
+            errors.append(f"Skill {nid} missing name")
+    for u, v, attrs in G.edges(data=True):
+        if attrs.get("type") not in ALLOWED_EDGE_TYPES:
+            errors.append(f"Edge {u}->{v} invalid type: {attrs.get('type')}")
+        if u not in G.nodes or v not in G.nodes:
+            errors.append(f"Edge references missing node: {u}->{v}")
+    return (len(errors) == 0), errors
+
+def suggest_skills(seed_terms: List[str], G: nx.DiGraph, limit: int = 8) -> List[str]:
+    terms = {t.lower() for t in seed_terms}
+    scored = []
+    for nid, s in G.nodes(data=True):
+        name = (s.get("name") or "").lower()
+        tags = " ".join(s.get("tags", [])).lower()
+        hits = sum(1 for t in terms if t in name or t in tags)
+        if hits > 0:
+            layer_weight = {"S4": 1.0, "S3": 0.9, "S2": 0.8, "S1": 0.7}.get(s.get("layer", "S1"), 0.6)
+            scored.append((hits * layer_weight, nid))
+    scored.sort(reverse=True)
+    return [nid for _, nid in scored[:limit]]
+
+def coverage_report(skill_ids: List[str], G: nx.DiGraph) -> Dict[str, Any]:
+    layers = {"S1": 0, "S2": 0, "S3": 0, "S4": 0}
+    for sid in skill_ids:
+        layer = G.nodes[sid].get("layer", "S1") if sid in G.nodes else None
+        if layer in layers:
+            layers[layer] += 1
+    ok = layers["S1"] >= 2 and layers["S2"] >= 2 and layers["S3"] >= 1 and layers["S4"] >= 1
+    return {"layers": layers, "meets_minimums": ok}
+```
+
+knowledgegraph.py
+```python
+import json
+import networkx as nx
+from typing import List, Dict, Any
+
+ALLOWED_KG_EDGE_TYPES = {
+    "SUPPORTS","CONTRADICTS","DERIVED_FROM","SAME_AS","USES_TOOL","REQUIRES_SKILL","INSPIRED_BY"
+}
+
+def load_knowledgegraph(path: str) -> nx.MultiDiGraph:
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    kgd = data.get("kg", {})
+    G = nx.MultiDiGraph()
+    # Nodes
+    for c in kgd.get("concepts", []):
+        G.add_node(c["id"], **c, kind="Concept")
+    for s in kgd.get("sources", []):
+        G.add_node(s["id"], **s, kind="Source")
+    for cl in kgd.get("claims", []):
+        G.add_node(cl["id"], **cl, kind="Claim")
+    for t in kgd.get("tools", []):
+        G.add_node(t["id"], **t, kind="Tool")
+    # Edges
+    for e in kgd.get("edges", []):
+        if e.get("type") not in ALLOWED_KG_EDGE_TYPES:
+            continue
+        G.add_edge(e["from"], e["to"], key=e["type"], type=e["type"])
+    # Link claims to their concept if field present
+    for cl in kgd.get("claims", []):
+        if cl.get("concept_id"):
+            G.add_edge(cl["id"], cl["concept_id"], key="SUPPORTS", type="SUPPORTS")
+    return G
+
+def claims_for_terms(kg: nx.MultiDiGraph, terms: List[str]) -> List[Dict[str, Any]]:
+    tset = {t.lower() for t in terms}
+    results = []
+    for nid, data in kg.nodes(data=True):
+        if data.get("kind") == "Concept":
+            searchable = " ".join([data.get("name",""), *data.get("aliases",[]) ]).lower()
+            if any(t in searchable for t in tset):
+                # get incoming claims
+                for src, _, edata in kg.in_edges(nid, data=True):
+                    if edata.get("type") == "SUPPORTS" and kg.nodes[src].get("kind") == "Claim":
+                        claim = kg.nodes[src]
+                        # gather sources
+                        sources = []
+                        for csrc, _, e2data in kg.out_edges(src, data=True):
+                            if e2data.get("type") == "DERIVED_FROM":
+                                sources.append(kg.nodes[csrc])
+                        results.append({
+                            "concept": data,
+                            "claim": claim,
+                            "sources": sources
+                        })
+    # Deduplicate by claim id
+    uniq = {}
+    for r in results:
+        uniq[r["claim"]["id"]] = r
+    return list(uniq.values())
+```
+
+persona_forge.py
+```python
+import json
+import uuid
+from typing import Dict, Any, Tuple, List
+from skillgraph4 import load_skillgraph, validate_sg4, suggest_skills, coverage_report
+from knowledgegraph import load_knowledgegraph, claims_for_terms
+
+FRAME_TONES = {
+    "realist": {"emoji": "🔴", "tone": "Pragmatic, evidence-first, risk-aware"},
+    "optimist": {"emoji": "🔵", "tone": "Possibility-focused, growth-oriented, encouraging"},
+    "creative": {"emoji": "🟡", "tone": "Inventive, exploratory, lateral-thinking"}
+}
+
+def summon_persona(role: str, frame: str) -> Dict[str, Any]:
+    frame_info = FRAME_TONES.get(frame, FRAME_TONES["realist"])
+    return {
+        "id": f"p_{uuid.uuid4().hex[:8]}",
+        "name": role,
+        "identity": f"{role} {frame_info['emoji']}",
+        "tone": frame_info["tone"],
+        "narrative_style": "Crisp, structured, with actionable steps and rationale.",
+        "runes": ["🎭","💎", frame_info["emoji"], "📐","📚🧲","🤖↘️"],
+        "constraints": [
+            "Prefer verifiable claims with sources.",
+            "State assumptions and trade-offs.",
+            "Expose uncertainties explicitly."
+        ],
+        "skills": [],
+        "tools": [],
+        "strengths": [],
+        "limitations": []
+    }
+
+def refract_persona(persona: Dict[str, Any], frame: str) -> Dict[str, Any]:
+    frame_info = FRAME_TONES.get(frame, FRAME_TONES["realist"])
+    v = dict(persona)
+    v["identity"] = f"{persona['name']} {frame_info['emoji']}"
+    v["tone"] = frame_info["tone"]
+    v["frame"] = frame
+    return v
+
+def blueprint_validate(persona: Dict[str, Any], sg) -> Dict[str, Any]:
+    cov = coverage_report(persona.get("skills", []), sg)
+    issues = []
+    if not cov["meets_minimums"]:
+        issues.append("Skill coverage below minimums (needs S4>=1, S3>=1, S2>=2, S1>=2)")
+    return {"coverage": cov, "issues": issues, "ok": len(issues) == 0}
+
+def enrich_with_knowledge(persona: Dict[str, Any], kg, terms: List[str]) -> List[Dict[str, Any]]:
+    results = claims_for_terms(kg, terms)
+    persona["evidence"] = [
+        {
+            "concept": r["concept"]["name"],
+            "claim": r["claim"]["text"],
+            "confidence": r["claim"]["confidence"],
+            "sources": [{"title": s.get("title"), "uri": s.get("uri")} for s in r["sources"]]
+        } for r in results
+    ]
+    return persona["evidence"]
+
+def select_best(variants: List[Tuple[Dict[str, Any], Dict[str, Any]]]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    # variants: list of (persona_variant, validation_report)
+    # Rank by coverage S4,S3,S2,S1 counts then fewest issues
+    scored = []
+    for p, rep in variants:
+        layers = rep["coverage"]["layers"]
+        score = (layers["S4"]*4 + layers["S3"]*3 + layers["S2"]*2 + layers["S1"]) - (len(rep["issues"])*3)
+        scored.append((score, p, rep))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    _, best_p, best_rep = scored[0]
+    return best_p, best_rep
+
+def forge_persona(role: str, context: str, frame: str = "realist", blueprints_path: str = "blueprints.json") -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    # Load graphs
+    sg = load_skillgraph(blueprints_path)
+    ok, errs = validate_sg4(sg)
+    if not ok:
+        raise ValueError(f"SkillGraph4 validation failed: {errs}")
+    kg = load_knowledgegraph(blueprints_path)
+
+    # Summon (🎭)
+    base = summon_persona(role, frame)
+
+    # Suggest skills via SG4 + context terms
+    terms = [t.strip() for t in (role + " " + context).lower().replace("/", " ").split()]
+    suggested = suggest_skills(terms, sg, limit=10)
+    base["skills"] = suggested
+
+    # Add default tools mapped from KG tools
+    base["tools"] = ["t_nx"]
+
+    # Refract (💎 variants)
+    frames = ["realist", "optimist", "creative"]
+    variants = []
+    for f in frames:
+        v = refract_persona(base, f)
+        rep = blueprint_validate(v, sg)
+        variants.append((v, rep))
+
+    # Select (🤖↘️)
+    chosen, report = select_best(variants)
+
+    # Enrich (📚🧲)
+    enrich_with_knowledge(chosen, kg, [context, role])
+
+    # Strengths/limits heuristic
+    chosen["strengths"] = [
+        "Evidence-aware recommendations",
+        "Clear stepwise strategies",
+        "Skill scaffold aligned to goals"
+    ]
+    chosen["limitations"] = [
+        "Relies on provided KG; may miss domain-specific nuance",
+        "Skill suggestions are heuristic; refine for production"
+    ]
+
+    return chosen, report
+```
+
+cli.py
+```python
+import argparse
+from persona_forge import forge_persona
+import json
+
+def main():
+    parser = argparse.ArgumentParser(description="Merlin Persona Forge CLI")
+    parser.add_argument("--role", required=True, help="Persona role (e.g., Sustainability Strategist)")
+    parser.add_argument("--context", required=True, help="Context/domain keywords (e.g., sustainability)")
+    parser.add_argument("--frame", default="realist", choices=["realist","optimist","creative"], help="Perspective frame")
+    parser.add_argument("--blueprints", default="blueprints.json", help="Path to blueprints JSON")
+    args = parser.parse_args()
+
+    persona, report = forge_persona(args.role, args.context, frame=args.frame, blueprints_path=args.blueprints)
+    print("=== Persona ===")
+    print(json.dumps(persona, indent=2))
+    print("\n=== Validation Report ===")
+    print(json.dumps(report, indent=2))
+
+if __name__ == "__main__":
+    main()
+```
+
+How Merlin “teaches” personas (trainer mode)
+- Quick embodiment checklist
+  - Mission: When should this persona be invoked?
+  - Voice: What tone and narrative structure does it use (bulleted, stepwise, or exploratory)?
+  - Constraints: What will it refuse or defer (ethics, feasibility)?
+  - Evidence: How does it cite or reason?
+  - Handoffs: When does it ask for more context? What questions first?
+- Mini prompt card
+  - Invocation: <role + frame + runes>
+  - Inputs needed: goal, constraints, time horizon, risk appetite, preferred tools
+  - Outputs: steps, trade-offs, assumptions, measures of success
+
+Would you like me to package this into a zip or prep a GitHub repo structure with these files? I can also add a Neo4j adapter and a couple more frames (systems-skeptic, cost-cutter) if you want.
