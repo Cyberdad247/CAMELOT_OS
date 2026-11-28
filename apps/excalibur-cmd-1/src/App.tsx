@@ -23,6 +23,13 @@ const DigitalFactoryCartridge = lazy(() =>
 const OneVizionRecordsCartridge = lazy(() =>
   import('./components/cartridges/OneVizionRecordsCartridge').then(m => ({ default: m.OneVizionRecordsCartridge }))
 );
+const VpsBifrostHubCartridge = lazy(() =>
+  import('./components/cartridges/VpsBifrostHubCartridge').then(m => ({ default: m.VpsBifrostHubCartridge }))
+);
+const SmsGatewayCartridge = lazy(() =>
+  import('./components/cartridges/SmsGatewayCartridge').then(m => ({ default: m.SmsGatewayCartridge }))
+);
+
 
 export default function App() {
   const [nodes, setNodes] = useState<NodeRecord[]>([]);
@@ -206,10 +213,30 @@ export default function App() {
                 </Suspense>
               </ErrorBoundary>
             )}
+            {activeCartridge === 'vps-bifrost-hub' && (
+              <ErrorBoundary
+                cartridgeName="VPS Hub & Bifrost Bridge (Cartridge 04)"
+                onReset={() => setActiveCartridge('excalibur-ecc')}
+              >
+                <Suspense fallback={<CartridgeLoadingFallback cartridgeName="VPS Hub & Bifrost Bridge (Cartridge 04)" />}>
+                  <VpsBifrostHubCartridge />
+                </Suspense>
+              </ErrorBoundary>
+            )}
+            {activeCartridge === 'sms-gateway' && (
+              <ErrorBoundary
+                cartridgeName="Excalibur Cellular Gate (Cartridge 05)"
+                onReset={() => setActiveCartridge('excalibur-ecc')}
+              >
+                <Suspense fallback={<CartridgeLoadingFallback cartridgeName="Excalibur Cellular Gate (Cartridge 05)" />}>
+                  <SmsGatewayCartridge />
+                </Suspense>
+              </ErrorBoundary>
+            )}
           </main>
 
           {/* Alfred Audio Engine Dock */}
-          {(activeCartridge === 'excalibur-ecc' || activeCartridge === 'ecosystem-pwa') && <AlfredDock />}
+          {(activeCartridge === 'excalibur-ecc' || activeCartridge === 'ecosystem-pwa' || activeCartridge === 'vps-bifrost-hub' || activeCartridge === 'sms-gateway') && <AlfredDock />}
         </div>
     </div>
   );

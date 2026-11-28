@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Factory, Zap, Target, Search, Sparkles, ShoppingBag, CheckCircle2, Play, RefreshCw, Database, Terminal, Cpu } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Factory, Zap, Target, Search, Sparkles, ShoppingBag, CheckCircle2, Play, RefreshCw, Database, Terminal, Cpu, Check, Layers, Eye, Mic, MicOff, Volume2, Flame } from 'lucide-react';
 
 interface LeadRecord {
   id: string;
@@ -33,6 +33,126 @@ export function DigitalFactoryCartridge() {
     { id: 'ART-002', name: 'Luxora Gold Relic Chalice', category: 'Handcrafted Metalwork', price: '$850.00', status: 'CUSTOM_ORDER' },
     { id: 'ART-003', name: 'Excalibur S26 Bio-Dock', category: 'Machined Aluminum Dock', price: '$220.00', status: 'READY_TO_SHIP' }
   ]);
+
+  // Enhanced Head Artworks Configurator & Variant State
+  const vesselOptions = [
+    { id: 'obsidian', name: 'Matte Obsidian Ceramic', priceDelta: 0 },
+    { id: 'titanium', name: 'Brushed Titanium', priceDelta: 25 },
+    { id: 'gold', name: 'Luxora Gold Relic', priceDelta: 60 }
+  ];
+
+  const fragranceOptions = [
+    {
+      id: 'oud-bergamot',
+      name: 'Royal Oud & Bergamot',
+      notes: 'Top: Bergamot, Pink Peppercorn · Heart: Royal Agarwood, Rose · Base: Dark Cedar, Smoked Amber',
+      inStock: true
+    },
+    {
+      id: 'amber-cedar',
+      name: 'Amber Cedarwood',
+      notes: 'Top: Sweet Amber, Cardamom · Heart: Atlas Cedar, Iris · Base: Sandalwood, Cashmere',
+      inStock: true
+    },
+    {
+      id: 'midnight-incense',
+      name: 'Midnight Incense',
+      notes: 'Top: Frankincense, Black Tea · Heart: Myrrh, Smoked Vanilla · Base: Leather, Vetiver',
+      inStock: true
+    }
+  ];
+
+  const [selectedVessel, setSelectedVessel] = useState(vesselOptions[0].name);
+  const [selectedFragrance, setSelectedFragrance] = useState(fragranceOptions[0].name);
+  const [isAddingToBag, setIsAddingToBag] = useState(false);
+  const [bagNotification, setBagNotification] = useState<string | null>(null);
+  const [showMatrixCode, setShowMatrixCode] = useState(false);
+
+  const matchedVessel = vesselOptions.find(v => v.name === selectedVessel) || vesselOptions[0];
+  const matchedFragrance = fragranceOptions.find(f => f.name === selectedFragrance) || fragranceOptions[0];
+  const calculatedPrice = 120 + matchedVessel.priceDelta;
+  const resolvedVariantId = `VAR-${matchedVessel.id.toUpperCase()}-${matchedFragrance.id.toUpperCase()}`;
+
+  const handleAddToBag = () => {
+    setIsAddingToBag(true);
+    setBagNotification(null);
+    setTimeout(() => {
+      setIsAddingToBag(false);
+      setBagNotification(`[SHOPIFY_AJAX_CART] Added 1x "${selectedVessel} — ${selectedFragrance}" (${resolvedVariantId}) at $${calculatedPrice}.00 to cart drawer.`);
+    }, 450);
+  };
+
+  // Lady Aurelia Ω Avatar Knight State (Head Artworks)
+  const [aureliaSpeaking, setAureliaSpeaking] = useState(false);
+  const [aureliaListening, setAureliaListening] = useState(false);
+  const [aureliaInput, setAureliaInput] = useState('');
+  const [aureliaPhoenixUnlocked, setAureliaPhoenixUnlocked] = useState(false);
+  const [aureliaDialogue, setAureliaDialogue] = useState<Array<{ sender: 'Aurelia' | 'Client'; text: string; sku?: string; category?: string }>>([
+    {
+      sender: 'Aurelia',
+      text: 'Greetings. I am Lady Aurelia Ω, your sovereign olfactory guide. Tell me how you wish to feel or what atmosphere you desire.'
+    }
+  ]);
+
+  const speakAurelia = (text: string) => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      u.pitch = 1.05;
+      u.onstart = () => setAureliaSpeaking(true);
+      u.onend = () => setAureliaSpeaking(false);
+      window.speechSynthesis.speak(u);
+    }
+  };
+
+  const handleAskAurelia = (customText?: string) => {
+    const query = customText || aureliaInput;
+    if (!query.trim()) return;
+
+    setAureliaDialogue(prev => [...prev, { sender: 'Client', text: query }]);
+    setAureliaInput('');
+
+    const lower = query.toLowerCase();
+    if (lower.includes('phoenix') || lower.includes('truth')) {
+      const reply = 'Sacred credentials verified. The Phoenix Portal is unlocked for sovereign archives.';
+      setAureliaPhoenixUnlocked(true);
+      setAureliaDialogue(prev => [...prev, { sender: 'Aurelia', text: reply }]);
+      speakAurelia(reply);
+      return;
+    }
+
+    let recProfile = 'Amber Cedarwood';
+    let recNotes = 'Top: Sweet Amber, Cardamom · Heart: Atlas Cedar, Iris · Base: Sandalwood, Cashmere';
+    let recCat = 'Artisan Soy Candle';
+    let recSku = 'VAR-CANDLE-AMBER';
+
+    if (lower.includes('focus') || lower.includes('sovereign') || lower.includes('work') || lower.includes('energy')) {
+      recProfile = 'Royal Oud & Bergamot';
+      recNotes = 'Top: Bergamot, Pink Peppercorn · Heart: Royal Agarwood, Rose · Base: Dark Cedar, Smoked Amber';
+      recCat = 'Fine Body Spray';
+      recSku = 'VAR-BODYSPRAY-OUD';
+    } else if (lower.includes('meditat') || lower.includes('sacred') || lower.includes('ground') || lower.includes('peace')) {
+      recProfile = 'Midnight Incense';
+      recNotes = 'Top: Frankincense, Black Tea · Heart: Myrrh, Smoked Vanilla · Base: Leather, Vetiver';
+      recCat = 'Incense Cone Pack';
+      recSku = 'VAR-INCENSE-MIDNIGHT';
+    }
+
+    const reply = `I recommend ${recProfile} (${recCat}). Notes: ${recNotes}.`;
+    setTimeout(() => {
+      setAureliaDialogue(prev => [
+        ...prev,
+        {
+          sender: 'Aurelia',
+          text: reply,
+          sku: recSku,
+          category: recCat
+        }
+      ]);
+      speakAurelia(reply);
+    }, 200);
+  };
 
   const triggerMidasLoop = () => {
     setIsScraping(true);
@@ -276,7 +396,341 @@ export function DigitalFactoryCartridge() {
             </div>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-6">
+            {/* LADY AURELIA Ω: AVATAR KNIGHT OF HEAD ARTWORKS */}
+            <div className="border border-[#D4AF37] bg-black/95 p-5 shadow-[0_0_30px_rgba(212,175,55,0.2)] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D4AF37]/30 pb-4 gap-3">
+                <div className="flex items-center gap-3">
+                  {/* Concentric Audio-Reactive Presence Orb */}
+                  <div className="relative w-12 h-12 rounded-full border border-[#D4AF37] bg-black flex items-center justify-center shrink-0">
+                    {aureliaSpeaking && (
+                      <span className="absolute inset-0 rounded-full border border-amber-500 animate-ping opacity-75" />
+                    )}
+                    <div
+                      className={`w-8 h-8 rounded-full transition-all duration-300 ${
+                        aureliaSpeaking
+                          ? 'bg-amber-500 shadow-[0_0_20px_#f59e0b]'
+                          : 'bg-[#D4AF37] shadow-[0_0_12px_#D4AF37]'
+                      }`}
+                      style={{
+                        background: aureliaSpeaking
+                          ? 'radial-gradient(circle at 35% 30%, #fde68a, #d97706 70%, #000)'
+                          : 'radial-gradient(circle at 35% 30%, #fffbeb, #D4AF37 70%, #000)'
+                      }}
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-base sm:text-lg font-['Cinzel'] font-bold text-[#D4AF37]">
+                        Lady Aurelia Ω // Sovereign Olfactory Concierge
+                      </h2>
+                      <span className="text-[10px] font-['JetBrains_Mono'] px-2 py-0.5 border border-amber-500/50 bg-amber-950/40 text-amber-300 font-bold uppercase">
+                        AVATAR KNIGHT // TITAN OS
+                      </span>
+                    </div>
+                    <p className="text-xs font-['Spectral'] text-[#F1EFF4]/70">
+                      Sovereign AI Avatar for HeadArtworks.com — like BOB, Lakesha, and Tasha — guiding sensory curation.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {aureliaPhoenixUnlocked && (
+                    <span className="px-2 py-1 text-[10px] font-['JetBrains_Mono'] border border-amber-500 bg-amber-950/80 text-amber-300 font-bold flex items-center gap-1 animate-pulse">
+                      <Flame className="w-3.5 h-3.5 text-amber-500" /> PHOENIX UNLOCKED
+                    </span>
+                  )}
+                  <button
+                    onClick={() => speakAurelia(aureliaDialogue[aureliaDialogue.length - 1]?.text || 'Greetings.')}
+                    className="px-3 py-1.5 text-xs font-['JetBrains_Mono'] font-bold border border-[#D4AF37] hover:bg-[#D4AF37]/20 text-[#D4AF37] flex items-center gap-1.5 transition-all"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    {aureliaSpeaking ? 'SPEAKING...' : 'VOICE SYNTH'}
+                  </button>
+                </div>
+              </div>
+
+              {/* Aurelia Dialogue Stream */}
+              <div className="max-h-52 overflow-y-auto space-y-2 p-3 bg-[#0a0a0c] border border-white/5 font-['JetBrains_Mono'] text-xs">
+                {aureliaDialogue.map((d, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-2.5 border-l-2 ${
+                      d.sender === 'Aurelia'
+                        ? 'border-[#D4AF37] bg-black/70 text-[#F1EFF4]'
+                        : 'border-zinc-600 bg-white/5 text-zinc-300'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1">
+                      {d.sender === 'Aurelia' ? 'LADY AURELIA Ω' : 'CLIENT / OPERATOR'}
+                    </div>
+                    <p className="text-[11px] leading-relaxed">{d.text}</p>
+                    {d.sku && (
+                      <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between">
+                        <span className="text-[10px] text-zinc-400">{d.sku} // {d.category}</span>
+                        <button
+                          onClick={() => {
+                            setBagNotification(`[SHOPIFY_AJAX_CART] Added 1x "${d.category}" (${d.sku}) to bag.`);
+                            speakAurelia(`Added ${d.category} to your shopping bag.`);
+                          }}
+                          className="px-2.5 py-1 bg-[#D4AF37] hover:bg-[#e2c056] text-black font-bold text-[10px] uppercase flex items-center gap-1"
+                        >
+                          <ShoppingBag className="w-3 h-3" /> ADD RECOMMENDATION TO BAG
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Prompt Suggestion Chips */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {[
+                  'I need to unwind and decompress this evening',
+                  'Give me a scent for sovereign focus and clarity',
+                  'Sacred meditation and quiet temple atmosphere',
+                  'Access the Phoenix Portal archive'
+                ].map((chip, cIdx) => (
+                  <button
+                    key={cIdx}
+                    onClick={() => handleAskAurelia(chip)}
+                    className="px-2.5 py-1 text-[10px] font-['JetBrains_Mono'] border border-zinc-800 bg-zinc-950 hover:border-[#D4AF37] hover:text-[#D4AF37] text-zinc-400 transition-all"
+                  >
+                    + {chip}
+                  </button>
+                ))}
+              </div>
+
+              {/* Aurelia Input Bar */}
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={aureliaInput}
+                  onChange={e => setAureliaInput(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleAskAurelia()}
+                  placeholder="Ask Lady Aurelia (e.g. 'I want a warm woody fragrance for winter nights')..."
+                  className="flex-1 bg-black border border-[#D4AF37]/40 px-3 py-2 text-xs font-['JetBrains_Mono'] text-[#F1EFF4] focus:outline-none focus:border-[#D4AF37]"
+                />
+                <button
+                  onClick={() => handleAskAurelia()}
+                  className="px-5 py-2 bg-[#D4AF37] hover:bg-[#e2c056] text-black font-['JetBrains_Mono'] font-bold text-xs uppercase tracking-wider transition-all"
+                >
+                  CONSULT
+                </button>
+              </div>
+            </div>
+
+            {/* Enhanced PDP Variant Configurator */}
+            <div className="border border-[#D4AF37] bg-black/95 p-5 sm:p-6 shadow-[0_0_25px_rgba(212,175,55,0.15)] space-y-6">
+              
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#D4AF37]/40 pb-4 gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 border border-[#D4AF37] bg-[#D4AF37]/10 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-[#D4AF37]" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-base sm:text-lg font-['Cinzel'] font-bold text-[#D4AF37]">
+                        Head Artworks // Bespoke Olfactory Vessel
+                      </h2>
+                      <span className="text-[10px] font-['JetBrains_Mono'] px-2 py-0.5 border border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#D4AF37] uppercase">
+                        CRO + WCAG 2.1 AA
+                      </span>
+                    </div>
+                    <p className="text-xs font-['Spectral'] text-[#F1EFF4]/70">
+                      Decoupled variant matrix, accessible keyboard navigation, and inline sensory olfactory notes.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setShowMatrixCode(!showMatrixCode)}
+                    className="px-3 py-1 text-[11px] font-['JetBrains_Mono'] border border-[#4B0082] hover:border-[#D4AF37] text-[#F1EFF4]/80 hover:text-[#D4AF37] flex items-center gap-1.5 transition-all"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    {showMatrixCode ? 'HIDE JSON MATRIX' : 'INSPECT MATRIX'}
+                  </button>
+                  <span className="text-xs font-['JetBrains_Mono'] text-emerald-400 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> LIVE PDP SYNC
+                  </span>
+                </div>
+              </div>
+
+              {/* Notification Banner */}
+              {bagNotification && (
+                <div className="p-3 border border-emerald-500/70 bg-emerald-950/40 text-xs font-['JetBrains_Mono'] text-emerald-300 flex items-center justify-between">
+                  <span>{bagNotification}</span>
+                  <button 
+                    onClick={() => setBagNotification(null)}
+                    className="text-emerald-400 hover:text-white font-bold ml-2"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+
+              {/* Matrix Code Drawer */}
+              {showMatrixCode && (
+                <div className="border border-[#4B0082] bg-[#05050a] p-4 text-[11px] font-['JetBrains_Mono'] space-y-2 text-[#F1EFF4]/80">
+                  <div className="text-[#D4AF37] font-bold flex items-center gap-2">
+                    <Layers className="w-4 h-4" /> CANONICAL SHOPIFY VARIANT JSON MATRIX
+                  </div>
+                  <pre className="p-3 bg-black border border-white/10 overflow-x-auto text-[10px] text-amber-200">
+{JSON.stringify({
+  selectedVariantId: resolvedVariantId,
+  selectedOptions: [selectedVessel, selectedFragrance],
+  unitPriceCents: calculatedPrice * 100,
+  currency: "USD",
+  available: true,
+  wcagA11yFlags: {
+    srOnlyInputs: true,
+    focusVisibleOutlines: true,
+    keyboardTabNav: true
+  }
+}, null, 2)}
+                  </pre>
+                </div>
+              )}
+
+              {/* Step 1: Vessel Selection */}
+              <div className="space-y-3">
+                <div className="flex items-baseline justify-between">
+                  <label className="text-xs font-['JetBrains_Mono'] font-bold text-[#F1EFF4] uppercase tracking-wider flex items-center gap-2">
+                    <span className="text-[#D4AF37]">1.</span> SELECT VESSEL STYLE:
+                    <span className="text-[#D4AF37] font-bold normal-case">{selectedVessel}</span>
+                  </label>
+                  <span className="text-[11px] font-['JetBrains_Mono'] text-[#F1EFF4]/60">
+                    Hand-turned artisan ceramics & aerospace alloys
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5" role="radiogroup" aria-label="Vessel Style">
+                  {vesselOptions.map(v => {
+                    const isSelected = selectedVessel === v.name;
+                    return (
+                      <label
+                        key={v.id}
+                        className="relative inline-flex cursor-pointer"
+                      >
+                        {/* WCAG 2.1 AA sr-only accessible radio */}
+                        <input
+                          type="radio"
+                          name="vessel-style"
+                          value={v.name}
+                          checked={isSelected}
+                          onChange={() => setSelectedVessel(v.name)}
+                          className="sr-only peer"
+                        />
+                        <span className={`px-4 py-2 text-xs font-['JetBrains_Mono'] border transition-all duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-[#D4AF37] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-black ${
+                          isSelected
+                            ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#D4AF37] font-bold shadow-[0_0_12px_rgba(212,175,55,0.25)]'
+                            : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600 hover:text-white'
+                        }`}>
+                          {v.name} {v.priceDelta > 0 && `(+${v.priceDelta})`}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 2: Fragrance Selection with Olfactory Micro-Notes */}
+              <div className="space-y-3">
+                <div className="flex items-baseline justify-between">
+                  <label className="text-xs font-['JetBrains_Mono'] font-bold text-[#F1EFF4] uppercase tracking-wider flex items-center gap-2">
+                    <span className="text-[#D4AF37]">2.</span> CHOOSE SIGNATURE FRAGRANCE:
+                    <span className="text-[#D4AF37] font-bold normal-case">{selectedFragrance}</span>
+                  </label>
+                  <span className="text-[11px] font-['JetBrains_Mono'] text-emerald-400">
+                    ✓ All signature profiles in stock
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3" role="radiogroup" aria-label="Signature Fragrance">
+                  {fragranceOptions.map(f => {
+                    const isSelected = selectedFragrance === f.name;
+                    return (
+                      <label
+                        key={f.id}
+                        className="relative block cursor-pointer"
+                      >
+                        {/* Accessible sr-only radio */}
+                        <input
+                          type="radio"
+                          name="signature-fragrance"
+                          value={f.name}
+                          checked={isSelected}
+                          onChange={() => setSelectedFragrance(f.name)}
+                          className="sr-only peer"
+                        />
+                        <div className={`p-4 border transition-all duration-150 peer-focus-visible:ring-2 peer-focus-visible:ring-[#D4AF37] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-black ${
+                          isSelected
+                            ? 'border-[#D4AF37] bg-[#18150c] shadow-[0_0_18px_rgba(212,175,55,0.18)]'
+                            : 'border-zinc-800 bg-zinc-950/70 hover:border-zinc-600'
+                        }`}>
+                          <div className="flex items-center justify-between mb-2">
+                            <span className={`text-xs font-['JetBrains_Mono'] font-bold ${
+                              isSelected ? 'text-[#D4AF37]' : 'text-zinc-200'
+                            }`}>
+                              {f.name}
+                            </span>
+                            <span className={`w-2.5 h-2.5 rounded-full border ${
+                              isSelected ? 'bg-[#D4AF37] border-[#D4AF37] shadow-[0_0_6px_#D4AF37]' : 'border-zinc-600'
+                            }`} />
+                          </div>
+
+                          {/* Olfactory Micro-Notes directly on card */}
+                          <p className="text-[11px] font-['Spectral'] leading-relaxed text-zinc-400">
+                            {f.notes}
+                          </p>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 3: Price & Tactical CTA */}
+              <div className="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <div className="text-[10px] font-['JetBrains_Mono'] text-zinc-500 uppercase tracking-widest">
+                    TOTAL INVESTMENT // TAX INCLUDED
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-['JetBrains_Mono'] font-black text-[#D4AF37]">
+                    ${calculatedPrice}.00
+                  </div>
+                  <div className="text-[10px] font-['JetBrains_Mono'] text-zinc-400 mt-0.5">
+                    SKU: {resolvedVariantId} ⨷ FREE COURIER SHIPPING
+                  </div>
+                </div>
+
+                <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    onClick={handleAddToBag}
+                    disabled={isAddingToBag}
+                    className="px-8 py-3.5 bg-[#D4AF37] hover:bg-[#e2c056] text-black font-['JetBrains_Mono'] font-bold text-xs uppercase tracking-widest transition-all duration-150 shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] active:translate-y-0.5 disabled:opacity-50 min-h-[46px] flex items-center justify-center gap-2"
+                  >
+                    {isAddingToBag ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        PROCESSING AJAX DISPATCH...
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="w-4 h-4" />
+                        ADD TO BAG — ${calculatedPrice}.00
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Catalog Matrix */}
             <div className="border border-[#D4AF37]/60 bg-black/90 p-5 space-y-4">
               <div className="flex items-center justify-between border-b border-[#4B0082] pb-3">
                 <div className="flex items-center gap-2">

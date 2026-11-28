@@ -19,6 +19,9 @@ import { createOperatorBff } from './operator/bff';
 import { InMemoryEventStore } from './operator/receipts';
 import { verifyManifest, issueLease } from './operator/sentinel';
 import htmxRouter from './htmx_router';
+import { createOasisRouter } from './oasis_holon_adapter';
+import { createSmsGatewayRouter } from './sms_gateway_adapter';
+import { createFrontierMuseRouter } from './frontier_muse';
 
 // WebSocket carrying the heartbeat flag used by the reaper loop below.
 interface LiveSocket extends WebSocket {
@@ -92,6 +95,9 @@ const operatorBff = createOperatorBff({
 });
 app.use('/v1/operator', operatorBff);
 app.use('/htmx', htmxRouter);
+app.use('/v1/oasis', createOasisRouter());
+app.use('/v1/sms', createSmsGatewayRouter());
+app.use('/v1/muse', createFrontierMuseRouter());
 
 // ── Canonical Tailscale Mesh Node Inventory ──
 // Must agree with control_plane/infra/mesh_topology.py. `camelot-relay-modal`
@@ -102,9 +108,10 @@ export const TAILSCALE_MESH_NODES = [
   { id: 'vashawns-s26-ultra', name: 'vashawns-s26-ultra', ip: '100.106.246.126', role: 'Excalibur Command Center (Kinetic Mobile Sentinel)', status: 'ACTIVE' },
   { id: 'fothers-camelot', name: 'fothers-camelot', ip: '100.121.48.50', role: 'Windows Sovereign Secondary Node', status: 'ACTIVE' },
   { id: 'lakesha', name: 'lakesha', ip: '100.100.155.55', role: 'Lakisha Voice OS Host', status: 'ACTIVE' },
-  { id: 'vps-camelot-hub', name: 'vps-camelot-hub', ip: '100.110.180.18', role: 'Camelot-OS Hub & Control Plane (KVM563)', status: 'ACTIVE', governingKnight: 'HERMES_PRIME' },
+  { id: 'vps-camelot-hub', name: 'vps-camelot-hub', aliases: ['camelot-host', 'camelot_host'], ip: '100.110.180.18', role: 'Camelot-OS Hub & Control Plane (KVM563)', status: 'ACTIVE', governingKnight: 'HERMES_PRIME' },
   { id: 'macbook-pro-3', name: 'macbook-pro-3', ip: '100.113.101.43', role: 'macOS Workstation (exit node; role unconfirmed)', status: 'ACTIVE' },
   { id: 'motorola-moto-g-power', name: 'motorola-moto-g-power-5g---2024', ip: '100.89.129.105', role: 'Auxiliary Mobile Sentinel & Backup Telemetry Relay', status: 'ACTIVE', governingKnight: 'SIR_HEIMDALL' },
+  { id: 'muse', name: 'muse', ip: '100.80.15.18', role: 'OpenMuse Autonomous Agent Computer & React Native Copilot Surface', status: 'ACTIVE', governingKnight: 'LUKAS_OMEGA' },
 ];
 
 // ── Health check (graceful deploys / load balancers) ──
@@ -135,6 +142,18 @@ app.get(['/api/mesh/moto', '/api/moto', '/telemetry/moto'], requireMeshTelemetry
       activePorts: { auxSentinelRelay: 8092, termuxSsh: 8023 },
     },
   });
+});
+
+app.get(['/api/mesh/node/:id', '/api/mesh/nodes/:id'], requireMeshTelemetryAuth, (req, res) => {
+  const queryId = req.params.id;
+  const node = TAILSCALE_MESH_NODES.find(
+    (n) => n.id === queryId || (Array.isArray((n as any).aliases) && (n as any).aliases.includes(queryId)),
+  );
+  if (!node) {
+    res.status(404).json({ error: 'Node not found' });
+    return;
+  }
+  res.status(200).json(node);
 });
 
 // ── Broadcast helper: push unified state to every open client ──

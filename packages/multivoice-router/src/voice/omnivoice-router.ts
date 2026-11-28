@@ -1,13 +1,31 @@
-import { VoiceMode, VoiceProfile, getVoiceProfile } from './voice-profile-registry';
+import {
+  CANONICAL_VPS_HOST,
+  CANONICAL_VPS_VOICE_PORT,
+  type VoiceMode,
+  type VoiceProfile,
+  getVoiceProfile,
+} from './voice-profile-registry';
 
-export type VoiceCostTier = 'cache' | 'local_free' | 'remote_free' | 'paid' | 'transcript_only';
-export type VoiceRenderDestination = 'local_playback' | 'dashboard' | 'download' | 'external_publish' | 'message_send';
+export type VoiceCostTier =
+  | 'cache'
+  | 'local_free'
+  | 'remote_free'
+  | 'vps_sovereign_hub'
+  | 'paid'
+  | 'transcript_only';
+export type VoiceRenderDestination =
+  | 'local_playback'
+  | 'dashboard'
+  | 'download'
+  | 'external_publish'
+  | 'message_send';
 
 export interface VoiceBudgetPolicy {
   allowPaid: boolean;
   maxEstimatedCostUsd: number;
   requireApprovalForPaid: boolean;
   preferLocal: boolean;
+  preferVpsHub?: boolean;
 }
 
 export interface VoiceRenderRequest {
@@ -17,6 +35,8 @@ export interface VoiceRenderRequest {
   destination: VoiceRenderDestination;
   approvedForPaid?: boolean;
   budget?: Partial<VoiceBudgetPolicy>;
+  vpsEndpoint?: string;
+  forceTier?: VoiceCostTier;
 }
 
 export interface VoiceRenderPlan {
@@ -30,6 +50,8 @@ export interface VoiceRenderPlan {
   transcript: string;
   audioRef?: string;
   reason: string;
+  vpsEndpoint?: string;
+  vpsTargetNode?: string;
 }
 
 const DEFAULT_POLICY: VoiceBudgetPolicy = {
@@ -37,11 +59,27 @@ const DEFAULT_POLICY: VoiceBudgetPolicy = {
   maxEstimatedCostUsd: 0,
   requireApprovalForPaid: true,
   preferLocal: true,
+  preferVpsHub: false,
 };
 
-const LOCAL_ENGINES = ['kokoro_onnx', 'piper', 'browser_speech_synthesis', 'android_system_tts'];
-const REMOTE_FREE_ENGINES = ['omniroute_free_voice', 'free_tts_endpoint'];
-const PAID_ENGINES = ['suno', 'udio', 'notebooklm_audio', 'premium_cloud_tts'];
+export const LOCAL_ENGINES = [
+  'mediapipe_tts',
+  'kokoro_onnx',
+  'piper',
+  'browser_speech_synthesis',
+  'android_system_tts',
+];
+export const REMOTE_FREE_ENGINES = ['omniroute_free_voice', 'free_tts_endpoint'];
+export const PAID_ENGINES = ['suno', 'udio', 'notebooklm_audio', 'premium_cloud_tts'];
+export const VPS_ENGINES = [
+  'vps_sanotts',
+  'vps_vibevoice_realtime',
+  'vps_audio_dsp_7680',
+  'vps_hermes_prime_voice',
+];
+
+export const CANONICAL_VPS_ENDPOINT = `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_VOICE_PORT}`;
+export const CANONICAL_VPS_NODE = 'vps-camelot-hub';
 
 function normalizeText(text: string) {
   return text.replace(/\s+/g, ' ').trim();
@@ -50,7 +88,7 @@ function normalizeText(text: string) {
 function hashKey(input: string) {
   let hash = 0;
   for (let i = 0; i < input.length; i++) {
-    hash = ((hash << 5) - hash) + input.charCodeAt(i);
+    hash = (hash << 5) - hash + input.charCodeAt(i);
     hash |= 0;
   }
   return `voice_cache_${Math.abs(hash).toString(16)}`;
@@ -59,7 +97,7 @@ function hashKey(input: string) {
 function estimatePaidCost(text: string, mode: VoiceMode) {
   const chars = text.length;
   const base = mode === 'podcast' ? 0.25 : 0.03;
-  return Number((base + (chars / 10000) * 0.10).toFixed(4));
+  return Number((base + (chars / 10000) * 0.1).toFixed(4));
 }
 
 function isExternalDestination(destination: VoiceRenderDestination) {
@@ -85,7 +123,41 @@ export function planVoiceRender(request: VoiceRenderRequest, cacheHasKey = false
       requiresApproval: false,
       transcript: normalizedText,
       audioRef: `cache://${cacheKey}`,
-      reason: 'Cached audio exists. No generation required.'
+      reason: 'Cached audio exists. No generation required.',
+    };
+  }
+
+  // Check VPS Sovereign Hub routing first if explicitly forced, or if engine is VPS native,
+  // or if speaker has vps_priority preference, or if budget policy prefers VPS
+  const isVpsEngine = VPS_ENGINES.includes(speaker.engine);
+  const prefersVps =
+    request.forceTier === 'vps_sovereign_hub' ||
+    Boolean(policy.preferVpsHub) ||
+    isVpsEngine ||
+    speaker.vpsHubConfig?.routePreference === 'vps_priority';
+
+  if (prefersVps) {
+    const vpsEngine = isVpsEngine
+      ? speaker.engine
+      : speaker.vpsHubConfig?.vpsPort === 7680
+        ? 'vps_audio_dsp_7680'
+        : 'vps_hermes_prime_voice';
+    const endpoint =
+      request.vpsEndpoint || speaker.vpsHubConfig?.audioDspEndpoint || CANONICAL_VPS_ENDPOINT;
+    const targetNode = speaker.vpsHubConfig?.sovereignNode || CANONICAL_VPS_NODE;
+
+    return {
+      speaker,
+      normalizedText,
+      cacheKey,
+      selectedTier: 'vps_sovereign_hub',
+      selectedEngine: vpsEngine,
+      estimatedCostUsd: 0,
+      requiresApproval: false,
+      transcript: normalizedText,
+      vpsEndpoint: endpoint,
+      vpsTargetNode: targetNode,
+      reason: `Routed to Sovereign VPS Hub (${targetNode} @ ${endpoint}) via ${vpsEngine}. Zero cloud API cost.`,
     };
   }
 
@@ -100,15 +172,19 @@ export function planVoiceRender(request: VoiceRenderRequest, cacheHasKey = false
       estimatedCostUsd: 0,
       requiresApproval: false,
       transcript: normalizedText,
-      reason: 'Local/free TTS selected by default to avoid surprise billing.'
+      reason: 'Local/free TTS selected by default to avoid surprise billing.',
     };
   }
 
   const paidEstimate = estimatePaidCost(normalizedText, request.mode);
-  const paidNeeded = PAID_ENGINES.includes(speaker.engine) || request.mode === 'podcast' || isExternalDestination(request.destination);
+  const paidNeeded =
+    PAID_ENGINES.includes(speaker.engine) ||
+    request.mode === 'podcast' ||
+    isExternalDestination(request.destination);
 
   if (paidNeeded) {
-    const allowed = policy.allowPaid && request.approvedForPaid && paidEstimate <= policy.maxEstimatedCostUsd;
+    const allowed =
+      policy.allowPaid && request.approvedForPaid && paidEstimate <= policy.maxEstimatedCostUsd;
     if (!allowed) {
       return {
         speaker,
@@ -119,7 +195,7 @@ export function planVoiceRender(request: VoiceRenderRequest, cacheHasKey = false
         estimatedCostUsd: paidEstimate,
         requiresApproval: true,
         transcript: normalizedText,
-        reason: 'Paid or external voice render requires approval. Returning transcript fallback.'
+        reason: 'Paid or external voice render requires approval. Returning transcript fallback.',
       };
     }
 
@@ -132,7 +208,7 @@ export function planVoiceRender(request: VoiceRenderRequest, cacheHasKey = false
       estimatedCostUsd: paidEstimate,
       requiresApproval: false,
       transcript: normalizedText,
-      reason: 'Paid voice render approved within budget policy.'
+      reason: 'Paid voice render approved within budget policy.',
     };
   }
 
@@ -145,7 +221,7 @@ export function planVoiceRender(request: VoiceRenderRequest, cacheHasKey = false
     estimatedCostUsd: 0,
     requiresApproval: false,
     transcript: normalizedText,
-    reason: 'Remote free voice lane selected.'
+    reason: 'Remote free voice lane selected.',
   };
 }
 
@@ -159,5 +235,7 @@ export function buildVoiceReceipt(plan: VoiceRenderPlan) {
     requiresApproval: plan.requiresApproval,
     cacheKey: plan.cacheKey,
     reason: plan.reason,
+    vpsEndpoint: plan.vpsEndpoint,
+    vpsTargetNode: plan.vpsTargetNode,
   };
 }

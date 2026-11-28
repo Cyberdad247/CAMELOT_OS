@@ -1,0 +1,54 @@
+{
+  "ucp_version": "1.0.0",
+  "brand": "Head Artworks LLC",
+  "location": {
+    "city": "Cleveland",
+    "state": "OH",
+    "country": "US",
+    "coordinates": { "lat": 41.4993, "lng": -81.6944 }
+  },
+  "commerce_protocol": "SHOPIFY_STOREFRONT_GRAPHQL",
+  "storefront_domain": "headartwork.myshopify.com",
+  "currency": "USD",
+  "shipping": {
+    "local_cleveland_pickup": {
+      "enabled": true,
+      "fee": 0.00,
+      "locations": ["West Side Market Annex", "Tremont Collective"]
+    },
+    "domestic_standard": {
+      "carrier": "USPS Priority",
+      "free_threshold_usd": 65.00,
+      "flat_rate_usd": 6.95
+    }
+  },
+  "agent_tools": [
+    {
+      "name": "search_by_mood",
+      "endpoint": "/api/scent-search",
+      "method": "POST",
+      "description": "Matches customer intent or emotional state to verified physical olfactory SKUs in under 15us"
+    },
+    {
+      "name": "get_cleveland_stockists",
+      "endpoint": "/api/cleveland-stockists",
+      "method": "GET",
+      "description": "Returns physical retail stores in Northeast Ohio carrying live inventory"
+    },
+    {
+      "name": "atomic_bundle_checkout",
+      "endpoint": "/api/bundle-checkout",
+      "method": "POST",
+      "description": "Dispatches The Head Lights Edit 3-piece bundle with single-mutation cart creation"
+    }
+  ],
+  "featured_bundles": [
+    {
+      "id": "THE_HEAD_LIGHTS_EDIT",
+      "name": "The Head Lights Edit",
+      "skus": ["VAR-CANDLE-AMBER", "VAR-BODYSPRAY-OUD", "VAR-INCENSE-MIDNIGHT"],
+      "bundle_price_usd": 78.00,
+      "retail_value_usd": 92.00
+    }
+  ]
+}

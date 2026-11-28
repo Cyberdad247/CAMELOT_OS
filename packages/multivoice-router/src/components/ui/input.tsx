@@ -4,8 +4,9 @@ import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "@/lib/utils"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  const Comp = InputPrimitive as any;
   return (
-    <InputPrimitive
+    <Comp
       type={type}
       data-slot="input"
       className={cn(

@@ -1,4 +1,3 @@
-
 export interface DiagnosticResult {
   id: string;
   name: string;
@@ -13,5 +12,7 @@ export const DIAGNOSTIC_KEYS = {
   FIREBASE: 'firebase',
   GOOGLE_AUTH: 'google_auth',
   TAILSCALE: 'tailscale',
-  GEMINI: 'gemini_api'
+  GEMINI: 'gemini_api',
+  VPS_HUB: 'vps_hub',
+  AOEDE_VOICE: 'aoede_voice',
 } as const;

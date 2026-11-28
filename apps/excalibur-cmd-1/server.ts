@@ -4,6 +4,7 @@ import { createServer as createViteServer } from 'vite';
 import { registryRouter } from './src/server/registry';
 import { telemetryRouter } from './src/server/telemetry';
 import { authRouter } from './src/server/auth';
+import { vpsVoiceBridgeRouter } from './src/server/vpsVoiceBridge';
 
 async function startServer() {
   const app = express();
@@ -22,6 +23,8 @@ async function startServer() {
   app.use('/api/v1', authRouter);
   app.use('/api/nodes', registryRouter);
   app.use('/api/telemetry', telemetryRouter);
+  app.use('/api', vpsVoiceBridgeRouter);
+
   
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', time: new Date().toISOString() });

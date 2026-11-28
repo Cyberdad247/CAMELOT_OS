@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
 import express from 'express';
+import { describe, expect, it } from 'vitest';
 import htmxRouter from './htmx_router';
 
 describe('Bifrost HATEOAS / HTMX Router', () => {
@@ -260,6 +260,332 @@ describe('Bifrost HATEOAS / HTMX Router', () => {
     expect(res.text).toContain('Security conflict');
     expect(res.text).toContain('strictly denied');
   });
+
+  // ---------------------------------------------------------------------------
+  // Excalibur HTMX Command Center Tests (ConeAI Assimilation)
+  // ---------------------------------------------------------------------------
+
+  it('renders Excalibur Command Center shell with S26 Ultra specs', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('EXCALIBUR HTMX COMMAND CENTER');
+    expect(res.text).toContain('vashawns-s26-ultra');
+    expect(res.text).toContain('Snapdragon 8 Elite');
+    expect(res.text).toContain('Dynamic Island Floating Overlay');
+    expect(res.text).toContain('ConeAI');
+  });
+
+  it('serves Excalibur live telemetry strip enforcing Law 03 memory ceiling', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/telemetry`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('120 Hz');
+    expect(res.text).toContain('1420 MB');
+    expect(res.text).toContain('Cap: 3,584 MB');
+    expect(res.text).toContain('100.106.246.126');
+  });
+
+  it('toggles Dynamic Island state between Compact and Expanded', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/island/toggle`, {
+          method: 'POST',
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('EXCALIBUR DYNAMIC ISLAND (EXPANDED)');
+  });
+
+  it('dispatches zero-key system intents (torch, alarm, media, navigate)', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/intent/torch`, {
+          method: 'POST',
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Flashlight');
+    expect(res.text).toContain('CameraManager.setTorchMode()');
+  });
+
+  it('intercepts high-risk action in RiskGuard hardware perimeter', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/action`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'click',
+            target: 'Confirm Payment $99.00',
+          }),
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Iron Gate / RiskGuard authorization');
+
+    // Verify RiskGuard panel now shows pending approval
+    const guardRes = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/riskguard`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(guardRes.status).toBe(200);
+    expect(guardRes.text).toContain('IRON GATE INTERCEPTION');
+    expect(guardRes.text).toContain('Confirm Payment $99.00');
+
+    // Resolve RiskGuard approval
+    const resolveRes = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(
+          `http://127.0.0.1:${port}/htmx/excalibur/riskguard/resolve?decision=approve`,
+          {
+            method: 'POST',
+          },
+        );
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(resolveRes.status).toBe(200);
+    expect(resolveRes.text).toContain('Operator Approved action');
+  });
+
+  it('executes ConeCode remote terminal commands', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/remote/cmd`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cmd: 'status' }),
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('[ConeCode]');
+    expect(res.text).toContain('S26 Ultra Online');
+  });
+
+  it('renders Project Minerva scientific research cockpit via HTMX', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/minerva`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('PROJECT MINERVA');
+    expect(res.text).toContain('SCIENTIFIC RESEARCH PAPER ANALYSIS ENGINE');
+    expect(res.text).toContain('PRISMA-2020');
+    expect(res.text).toContain('minerva-document-viewer');
+  });
+
+  it('renders markdown document to formatted HTML in Minerva viewer', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/minerva/doc/global/ResearchPlan`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Research Plan');
+    expect(res.text).toContain('MINERVA-RESEARCH-2026');
+    expect(res.text).toContain('#D4AF37');
+  });
+
+  it('computes real-time meta-analysis and renders SVG forest plot', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/minerva/meta-analysis/calculate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ paradigm: 'SANDBOX', baselineAsr: '84', defendedAsr: '12' }),
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain("Pooled Effect (Hedges' g)");
+    expect(res.text).toContain('<svg');
+    expect(res.text).toContain('HarmBench');
+    expect(res.text).toContain('DerSimonian-Laird');
+  });
+
+  it('generates multi-speaker Aoede S2S audio brief dialogue', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/minerva/audio/brief`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ studyId: 'MINERVA-STUDY-001' }),
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Aoede S2S Stream Active');
+    expect(res.text).toContain('Dr. Aris (Host)');
+    expect(res.text).toContain('Dr. Thorne (Skeptic)');
+  });
+
+  it('renders Excalibur SMS Gateway HTMX surface and handles outbound dispatch', async () => {
+    // 1. GET /htmx/excalibur/sms
+    const getRes = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/sms`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(getRes.status).toBe(200);
+    expect(getRes.text).toContain('EXCALIBUR S26 ULTRA CELLULAR GATEWAY');
+    expect(getRes.text).toContain('Port :8080');
+
+    // 2. POST /htmx/excalibur/sms/send
+    const postRes = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/excalibur/sms/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            recipient: '+12165550199',
+            message: '//GO 0x9B4F',
+            mode: 'DATA_SMS',
+          }),
+        });
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(postRes.status).toBe(200);
+    expect(postRes.text).toContain('Binary Data-SMS Dispatched (Port 53739)');
+    expect(postRes.text).toContain('+12165550199');
+  });
+
+  it('renders Sovereign VPS Hub & CloudBrain always-on topology panel', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/cloudbrain`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('VPS Hub & CloudBrain Topology');
+    expect(res.text).toContain('Sovereign VPS Hub (KVM563)');
+    expect(res.text).toContain('CloudBrain Cognitive Mesh');
+    expect(res.text).toContain('74/74 NODES');
+    expect(res.text).toContain('Resilient VFS Outbox Buffer');
+    expect(res.text).toContain('Source Quota Guardrail');
+    expect(res.text).toContain('CAP Theorem in Practice');
+  });
+
+  it('renders WorldTree Dual Watchers & Speech Bootstrapper panel', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/watchers`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('WorldTree Dual Watchers &amp; Speech Bootstrapper');
+    expect(res.text).toContain('Native Rust Watcher Daemon');
+    expect(res.text).toContain('Native Go Watcher Sidecar');
+    expect(res.text).toContain('RUST_NOTIFY_PRIMARY');
+  });
+
+  it('renders Chameleon Voice & Titan Prompt Engine Bridge panel', async () => {
+    const res = await new Promise<{ status: number; text: string }>((resolve) => {
+      const server = app.listen(0, async () => {
+        const addr = server.address();
+        const port = typeof addr === 'object' && addr ? addr.port : 0;
+        const resp = await fetch(`http://127.0.0.1:${port}/htmx/chameleon`);
+        const text = await resp.text();
+        server.close(() => resolve({ status: resp.status, text }));
+      });
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Chameleon Voice &amp; Titan Prompt Engine Bridge');
+    expect(res.text).toContain('SIR_CODEX');
+    expect(res.text).toContain('PAL (Program-Aided Language)');
+    expect(res.text).toContain('MERLIN_OMEGA');
+    expect(res.text).toContain('CHAMELEON_TITAN_BRIDGE');
+  });
 });
-
-

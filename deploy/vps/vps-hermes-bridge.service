@@ -1,0 +1,29 @@
+[Unit]
+Description=Camelot-OS Native Go VPS Hermes Bridge (Port :8095)
+Documentation=https://camelot-os.dev/ukg/v10001/vps_hermes_bridge
+After=network.target tailscaled.service
+Wants=tailscaled.service
+
+[Service]
+Type=simple
+User=camelot
+Group=camelot
+WorkingDirectory=/opt/vps-bridge
+ExecStart=/usr/local/bin/vps_hermes_bridge
+Restart=always
+RestartSec=3s
+Environment=PORT=8095
+Environment=BIFROST_AUTH_TOKEN=Bearer CAMELOT_BIFROST_SECURE_TOKEN_SLAB_VAL
+
+# [4GB HARD SCARCITY PROTOCOL ENFORCEMENT]
+# Pure Go footprint consumes < 25MB RSS
+MemoryMax=256M
+MemoryHigh=192M
+MemorySwapMax=0M
+
+# Security Sandboxing & Hygiene
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

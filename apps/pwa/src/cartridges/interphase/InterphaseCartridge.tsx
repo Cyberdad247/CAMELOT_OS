@@ -9,8 +9,8 @@
 // deliberately NOT reproduced here rather than stubbed, so this cartridge has
 // exactly one responsibility: arbitrated, bounded microphone capture.
 //
-// Styling uses the tokens from `tailwind.config.js` (the ACTIVE config —
-// `tailwind.config.ts` is shadowed by it) to match `components/tabs/*`.
+// Styling uses the tokens from `tailwind.config.js` (the single active config)
+// to match `components/tabs/*`.
 
 'use client';
 
@@ -105,6 +105,23 @@ export function InterphaseCartridge({
             </div>
           ))}
         </div>
+
+        {runtime.active && (
+          <div className="border-gold/10 border-t px-5 py-3 bg-smoke-900/40">
+            <div className="flex items-center justify-between text-[10px] text-white/40 uppercase tracking-[0.18em] mb-1.5">
+              <span>RMS Signal Energy</span>
+              <span className="font-mono text-gold-royal">
+                {Math.round(runtime.metrics.lastRms * 100)}%
+              </span>
+            </div>
+            <div className="h-1.5 w-full bg-smoke-900 overflow-hidden border border-gold/20">
+              <div
+                className="h-full bg-gradient-to-r from-gold/50 via-gold to-violet transition-all duration-75"
+                style={{ width: `${Math.min(100, Math.max(0, runtime.metrics.lastRms * 100))}%` }}
+              />
+            </div>
+          </div>
+        )}
 
         {runtime.error ? (
           <div className="border-red-400/30 border-t px-5 py-3 text-red-400 text-xs">

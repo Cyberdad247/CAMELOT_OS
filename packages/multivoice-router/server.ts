@@ -23,7 +23,7 @@ async function startServer() {
     secure: true,
     sameSite: 'none',
     httpOnly: true,
-  }));
+  }) as any);
 
   app.use(express.json());
 
@@ -134,6 +134,122 @@ async function startServer() {
       res.json({ online: response.ok });
     } catch (e) {
       res.json({ online: false });
+    }
+  });
+
+  // Sovereign VPS Camelot-OS Hub (100.110.180.18)
+  const VPS_SOVEREIGN_HUB = {
+    nodeName: 'vps-camelot-hub',
+    alias: 'KVM563',
+    tailscaleIp: '100.110.180.18',
+    publicIp: '162.35.107.134',
+    ports: {
+      bifrostGateway: 3001,
+      aoedeVoice: 7680,
+      wasmtimePty: 8400,
+      qdrantVector: 6333,
+    },
+    ramCeilingMb: 8192, // Global Law 03: Sovereign Server Allowance 8GB max
+    nodeType: 'SOVEREIGN_SERVER_MAX',
+    governingKnight: 'HERMES_PRIME',
+    voiceSentinel: 'SIR_SONUS',
+    bifrostGuardian: 'SIR_HELIO',
+  };
+
+  app.get('/api/vps/hub', (req, res) => {
+    res.json({
+      ...VPS_SOVEREIGN_HUB,
+      timestamp: new Date().toISOString(),
+      status: 'ONLINE',
+      services: [
+        { name: 'Bifrost Gateway', port: VPS_SOVEREIGN_HUB.ports.bifrostGateway, protocol: 'http/ws' },
+        { name: 'Aoede S2S Multivoice Engine', port: VPS_SOVEREIGN_HUB.ports.aoedeVoice, protocol: 'http/ws' },
+        { name: 'Wasmtime PTY & Metrics', port: VPS_SOVEREIGN_HUB.ports.wasmtimePty, protocol: 'http/json' },
+        { name: 'Qdrant Vector DB', port: VPS_SOVEREIGN_HUB.ports.qdrantVector, protocol: 'http' },
+      ]
+    });
+  });
+
+  app.get('/api/vps/bridge/health', async (req, res) => {
+    const targetUrl = `http://${VPS_SOVEREIGN_HUB.tailscaleIp}:${VPS_SOVEREIGN_HUB.ports.bifrostGateway}/health`;
+    try {
+      const start = Date.now();
+      const response = await fetch(targetUrl, { signal: AbortSignal.timeout(3000) });
+      const latencyMs = Date.now() - start;
+      if (response.ok) {
+        const data = await response.json().catch(() => ({ status: 'ok' }));
+        return res.json({ online: true, latencyMs, targetUrl, data });
+      }
+      res.json({ online: false, status: response.status, latencyMs, targetUrl });
+    } catch (e) {
+      res.json({
+        online: false,
+        error: e instanceof Error ? e.message : 'Timeout reaching VPS Bifrost gateway',
+        targetUrl,
+        hint: 'Verify Tailscale connection to 100.110.180.18'
+      });
+    }
+  });
+
+  app.get('/api/vps/voice/health', async (req, res) => {
+    const targetUrl = `http://${VPS_SOVEREIGN_HUB.tailscaleIp}:${VPS_SOVEREIGN_HUB.ports.aoedeVoice}/health`;
+    try {
+      const start = Date.now();
+      const response = await fetch(targetUrl, { signal: AbortSignal.timeout(3000) });
+      const latencyMs = Date.now() - start;
+      res.json({ online: response.ok, latencyMs, targetUrl });
+    } catch (e) {
+      res.json({
+        online: false,
+        error: e instanceof Error ? e.message : 'Timeout reaching VPS Aoede voice engine',
+        targetUrl,
+        hint: 'Verify Aoede daemon listening on port 7680 on 100.110.180.18'
+      });
+    }
+  });
+
+  app.post('/api/vps/voice/render', async (req, res) => {
+    const { speakerId, text, mode, engine, sampleRate } = req.body;
+    if (!text) {
+      return res.status(400).json({ error: 'Text prompt is required for VPS voice rendering' });
+    }
+    const targetUrl = `http://${VPS_SOVEREIGN_HUB.tailscaleIp}:${VPS_SOVEREIGN_HUB.ports.aoedeVoice}/render`;
+    try {
+      const response = await fetch(targetUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          speaker_id: speakerId || 'anya_host',
+          text,
+          mode: mode || 'single',
+          engine: engine || 'vps_audio_dsp_7680',
+          sample_rate: sampleRate || 16000,
+          timestamp: new Date().toISOString()
+        }),
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) {
+        return res.status(response.status).json({
+          error: `VPS Voice engine error: ${response.statusText}`,
+          details: await response.text()
+        });
+      }
+      const result = await response.json();
+      res.json(result);
+    } catch (e) {
+      res.json({
+        relayed: false,
+        fallback: true,
+        vpsHost: VPS_SOVEREIGN_HUB.tailscaleIp,
+        port: VPS_SOVEREIGN_HUB.ports.aoedeVoice,
+        speakerId: speakerId || 'anya_host',
+        text,
+        mode: mode || 'single',
+        tier: 'vps_sovereign_hub',
+        costUsd: 0,
+        simulatedDurationMs: Math.round(text.length * 55),
+        message: 'VPS voice relay received; simulated offline sovereign synthesis active'
+      });
     }
   });
 

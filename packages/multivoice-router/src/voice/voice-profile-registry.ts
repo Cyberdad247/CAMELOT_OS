@@ -1,5 +1,35 @@
-export type VoiceEngine = 'sanotts' | 'vibevoice_realtime' | 'kokoro_onnx' | 'piper' | 'gemini_live' | 'suno' | 'udio' | 'notebooklm_audio' | 'stub';
+export type VoiceEngine =
+  | 'mediapipe_tts'
+  | 'sanotts'
+  | 'vibevoice_realtime'
+  | 'kokoro_onnx'
+  | 'piper'
+  | 'gemini_live'
+  | 'suno'
+  | 'udio'
+  | 'notebooklm_audio'
+  | 'stub'
+  | 'vps_audio_dsp_7680'
+  | 'vps_sanotts'
+  | 'vps_vibevoice_realtime'
+  | 'vps_hermes_prime_voice';
 export type VoiceMode = 'single' | 'council' | 'podcast' | 'automation';
+
+export interface MediaPipeTtsConfig {
+  modelPath: string; // URL or bundle path to .litertlm single-file model bundle
+  speakerId: number | string; // bundled speaker embedding index or persona name
+  delegate?: 'GPU' | 'CPU'; // WebGPU delegate or WASM SIMD CPU
+  sampleRate?: number; // default 24000 Hz normalized float32
+  enableClauseStreaming?: boolean;
+}
+
+export interface VpsHubVoiceConfig {
+  vpsHost: string; // e.g. '100.110.180.18'
+  vpsPort: number; // e.g. 7680
+  sovereignNode: string; // 'vps-camelot-hub'
+  routePreference: 'vps_priority' | 'local_fallback' | 'cloud_bridge';
+  audioDspEndpoint: string;
+}
 
 export interface VoiceCloningConfig {
   engine: VoiceEngine;
@@ -71,7 +101,11 @@ export interface KnightRpgCodexConfig {
 }
 
 export interface KnightReyaFabricConfig {
-  handshakeStatus: 'APPROVED_LEASE' | 'HITL_GUIDED_ALPHA_OMEGA' | 'HANDSHAKE_REQUIRED' | 'SOVEREIGN_ROOT';
+  handshakeStatus:
+    | 'APPROVED_LEASE'
+    | 'HITL_GUIDED_ALPHA_OMEGA'
+    | 'HANDSHAKE_REQUIRED'
+    | 'SOVEREIGN_ROOT';
   autonomyTier: 'SOVEREIGN_ROOT' | 'HITL_GUIDED_ALPHA_OMEGA' | 'MANUAL_APPROVAL_REQUIRED';
   leaseActive: boolean;
   leaseExpiresAt: string | null;
@@ -97,7 +131,13 @@ export interface VoiceProfile {
   characterSheet?: KnightCharacterSheetConfig;
   rpgProgression?: KnightRpgCodexConfig;
   reyaFabricConnection?: KnightReyaFabricConfig;
+  vpsHubConfig?: VpsHubVoiceConfig;
+  mediapipeConfig?: MediaPipeTtsConfig;
 }
+
+export const CANONICAL_VPS_HOST = '100.110.180.18';
+export const CANONICAL_VPS_VOICE_PORT = 7680;
+export const CANONICAL_VPS_BIFROST_PORT = 3001;
 
 export const VOICE_PROFILES: VoiceProfile[] = [
   {
@@ -107,7 +147,14 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'gemini_live',
     style: 'fast, warm, street-smart operator voice; clear command framing',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['May initiate private local voice output.', 'External publishing requires HITL.']
+    safetyNotes: ['May initiate private local voice output.', 'External publishing requires HITL.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: CANONICAL_VPS_VOICE_PORT,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'vps_priority',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_VOICE_PORT}/dsp/anya`,
+    },
   },
   {
     speakerId: 'merlin_architect',
@@ -116,7 +163,14 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'kokoro_onnx',
     style: 'calm architectural explainer; precise and layered',
     allowedModes: ['council', 'podcast', 'automation'],
-    safetyNotes: ['Should explain plans, not execute actions directly.']
+    safetyNotes: ['Should explain plans, not execute actions directly.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: CANONICAL_VPS_VOICE_PORT,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'local_fallback',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_VOICE_PORT}/dsp/merlin`,
+    },
   },
   {
     speakerId: 'alex_roi',
@@ -125,7 +179,7 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'kokoro_onnx',
     style: 'sharp business strategist; ROI-first; concise judgment',
     allowedModes: ['council', 'podcast', 'automation'],
-    safetyNotes: ['Financial claims require Veritas review before external use.']
+    safetyNotes: ['Financial claims require Veritas review before external use.'],
   },
   {
     speakerId: 'gideon_auditor',
@@ -134,7 +188,7 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'kokoro_onnx',
     style: 'skeptical QA auditor; blunt but useful',
     allowedModes: ['council', 'podcast', 'automation'],
-    safetyNotes: ['Flags risk and uncertainty.']
+    safetyNotes: ['Flags risk and uncertainty.'],
   },
   {
     speakerId: 'apis_research',
@@ -143,43 +197,65 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'kokoro_onnx',
     style: 'evidence-focused researcher; cites source confidence',
     allowedModes: ['council', 'podcast', 'automation'],
-    safetyNotes: ['Source-backed claims only.']
+    safetyNotes: ['Source-backed claims only.'],
   },
   {
     speakerId: 'sonus_narrator',
     knightId: 'sir_sonus',
     displayName: 'Sir Sonus',
-    engine: 'suno',
-    style: 'sonic director and narrator; cinematic transitions',
-    allowedModes: ['podcast', 'automation'],
-    safetyNotes: ['Publishing, cloning, or paid generation requires HITL.']
+    engine: 'vps_audio_dsp_7680',
+    style: 'sonic director and narrator; cinematic transitions; Aoede S2S conductor',
+    allowedModes: ['single', 'council', 'podcast', 'automation'],
+    safetyNotes: ['Publishing, cloning, or paid generation requires HITL.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: CANONICAL_VPS_VOICE_PORT,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'vps_priority',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_VOICE_PORT}/dsp/sonus`,
+    },
   },
   {
     speakerId: 'reya_companion',
     knightId: 'reya_nexus',
     displayName: 'REYA (The Sovereign Companion)',
     engine: 'gemini_live',
-    style: 'warm, intimate, empathetic companion timbre; sub-100ms duplex voice; universal kinetic edge fabric',
+    style:
+      'warm, intimate, empathetic companion timbre; sub-100ms duplex voice; universal kinetic edge fabric',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['Universal edge action layer; acts on phone and desktop with bounded memory.']
+    safetyNotes: ['Universal edge action layer; acts on phone and desktop with bounded memory.'],
   },
   {
     speakerId: 'boris_architect',
     knightId: 'sir_boris',
     displayName: 'Sir Boris',
-    engine: 'vibevoice_realtime',
+    engine: 'vps_vibevoice_realtime',
     style: 'brutalist frontend architect; structural, assertive, direct',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['AST and UI mutations governed by Iron Gate.']
+    safetyNotes: ['AST and UI mutations governed by Iron Gate.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: CANONICAL_VPS_VOICE_PORT,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'vps_priority',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_VOICE_PORT}/dsp/boris`,
+    },
   },
   {
     speakerId: 'codex_implementer',
     knightId: 'sir_codex',
     displayName: 'Sir Codex',
-    engine: 'vibevoice_realtime',
+    engine: 'vps_vibevoice_realtime',
     style: 'rapid kinetic developer; precise, concise, execution-focused',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['WASM32-WASI bounded sandbox execution only.']
+    safetyNotes: ['WASM32-WASI bounded sandbox execution only.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: CANONICAL_VPS_VOICE_PORT,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'vps_priority',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_VOICE_PORT}/dsp/codex`,
+    },
   },
   {
     speakerId: 'helio_sentinel',
@@ -188,7 +264,14 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'gemini_live',
     style: 'Bifrost guardian; vigilant, clear, telemetry-grounded',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['Air-gap shield and mTLS enforcement.']
+    safetyNotes: ['Air-gap shield and mTLS enforcement.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: CANONICAL_VPS_BIFROST_PORT,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'vps_priority',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:${CANONICAL_VPS_BIFROST_PORT}/voice/helio`,
+    },
   },
   {
     speakerId: 'lukas_telemetry',
@@ -197,7 +280,14 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'gemini_live',
     style: 'visual telemetry herald; crisp German-accented clarity, anomaly sentinel',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['Socket-level port and stream telemetry verification.']
+    safetyNotes: ['Socket-level port and stream telemetry verification.'],
+    vpsHubConfig: {
+      vpsHost: CANONICAL_VPS_HOST,
+      vpsPort: 8400,
+      sovereignNode: 'vps-camelot-hub',
+      routePreference: 'vps_priority',
+      audioDspEndpoint: `http://${CANONICAL_VPS_HOST}:8400/telemetry/voice`,
+    },
   },
   {
     speakerId: 'arthur_sovereign',
@@ -206,16 +296,16 @@ export const VOICE_PROFILES: VoiceProfile[] = [
     engine: 'gemini_live',
     style: 'supreme sovereign authority; calm, decisive, ethical resonance',
     allowedModes: ['single', 'council', 'podcast', 'automation'],
-    safetyNotes: ['Requires Sovereign Golden Seal for consequential releases.']
-  }
+    safetyNotes: ['Requires Sovereign Golden Seal for consequential releases.'],
+  },
 ];
 
 export function getVoiceProfile(speakerId: string): VoiceProfile | undefined {
-  return VOICE_PROFILES.find(v => v.speakerId === speakerId || v.knightId === speakerId);
+  return VOICE_PROFILES.find((v) => v.speakerId === speakerId || v.knightId === speakerId);
 }
 
 export function listVoiceProfilesForMode(mode: VoiceMode): VoiceProfile[] {
-  return VOICE_PROFILES.filter(v => v.allowedModes.includes(mode));
+  return VOICE_PROFILES.filter((v) => v.allowedModes.includes(mode));
 }
 
 export function getReyaChanneledProfile(knightId: string): VoiceProfile {
@@ -227,7 +317,7 @@ export function getReyaChanneledProfile(knightId: string): VoiceProfile {
 }
 
 export function listAllChanneledKnights(): string[] {
-  return VOICE_PROFILES.map(v => v.knightId);
+  return VOICE_PROFILES.map((v) => v.knightId);
 }
 
 export type AudioTransport = 'webrtc' | 'websocket' | 'agora_sd_rtn' | 'shared_memory_pipe';
@@ -240,6 +330,15 @@ export interface S2SOmniRoutingConfig {
   enableAec: boolean;
   maxCacheTokens?: number;
   sampleRate: number;
+}
+
+export function getVpsHubConfig(speakerId: string): VpsHubVoiceConfig | undefined {
+  const profile = getVoiceProfile(speakerId);
+  return profile?.vpsHubConfig;
+}
+
+export function listVpsCapableKnights(): string[] {
+  return VOICE_PROFILES.filter((v) => !!v.vpsHubConfig).map((v) => v.knightId);
 }
 
 export function getDefaultS2SOmniConfig(channelName = 'camelot_omni_s2s'): S2SOmniRoutingConfig {
@@ -272,4 +371,3 @@ export function createS2SOmniSessionParams(knightId: string, channelName = 'came
     },
   };
 }
-
