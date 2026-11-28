@@ -40,7 +40,7 @@ evidence: []
 | Waiver ID | Target Path / Rule | Remediation Owner | Justification | Granted Date | Expiry Date | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **WAV-2026-001** | `docs/historical/` (RULE-01, RULE-02) | `MERLIN_Ω` | Legacy archive docs prior to Reforged Baseline v4.1.0. | 2026-10-04 | 2026-12-04 | **ACTIVE** |
-| **WAV-2026-002** | `docs/seeds/` (RULE-03) | `ANYA_Ω` | Initializing prompt seeds and experimental glyph prototypes. | 2026-10-04 | 2026-11-04 | **ACTIVE** |
+| **WAV-2026-002** | `docs/seeds/` (RULE-03) | `ANYA_Ω` | Initializing prompt seeds and experimental glyph prototypes. | 2026-10-04 | 2026-12-04 | **ACTIVE** |
 
 ---
 

@@ -1,0 +1,230 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // PIECE 1: SOVEREIGN HEADER & TELEMETRY TRUST BADGE
+  File: sections/sovereign-header.liquid
+  Dependencies: Schema.org Organization, CSS Custom Properties
+  Accessibility: WCAG 2.1 AA Compliant, Zero CLS Layout Lock
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<style>
+  .sovereign-header-wrapper {
+    background-color: var(--color-bg-primary, #070709);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  }
+
+  .trust-telemetry-badge {
+    background-color: #0E0E12;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #F9F8F6;
+    min-height: 40px;
+  }
+
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .brand-plaque {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .brand-logo-ha {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #D4AF37;
+    background: #000;
+    color: #D4AF37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  }
+
+  .brand-titles .brand-name {
+    display: block;
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #F9F8F6;
+  }
+
+  .brand-titles .brand-sub {
+    display: block;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.5625rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #D4AF37;
+  }
+
+  .nav-links {
+    display: none;
+    gap: 1.5rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-links {
+      display: flex;
+    }
+  }
+
+  .nav-links a {
+    color: rgba(249, 248, 246, 0.75);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: #D4AF37;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .btn-audio-toggle {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #D4AF37;
+    padding: 0.4rem 0.65rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-audio-toggle:hover {
+    border-color: #D4AF37;
+    color: #F9F8F6;
+  }
+
+  .btn-cart-bag {
+    background: #D4AF37;
+    color: #070709;
+    border: none;
+    padding: 0.45rem 0.85rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-cart-bag:hover {
+    background: #C49F2B;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .cart-count-badge {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #070709;
+    color: #D4AF37;
+    font-size: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<div class="sovereign-header-wrapper">
+  <!-- 1. CLEVELAND FAMILY-CRAFTED TELEMETRY BADGE -->
+  <aside class="trust-telemetry-badge" aria-label="Artisan Trust Badges">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span style="color: #D4AF37;">🛡️</span>
+        <span style="font-weight: 700;">Cleveland Family-Crafted</span>
+        <span style="color: rgba(212, 175, 55, 0.4);">|</span>
+        <span style="color: #C86446;">Greater Cleveland, OH (41.4993° N, 81.6944° W)</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.6875rem;">
+        <span>✓ 100% Domestic Soy Wax</span>
+        <span>✓ Phthalate & Lead-Free</span>
+        <span style="color: #10B981; font-weight: 700;">● Pour Run #048 In Stock</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. MAIN HEADER -->
+  <header class="header-container">
+    <a href="/" class="brand-plaque">
+      <div class="brand-logo-ha">HA</div>
+      <div class="brand-titles">
+        <span class="brand-name">Head Artworks</span>
+        <span class="brand-sub">Sensory Architecture · Cleveland Atelier</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#categories">Taxonomy</a>
+      <a href="#sensory-shelf">Sensory Shelf</a>
+      <a href="#scent-journey">Scent Journey</a>
+      <a href="#grimoire">Grimoire</a>
+      <a href="#stockists" style="color: #C86446; font-weight: 700;">Stockists</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-audio-toggle" onclick="window.__TOGGLE_HEARTH_AUDIO && window.__TOGGLE_HEARTH_AUDIO()">
+        <span>🔈</span>
+        <span>432Hz</span>
+      </button>
+
+      <button type="button" class="btn-cart-bag" onclick="document.dispatchEvent(new CustomEvent('cart:open'))">
+        <span>BAG</span>
+        <span class="cart-count-badge">{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "Sovereign Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "batch_run",
+      "label": "Live Batch Run Label",
+      "default": "Pour Run #048 In Stock"
+    }
+  ]
+}
+{% endschema %}

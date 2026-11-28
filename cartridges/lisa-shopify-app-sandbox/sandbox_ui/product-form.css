@@ -1,0 +1,284 @@
+/**
+ * Head Artworks & Lisa E-Commerce
+ * Accessible Luxury Brutalist PDP Form Styling
+ * Palette: Obsidian Void (#050505), Luxora Gold (#D4AF37), Graphite Surface (#141414, #1F1F1F)
+ * Standards: WCAG 2.1 AA Focus-Visible Ring, Responsive Pill & Sensory Grids
+ */
+
+.product-form__wrapper {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  background-color: #0a0a0a;
+  border: 1px solid #27272a;
+  padding: 1.75rem;
+  box-sizing: border-box;
+  color: #f4f4f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   Accessible Visually-Hidden Pattern (WCAG 2.1 AA Compliant)
+   Leaves radio elements in tab sequence and accessibility trees.
+   ========================================================================== */
+.sr-only-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fieldset and Legend Formatting */
+.option-group {
+  border: none;
+  padding: 0;
+  margin: 0 0 1.75rem 0;
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: #a1a1aa;
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+.step-num {
+  color: #D4AF37;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.selected-value-display {
+  font-size: 0.875rem;
+  color: #D4AF37;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* ==========================================================================
+   Pill Button Group (Vessel Options)
+   ========================================================================== */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill-button {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.pill-target {
+  display: inline-block;
+  padding: 0.5rem 1.125rem;
+  background-color: #141414;
+  border: 1px solid #27272a;
+  color: #d4d4d8;
+  font-size: 0.8125rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.05em;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.pill-button:hover .pill-target {
+  background-color: #1f1f1f;
+  border-color: #52525b;
+  color: #ffffff;
+}
+
+/* Checked State */
+.sr-only-input:checked + .pill-target {
+  background-color: #1a180f;
+  border-color: #D4AF37;
+  color: #D4AF37;
+  box-shadow: inset 0 0 0 1px #D4AF37;
+}
+
+/* Focus-Visible Outline (Accessible Keyboard Navigation) */
+.sr-only-input:focus-visible + .pill-target {
+  outline: 2px solid #D4AF37;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Fragrance Grid & Sensory Cards
+   ========================================================================== */
+.fragrance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.fragrance-card {
+  position: relative;
+  cursor: pointer;
+  display: block;
+}
+
+.fragrance-card__surface {
+  background-color: #141414;
+  border: 1px solid #27272a;
+  padding: 1rem;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fragrance-card:hover .fragrance-card__surface {
+  background-color: #1a1a1a;
+  border-color: #52525b;
+}
+
+.fragrance-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fragrance-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #f4f4f5;
+  letter-spacing: 0.05em;
+}
+
+.fragrance-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #52525b;
+  background-color: transparent;
+  transition: all 150ms ease;
+}
+
+.fragrance-micro-notes {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+/* Checked State for Fragrance Card */
+.sr-only-input:checked + .fragrance-card__surface {
+  background-color: #18150c;
+  border-color: #D4AF37;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.12);
+}
+
+.sr-only-input:checked + .fragrance-card__surface .fragrance-name {
+  color: #D4AF37;
+}
+
+.sr-only-input:checked + .fragrance-card__surface .fragrance-indicator {
+  background-color: #D4AF37;
+  border-color: #D4AF37;
+  box-shadow: 0 0 6px #D4AF37;
+}
+
+.sr-only-input:checked + .fragrance-card__surface .fragrance-micro-notes {
+  color: #e4e4e7;
+}
+
+/* Focus-Visible Outline */
+.sr-only-input:focus-visible + .fragrance-card__surface {
+  outline: 2px solid #D4AF37;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Product Form Actions & Tactical CTA
+   ========================================================================== */
+.product-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #27272a;
+}
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #71717a;
+}
+
+.current-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.tactical-submit-btn {
+  width: 100%;
+  background-color: #D4AF37;
+  color: #050505;
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 150ms ease;
+  position: relative;
+}
+
+.tactical-submit-btn:hover:not(:disabled) {
+  background-color: #e2c056;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+  transform: translateY(-1px);
+}
+
+.tactical-submit-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tactical-submit-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.tactical-submit-btn:disabled {
+  background-color: #27272a;
+  color: #71717a;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.tactical-submit-btn.loading {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.stock-warning {
+  font-size: 0.75rem;
+  color: #f87171;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.hidden {
+  display: none !important;
+}

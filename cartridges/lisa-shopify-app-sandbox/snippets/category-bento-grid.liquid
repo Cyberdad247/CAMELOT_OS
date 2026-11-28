@@ -1,0 +1,313 @@
+{% comment %}
+  Snippet: bento-box-categories.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Stage 2: The Cabin & Controls — Interactive Bento Box
+  Features:
+    - 5 Main Categories: Artisan Soy Candles, Wax Tarts, Incense Cones, Cold-Process Soaps, Fine Body Sprays
+    - 2 Portal Links: The Phoenix Portal (?key=truth) & Cleveland Studio / Stockists Portal
+    - Aesthetic: Luxury Minimalist Brutalism (#0B0B0E, #C86446, #D4AF37)
+    - Zero CLS footprint, WCAG 2.1 AA contrast, and OS 2.0 schema compatibility
+{% endcomment %}
+
+<section class="headartworks-bento-section" aria-labelledby="bento-heading-{{ section.id | default: 'home' }}">
+  <div class="bento-container">
+    <!-- Header -->
+    <div class="bento-header">
+      <div class="bento-header-meta">
+        <span class="bento-tag">Sensory Catalog Architecture</span>
+        <h2 id="bento-heading-{{ section.id | default: 'home' }}" class="bento-title">
+          The Craft Taxonomy
+        </h2>
+      </div>
+      <p class="bento-subtitle">
+        Hand-poured and slow-cured in Greater Cleveland. Built with zero synthetic phthalates, lead, or artificial stabilizers.
+      </p>
+    </div>
+
+    <!-- 12-Column Asymmetric Bento Grid -->
+    <div class="bento-grid">
+      <!-- 01. Artisan Soy Candles (Featured 8-Col Anchor) -->
+      <a href="{{ section.settings.cat_candles_url | default: '/collections/artisan-soy-candles' }}" class="bento-card bento-card-large bento-candles">
+        <div class="bento-card-bg"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-index">01</span>
+            <span class="bento-badge-text">Flagship Formulation</span>
+          </div>
+          <h3 class="bento-card-title">Artisan Soy Candles</h3>
+          <p class="bento-card-desc">
+            100% Midwestern domestic soy wax poured into hand-turned obsidian ceramic, brushed titanium, and gold relic vessels. Lead-free braided cotton wicks for a 65+ hour clean burn.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-tag">Cold Throw: 5ft · Hot Throw: 14ft</span>
+            <span class="bento-arrow">Explore Pours →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02. Fine Body Sprays (4-Col High Column) -->
+      <a href="{{ section.settings.cat_sprays_url | default: '/collections/fine-body-sprays' }}" class="bento-card bento-card-tall bento-sprays">
+        <div class="bento-card-bg"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-index">02</span>
+            <span class="bento-badge-text">Personal & Atmospheric</span>
+          </div>
+          <h3 class="bento-card-title">Fine Body Sprays</h3>
+          <p class="bento-card-desc">
+            High-concentration eau de parfum atmospheric mists. Royal Oud, Bergamot, and Cardamom formulated for all-day sillage.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-tag">3.4oz Glass Flacon</span>
+            <span class="bento-arrow">Discover →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 03. Cold-Process Soaps (4-Col) -->
+      <a href="{{ section.settings.cat_soaps_url | default: '/collections/handcrafted-soaps' }}" class="bento-card bento-soaps">
+        <div class="bento-card-bg"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-index">03</span>
+            <span class="bento-badge-text">6-Week Slow Cured</span>
+          </div>
+          <h3 class="bento-card-title">Cold-Process Soaps</h3>
+          <p class="bento-card-desc">
+            Unrefined organic Ghana shea butter and extra virgin coconut oil. 100% naturally retained vegetable glycerin.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-tag">4.5oz Cut Bars</span>
+            <span class="bento-arrow">Shop Soaps →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 04. Raw Incense Cones (4-Col) -->
+      <a href="{{ section.settings.cat_incense_url | default: '/collections/raw-incense-cones' }}" class="bento-card bento-incense">
+        <div class="bento-card-bg"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-index">04</span>
+            <span class="bento-badge-text">Temple Resins</span>
+          </div>
+          <h3 class="bento-card-title">Raw Incense Cones</h3>
+          <p class="bento-card-desc">
+            Hand-rolled raw charcoal cones steeped in Somalian frankincense tears, myrrh, and dark smoked vanilla.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-tag">24ct Sealed Tins</span>
+            <span class="bento-arrow">Ignite →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 05. Wax Tarts (4-Col) -->
+      <a href="{{ section.settings.cat_tarts_url | default: '/collections/wax-tarts' }}" class="bento-card bento-tarts">
+        <div class="bento-card-bg"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-index">05</span>
+            <span class="bento-badge-text">Flameless Dispersion</span>
+          </div>
+          <h3 class="bento-card-title">Aromatic Wax Tarts</h3>
+          <p class="bento-card-desc">
+            High-throw pure soy break-apart melts for warmers. Continuous slow dispersion for private chambers and workspaces.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-tag">6-Cube Snap Clamshells</span>
+            <span class="bento-arrow">View Melts →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PORTAL 01. The Phoenix Portal (Hidden Truth-Seeker Access) -->
+      <a href="/phoenix?key=truth" class="bento-card bento-portal bento-phoenix" aria-label="Enter The Phoenix Portal">
+        <div class="bento-card-bg portal-glow-phoenix"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-portal-indicator">● ENCRYPTED PORTAL</span>
+          </div>
+          <h3 class="bento-card-title bento-gold-title">The Phoenix Portal</h3>
+          <p class="bento-card-desc">
+            The sovereign archive for high-density truth-seekers and esoteric research. Accessible only via sacred access key or verified glyph.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-code font-mono">[?key=truth]</span>
+            <span class="bento-arrow text-gold">Unlock Entry ⚚</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PORTAL 02. Cleveland Studio & Stockists (Local Retail Anchor) -->
+      <a href="#stockists" class="bento-card bento-portal bento-cleveland" aria-label="View Cleveland Studio & Stockists">
+        <div class="bento-card-bg portal-glow-cleveland"></div>
+        <div class="bento-card-content">
+          <div class="bento-meta-badge">
+            <span class="bento-portal-indicator text-terracotta">● LOCAL ANCHOR</span>
+          </div>
+          <h3 class="bento-card-title bento-terracotta-title">Cleveland Studio & Stockists</h3>
+          <p class="bento-card-desc">
+            Visit physical retail partner locations across Greater Cleveland: West Side Market Artisan Annex, Tremont Craft Collective, and Chagrin Falls Sanctuary.
+          </p>
+          <div class="bento-card-footer">
+            <span class="bento-footer-code font-mono">41.4993° N, 81.6944° W</span>
+            <span class="bento-arrow text-terracotta">Find Stockists 📍</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .headartworks-bento-section {
+    background-color: #0B0B0E;
+    color: #F8F7F4;
+    padding: 4rem 1.5rem;
+    position: relative;
+    box-sizing: border-box;
+  }
+  .bento-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .bento-header {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .bento-tag {
+    font-family: monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #C86446;
+  }
+  .bento-title {
+    font-family: serif;
+    font-size: 2.25rem;
+    margin: 0.25rem 0;
+    color: #F8F7F4;
+  }
+  .bento-subtitle {
+    font-size: 0.85rem;
+    color: rgba(248, 247, 244, 0.7);
+    max-width: 650px;
+    line-height: 1.5;
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+  }
+  .bento-card {
+    position: relative;
+    background-color: #141419;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 1.75rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    min-height: 240px;
+  }
+  .bento-card:hover {
+    border-color: #D4AF37;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.15);
+  }
+  .bento-card-large {
+    grid-column: span 8;
+  }
+  .bento-card-tall {
+    grid-column: span 4;
+  }
+  .bento-soaps, .bento-incense, .bento-tarts {
+    grid-column: span 4;
+  }
+  .bento-portal {
+    grid-column: span 6;
+    border-width: 2px;
+  }
+  .bento-phoenix {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, #141419 0%, #1a1510 100%);
+  }
+  .bento-cleveland {
+    border-color: rgba(200, 100, 70, 0.4);
+    background: linear-gradient(135deg, #141419 0%, #1a1210 100%);
+  }
+  .bento-meta-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-family: monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+  }
+  .bento-index {
+    color: #D4AF37;
+    font-weight: bold;
+  }
+  .bento-badge-text {
+    color: rgba(248, 247, 244, 0.6);
+  }
+  .bento-portal-indicator {
+    color: #D4AF37;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+  }
+  .bento-card-title {
+    font-family: serif;
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+    color: #F8F7F4;
+  }
+  .bento-gold-title {
+    color: #D4AF37;
+  }
+  .bento-terracotta-title {
+    color: #C86446;
+  }
+  .bento-card-desc {
+    font-size: 0.8rem;
+    color: rgba(248, 247, 244, 0.75);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .bento-card-footer {
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    padding-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 0.7rem;
+  }
+  .bento-footer-tag {
+    color: rgba(248, 247, 244, 0.5);
+  }
+  .bento-footer-code {
+    color: #C86446;
+  }
+  .bento-arrow {
+    color: #D4AF37;
+    font-weight: bold;
+  }
+  .text-gold { color: #D4AF37; }
+  .text-terracotta { color: #C86446; }
+
+  @media (max-width: 900px) {
+    .bento-card-large, .bento-card-tall, .bento-soaps, .bento-incense, .bento-tarts, .bento-portal {
+      grid-column: span 12;
+    }
+  }
+</style>

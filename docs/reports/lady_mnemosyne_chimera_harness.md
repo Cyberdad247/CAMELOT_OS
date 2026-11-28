@@ -1,10 +1,10 @@
 # Lady Mnemosyne Chimera Harness
 
-- Generated UTC: 2026-09-17T04:22:07.604129+00:00
+- Generated UTC: 2026-11-26T04:58:00.819835+00:00
 - State: CHIMERA_READY
-- Hermes Emitted: False
+- Hermes Emitted: True
 - Squire Scan: C:\Users\vizio\CAMELOT_OS\control_plane
-- Squire Risk: 3.0
+- Squire Risk: 38.0
 - Phial Assignments: 8
 
 ## Cloudbrain

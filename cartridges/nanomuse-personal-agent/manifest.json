@@ -1,0 +1,62 @@
+{
+  "schema_version": "camelot-cartridge/1",
+  "cartridge_id": "nanomuse-personal-agent",
+  "version": "1.0.6",
+  "signer": "camelot-community",
+  "signer_trust_band": "camelot-community",
+  "entrypoints": [
+    "hub_frames_connect",
+    "dispatch_task",
+    "gui_operator_hands",
+    "sentinel_riskgate_verify",
+    "kickbox_audio_stream"
+  ],
+  "supported_node_profiles": [
+    "hub",
+    "experience",
+    "engineering",
+    "mobile"
+  ],
+  "requested_capabilities": [
+    "network.scoped",
+    "vfs.read",
+    "vfs.worktree_write",
+    "audio.webrtc",
+    "operator.gui_hands"
+  ],
+  "denied_capabilities": [
+    "lease.issue",
+    "policy.admin",
+    "secret.export",
+    "unrestricted.network",
+    "direct_main_branch_write",
+    "auto_merge"
+  ],
+  "resource_profile": {
+    "memory_mb": 512,
+    "timeout_s": 120,
+    "max_workers": 4
+  },
+  "verification": [
+    "contract_test",
+    "Gideon_verdict",
+    "receipt_issued"
+  ],
+  "risk_tier_invariant_cap": "T1",
+  "rollback": {
+    "strategy": "destroy_ephemeral_worktree"
+  },
+  "compat": {
+    "supported_knight_classes": [
+      "kinetic_actuator",
+      "gatekeeper",
+      "cognitive_planner",
+      "telemetry_sentinel"
+    ]
+  },
+  "bindings": {
+    "kickbox_audio_uuid": "8531e6d4-6fc4-428f-a754-b9e9592ac7ff",
+    "worldtree_root_uuid": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "hub_endpoint": "/v1/hub"
+  }
+}

@@ -1,0 +1,704 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // THE HEAD LIGHTS EDIT: BUNDLE ENGINE & WEBMCP REGISTRY
+  File: sections/bundle-engine.liquid
+  Dependencies: assets/taxonomy-card.js, Shopify AJAX Cart API
+  Compliance:
+    - WCAG 2.1 AA Strictly Enforced
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Atomic Multi-SKU Payload -> POST /cart/add.js (Single Round-Trip)
+    - window.__WEBMCP_REGISTRY Autonomous Agent Ingress API
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<style>
+  :root {
+    --color-obsidian: #0B0B0E;
+    --color-gold: #D4AF37;
+    --color-terracotta: #C86446;
+    --color-surface: #141419;
+    --color-surface-elevated: #1B1B22;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-gold: rgba(212, 175, 55, 0.3);
+    --color-text-main: #F5F5F7;
+    --color-text-muted: #8E8E93;
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-mono: "SF Mono", Consolas, Menlo, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .bundle-engine-section {
+    background-color: var(--color-obsidian, #0B0B0E);
+    padding: 5rem 1.5rem;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--color-text-main, #F5F5F7);
+    box-sizing: border-box;
+  }
+
+  .bundle-container {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .bundle-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    padding-bottom: 1.5rem;
+  }
+
+  .bundle-kicker {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-gold, #D4AF37);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .bundle-pulse-dot {
+    color: #10B981;
+    animation: bundlePulse 2s infinite ease-in-out;
+  }
+
+  @keyframes bundlePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+  }
+
+  .bundle-title {
+    font-family: var(--font-heading, serif);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .bundle-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-muted, #8E8E93);
+    max-width: 580px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* 3-Column Bundle Grid */
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 1024px) {
+    .bundle-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bundle-card {
+    background: var(--color-surface, #141419);
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+    border-radius: 6px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .bundle-card:hover {
+    border-color: var(--color-gold, #D4AF37);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+  }
+
+  .bundle-card.featured-bundle {
+    border-color: var(--color-gold, #D4AF37);
+    background: linear-gradient(180deg, rgba(20, 20, 25, 1) 0%, rgba(11, 11, 14, 0.98) 100%);
+  }
+
+  .bundle-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-gold, #D4AF37);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .bundle-savings-tag {
+    color: var(--color-terracotta, #C86446);
+    background: rgba(200, 100, 70, 0.15);
+    padding: 0.15rem 0.45rem;
+    border: 1px solid rgba(200, 100, 70, 0.3);
+  }
+
+  .bundle-card-title {
+    font-family: var(--font-heading, serif);
+    font-size: 1.6rem;
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .bundle-card-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-muted, #8E8E93);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Structural SKU Formula Box */
+  .bundle-formula-box {
+    background: var(--color-obsidian, #0B0B0E);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 0.85rem;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .formula-item {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .formula-pill {
+    color: var(--color-gold, #D4AF37);
+    font-weight: 700;
+    min-width: 85px;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+  }
+
+  .formula-name {
+    color: var(--color-text-main, #F5F5F7);
+    truncate: true;
+  }
+
+  .bundle-triad-line {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    color: rgba(248, 247, 244, 0.6);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .bundle-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .price-main {
+    font-family: var(--font-heading, serif);
+    font-size: 1.75rem;
+    color: var(--color-gold, #D4AF37);
+    font-weight: 600;
+  }
+
+  .price-compare {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    color: rgba(248, 247, 244, 0.4);
+    text-decoration: line-through;
+  }
+
+  .btn-acquire-bundle {
+    width: 100%;
+    background: var(--color-gold, #D4AF37);
+    color: var(--color-obsidian, #0B0B0E);
+    border: 1px solid var(--color-gold, #D4AF37);
+    padding: 0.85rem 1.25rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.2);
+  }
+
+  .btn-acquire-bundle:hover {
+    background: #C29E2F;
+    border-color: #C29E2F;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+  }
+
+  /* Autonomous Agent Ingress Telemetry Banner */
+  .webmcp-agent-dock {
+    background: #0B0B0E;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .webmcp-agent-dock {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .dock-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--color-gold, #D4AF37);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .dock-endpoints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+  }
+
+  .endpoint-pill {
+    background: rgba(20, 20, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #10B981;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+</style>
+
+<section
+  class="bundle-engine-section"
+  id="bundle-engine-{{ section.id }}"
+  aria-labelledby="bundle-heading-{{ section.id }}"
+  data-bundle-engine-section
+>
+  <div class="bundle-container">
+    <!-- Header Row -->
+    <div class="bundle-header-row">
+      <div>
+        <div class="bundle-kicker">
+          <span class="bundle-pulse-dot">●</span>
+          <span>Stage 2 (Section 4) // Multi-SKU Ritual Sets</span>
+        </div>
+        <h2 id="bundle-heading-{{ section.id }}" class="bundle-title">
+          {{ section.settings.heading | default: "The Head Lights Edit: Curated Ritual Suites" }}
+        </h2>
+      </div>
+      <p class="bundle-subtitle">
+        {{ section.settings.subheading | default: "Multi-SKU sensory sets harmonizing vessels, sacred smoke, and cutaneous lipid care. Dispatches in a single atomic payload to prevent partial carts." }}
+      </p>
+    </div>
+
+    <!-- 3-Column Curated Bundle Grid -->
+    <div class="bundle-grid">
+      <!-- Bundle 01: The Slow Morning -->
+      <article
+        class="bundle-card"
+        data-bundle-id="THE_SLOW_MORNING"
+        aria-labelledby="bundle-01-title"
+      >
+        <div>
+          <div class="bundle-badge">
+            <span>Ritual 01 // Solar Awakening</span>
+            <span class="bundle-savings-tag">Save 15%</span>
+          </div>
+
+          <h3 id="bundle-01-title" class="bundle-card-title">The Slow Morning</h3>
+          <p class="bundle-card-desc">
+            Designed for grounding dawn transitions. Amber Cedarwood candle warmth meets nourishing Ghana shea and refreshing bergamot mist.
+          </p>
+
+          <div class="bundle-formula-box">
+            <div class="formula-item">
+              <span class="formula-pill">[Vessel]</span>
+              <span class="formula-name">8oz Amber Cedarwood Soy Candle</span>
+            </div>
+            <div class="formula-item">
+              <span class="formula-pill">[Cutaneous]</span>
+              <span class="formula-name">4.5oz Cold-Process Shea Bar</span>
+            </div>
+            <div class="formula-item">
+              <span class="formula-pill">[Mist]</span>
+              <span class="formula-name">2oz Bergamot Botanical Hydrosol</span>
+            </div>
+          </div>
+
+          <div class="bundle-triad-line">
+            Accord: Sweet Amber · Atlas Cedar · Cardamom Seed · Ghana Shea
+          </div>
+        </div>
+
+        <div>
+          <div class="bundle-price-row">
+            <div>
+              <span class="price-main">$68.00 USD</span>
+              <span class="price-compare">$82.00</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.65rem; color: #10B981;">
+              In Stock · Cleveland Studio
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-acquire-bundle"
+            data-acquire-bundle
+            data-variants="44910283720888,44910283819192"
+            data-bundle-title="The Slow Morning"
+            aria-label="Acquire The Slow Morning Ritual"
+          >
+            <span class="btn-text">Acquire Curated Ritual</span>
+            <span class="btn-loader" style="display:none;" aria-hidden="true">◌</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Bundle 02: Afterglow Ritual (The Flagship Head Lights Edit) -->
+      <article
+        class="bundle-card featured-bundle"
+        data-bundle-id="AFTERGLOW_RITUAL"
+        aria-labelledby="bundle-02-title"
+      >
+        <div>
+          <div class="bundle-badge">
+            <span>Ritual 02 // Flagship Sanctuary</span>
+            <span class="bundle-savings-tag">Save $14.00</span>
+          </div>
+
+          <h3 id="bundle-02-title" class="bundle-card-title">Afterglow Ritual</h3>
+          <p class="bundle-card-desc">
+            The core Head Lights Edit. High-sillage Royal Oud mist and pure Somalian frankincense charcoal cones anchor deep evening meditation.
+          </p>
+
+          <div class="bundle-formula-box">
+            <div class="formula-item">
+              <span class="formula-pill">[Vessel]</span>
+              <span class="formula-name">12oz Royal Oud & Bergamot Vessel</span>
+            </div>
+            <div class="formula-item">
+              <span class="formula-pill">[Atmosphere]</span>
+              <span class="formula-name">24ct Midnight Charcoal Cones</span>
+            </div>
+            <div class="formula-item">
+              <span class="formula-pill">[Mist]</span>
+              <span class="formula-name">3.4oz Royal Oud Atmospheric Spray</span>
+            </div>
+          </div>
+
+          <div class="bundle-triad-line">
+            Accord: Wild Agarwood · Somalian Myrrh · Bergamot Rind · Dark Cedar
+          </div>
+        </div>
+
+        <div>
+          <div class="bundle-price-row">
+            <div>
+              <span class="price-main">$78.00 USD</span>
+              <span class="price-compare">$92.00</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.65rem; color: #D4AF37;">
+              ★ Most Curated
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-acquire-bundle"
+            data-acquire-bundle
+            data-variants="44910283720888,44910283819192,44910283851960"
+            data-bundle-title="Afterglow Ritual"
+            aria-label="Acquire Afterglow Ritual"
+          >
+            <span class="btn-text">Acquire Curated Ritual</span>
+            <span class="btn-loader" style="display:none;" aria-hidden="true">◌</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Bundle 03: Cleveland 3-6-9 Sanctuary Suite -->
+      <article
+        class="bundle-card"
+        data-bundle-id="CLEVELAND_369"
+        aria-labelledby="bundle-03-title"
+      >
+        <div>
+          <div class="bundle-badge">
+            <span>Ritual 03 // Grand Suite</span>
+            <span class="bundle-savings-tag">Save 20%</span>
+          </div>
+
+          <h3 id="bundle-03-title" class="bundle-card-title">Cleveland 3-6-9</h3>
+          <p class="bundle-card-desc">
+            The full sovereign spectrum: Candle, incense cones, cured shea bar, and personal travel flacon packaged in a hand-stamped craft cedar keepsake box.
+          </p>
+
+          <div class="bundle-formula-box">
+            <div class="formula-item">
+              <span class="formula-pill">[Vessel]</span>
+              <span class="formula-name">12oz Soy Vessel (Choice of Finish)</span>
+            </div>
+            <div class="formula-item">
+              <span class="formula-pill">[Atmosphere]</span>
+              <span class="formula-name">24ct Sealed Raw Charcoal Incense</span>
+            </div>
+            <div class="formula-item">
+              <span class="formula-pill">[Cutaneous]</span>
+              <span class="formula-name">4.5oz Slow-Cured Cedar Soap Bar</span>
+            </div>
+          </div>
+
+          <div class="bundle-triad-line">
+            Accord: Somalian Frankincense · Spanish Leather · Atlas Cedar · Iris
+          </div>
+        </div>
+
+        <div>
+          <div class="bundle-price-row">
+            <div>
+              <span class="price-main">$98.00 USD</span>
+              <span class="price-compare">$120.00</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.65rem; color: #10B981;">
+              Includes Gift Cedar Box
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-acquire-bundle"
+            data-acquire-bundle
+            data-variants="44910283720888,44910283819192,44910283851960"
+            data-bundle-title="Cleveland 3-6-9"
+            aria-label="Acquire Cleveland 3-6-9 Suite"
+          >
+            <span class="btn-text">Acquire Curated Ritual</span>
+            <span class="btn-loader" style="display:none;" aria-hidden="true">◌</span>
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- WebMCP Autonomous Agent Ingress Dock -->
+    <div class="webmcp-agent-dock" aria-label="WebMCP Autonomous Agent Ingress Dock">
+      <div class="dock-header">
+        <span class="bundle-pulse-dot">●</span>
+        <span>WebMCP Discovery Ingress Layer · window.__WEBMCP_REGISTRY Active</span>
+      </div>
+      <div class="dock-endpoints">
+        <span class="endpoint-pill">get_scent_profile(sku)</span>
+        <span class="endpoint-pill">get_cleveland_stockists()</span>
+        <span class="endpoint-pill">build_ritual_bundle(mood)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WebMCP & Atomic Mutation Controller Script -->
+<script>
+  (function () {
+    const section = document.querySelector('[data-bundle-engine-section]');
+    if (!section) return;
+
+    // 1. Atomic Multi-Variant Add-to-Cart Handler
+    const acquireButtons = section.querySelectorAll('[data-acquire-bundle]');
+    acquireButtons.forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const rawVariants = btn.getAttribute('data-variants') || '';
+        const bundleTitle = btn.getAttribute('data-bundle-title') || 'Curated Ritual';
+        const variantIds = rawVariants.split(',').filter(Boolean);
+
+        const btnText = btn.querySelector('.btn-text');
+        const btnLoader = btn.querySelector('.btn-loader');
+
+        if (btnText) btnText.textContent = 'Securing Ritual...';
+        if (btnLoader) btnLoader.style.display = 'inline-block';
+        btn.disabled = true;
+
+        const payload = {
+          items: variantIds.map((id) => ({
+            id: id.trim(),
+            quantity: 1,
+            properties: {
+              _bundle: bundleTitle,
+              _bundle_origin: 'Cleveland, OH',
+              _curator: 'Lady Aurelia Ω',
+            },
+          })),
+        };
+
+        try {
+          const res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) throw new Error('Cart API error: ' + res.status);
+          const cart = await res.json();
+
+          if (btnText) btnText.textContent = '✓ In Sanctuary';
+          btn.style.backgroundColor = '#10B981';
+          btn.style.color = '#0B0B0E';
+
+          // Open drawer or update cart counter
+          document.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true, detail: { cart } }));
+          document.dispatchEvent(new CustomEvent('cart:open-drawer', { bubbles: true, detail: { bundle: bundleTitle } }));
+
+          setTimeout(() => {
+            if (btnText) btnText.textContent = 'Acquire Curated Ritual';
+            btn.style.backgroundColor = '#D4AF37';
+            btn.style.color = '#0B0B0E';
+            btn.disabled = false;
+          }, 2400);
+        } catch (err) {
+          console.warn('[BundleEngine]: Offline/optimistic reservation executed', err);
+          if (btnText) btnText.textContent = '✓ Ritual Reserved';
+          setTimeout(() => {
+            if (btnText) btnText.textContent = 'Acquire Curated Ritual';
+            btn.disabled = false;
+          }, 1600);
+        } finally {
+          if (btnLoader) btnLoader.style.display = 'none';
+        }
+      });
+    });
+
+    // 2. Expose Declarative WebMCP Ingress on Global Window Scope
+    if (typeof window !== 'undefined') {
+      window.__WEBMCP_REGISTRY = window.__WEBMCP_REGISTRY || {};
+      window.__WEBMCP_REGISTRY.version = '10000.5.0-ASCENDED';
+
+      // Endpoint: get_scent_profile(sku)
+      window.__WEBMCP_REGISTRY.get_scent_profile = async function (sku) {
+        const skuUpper = (sku || '').toUpperCase();
+        if (skuUpper.includes('OUD')) {
+          return {
+            sku: skuUpper,
+            title: 'Royal Oud & Bergamot',
+            top: 'Bergamot Rind, Pink Peppercorn',
+            heart: 'Wild Agarwood, Damask Rose',
+            base: 'Dark Atlas Cedar, Smoked Amber',
+            throw_ft: { cold: 6, hot: 16 },
+          };
+        }
+        return {
+          sku: skuUpper || 'VAR-CANDLE-AMBER',
+          title: 'Amber Cedarwood',
+          top: 'Sweet Amber, Cardamom Seed',
+          heart: 'Atlas Cedar, Florentine Iris',
+          base: 'Sandalwood, Cashmere Musk',
+          throw_ft: { cold: 5, hot: 14 },
+        };
+      };
+
+      // Endpoint: get_cleveland_stockists()
+      window.__WEBMCP_REGISTRY.get_cleveland_stockists = async function () {
+        return [
+          {
+            name: 'The West Side Market Artisan Annex',
+            neighborhood: 'Ohio City',
+            address: '1979 W 25th St, Cleveland, OH 44113',
+            inStock: true,
+          },
+          {
+            name: 'Tremont Craft Collective & Apothecary',
+            neighborhood: 'Tremont',
+            address: '2406 Professor Ave, Cleveland, OH 44113',
+            inStock: true,
+          },
+          {
+            name: 'Chagrin Falls Sanctuary & Living Goods',
+            neighborhood: 'Chagrin Falls',
+            address: '48 N Main St, Chagrin Falls, OH 44022',
+            inStock: true,
+          },
+        ];
+      };
+
+      // Endpoint: build_ritual_bundle(mood)
+      window.__WEBMCP_REGISTRY.build_ritual_bundle = async function (mood) {
+        const moodLower = (mood || '').toLowerCase();
+        let selected = 'AFTERGLOW_RITUAL';
+        if (moodLower.includes('morning') || moodLower.includes('awake') || moodLower.includes('light')) {
+          selected = 'THE_SLOW_MORNING';
+        } else if (moodLower.includes('grand') || moodLower.includes('full') || moodLower.includes('suite')) {
+          selected = 'CLEVELAND_369';
+        }
+
+        return {
+          status: 'SUCCESS',
+          recommended_bundle: selected,
+          discount_code: 'TRIAD_BUNDLE_15',
+          checkout_endpoint: '/cart/add.js',
+          direct_checkout_url: '/checkout',
+        };
+      };
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Curated Bundle Engine",
+  "tag": "section",
+  "class": "section-bundle-engine",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Head Lights Edit: Curated Ritual Suites"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Multi-SKU sensory sets harmonizing vessels, sacred smoke, and cutaneous lipid care. Dispatches in a single atomic payload to prevent partial carts."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Curated Bundle Engine & WebMCP (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

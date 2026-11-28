@@ -49,7 +49,7 @@ export default function Sidebar({ collapsed }: SidebarProps) {
         <Sword className="h-5 w-5 shrink-0 text-fuchsia-400" />
         <div className="min-w-0">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-fuchsia-300">Camelot</p>
-          <p className="text-[10px] text-slate-500 tracking-widest">APEX OS v400</p>
+          <p className="text-[10px] text-slate-500 tracking-widest">APEX MAX v10001</p>
         </div>
       </div>
 

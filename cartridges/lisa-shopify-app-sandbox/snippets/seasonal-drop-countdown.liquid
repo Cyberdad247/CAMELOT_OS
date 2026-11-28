@@ -1,0 +1,277 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // SEASONAL DROP SCARCITY & COUNTDOWN ENGINE
+  File: snippets/seasonal-drop-countdown.liquid
+  Domain: headartworks.com (Cartridge: HEADARTWORKS_NEXUS)
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+{%- liquid
+  assign drop_title = drop_title | default: 'Winter Solstice Hearth Pour'
+  assign batch_code = batch_code | default: 'Batch #048'
+  assign total_units = total_units | default: 50
+  assign remaining_units = remaining_units | default: 14
+  assign target_iso = target_iso | default: '2026-11-01T00:00:00Z'
+  assign percent_remaining = remaining_units | times: 100 | divided_by: total_units
+-%}
+
+<div 
+  class="seasonal-drop-banner" 
+  data-target-iso="{{ target_iso }}"
+  role="region" 
+  aria-label="Seasonal Studio Drop Countdown"
+>
+  <div class="drop-corner-badge">LIMITED</div>
+
+  <div class="drop-top-row">
+    <div class="drop-meta">
+      <div class="drop-live-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="live-pulse-text">Studio Pour Reservation Active</span>
+      </div>
+      <h3 class="drop-title">{{ drop_title }}</h3>
+      <p class="drop-sub">{{ batch_code }} · Handcrafted in Cleveland, Ohio</p>
+    </div>
+
+    <!-- Live Ticker Units -->
+    <div class="drop-ticker-group font-mono" aria-live="polite">
+      <div class="ticker-box">
+        <span class="ticker-digit" data-unit="days">02</span>
+        <span class="ticker-label">Days</span>
+      </div>
+      <span class="ticker-sep">:</span>
+      <div class="ticker-box">
+        <span class="ticker-digit" data-unit="hours">14</span>
+        <span class="ticker-label">Hours</span>
+      </div>
+      <span class="ticker-sep">:</span>
+      <div class="ticker-box">
+        <span class="ticker-digit" data-unit="minutes">38</span>
+        <span class="ticker-label">Mins</span>
+      </div>
+      <span class="ticker-sep">:</span>
+      <div class="ticker-box">
+        <span class="ticker-digit ticker-highlight" data-unit="seconds">51</span>
+        <span class="ticker-label">Secs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scarcity Inventory Allocation Meter -->
+  <div class="drop-scarcity-meter">
+    <div class="drop-meter-labels">
+      <span>Batch Allocation: <strong>{{ remaining_units }}</strong> of {{ total_units }} Vessels Remaining</span>
+      <span class="meter-percent">{{ percent_remaining }}% Left</span>
+    </div>
+    <div class="drop-meter-track" role="progressbar" aria-valuenow="{{ remaining_units }}" aria-valuemin="0" aria-valuemax="{{ total_units }}">
+      <div class="drop-meter-fill" style="width: {{ percent_remaining }}%;"></div>
+    </div>
+    <div class="drop-footer-actions">
+      <p class="drop-guarantee-note">
+        Once this pour cures and sells out, the formulation archives until next seasonal turn.
+      </p>
+      <a href="#head-lights-bundle" class="drop-cta-btn">
+        Reserve From This Batch &rarr;
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .seasonal-drop-banner {
+    position: relative;
+    max-width: 960px;
+    margin: 2.5rem auto;
+    padding: 1.75rem 2rem;
+    background: #0B0B0E;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    color: #F8F7F4;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .drop-corner-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #D4AF37;
+    color: #0B0B0E;
+    font-family: monospace;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 2rem;
+    transform: rotate(45deg) translate(1.5rem, -0.75rem);
+    pointer-events: none;
+  }
+  .drop-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .drop-live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .live-pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #C86446;
+    border-radius: 50%;
+    animation: livePulse 1.8s infinite;
+  }
+  @keyframes livePulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+  }
+  .live-pulse-text {
+    font-family: monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #C86446;
+    font-weight: 700;
+  }
+  .drop-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    margin: 0.25rem 0 0.15rem 0;
+    color: #F8F7F4;
+  }
+  .drop-sub {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #D4AF37;
+    margin: 0;
+  }
+  .drop-ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ticker-box {
+    background: #141419;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 0.5rem 0.65rem;
+    min-width: 54px;
+    text-align: center;
+  }
+  .ticker-digit {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #F8F7F4;
+  }
+  .ticker-highlight {
+    color: #C86446;
+  }
+  .ticker-label {
+    display: block;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    color: rgba(248, 247, 244, 0.5);
+    letter-spacing: 0.05em;
+  }
+  .ticker-sep {
+    color: #D4AF37;
+    font-weight: 700;
+  }
+  .drop-scarcity-meter {
+    margin-top: 1.25rem;
+  }
+  .drop-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: rgba(248, 247, 244, 0.75);
+  }
+  .drop-meter-labels strong {
+    color: #D4AF37;
+  }
+  .meter-percent {
+    color: #C86446;
+    font-weight: 700;
+  }
+  .drop-meter-track {
+    width: 100%;
+    height: 6px;
+    background: #141419;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    overflow: hidden;
+  }
+  .drop-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #C86446 0%, #D4AF37 100%);
+    transition: width 0.4s ease;
+  }
+  .drop-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .drop-guarantee-note {
+    font-size: 0.75rem;
+    color: rgba(248, 247, 244, 0.6);
+    margin: 0;
+    max-width: 540px;
+    line-height: 1.4;
+  }
+  .drop-cta-btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+    font-family: monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .drop-cta-btn:hover {
+    background: #D4AF37;
+    color: #0B0B0E;
+  }
+</style>
+
+<script>
+  (function initSeasonalDropCountdown() {
+    const banners = document.querySelectorAll('.seasonal-drop-banner');
+    banners.forEach((banner) => {
+      const targetIso = banner.getAttribute('data-target-iso') || '2026-11-01T00:00:00Z';
+      const targetTime = new Date(targetIso).getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTime - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const dEl = banner.querySelector('[data-unit="days"]');
+        const hEl = banner.querySelector('[data-unit="hours"]');
+        const mEl = banner.querySelector('[data-unit="minutes"]');
+        const sEl = banner.querySelector('[data-unit="seconds"]');
+
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    });
+  })();
+</script>

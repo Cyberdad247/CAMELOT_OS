@@ -1,0 +1,80 @@
+{
+  "cartridge_id": "headartworks-omnichannel",
+  "name": "HeadArtworks Omni-Channel Architecture",
+  "version": "1000.5.0-ASCENDED",
+  "domain": "headartworks.com",
+  "location_anchor": "Cleveland, OH",
+  "geo_coordinates": {
+    "latitude": 41.4993,
+    "longitude": -81.6944,
+    "region": "Greater Cleveland & Cuyahoga County, Ohio"
+  },
+  "compliance": {
+    "edge_memory_ceiling_mb": 8192,
+    "node_memory_ceiling_mb": 4096,
+    "accessibility_standard": "WCAG_2.1_AA_STRICT",
+    "target_lcp_seconds": 1.2,
+    "target_cls": 0.0
+  },
+  "design_system": {
+    "archetype": "Luxury Minimalist Brutalism",
+    "chromatic_palette": {
+      "obsidian_void": "#0B0B0E",
+      "terracotta": "#C86446",
+      "luxora_gold": "#D4AF37",
+      "graphite_surface": "#141419",
+      "pure_cream": "#F8F7F4"
+    },
+    "wcag_contrast_ratios": {
+      "luxora_on_obsidian": "9.4:1 (AAA)",
+      "terracotta_on_obsidian": "4.8:1 (AA)",
+      "cream_on_obsidian": "18.2:1 (AAA)"
+    }
+  },
+  "directives": [
+    "Organic_Traffic_Max",
+    "GEO_Sovereignty",
+    "ROI_Optimization"
+  ],
+  "kinetic_execution_threads": [
+    {
+      "designation": "Sir_Visage",
+      "role": "Visual Resonance & Competitor Synthesis",
+      "modules": [
+        "components/ClevelandTrustBadge.tsx",
+        "components/SensoryMicrodataIngredients.tsx",
+        "components/CandleGlowShader.tsx",
+        "shaders/candle_glow.wgsl"
+      ]
+    },
+    {
+      "designation": "Sir_Hydron",
+      "role": "Declarative Scaffolding & WebMCP",
+      "modules": [
+        "components/HeadArtworksStorefront.tsx",
+        "components/A2UI_Registry.jsonl",
+        "crates/camelot-webmcp (search_by_mood, get_cleveland_stockists, add_bundle_to_cart)"
+      ]
+    },
+    {
+      "designation": "Lady_Vivienne",
+      "role": "Organic SEO & GEO Engine",
+      "modules": [
+        "seo/HeadArtworksSchemaGraph.json",
+        "public/llms.txt",
+        "public/.well-known/ucp",
+        "components/ShopByRitual.tsx"
+      ]
+    },
+    {
+      "designation": "Sir_Gareth",
+      "role": "Cart Cartographer & ROI Engine",
+      "modules": [
+        "components/SeasonalDropCountdown.tsx",
+        "lib/HeadLightsEditMutation.ts"
+      ]
+    }
+  ],
+  "sole_avatar_knight": "LADY_AURELIA_Ω",
+  "provenance_seal": "[Ω-TITAN-Σ:λ24-χ:UQLE-WEB4-LEECH-0xVIZION_INFINITY_SEALED]"
+}

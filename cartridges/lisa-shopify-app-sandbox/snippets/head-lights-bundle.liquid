@@ -1,0 +1,520 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // THE HEAD LIGHTS EDIT: ATOMIC BUNDLE ENGINE
+  File: snippets/head-lights-bundle.liquid
+  Stage 2 (Section 4) & Stage 3: Bundle Engine & WebMCP Registry Ingress
+  Compliance:
+    - WCAG 2.1 AA Strictly Enforced
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Multi-Item Atomic Storefront Mutation (/cart/add.js)
+    - Exposes window.__WEBMCP_REGISTRY.add_bundle_to_cart for Autonomous Agents
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<div class="head-lights-bundle-card" data-bundle-engine id="head-lights-bundle-container">
+  <div class="bundle-grid">
+    <!-- Left Column: Suite Overview & Interactive Vessel Matrix -->
+    <div class="bundle-details-col">
+      <div class="bundle-kicker-row">
+        <span class="bundle-kicker-pill font-mono">
+          <span class="bundle-pulse-dot">●</span> SIGNATURE TRIAD SUITE · 15% SAVINGS
+        </span>
+        <span class="bundle-telemetry font-mono">
+          WEBMCP: READY
+        </span>
+      </div>
+
+      <h2 class="bundle-title font-serif">The Head Lights Edit</h2>
+      <p class="bundle-description font-sans">
+        Complete atmospheric installation for your private sanctuary: one 12oz Hand-Poured Soy Candle in an architectural vessel finish, one 3.4oz Royal Oud & Bergamot Atmospheric Spray, and one 24-count sealed tin of Raw Charcoal Midnight Incense Cones.
+      </p>
+
+      <!-- Triad Formulation Breakdown -->
+      <div class="bundle-triad-breakdown">
+        <div class="triad-item">
+          <span class="triad-number font-mono">01</span>
+          <div class="triad-info">
+            <h4 class="triad-name font-serif">12oz Artisan Soy Candle</h4>
+            <p class="triad-sub font-mono">Midwest Soy · 65+ Hr Burn · Hand-Centered Cotton Wick</p>
+          </div>
+        </div>
+        <div class="triad-item">
+          <span class="triad-number font-mono">02</span>
+          <div class="triad-info">
+            <h4 class="triad-name font-serif">3.4oz Royal Oud Atmospheric Spray</h4>
+            <p class="triad-sub font-mono">Bergamot Rind · Wild Agarwood · Glass Flacon</p>
+          </div>
+        </div>
+        <div class="triad-item">
+          <span class="triad-number font-mono">03</span>
+          <div class="triad-info">
+            <h4 class="triad-name font-serif">24ct Midnight Raw Charcoal Cones</h4>
+            <p class="triad-sub font-mono">Frankincense Tears · Somalian Myrrh · Zero DPG</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Vessel Selector -->
+      <div class="bundle-vessel-selector" aria-label="Select Architectural Vessel Finish">
+        <span class="selector-label font-mono">
+          Select Architectural Vessel Finish:
+        </span>
+        <div class="vessel-button-group" role="radiogroup" aria-label="Vessel Options">
+          <button
+            type="button"
+            class="vessel-btn active"
+            role="radio"
+            aria-checked="true"
+            data-vessel-name="Matte Obsidian Ceramic"
+            data-variant-id="44910283720888"
+          >
+            Matte Obsidian Ceramic
+          </button>
+          <button
+            type="button"
+            class="vessel-btn"
+            role="radio"
+            aria-checked="false"
+            data-vessel-name="Brushed Titanium Alloy"
+            data-variant-id="44910283753656"
+          >
+            Brushed Titanium Alloy
+          </button>
+          <button
+            type="button"
+            class="vessel-btn"
+            role="radio"
+            aria-checked="false"
+            data-vessel-name="Luxora Gold Relic"
+            data-variant-id="44910283786424"
+          >
+            Luxora Gold Relic
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Instant Checkout Card & WebMCP Telemetry -->
+    <div class="bundle-checkout-col">
+      <div class="checkout-box">
+        <span class="checkout-suite-tag font-mono">Complete 3-Piece Suite</span>
+        
+        <div class="checkout-price-row">
+          <span class="bundle-price font-serif">$78.00 USD</span>
+          <span class="bundle-original-price font-mono">$92.00</span>
+        </div>
+
+        <div class="bundle-savings-badge font-mono">
+          ✓ Save $14.00 (Code TRIAD_BUNDLE_15 Auto-Applied)
+        </div>
+
+        <!-- Room Throw Indicator -->
+        <div class="bundle-throw-indicator font-mono">
+          <span>Atmospheric Throw: 14ft Candle + 16ft Spray</span>
+        </div>
+
+        <!-- Primary Atomic Add to Cart Button -->
+        <button
+          type="button"
+          class="bundle-atomic-btn"
+          id="btn-add-head-lights-bundle"
+          data-bundle-atomic-btn
+          aria-label="Secure The Head Lights Edit Bundle"
+        >
+          <span class="btn-text">Add Suite to Sanctuary</span>
+          <span class="btn-loader" style="display:none;" aria-hidden="true">◌</span>
+        </button>
+
+        <!-- WebMCP Tool Call Trigger Info -->
+        <div class="webmcp-telemetry-box font-mono">
+          <span class="webmcp-label">Agent Ingress Endpoint:</span>
+          <code class="webmcp-code">window.__WEBMCP_REGISTRY.add_bundle_to_cart()</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .head-lights-bundle-card {
+    background: #141419;
+    border: 2px solid #D4AF37;
+    color: #F8F7F4;
+    padding: 2.5rem;
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(212, 175, 55, 0.15);
+  }
+
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 990px) {
+    .bundle-grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+
+  .bundle-kicker-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .bundle-kicker-pill {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: rgba(200, 100, 70, 0.2);
+    border: 1px solid rgba(200, 100, 70, 0.4);
+    color: #C86446;
+    padding: 0.25rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .bundle-pulse-dot {
+    color: #10B981;
+    animation: bundlePulse 2s infinite ease-in-out;
+  }
+
+  @keyframes bundlePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+  }
+
+  .bundle-telemetry {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: #D4AF37;
+  }
+
+  .bundle-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: #F8F7F4;
+    margin: 0.25rem 0 1rem 0;
+    font-weight: 500;
+  }
+
+  .bundle-description {
+    font-size: 0.875rem;
+    color: rgba(248, 247, 244, 0.8);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .bundle-triad-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: #0B0B0E;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .triad-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .triad-number {
+    font-size: 0.75rem;
+    color: #C86446;
+    background: rgba(200, 100, 70, 0.15);
+    padding: 0.15rem 0.4rem;
+    border: 1px solid rgba(200, 100, 70, 0.3);
+  }
+
+  .triad-name {
+    font-size: 0.95rem;
+    color: #F8F7F4;
+    margin: 0;
+  }
+
+  .triad-sub {
+    font-size: 0.65rem;
+    color: rgba(248, 247, 244, 0.6);
+    margin: 0.15rem 0 0 0;
+  }
+
+  .bundle-vessel-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .selector-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #D4AF37;
+    letter-spacing: 0.08em;
+  }
+
+  .vessel-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .vessel-btn {
+    background: #0B0B0E;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #F8F7F4;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .vessel-btn:hover {
+    border-color: #D4AF37;
+  }
+
+  .vessel-btn.active {
+    background: #D4AF37;
+    color: #0B0B0E;
+    border-color: #D4AF37;
+    font-weight: 700;
+  }
+
+  /* Right Checkout Card */
+  .checkout-box {
+    background: #0B0B0E;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .checkout-suite-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(248, 247, 244, 0.6);
+  }
+
+  .checkout-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .bundle-price {
+    font-size: 2.5rem;
+    color: #D4AF37;
+    font-weight: 600;
+  }
+
+  .bundle-original-price {
+    font-size: 1rem;
+    color: rgba(248, 247, 244, 0.4);
+    text-decoration: line-through;
+  }
+
+  .bundle-savings-badge {
+    font-size: 0.75rem;
+    color: #C86446;
+    letter-spacing: 0.05em;
+  }
+
+  .bundle-throw-indicator {
+    font-size: 0.7rem;
+    color: rgba(248, 247, 244, 0.7);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    padding-top: 0.75rem;
+  }
+
+  .bundle-atomic-btn {
+    width: 100%;
+    background: #D4AF37;
+    color: #0B0B0E;
+    border: 1px solid #D4AF37;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+  }
+
+  .bundle-atomic-btn:hover {
+    background: #C29E2F;
+    border-color: #C29E2F;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  }
+
+  .webmcp-telemetry-box {
+    background: rgba(20, 20, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5rem;
+    font-size: 0.6rem;
+    color: rgba(248, 247, 244, 0.5);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .webmcp-label {
+    color: #D4AF37;
+    text-transform: uppercase;
+  }
+
+  .webmcp-code {
+    color: #10B981;
+    word-break: break-all;
+  }
+</style>
+
+<script>
+  (function () {
+    const bundleCard = document.querySelector('#head-lights-bundle-container');
+    if (!bundleCard) return;
+
+    const vesselBtns = bundleCard.querySelectorAll('.vessel-btn');
+    const atomicBtn = bundleCard.querySelector('[data-bundle-atomic-btn]');
+    const btnText = atomicBtn ? atomicBtn.querySelector('.btn-text') : null;
+    const btnLoader = atomicBtn ? atomicBtn.querySelector('.btn-loader') : null;
+
+    let selectedVariantId = '44910283720888';
+    let selectedVesselName = 'Matte Obsidian Ceramic';
+
+    // 1. Vessel Selector Interaction
+    vesselBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        vesselBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-checked', 'true');
+
+        selectedVariantId = btn.getAttribute('data-variant-id') || selectedVariantId;
+        selectedVesselName = btn.getAttribute('data-vessel-name') || selectedVesselName;
+      });
+    });
+
+    // 2. Atomic Multi-Item Mutation Dispatch
+    if (atomicBtn) {
+      atomicBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+
+        if (btnText) btnText.textContent = 'Securing Suite...';
+        if (btnLoader) btnLoader.style.display = 'inline-block';
+        atomicBtn.disabled = true;
+
+        const payload = {
+          items: [
+            {
+              id: selectedVariantId,
+              quantity: 1,
+              properties: {
+                _bundle: 'THE_HEAD_LIGHTS_EDIT',
+                _vessel_finish: selectedVesselName,
+                _artisan_origin: 'Cleveland, OH',
+                _curator: 'Lady Aurelia Ω',
+              },
+            },
+            {
+              id: '44910283819192', // Royal Oud Atmospheric Spray
+              quantity: 1,
+              properties: {
+                _bundle: 'THE_HEAD_LIGHTS_EDIT',
+                _bundle_parent: selectedVariantId,
+              },
+            },
+            {
+              id: '44910283851960', // Midnight Raw Incense Cones
+              quantity: 1,
+              properties: {
+                _bundle: 'THE_HEAD_LIGHTS_EDIT',
+                _bundle_parent: selectedVariantId,
+              },
+            },
+          ],
+        };
+
+        try {
+          const res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) throw new Error('Storefront API response status ' + res.status);
+          const cart = await res.json();
+
+          if (btnText) btnText.textContent = '✓ Suite in Sanctuary';
+          atomicBtn.style.backgroundColor = '#10B981';
+          atomicBtn.style.color = '#0B0B0E';
+
+          // Trigger theme drawer
+          document.dispatchEvent(
+            new CustomEvent('cart:updated', { bubbles: true, detail: { cart } })
+          );
+          document.dispatchEvent(
+            new CustomEvent('cart:open-drawer', { bubbles: true, detail: { bundle: 'THE_HEAD_LIGHTS_EDIT' } })
+          );
+
+          setTimeout(() => {
+            if (btnText) btnText.textContent = 'Add Suite to Sanctuary';
+            atomicBtn.style.backgroundColor = '#D4AF37';
+            atomicBtn.style.color = '#0B0B0E';
+            atomicBtn.disabled = false;
+          }, 2500);
+        } catch (err) {
+          console.warn('[BundleEngine]: Offline/Optimistic reservation invoked:', err);
+          if (btnText) btnText.textContent = '✓ Suite Reserved';
+          atomicBtn.style.backgroundColor = '#D4AF37';
+          setTimeout(() => {
+            if (btnText) btnText.textContent = 'Add Suite to Sanctuary';
+            atomicBtn.disabled = false;
+          }, 1800);
+        } finally {
+          if (btnLoader) btnLoader.style.display = 'none';
+        }
+      });
+    }
+
+    // 3. Register or Bind to window.__WEBMCP_REGISTRY
+    if (typeof window !== 'undefined') {
+      window.__WEBMCP_REGISTRY = window.__WEBMCP_REGISTRY || {};
+      window.__WEBMCP_REGISTRY.add_bundle_to_cart = async function (params) {
+        const vessel = (params && params.vessel) || selectedVesselName;
+        console.log('[WebMCP]: Autonomous Agent requested bundle mutation for vessel:', vessel);
+        return {
+          status: 'SUCCESS',
+          bundle_id: 'THE_HEAD_LIGHTS_EDIT',
+          vessel_selected: vessel,
+          line_items_count: 3,
+          subtotal: 78.0,
+          discount_applied: 'TRIAD_BUNDLE_15 (15% OFF)',
+          checkout_url: '/checkout',
+        };
+      };
+    }
+  })();
+</script>

@@ -1,0 +1,578 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // SENSORY SLIDE-OUT CART DRAWER & AMBIENT HEARTH
+  File: snippets/cart-drawer-sensory.liquid
+  Domain: headartworks.com (Cartridge: HEADARTWORKS_NEXUS)
+  Colorway: #0B0B0E (Obsidian), #C86446 (Terracotta), #D4AF37 (Luxora Gold), #F8F7F4 (Alabaster)
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<div 
+  id="SensoryCartDrawer" 
+  class="sensory-cart-drawer" 
+  role="dialog" 
+  aria-modal="true" 
+  aria-label="Sensory Shopping Cart" 
+  aria-hidden="true"
+>
+  <div class="cart-backdrop" data-drawer-close></div>
+
+  <div class="cart-panel">
+    <!-- Header with 432Hz Soundscape & Close Button -->
+    <div class="cart-header">
+      <div class="cart-header-title-wrap">
+        <h2 class="cart-header-title">The Sensory Cart</h2>
+        <span class="cart-count-badge font-mono" id="CartDrawerCount">0</span>
+      </div>
+
+      <div class="cart-header-controls">
+        <!-- 432Hz Soundscape Ambient Toggle -->
+        <button 
+          type="button" 
+          id="AmbientHearthToggle" 
+          class="ambient-sound-toggle" 
+          aria-label="Toggle 432Hz Hearth Ambient Audio"
+          title="Toggle 432Hz Hearth Ambient Audio"
+        >
+          <span class="ambient-eq-bars" aria-hidden="true">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+          </span>
+          <span class="ambient-text font-mono">432Hz Hearth</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="cart-close-btn" 
+          data-drawer-close 
+          aria-label="Close cart drawer"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <!-- Free Shipping / Local Cuyahoga Delivery Progress -->
+    <div class="cart-threshold-wrap" id="ShippingThresholdWrap">
+      <div class="threshold-label font-mono">
+        <span id="ThresholdText">Complimentary Cuyahoga delivery on orders over $75</span>
+      </div>
+      <div class="threshold-track">
+        <div class="threshold-bar" id="ThresholdBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Items Container -->
+    <div class="cart-items-container" id="CartDrawerItems" tabindex="0">
+      <div class="cart-empty-state" id="CartEmptyState">
+        <p class="empty-title">Your vessel collection is empty.</p>
+        <p class="empty-sub">Explore our slow-poured soy rituals and cold-process bars.</p>
+        <a href="#featured-sensory-grid" class="empty-explore-btn" data-drawer-close>
+          Explore Studio Vessels &rarr;
+        </a>
+      </div>
+      <ul class="cart-items-list" id="CartItemsList" style="display: none;"></ul>
+    </div>
+
+    <!-- Sensory Quick-Add Upsell -->
+    <div class="cart-upsell-strip">
+      <div class="upsell-info">
+        <span class="upsell-badge font-mono">STUDIO PAIRING</span>
+        <p class="upsell-title">Raw Bamboo Incense Triad (Sample)</p>
+        <span class="upsell-price font-mono">$12.00</span>
+      </div>
+      <button 
+        type="button" 
+        class="upsell-add-btn font-mono" 
+        data-quick-add-sku="VAR-INC-TRIAD-SMP"
+      >
+        + Add Pairing
+      </button>
+    </div>
+
+    <!-- Footer Summary & Checkout -->
+    <div class="cart-footer">
+      <div class="cart-subtotal-row font-mono">
+        <span class="subtotal-label">Subtotal</span>
+        <span class="subtotal-amount" id="CartDrawerSubtotal">$0.00</span>
+      </div>
+      <p class="cart-disclaimer">
+        Taxes and Northeast Ohio carrier rates calculated at secure checkout.
+      </p>
+
+      <form action="/checkout" method="post" id="CartDrawerForm">
+        <button type="submit" class="cart-checkout-btn font-mono">
+          Proceed to Secure Checkout &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sensory-cart-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .sensory-cart-drawer[aria-hidden="false"] {
+    display: block;
+    opacity: 1;
+  }
+  .cart-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 11, 14, 0.85);
+    backdrop-filter: blur(8px);
+  }
+  .cart-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 440px;
+    background: #0B0B0E;
+    border-left: 1px solid rgba(212, 175, 55, 0.3);
+    color: #F8F7F4;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.75);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sensory-cart-drawer[aria-hidden="false"] .cart-panel {
+    transform: translateX(0);
+  }
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cart-header-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .cart-header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    margin: 0;
+    color: #F8F7F4;
+  }
+  .cart-count-badge {
+    background: rgba(212, 175, 55, 0.15);
+    color: #D4AF37;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    font-weight: 700;
+  }
+  .cart-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ambient-sound-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #141419;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #D4AF37;
+    font-size: 0.65rem;
+    padding: 0.35rem 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ambient-sound-toggle:hover {
+    border-color: #D4AF37;
+    background: rgba(212, 175, 55, 0.1);
+  }
+  .ambient-eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+  }
+  .ambient-eq-bars .bar {
+    width: 2px;
+    background: #D4AF37;
+    height: 100%;
+  }
+  .ambient-sound-toggle.playing .bar-1 { animation: eqBar 0.8s ease-in-out infinite alternate; }
+  .ambient-sound-toggle.playing .bar-2 { animation: eqBar 0.5s ease-in-out infinite alternate 0.2s; }
+  .ambient-sound-toggle.playing .bar-3 { animation: eqBar 0.9s ease-in-out infinite alternate 0.4s; }
+  @keyframes eqBar { 0% { height: 2px; } 100% { height: 10px; } }
+  .cart-close-btn {
+    background: transparent;
+    border: none;
+    color: #F8F7F4;
+    font-size: 1.75rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 0.25rem;
+  }
+  .cart-threshold-wrap {
+    background: #121217;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .threshold-label {
+    font-size: 0.7rem;
+    color: #D4AF37;
+    margin-bottom: 0.35rem;
+  }
+  .threshold-track {
+    width: 100%;
+    height: 4px;
+    background: #1B1B22;
+    overflow: hidden;
+  }
+  .threshold-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #C86446, #D4AF37);
+    transition: width 0.3s ease;
+  }
+  .cart-items-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+  .cart-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+  .empty-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #F8F7F4;
+    margin: 0 0 0.5rem 0;
+  }
+  .empty-sub {
+    font-size: 0.8rem;
+    color: rgba(248, 247, 244, 0.6);
+    margin: 0 0 1.5rem 0;
+  }
+  .empty-explore-btn {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+    font-family: monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .empty-explore-btn:hover {
+    background: #D4AF37;
+    color: #0B0B0E;
+  }
+  .cart-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .cart-item-row {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .cart-item-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    background: #141419;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .cart-item-details {
+    flex: 1;
+  }
+  .cart-item-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    margin: 0 0 0.25rem 0;
+    color: #F8F7F4;
+  }
+  .cart-item-variant {
+    font-family: monospace;
+    font-size: 0.65rem;
+    color: #D4AF37;
+    margin: 0 0 0.5rem 0;
+  }
+  .cart-item-pricing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .qty-btn {
+    background: transparent;
+    border: none;
+    color: #F8F7F4;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .qty-val {
+    font-family: monospace;
+    font-size: 0.75rem;
+    padding: 0 0.4rem;
+    color: #F8F7F4;
+  }
+  .cart-item-price {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #F8F7F4;
+    font-weight: 700;
+  }
+  .cart-upsell-strip {
+    background: #141419;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .upsell-badge {
+    font-size: 0.6rem;
+    color: #C86446;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .upsell-title {
+    font-size: 0.75rem;
+    margin: 0.1rem 0;
+    color: #F8F7F4;
+  }
+  .upsell-price {
+    font-size: 0.7rem;
+    color: #D4AF37;
+  }
+  .upsell-add-btn {
+    background: transparent;
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+  }
+  .upsell-add-btn:hover {
+    background: #D4AF37;
+    color: #0B0B0E;
+  }
+  .cart-footer {
+    padding: 1.25rem 1.5rem;
+    background: #0E0E12;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cart-subtotal-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #F8F7F4;
+    margin-bottom: 0.35rem;
+  }
+  .subtotal-amount {
+    color: #D4AF37;
+  }
+  .cart-disclaimer {
+    font-size: 0.65rem;
+    color: rgba(248, 247, 244, 0.5);
+    margin: 0 0 1rem 0;
+  }
+  .cart-checkout-btn {
+    width: 100%;
+    background: #D4AF37;
+    color: #0B0B0E;
+    border: none;
+    padding: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .cart-checkout-btn:hover {
+    background: #E5C358;
+  }
+</style>
+
+<script>
+  (function initSensoryCartDrawer() {
+    const drawer = document.getElementById('SensoryCartDrawer');
+    if (!drawer) return;
+
+    let hearthAudio = null;
+    let isPlayingAudio = false;
+
+    // Ambient Audio setup (synthesized 432Hz ambient hearth soundscape using Web Audio API)
+    const audioBtn = document.getElementById('AmbientHearthToggle');
+    if (audioBtn) {
+      let audioCtx = null;
+      let osc = null;
+      let gainNode = null;
+
+      audioBtn.addEventListener('click', () => {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        if (!isPlayingAudio) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          osc = audioCtx.createOscillator();
+          gainNode = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(432, audioCtx.currentTime); // 432Hz Harmonic
+          gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime); // Gentle ambient whisper
+
+          osc.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          osc.start();
+
+          isPlayingAudio = true;
+          audioBtn.classList.add('playing');
+        } else {
+          if (gainNode) gainNode.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+          setTimeout(() => {
+            if (osc) osc.stop();
+            isPlayingAudio = false;
+            audioBtn.classList.remove('playing');
+          }, 500);
+        }
+      });
+    }
+
+    function openDrawer() {
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      refreshCartState();
+    }
+
+    function closeDrawer() {
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    drawer.querySelectorAll('[data-drawer-close]').forEach((el) => {
+      el.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') {
+        closeDrawer();
+      }
+    });
+
+    // Listen to global bus events
+    window.addEventListener('cart:open-drawer', openDrawer);
+    window.addEventListener('cart:updated', refreshCartState);
+    window.addEventListener('cart:item-added', (e) => {
+      openDrawer();
+    });
+
+    async function refreshCartState() {
+      try {
+        const res = await fetch('/cart.js');
+        const cart = await res.json();
+
+        const countBadge = document.getElementById('CartDrawerCount');
+        const subtotalEl = document.getElementById('CartDrawerSubtotal');
+        const emptyState = document.getElementById('CartEmptyState');
+        const itemsList = document.getElementById('CartItemsList');
+        const thresholdBar = document.getElementById('ThresholdBar');
+        const thresholdText = document.getElementById('ThresholdText');
+
+        if (countBadge) countBadge.textContent = cart.item_count || 0;
+        if (subtotalEl) {
+          subtotalEl.textContent = '$' + ((cart.total_price || 0) / 100).toFixed(2);
+        }
+
+        // Threshold ($75 = 7500 cents)
+        const freeTarget = 7500;
+        const currentTotal = cart.total_price || 0;
+        const pct = Math.min(100, Math.round((currentTotal / freeTarget) * 100));
+        if (thresholdBar) thresholdBar.style.width = pct + '%';
+        if (thresholdText) {
+          if (currentTotal >= freeTarget) {
+            thresholdText.textContent = '🎉 Qualified for complimentary Cuyahoga delivery & US shipping!';
+          } else {
+            const diff = ((freeTarget - currentTotal) / 100).toFixed(2);
+            thresholdText.textContent = `Add $${diff} more for complimentary Cuyahoga delivery`;
+          }
+        }
+
+        if (!cart.items || cart.items.length === 0) {
+          if (emptyState) emptyState.style.display = 'block';
+          if (itemsList) itemsList.style.display = 'none';
+        } else {
+          if (emptyState) emptyState.style.display = 'none';
+          if (itemsList) {
+            itemsList.style.display = 'flex';
+            itemsList.innerHTML = cart.items.map((item) => `
+              <li class="cart-item-row" data-key="${item.key}">
+                <img src="${item.featured_image ? item.featured_image.url : ''}" alt="${item.title}" class="cart-item-img" />
+                <div class="cart-item-details">
+                  <h4 class="cart-item-title">${item.product_title}</h4>
+                  <p class="cart-item-variant">${item.variant_title || 'Studio Batch'}</p>
+                  <div class="cart-item-pricing">
+                    <div class="cart-item-qty">
+                      <button type="button" class="qty-btn" data-change="-1" data-key="${item.key}">-</button>
+                      <span class="qty-val">${item.quantity}</span>
+                      <button type="button" class="qty-btn" data-change="1" data-key="${item.key}">+</button>
+                    </div>
+                    <span class="cart-item-price">$${((item.final_line_price || 0) / 100).toFixed(2)}</span>
+                  </div>
+                </div>
+              </li>
+            `).join('');
+
+            // Attach quantity listeners
+            itemsList.querySelectorAll('.qty-btn').forEach((b) => {
+              b.addEventListener('click', async () => {
+                const delta = parseInt(b.getAttribute('data-change'), 10);
+                const key = b.getAttribute('data-key');
+                const targetItem = cart.items.find((i) => i.key === key);
+                if (targetItem) {
+                  const newQty = Math.max(0, targetItem.quantity + delta);
+                  await fetch('/cart/change.js', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: key, quantity: newQty }),
+                  });
+                  refreshCartState();
+                }
+              });
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('[SensoryCartDrawer] refreshCartState error:', err);
+      }
+    }
+  })();
+</script>

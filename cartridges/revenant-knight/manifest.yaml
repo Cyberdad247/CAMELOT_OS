@@ -1,0 +1,31 @@
+name: REVENANT-KNIGHT
+type: reverse_engineering_cartridge
+mode: authorized_defensive_analysis
+version: 0.1.0
+
+inputs:
+  - binary
+  - apk
+  - api_capture
+  - source_fragment
+  - workflow_description
+
+outputs:
+  - static_analysis_report
+  - runtime_behavior_report
+  - api_schema_map
+  - architecture_reconstruction
+  - rebuild_blueprint
+
+agents:
+  - MERLIN_STATIC
+  - LANCELOT_DYNAMIC
+  - GALAHAD_PROTOCOL
+  - MORGANA_DEOBFUSCATOR
+  - ARTHUR_ARCHITECT
+
+safety:
+  allow_only_authorized_targets: true
+  block_credential_theft: true
+  block_exploit_delivery: true
+  block_malware_creation: true

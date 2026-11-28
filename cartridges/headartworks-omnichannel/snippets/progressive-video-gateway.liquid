@@ -1,0 +1,449 @@
+{% comment %}
+  Snippet: progressive-video-gateway.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Component: Progressive Dark-Mode Video Gateway
+  Architectural Law:
+    - Zero Cumulative Layout Shift (CLS = 0.000) via rigid CSS aspect-ratio reservation
+    - Sub-1.2s LCP via AVIF/WebP poster preload before video stream hydration
+    - Strict WCAG 2.1 AA (prefers-reduced-motion pause & contrast ratios >= 9.4:1)
+    - IntersectionObserver battery optimization (halts video decode when scrolled offscreen)
+    - Ambient Soundscape Toggle (432Hz hearth harmonic + wood wick crackle)
+{% endcomment %}
+
+{%- liquid
+  assign video_title = section.settings.video_title | default: 'The Cleveland Studio Sanctuary Pour'
+  assign video_subtitle = section.settings.video_subtitle | default: 'Artisan Soy Candles, Cold-Process Saponification & Sacred Smoke'
+  assign desktop_video_url = section.settings.desktop_video_url | default: 'https://cdn.shopify.com/videos/c/o/v/headartworks-studio-macro-dark.mp4'
+  assign poster_avif = section.settings.poster_avif | default: 'https://headartworks.com/assets/video-gateway-poster.avif'
+  assign poster_webp = section.settings.poster_webp | default: 'https://headartworks.com/assets/video-gateway-poster.webp'
+  assign poster_jpg = section.settings.poster_jpg | default: 'https://headartworks.com/assets/video-gateway-poster.jpg'
+-%}
+
+<section
+  class="progressive-video-gateway"
+  id="video-gateway-{{ section.id | default: 'main' }}"
+  aria-label="{{ video_title }}"
+  data-gateway-controller
+>
+  <!-- Fixed Aspect-Ratio Viewport Enclosure (Guarantees CLS = 0.00) -->
+  <div class="video-gateway-viewport">
+    <!-- Layer 0: Obsidian Void Background (0ms Paint) -->
+    <div class="gateway-layer-void" aria-hidden="true"></div>
+
+    <!-- Layer 1: High-Priority AVIF/WebP Poster Picture Element (LCP Anchor) -->
+    <picture class="gateway-layer-poster" id="gateway-poster-{{ section.id | default: 'main' }}">
+      <source srcset="{{ poster_avif }}" type="image/avif">
+      <source srcset="{{ poster_webp }}" type="image/webp">
+      <img
+        src="{{ poster_jpg }}"
+        alt="{{ video_title }}"
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchpriority="high"
+        class="gateway-poster-img"
+      >
+    </picture>
+
+    <!-- Layer 2: Progressive Dark-Mode Video Stream (Hydrated On-Intersection) -->
+    <video
+      class="gateway-layer-video"
+      id="gateway-video-{{ section.id | default: 'main' }}"
+      playsinline
+      muted
+      loop
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source data-src="{{ desktop_video_url }}" type="video/mp4">
+    </video>
+
+    <!-- Layer 3: Cinema Vignette & Minimalist Brutalist Mask -->
+    <div class="gateway-layer-vignette" aria-hidden="true"></div>
+
+    <!-- Layer 4: Interactive HUD & Controls -->
+    <div class="gateway-hud-overlay">
+      <div class="gateway-hud-container">
+        <!-- Top Telemetry Tag -->
+        <div class="gateway-telemetry">
+          <span class="telemetry-pill">
+            <span class="telemetry-dot">●</span> LIVE STUDIO FEED
+          </span>
+          <span class="telemetry-coord font-mono">
+            41.4993° N, 81.6944° W · CLEVELAND STUDIO
+          </span>
+        </div>
+
+        <!-- Center Inscription -->
+        <div class="gateway-inscription">
+          <span class="inscription-kicker font-mono">Sensory Architecture · Vol. 04</span>
+          <h2 class="inscription-title font-serif">{{ video_title }}</h2>
+          <p class="inscription-desc font-sans">{{ video_subtitle }}</p>
+        </div>
+
+        <!-- Bottom Controls Bar -->
+        <div class="gateway-controls-bar">
+          <!-- Audio Ambience Toggle (Lady Aurelia Harmonic Hearth) -->
+          <button
+            type="button"
+            class="gateway-ctrl-btn soundscape-toggle"
+            data-soundscape-btn
+            aria-label="Toggle Studio Soundscape"
+            aria-pressed="false"
+          >
+            <span class="btn-icon">🔇</span>
+            <span class="btn-label font-mono">Soundscape: Muted</span>
+          </button>
+
+          <!-- Stream Playback Toggle -->
+          <button
+            type="button"
+            class="gateway-ctrl-btn playback-toggle"
+            data-playback-btn
+            aria-label="Pause Ambient Stream"
+            aria-pressed="false"
+          >
+            <span class="btn-icon">⏸</span>
+            <span class="btn-label font-mono">Stream: Active</span>
+          </button>
+
+          <!-- Direct CTA -->
+          <a href="#sensory-shelf" class="gateway-cta-btn font-mono uppercase">
+            Browse The Shelf ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Element for Soundscape (432Hz Warm Harmonic Wood Crackle) -->
+  <audio
+    id="gateway-audio-{{ section.id | default: 'main' }}"
+    loop
+    preload="none"
+    src="https://cdn.shopify.com/s/files/1/0000/0000/files/hearth-432hz-ambience.mp3"
+  ></audio>
+</section>
+
+<style>
+  .progressive-video-gateway {
+    width: 100%;
+    background-color: #0B0B0E;
+    position: relative;
+    overflow: hidden;
+    color: #F8F7F4;
+    box-sizing: border-box;
+  }
+
+  /* Fixed 16:9 Desktop / Dynamic Mobile Container for Zero CLS */
+  .video-gateway-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 480px;
+    max-height: 85vh;
+    background-color: #0B0B0E;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .video-gateway-viewport {
+      aspect-ratio: 4 / 5;
+      min-height: 520px;
+    }
+  }
+
+  /* Layer 0: Void */
+  .gateway-layer-void {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(200, 100, 70, 0.25) 0%, rgba(212, 175, 55, 0.1) 45%, #0B0B0E 80%);
+    z-index: 1;
+  }
+
+  /* Layer 1: Poster Image */
+  .gateway-layer-poster {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gateway-poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) contrast(1.1);
+  }
+
+  /* Layer 2: Video Stream */
+  .gateway-layer-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 3;
+    opacity: 0;
+    filter: brightness(0.8) contrast(1.15);
+    transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .gateway-layer-video.is-playing {
+    opacity: 1;
+  }
+
+  /* Layer 3: Cinema Vignette Mask (Enforces Luxury Minimalist Brutalism) */
+  .gateway-layer-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: radial-gradient(circle at center, transparent 35%, rgba(11, 11, 14, 0.75) 70%, #0B0B0E 100%),
+                linear-gradient(to bottom, rgba(11, 11, 14, 0.8) 0%, transparent 25%, transparent 60%, #0B0B0E 100%);
+    pointer-events: none;
+  }
+
+  /* Layer 4: HUD & Content */
+  .gateway-hud-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .gateway-hud-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .gateway-telemetry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .telemetry-pill {
+    background: rgba(11, 11, 14, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 0.25rem 0.65rem;
+    color: #F8F7F4;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .telemetry-dot {
+    color: #10B981;
+    animation: telemetryPulse 2s infinite ease-in-out;
+  }
+
+  @keyframes telemetryPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.85); }
+  }
+
+  .telemetry-coord {
+    color: #C86446;
+  }
+
+  .gateway-inscription {
+    max-width: 640px;
+    margin: auto 0;
+    space-y: 0.5rem;
+  }
+
+  .inscription-kicker {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #D4AF37;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .inscription-title {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    margin: 0;
+    color: #F8F7F4;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  }
+
+  .inscription-desc {
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    color: rgba(248, 247, 244, 0.85);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: 0.75rem;
+    max-width: 540px;
+  }
+
+  .gateway-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding-top: 1rem;
+  }
+
+  .gateway-ctrl-btn {
+    background: rgba(20, 20, 25, 0.8);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #F8F7F4;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+  }
+
+  .gateway-ctrl-btn:hover {
+    border-color: #D4AF37;
+    background: rgba(212, 175, 55, 0.15);
+  }
+
+  .gateway-cta-btn {
+    background: #D4AF37;
+    color: #0B0B0E;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    padding: 0.6rem 1.4rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  .gateway-cta-btn:hover {
+    background: #c29e2f;
+    transform: translateY(-1px);
+  }
+
+  /* Accessibility: Prefers Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .gateway-layer-video {
+      display: none !important;
+    }
+    .gateway-layer-poster {
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const section = document.querySelector('[data-gateway-controller]');
+    if (!section) return;
+
+    const video = section.querySelector('.gateway-layer-video');
+    const poster = section.querySelector('.gateway-layer-poster');
+    const audio = section.querySelector('audio');
+    const soundBtn = section.querySelector('[data-soundscape-btn]');
+    const playBtn = section.querySelector('[data-playback-btn]');
+
+    // Check user preference for reduced data or motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSaveData = navigator.connection && navigator.connection.saveData;
+
+    if (prefersReducedMotion || isSaveData) {
+      console.log('[VideoGateway]: Reduced motion or SaveData active, preserving poster layer.');
+      if (playBtn) playBtn.style.display = 'none';
+      return;
+    }
+
+    // Lazy hydration via IntersectionObserver
+    let videoLoaded = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!videoLoaded && video) {
+              const source = video.querySelector('source');
+              if (source && source.dataset.src) {
+                source.src = source.dataset.src;
+                video.load();
+                videoLoaded = true;
+              }
+            }
+            if (video && video.paused && videoLoaded) {
+              video.play().then(() => {
+                video.classList.add('is-playing');
+              }).catch(() => {
+                // Autoplay policy prevented playback, keep poster visible
+              });
+            }
+          } else {
+            // Pause when offscreen to preserve battery & memory (Scarcity Protocol)
+            if (video && !video.paused) {
+              video.pause();
+            }
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(section);
+
+    // Audio soundscape controls
+    if (soundBtn && audio) {
+      soundBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.volume = 0.45;
+          audio.play().then(() => {
+            soundBtn.querySelector('.btn-icon').textContent = '🔊';
+            soundBtn.querySelector('.btn-label').textContent = 'Soundscape: 432Hz';
+            soundBtn.setAttribute('aria-pressed', 'true');
+          }).catch((err) => {
+            console.warn('[VideoGateway]: Audio playback prevented', err);
+          });
+        } else {
+          audio.pause();
+          soundBtn.querySelector('.btn-icon').textContent = '🔇';
+          soundBtn.querySelector('.btn-label').textContent = 'Soundscape: Muted';
+          soundBtn.setAttribute('aria-pressed', 'false');
+        }
+      });
+    }
+
+    // Video stream pause/play toggle
+    if (playBtn && video) {
+      playBtn.addEventListener('click', () => {
+        if (video.paused) {
+          video.play();
+          playBtn.querySelector('.btn-icon').textContent = '⏸';
+          playBtn.querySelector('.btn-label').textContent = 'Stream: Active';
+          playBtn.setAttribute('aria-pressed', 'false');
+        } else {
+          video.pause();
+          playBtn.querySelector('.btn-icon').textContent = '▶';
+          playBtn.querySelector('.btn-label').textContent = 'Stream: Paused';
+          playBtn.setAttribute('aria-pressed', 'true');
+        }
+      });
+    }
+  })();
+</script>

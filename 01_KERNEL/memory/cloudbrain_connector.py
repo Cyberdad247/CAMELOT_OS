@@ -79,6 +79,8 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "HERMES_PRIME":        "28f89cb6-5048-4b5d-9e94-376082d24744",   # hermes_prime_vfs_forge (verified 2026-08-10)
     "HERMES_PRIME_VFS_FORGE": "28f89cb6-5048-4b5d-9e94-376082d24744",# Hermes_prime_vfs_forge CloudBrain Node
     "HERMES_AGENT_EVOLUTION": "24f4a450-6456-49fe-bfab-8cfcf7c2a33b",# The Hermes Agent: Evolution Beyond OpenClaw
+    "SKILLS":              "052fee28-9137-4c65-884c-9cab6a55e4be",   # Skills / Knights of Skill Universal Matrix
+    "KNIGHTS_OF_SKILL":    "052fee28-9137-4c65-884c-9cab6a55e4be",   # Knights of Skill canonical alias
     "SIR_LANCELOT":        "d8dd1669-aef4-4c34-8c44-d9cc5e51e0c9",
     "LADY_GUINEVERE":      "8dca4a86-2bb6-4332-96b6-79899c0a9ccf",
     "SIR_HUGGINGFACE":     "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # HuggingFace Hub & Spaces Conductor (WorldTree Tethered)
@@ -129,6 +131,14 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "SIR_KAY":             "7e4a8c12-f9b3-d650-e1a8-c7b2d3e4f5a6",   # Sovereign_Workspace: SIR KAY (Kai Richter: Agentic Architect)
     "SIR_LUCAS":           "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # WorldTree-tethered: SIR LUCAS (Lukas Müller: Telemetry & Visualization)
     "LADY_LAKISHA":        "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # WorldTree-tethered: LADY LAKISHA (Voice OS Sentinel & Intercom Matrix)
+    # Target Node Aliases & Specialized Substrates
+    "HEADARTWORKS":        "cc426848-2130-437b-aed9-ed1e6515f38d",   # Head Artworks (Sovereign Artisanal Commerce)
+    "HEAD_ARTWORKS":       "cc426848-2130-437b-aed9-ed1e6515f38d",   # Head Artworks LLC canonical alias
+    "LADY_AURELIA":        "cc426848-2130-437b-aed9-ed1e6515f38d",   # Lady Aurelia Ω (Sovereign Olfactory Concierge)
+    "MASTER_UI_UX":        "03dc365b-1769-4632-9df3-d763f2bd90a7",   # Mastering Professional UI/UX Design for AI Web Development
+    "HIVE_IDE":            "cadfe67e-7187-472e-8bf4-8a2aded84e4e",   # HiveIDE-aka Inspira alias
+    "ANYA":                "32d38906-5ae8-4ecc-b77e-705d12c89f4a",   # Anya Omega alias
+    "MERLIN":              "af927fde-d7eb-42ee-8c79-51b3e78ef39b",   # Merlin Omega alias
 }
 
 NOTEBOOK_DOMAIN_TAGS: Dict[str, List[str]] = {
@@ -151,6 +161,8 @@ NOTEBOOK_DOMAIN_TAGS: Dict[str, List[str]] = {
     "HERMES_PRIME":        ["research", "synthesis", "vfs", "forage", "rnd", "multi_agent", "hermes_agent", "ouroboros", "vps_hub"],
     "HERMES_PRIME_VFS_FORGE": ["vfs", "forge", "soul", "harness", "research_tissue", "mgv_loop"],
     "HERMES_AGENT_EVOLUTION": ["evolution", "openclaw_transcendence", "nous_research", "gateway", "autonomous_agent"],
+    "SKILLS":              ["skills", "knights_of_skill", "merlin_knight_forge", "headartworks_instillation", "uiux_vanguard_matrix", "specialized_substrates", "curriculum"],
+    "KNIGHTS_OF_SKILL":    ["skills", "knights_of_skill", "merlin_knight_forge", "headartworks_instillation", "uiux_vanguard_matrix", "specialized_substrates", "curriculum"],
     "LADY_MNEMOSYNE":      ["memory", "vfs", "mnemosyne", "sweep", "brief", "open_viking", "crdt", "data_layer"],
     "ANYA_QUANTUM_MANTRA": ["glyph", "quantum", "vfs", "token", "compression"],
     "CAMELOT_V1000":       ["sovereign", "os", "broadcast", "excalibur", "system", "twin_brain"],
@@ -181,6 +193,13 @@ NOTEBOOK_DOMAIN_TAGS: Dict[str, List[str]] = {
     "FATHER_CAMELOT":      ["compass", "governance", "ancestral", "moral", "ethics"],
     "INVISIONED_MARKETING":["marketing", "invisioned", "brand", "aeo", "geo", "seo", "ab_testing", "copywriting", "campaigns", "conversion"],
     "KNIGHT_STRATEGOS":    ["marketing", "strategy", "assimilation", "skillgraph4", "videneptus", "growth", "advertising"],
+    "HEADARTWORKS":        ["ecommerce", "candles", "soaps", "incense", "cleveland", "luxora_gold", "sensory", "webmcp", "liquid"],
+    "HEAD_ARTWORKS":       ["ecommerce", "candles", "soaps", "incense", "cleveland", "luxora_gold", "sensory", "webmcp", "liquid"],
+    "LADY_AURELIA":        ["scent", "candles", "perfume", "soap", "olfactory", "alchemy", "sensory", "cleveland", "head_artworks"],
+    "MASTER_UI_UX":        ["ui", "ux", "design_systems", "crap_framework", "brutalism", "webgpu", "accessibility", "wcag", "cls"],
+    "HIVE_IDE":            ["ide", "developer", "spatial", "workstation", "hive_ide", "ui", "pwa_shell"],
+    "ANYA":                ["helm", "gate", "quality", "first_law", "router", "compiler", "sanitization"],
+    "MERLIN":              ["reasoning", "got", "tot", "deep_think", "math", "z3", "formal_verification", "dag"],
 }
 
 # ── Scabbard Cartridge CloudBrain Bindings ──────────────────────────────────
@@ -210,6 +229,24 @@ CARTRIDGE_DOMAIN_TAGS: Dict[str, List[str]] = {
     "openinterpreter-codex":    ["wasm32_wasi", "sandboxed_pty", "isolated_evaluator", "codex_terminal", "ast_check"],
     "system-ui":                ["vite_react", "tailwind", "luxora_gold", "threejs_canvas", "spatial_hud", "webgpu_ui"],
     "vps-operator-console":     ["operator_console", "go_server", "htmx", "threejs_canvas", "vps_cockpit", "omarchy"],
+}
+
+# ── Sovereign Hermes CloudBrain Cohort ────────────────────────────────────────
+HERMES_CLOUDBRAIN_COHORT: Dict[str, str] = {
+    "HERMES_PRIME":            "28f89cb6-5048-4b5d-9e94-376082d24744",  # hermes_prime_vfs_forge (verified live)
+    "HERMES_PRIME_VFS_FORGE":  "28f89cb6-5048-4b5d-9e94-376082d24744",  # Hermes Prime VFS Forge & Synthesizer
+    "SIR_HERMES":              "5dc31b8d-169d-4d4d-ab90-d12724fca720",  # Sovereign_Workspace: SIR HERMES (Courier & Dialectic)
+    "HERMES_AGENT_EVOLUTION":  "24f4a450-6456-49fe-bfab-8cfcf7c2a33b",  # The Hermes Agent: Evolution Beyond OpenClaw
+}
+
+# ── Sovereign Skills & Substrates Cohort ──────────────────────────────────────
+SKILL_CLOUDBRAIN_COHORT: Dict[str, str] = {
+    "SKILLS":                  "052fee28-9137-4c65-884c-9cab6a55e4be",  # Skills / Knights of Skill Universal Matrix
+    "KNIGHTS_OF_SKILL":        "052fee28-9137-4c65-884c-9cab6a55e4be",  # Knights of Skill canonical alias
+    "HEADARTWORKS":            "cc426848-2130-437b-aed9-ed1e6515f38d",  # Head Artworks LLC (Active Skills Beneficiary)
+    "MASTER_UI_UX":            "03dc365b-1769-4632-9df3-d763f2bd90a7",  # Mastering Professional UI/UX Design Matrix
+    "HIVE_IDE":                "cadfe67e-7187-472e-8bf4-8a2aded84e4e",  # HiveIDE-aka Inspira Developer Substrate
+    "BIO_KINETIC_SWARM":       "93b21c40-10ff-4e89-a212-08f37b1297e1",  # Bio-Kinetic Swarm Node
 }
 
 
@@ -246,6 +283,10 @@ class CloudBrainConnector:
             )
             self.notebook_id = None
             
+        # Check if knight_id is itself a valid NotebookLM UUID directly
+        if not self.notebook_id and _NOTEBOOK_UUID_RE.match(self.knight_id):
+            self.notebook_id = self.knight_id.lower()
+
         # Every Knight summoned or active is anchored to World Tree home node
         if not self.notebook_id:
             logging.info(f"[CLOUD_BRAIN] Knight {self.knight_id} tethered to World Tree Home ({WORLDTREE_HOME_ID}).")
@@ -448,20 +489,25 @@ def route_by_domain(task_keywords: List[str]) -> List[str]:
         if score > 0:
             scores[knight] = score
 
-    # Manifest overlay
-    manifest_path = _CAMELOT_ROOT / "01_KERNEL" / "memory" / "NOTEBOOK_MANIFEST.json"
-    if manifest_path.exists():
-        try:
-            data = json.loads(manifest_path.read_text(encoding="utf-8"))
-            for nid, meta in data.get("notebooks", {}).items():
-                kid = meta.get("knight_id")
-                if kid and not meta.get("is_duplicate"):
-                    tags = set(meta.get("domain_tags", []))
-                    score = len(kw_set & tags) / len(tags) if tags else 0.0
-                    if score > scores.get(kid, 0.0):
-                        scores[kid] = score
-        except Exception:
-            pass
+    # Manifest overlay (check 03_VAULT runtime state first, fallback to 01_KERNEL)
+    manifest_candidates = [
+        _CAMELOT_ROOT / "03_VAULT" / "runtime_state" / "NOTEBOOK_MANIFEST.json",
+        _CAMELOT_ROOT / "01_KERNEL" / "memory" / "NOTEBOOK_MANIFEST.json",
+    ]
+    for manifest_path in manifest_candidates:
+        if manifest_path.exists():
+            try:
+                data = json.loads(manifest_path.read_text(encoding="utf-8"))
+                for nid, meta in data.get("notebooks", {}).items():
+                    kid = meta.get("knight_id")
+                    if kid and not meta.get("is_duplicate"):
+                        tags = set(meta.get("domain_tags", []))
+                        score = len(kw_set & tags) / len(tags) if tags else 0.0
+                        if score > scores.get(kid, 0.0):
+                            scores[kid] = score
+                break
+            except Exception:
+                pass
 
     return sorted(scores, key=lambda k: scores[k], reverse=True)
 
@@ -512,4 +558,240 @@ def route_cartridge_by_domain(task_keywords: List[str]) -> List[str]:
         if score > 0:
             scores[cid] = score
     return sorted(scores, key=lambda k: scores[k], reverse=True)
+
+
+# ── Hermes CloudBrain Cohort Orchestrator ─────────────────────────────────────
+
+class HermesCloudBrainSystem:
+    """
+    Dynamically binds, queries, and synchronizes the sovereign Sir Hermes CloudBrain
+    across all Hermes cohort notebooks and Skill/Cartridge cohort notebooks.
+    """
+
+    def __init__(self):
+        self.hermes_cohort = dict(HERMES_CLOUDBRAIN_COHORT)
+        self.skill_cohort = dict(SKILL_CLOUDBRAIN_COHORT)
+        self.worldtree_root = WORLDTREE_HOME_ID
+        self.open_notebook_dir = _CAMELOT_ROOT / "03_VAULT" / "runtime_state" / "open_notebook"
+        self.open_notebook_dir.mkdir(parents=True, exist_ok=True)
+        self.outbox_path = _CAMELOT_ROOT / "03_VAULT" / "runtime_state" / "cloudbrain_outbox.jsonl"
+
+    def get_full_cohort(self, include_skills: bool = True) -> Dict[str, str]:
+        """Returns the aggregated dictionary of active cohort nodes."""
+        cohort = dict(self.hermes_cohort)
+        if include_skills:
+            cohort.update(self.skill_cohort)
+        return cohort
+
+    def sync_cohort(
+        self,
+        artifact_type: str = "note",
+        title: Optional[str] = None,
+        content: Any = None,
+        include_skills: bool = True,
+        max_workers: int = 4,
+    ) -> Dict[str, Any]:
+        """
+        Dynamically synchronizes state across all Hermes and Skill cohort notebooks.
+        Updates living tissue files locally and queues outbox entries for offline/resilience.
+        """
+        timestamp = datetime.now(timezone.utc).isoformat()
+        sync_title = title or f"Hermes Dynamic CloudBrain Cohort Sync [{timestamp}]"
+        payload = content or {
+            "hermes_cohort": self.hermes_cohort,
+            "skill_cohort": self.skill_cohort if include_skills else {},
+            "worldtree_root": self.worldtree_root,
+            "sync_status": "CLOUDBRAIN_COHORT_SYNCHRONIZED",
+            "timestamp": timestamp,
+        }
+        payload_str = json.dumps(payload, indent=2) if isinstance(payload, (dict, list)) else str(payload)
+
+        cohort_targets = self.get_full_cohort(include_skills=include_skills)
+        results: Dict[str, bool] = {}
+
+        # Push across all cohort nodes
+        def _push_node(node_name: str, notebook_uuid: str) -> Tuple[str, bool]:
+            cb = CloudBrainConnector(knight_id=notebook_uuid)
+            ok = cb.push_to_notebook(artifact_type, payload, sync_title)
+            return node_name, ok
+
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futures = {pool.submit(_push_node, name, uuid): name for name, uuid in cohort_targets.items()}
+            for fut in as_completed(futures):
+                node_name, ok = fut.result()
+                results[node_name] = ok
+
+        # If any pushes failed or in local mock mode, buffer to persistent outbox
+        unpushed = [k for k, v in results.items() if not v]
+        if unpushed:
+            try:
+                from vfs.cloudbrain_outbox import CloudBrainOutbox
+                outbox = CloudBrainOutbox()
+                for failed_node in unpushed:
+                    outbox.enqueue(
+                        item_type=artifact_type.upper(),
+                        knight_id=failed_node,
+                        title=f"[Hermes Cohort] {sync_title}",
+                        content=payload_str,
+                        target_notebook_id=cohort_targets.get(failed_node),
+                        metadata={"cohort": "HERMES_SKILL_COHORT", "sync_timestamp": timestamp},
+                    )
+            except Exception as e:
+                logging.warning(f"[HERMES_COHORT] Outbox buffering note: {e}")
+
+        # Update local living tissue files
+        self._update_living_tissues(timestamp)
+
+        return {
+            "sync_title": sync_title,
+            "timestamp": timestamp,
+            "cohort_nodes": len(cohort_targets),
+            "pushed_nodes": results,
+            "buffered_to_outbox": len(unpushed),
+            "status": "CLOUDBRAIN_COHORT_SYNCHRONIZED",
+        }
+
+    def _update_living_tissues(self, timestamp: str) -> None:
+        """Updates living tissues for Hermes Prime, Sir Hermes, and Skills."""
+        hermes_prime_path = self.open_notebook_dir / "hermes_prime_tissue.json"
+        sir_hermes_path = self.open_notebook_dir / "sir_hermes_tissue.json"
+        skills_path = self.open_notebook_dir / "skills_tissue.json"
+
+        # Update Hermes Prime & Sir Hermes
+        for tissue_path, kid, uuid, spark in [
+            (hermes_prime_path, "HERMES_PRIME", "28f89cb6-5048-4b5d-9e94-376082d24744", "0x28F89CB650484B5D9E94376082D24744"),
+            (sir_hermes_path, "SIR_HERMES", "5dc31b8d-169d-4d4d-ab90-d12724fca720", "0x5DC31B8D169D4D4DAB90D12724FCA720"),
+        ]:
+            existing = []
+            if tissue_path.exists():
+                try:
+                    existing = json.loads(tissue_path.read_text(encoding="utf-8"))
+                except Exception:
+                    existing = []
+            base_entry = existing[0] if (isinstance(existing, list) and existing) else {}
+            base_entry["knight_id"] = kid
+            base_entry["cloudbrain_uuid"] = uuid
+            base_entry["spark_id"] = spark
+            base_entry["worldtree_root"] = self.worldtree_root
+            base_entry["cloudbrain_cohort"] = self.hermes_cohort
+            base_entry["skill_cohort"] = self.skill_cohort
+            base_entry["sync_status"] = "CLOUDBRAIN_COHORT_SYNCHRONIZED"
+            base_entry["evolution_generation"] = base_entry.get("evolution_generation", 1) + 1
+            base_entry["updated_at"] = timestamp
+            tissue_path.write_text(json.dumps([base_entry], indent=2), encoding="utf-8")
+
+        # Write skills living tissue
+        skills_entry = {
+            "knight_id": "KNIGHTS_OF_SKILL",
+            "cloudbrain_uuid": self.skill_cohort["SKILLS"],
+            "role": "Universal Skills Matrix & Specialized Substrate Registry",
+            "worldtree_root": self.worldtree_root,
+            "beneficiary_notebooks": [
+                self.skill_cohort["HEADARTWORKS"],
+                self.skill_cohort["MASTER_UI_UX"],
+                self.skill_cohort["HIVE_IDE"],
+                self.skill_cohort["BIO_KINETIC_SWARM"],
+            ],
+            "hermes_tether": self.hermes_cohort["HERMES_PRIME"],
+            "sync_status": "CLOUDBRAIN_COHORT_SYNCHRONIZED",
+            "updated_at": timestamp,
+        }
+        skills_path.write_text(json.dumps([skills_entry], indent=2), encoding="utf-8")
+
+    def query_cohort(self, query: str, include_skills: bool = True, max_workers: int = 4) -> Dict[str, Optional[str]]:
+        """Fan-out query across all Hermes and Skill cohort notebooks."""
+        cohort_targets = self.get_full_cohort(include_skills=include_skills)
+        results: Dict[str, Optional[str]] = {}
+
+        def _query_node(node_name: str, notebook_uuid: str) -> Tuple[str, Optional[str]]:
+            cb = CloudBrainConnector(knight_id=notebook_uuid)
+            return node_name, cb.query_notebook(query)
+
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futures = {pool.submit(_query_node, name, uuid): name for name, uuid in cohort_targets.items()}
+            for fut in as_completed(futures):
+                node_name, resp = fut.result()
+                results[node_name] = resp
+
+        return results
+
+    def evolve_cohort(self, mutation_directive: Optional[str] = None) -> Dict[str, Any]:
+        """
+        Advances Sir Hermes CloudBrain evolutionary generation across the cohort.
+        Flushes or audits outbox queue and produces telemetry checkpoint.
+        """
+        timestamp = datetime.now(timezone.utc).isoformat()
+        title = f"Hermes CloudBrain Evolution Pulse [{timestamp}]"
+        content = {
+            "event": "HERMES_CLOUDBRAIN_EVOLUTION",
+            "mutation_directive": mutation_directive or "Evolve living tissues and reconcile WorldTree anchors",
+            "timestamp": timestamp,
+            "hermes_cohort_nodes": list(self.hermes_cohort.keys()),
+            "skill_cohort_nodes": list(self.skill_cohort.keys()),
+        }
+        sync_res = self.sync_cohort(artifact_type="note", title=title, content=content, include_skills=True)
+
+        # Check outbox status
+        pending_outbox = 0
+        try:
+            from vfs.cloudbrain_outbox import CloudBrainOutbox
+            pending_outbox = CloudBrainOutbox().pending_count()
+        except Exception:
+            pass
+
+        return {
+            "evolution_pulse": title,
+            "timestamp": timestamp,
+            "hermes_nodes_active": len(self.hermes_cohort),
+            "skill_nodes_active": len(self.skill_cohort),
+            "sync_result": sync_res["status"],
+            "pending_outbox_buffer": pending_outbox,
+            "telemetry": "CLOUDBRAIN_EVOLUTION_CONFIRMED",
+        }
+
+
+# Dynamic global instances and helpers
+hermes_cloudbrain = HermesCloudBrainSystem()
+
+
+def sync_hermes_cloudbrain_cohort(artifact_type: str = "note", title: Optional[str] = None, content: Any = None, include_skills: bool = True) -> Dict[str, Any]:
+    """Module-level dynamic sync for Sir Hermes CloudBrain cohort."""
+    return hermes_cloudbrain.sync_cohort(artifact_type=artifact_type, title=title, content=content, include_skills=include_skills)
+
+
+def query_hermes_cloudbrain_cohort(query: str, include_skills: bool = True) -> Dict[str, Optional[str]]:
+    """Module-level dynamic query for Sir Hermes CloudBrain cohort."""
+    return hermes_cloudbrain.query_cohort(query=query, include_skills=include_skills)
+
+
+def evolve_hermes_cloudbrain(mutation_directive: Optional[str] = None) -> Dict[str, Any]:
+    """Module-level dynamic evolution for Sir Hermes CloudBrain cohort."""
+    return hermes_cloudbrain.evolve_cohort(mutation_directive=mutation_directive)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Camelot-OS CloudBrain & Sir Hermes Cohort CLI")
+    parser.add_argument("--sync", action="store_true", help="Execute dynamic sync across Hermes and Skill cohort")
+    parser.add_argument("--evolve", action="store_true", help="Execute evolutionary pulse across Hermes cohort")
+    parser.add_argument("--status", action="store_true", help="Display cohort telemetry and living tissue status")
+    args = parser.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
+
+    if args.sync:
+        res = sync_hermes_cloudbrain_cohort()
+        print(json.dumps(res, indent=2))
+    elif args.evolve:
+        res = evolve_hermes_cloudbrain()
+        print(json.dumps(res, indent=2))
+    elif args.status:
+        full_cohort = hermes_cloudbrain.get_full_cohort()
+        print("\n== Hermes CloudBrain Cohort Telemetry ==")
+        print(f"Total Cohort Nodes: {len(full_cohort)}")
+        for k, v in full_cohort.items():
+            print(f"  [{k}] -> {v}")
+    else:
+        parser.print_help()
+
 

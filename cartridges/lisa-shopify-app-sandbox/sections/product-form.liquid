@@ -1,0 +1,132 @@
+{% comment %}
+  Enhanced Product Form — Head Artworks & Lisa E-Commerce
+  Complies with WCAG 2.1 AA (Criteria 2.1.1 & 2.4.7) and Shopify AJAX Cart API
+  Dynamic Variant Matrix + Accessible Radio Visually-Hidden Focus Pattern
+{% endcomment %}
+
+<product-form class="product-form__wrapper" data-product-id="{{ product.id }}">
+  {%- form 'product', product, id: 'product-form-installment', class: 'installments' -%}
+    <!-- Canonical Matched Variant ID for Shopify Cart API -->
+    <input 
+      type="hidden" 
+      name="id" 
+      value="{{ product.selected_or_first_available_variant.id }}" 
+      id="SelectedVariantId"
+      class="product-variant-id"
+    >
+
+    <!-- STEP 1: VESSEL STYLE SELECTION -->
+    {%- if product.options_by_name['Vessel'] -%}
+      <fieldset class="option-group" role="radiogroup" aria-labelledby="label-vessel">
+        <legend id="label-vessel" class="option-label">
+          <span class="step-num">1.</span> Select Vessel Style:
+          <span class="selected-value-display font-mono text-[#D4AF37]" data-option-index="0">
+            {{ product.selected_or_first_available_variant.options[0] }}
+          </span>
+        </legend>
+
+        <div class="pill-group" role="presentation">
+          {% for value in product.options_by_name['Vessel'].values %}
+            <label class="pill-button" for="option-vessel-{{ forloop.index0 }}">
+              <input 
+                type="radio" 
+                id="option-vessel-{{ forloop.index0 }}"
+                name="option-vessel"
+                value="{{ value | escape }}"
+                data-option-position="1"
+                class="sr-only-input"
+                {% if product.selected_or_first_available_variant.options[0] == value %}checked{% endif %}
+              >
+              <span class="pill-target">{{ value }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {%- endif -%}
+
+    <!-- STEP 2: FRAGRANCE PROFILE SELECTION WITH SENSORY MICRO-NOTES -->
+    {%- if product.options_by_name['Fragrance'] -%}
+      <fieldset class="option-group" role="radiogroup" aria-labelledby="label-fragrance">
+        <legend id="label-fragrance" class="option-label">
+          <span class="step-num">2.</span> Choose Signature Fragrance:
+          <span class="selected-value-display font-mono text-[#D4AF37]" data-option-index="1">
+            {{ product.selected_or_first_available_variant.options[1] }}
+          </span>
+        </legend>
+
+        <div class="fragrance-grid" role="presentation">
+          {% for value in product.options_by_name['Fragrance'].values %}
+            {% assign variant_for_fragrance = product.variants | where: 'option2', value | first %}
+            
+            <label class="fragrance-card" for="option-fragrance-{{ forloop.index0 }}">
+              <input 
+                type="radio" 
+                id="option-fragrance-{{ forloop.index0 }}"
+                name="option-fragrance"
+                value="{{ value | escape }}"
+                data-option-position="2"
+                class="sr-only-input"
+                {% if product.selected_or_first_available_variant.options[1] == value %}checked{% endif %}
+              >
+              <div class="fragrance-card__surface">
+                <div class="fragrance-card__header">
+                  <span class="fragrance-name font-mono">{{ value }}</span>
+                  <span class="fragrance-indicator" aria-hidden="true"></span>
+                </div>
+
+                <!-- Sensory Micro-Notes displayed directly on card -->
+                {% if variant_for_fragrance.metafields.custom.olfactory_notes %}
+                  <p class="fragrance-micro-notes">
+                    {{ variant_for_fragrance.metafields.custom.olfactory_notes }}
+                  </p>
+                {% else %}
+                  <p class="fragrance-micro-notes">
+                    Top: Bergamot, Amber · Base: Dark Cedar, Musk
+                  </p>
+                {% endif %}
+              </div>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {%- endif -%}
+
+    <!-- STEP 3: PRICE, STOCK NOTICE & SUBMISSION CTA -->
+    <div class="product-form__actions">
+      <div class="price-display" aria-live="polite">
+        <span class="price-label">Price:</span>
+        <span class="current-price font-mono text-[#D4AF37]" id="price-target">
+          {{ product.selected_or_first_available_variant.price | money }}
+        </span>
+        {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+          <span class="compare-price font-mono line-through text-zinc-500">
+            {{ product.selected_or_first_available_variant.compare_at_price | money }}
+          </span>
+        {% endif %}
+      </div>
+
+      <button 
+        type="submit" 
+        name="add" 
+        id="AddToCartBtn"
+        class="tactical-submit-btn"
+        {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+      >
+        <span id="AddToCartText">
+          {%- if product.selected_or_first_available_variant.available -%}
+            Add to Bag — {{ product.selected_or_first_available_variant.price | money }}
+          {%- else -%}
+            Sold Out
+          {%- endif -%}
+        </span>
+      </button>
+
+      <p class="stock-warning hidden" id="StockNotice" role="alert"></p>
+    </div>
+
+    <!-- JSON VARIANT MATRIX -->
+    <script type="application/json" id="ProductJson-{{ product.id }}">
+      {{ product.variants | json }}
+    </script>
+  {%- endform -%}
+</product-form>

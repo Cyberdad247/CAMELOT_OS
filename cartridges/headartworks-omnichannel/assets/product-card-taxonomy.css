@@ -1,0 +1,258 @@
+/**
+ * Head Artworks // Titan-OS Technical Taxonomy Styles
+ * File: assets/product-card-taxonomy.css
+ * Luxury Minimalist Brutalism (#0B0B0E, #C86446, #D4AF37)
+ * WCAG 2.1 AA Compliant Contrast
+ */
+
+:root {
+  --color-obsidian: #0B0B0E;
+  --color-gold: #D4AF37;
+  --color-terracotta: #C86446;
+  --color-text-main: #F5F5F7;
+  --color-text-muted: #8E8E93;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-mono: "SF Mono", Consolas, Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.taxonomy-carousel-section {
+  background-color: var(--color-obsidian, #0B0B0E);
+  padding: 4rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: var(--color-text-main, #F5F5F7);
+}
+
+.taxonomy-header-container {
+  max-width: 1360px;
+  margin: 0 auto 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.taxonomy-telemetry-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.75rem;
+  font-family: var(--font-mono, "SF Mono", Consolas, monospace);
+  font-size: 0.6875rem;
+  color: var(--color-gold, #D4AF37);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.taxonomy-telemetry-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.taxonomy-telemetry-dot {
+  color: #10B981;
+  animation: telemetryPulse 2s infinite ease-in-out;
+}
+
+@keyframes telemetryPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.85); }
+}
+
+.taxonomy-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .taxonomy-title-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.taxonomy-section-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-terracotta, #C86446);
+  display: block;
+}
+
+.taxonomy-section-title {
+  font-family: var(--font-heading, serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-text-main, #F5F5F7);
+  margin: 0.25rem 0 0 0;
+  font-weight: 500;
+}
+
+.taxonomy-section-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #8E8E93);
+  max-width: 580px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Nav Tabs & Controls Row */
+.taxonomy-controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.taxonomy-nav-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.taxonomy-nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-pill {
+  background: rgba(20, 20, 25, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-muted, #8E8E93);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-family: var(--font-mono, "SF Mono", Consolas, monospace);
+  font-size: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.tab-pill:hover,
+.tab-pill.active {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--color-gold, #D4AF37);
+  color: var(--color-gold, #D4AF37);
+}
+
+/* Procedural Reticle Navigation Arrows */
+.taxonomy-reticle-nav {
+  display: none;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .taxonomy-reticle-nav {
+    display: flex;
+  }
+}
+
+.reticle-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(11, 11, 14, 0.8);
+  color: var(--color-gold, #D4AF37);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.reticle-nav-btn:hover {
+  border-color: var(--color-gold, #D4AF37);
+  background: rgba(212, 175, 55, 0.15);
+  transform: scale(1.05);
+}
+
+/* Snap Carousel Viewport */
+.carousel-viewport {
+  max-width: 1360px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 0 2rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold, #D4AF37) transparent;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  height: 4px;
+}
+
+.carousel-viewport::-webkit-scrollbar-thumb {
+  background: var(--color-gold, #D4AF37);
+  border-radius: 2px;
+}
+
+.carousel-cell {
+  flex: 0 0 calc(25% - 1.125rem);
+  min-width: 280px;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  box-sizing: border-box;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-cell.is-hidden {
+  display: none !important;
+}
+
+@media (max-width: 1024px) {
+  .carousel-cell {
+    flex: 0 0 calc(50% - 0.75rem);
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-viewport {
+    gap: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+
+  .carousel-cell {
+    flex: 0 0 84vw;
+    min-width: 270px;
+    max-width: 330px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+}
+
+/* HUD Reticle Accents */
+.reticle-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--color-gold, #D4AF37);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.reticle-tl { top: 6px; left: 6px; border-top: 1px solid; border-left: 1px solid; }
+.reticle-tr { top: 6px; right: 6px; border-top: 1px solid; border-right: 1px solid; }
+.reticle-bl { bottom: 6px; left: 6px; border-bottom: 1px solid; border-left: 1px solid; }
+.reticle-br { bottom: 6px; right: 6px; border-bottom: 1px solid; border-right: 1px solid; }

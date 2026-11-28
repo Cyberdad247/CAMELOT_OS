@@ -12,7 +12,7 @@ export interface SchematicEdge {
 }
 
 export interface MemoryTier {
-  id: 'flash' | 'short' | 'long';
+  id: 'flash' | 'vector' | 'tissue' | 'cloudbrain' | 'short' | 'long';
   label: string;
   owner: string;
   status: string;

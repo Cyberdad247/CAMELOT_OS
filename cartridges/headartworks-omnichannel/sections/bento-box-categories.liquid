@@ -1,0 +1,53 @@
+{% comment %}
+  Section: bento-box-categories.liquid
+  Head Artworks LLC — Stage 2: The Cabin & Controls
+{% endcomment %}
+
+{% render 'bento-box-categories' %}
+
+{% schema %}
+{
+  "name": "Sensory Bento Box",
+  "tag": "section",
+  "class": "section-headartworks-bento",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Craft Taxonomy"
+    },
+    {
+      "type": "url",
+      "id": "cat_candles_url",
+      "label": "Candles Collection Link"
+    },
+    {
+      "type": "url",
+      "id": "cat_sprays_url",
+      "label": "Body Sprays Collection Link"
+    },
+    {
+      "type": "url",
+      "id": "cat_soaps_url",
+      "label": "Soaps Collection Link"
+    },
+    {
+      "type": "url",
+      "id": "cat_incense_url",
+      "label": "Incense Collection Link"
+    },
+    {
+      "type": "url",
+      "id": "cat_tarts_url",
+      "label": "Wax Tarts Collection Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sensory Bento Box (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

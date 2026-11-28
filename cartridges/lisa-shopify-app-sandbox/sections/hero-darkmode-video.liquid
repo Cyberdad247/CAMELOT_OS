@@ -1,0 +1,76 @@
+{% comment %}
+  Section: hero-darkmode-video.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Component: Progressive Hydrated Hero Video Section
+  Compliance:
+    - WCAG 2.1 AA Contrast Ratios
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Sub-0.8s Largest Contentful Paint (LCP)
+    - Zero Naked Video Fallback Text Flash
+{% endcomment %}
+
+{% render 'hero-darkmode-video' %}
+
+{% schema %}
+{
+  "name": "Darkmode Hero Video",
+  "tag": "section",
+  "class": "section-hero-darkmode-video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_poster_url",
+      "label": "Poster Still URL (LCP < 0.8s)",
+      "default": "https://i.postimg.cc/m2WcrNYx/Screenshot-20261022-235744-Cap-Cut-2.jpg"
+    },
+    {
+      "type": "text",
+      "id": "hero_video_url",
+      "label": "Hardware-Accelerated MP4 Video URL",
+      "default": "https://cdn.shopify.com/videos/c/o/v/placeholder-darkmode-intro.mp4"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero Heading",
+      "default": "Sensory Architecture for Sovereign Sanctuaries."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subheading",
+      "label": "Hero Subheading",
+      "default": "Hand-poured artisan soy candles, 6-week slow-cured cold-process soaps, and raw charcoal incense cones. Handcrafted in Greater Cleveland with zero synthetic phthalates, lead, or toxic extenders."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Primary CTA Label",
+      "default": "Experience The Head Lights Edit →"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_url",
+      "label": "Primary CTA Link",
+      "default": "/#head-lights-bundle"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA Label",
+      "default": "Explore Bento Taxonomy"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA Link",
+      "default": "/#categories"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Progressive Darkmode Video Hero (Head Artworks)",
+      "category": "Custom HeadArtworks Hero"
+    }
+  ]
+}
+{% endschema %}

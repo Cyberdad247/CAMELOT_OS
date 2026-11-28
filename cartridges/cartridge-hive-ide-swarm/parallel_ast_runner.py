@@ -304,6 +304,8 @@ def create_ribbon(ribbon_id: str, address: int, length: int) -> ZeroCopyRibbon:
 
 
 if __name__ == "__main__":
+    if sys.stdout.encoding != "utf-8" and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
     engine = ParallelASTExecutionEngine()
     print("\n🚀 Executing Parallel AST Swarm in /hive-core/workspace/...")

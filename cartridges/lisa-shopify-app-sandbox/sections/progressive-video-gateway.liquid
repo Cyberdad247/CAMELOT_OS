@@ -1,0 +1,64 @@
+{% comment %}
+  Section: progressive-video-gateway.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Component: Progressive Dark-Mode Video Gateway Section
+  Compliance:
+    - WCAG 2.1 AA Compliant
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Sub-1.2s Largest Contentful Paint (LCP)
+    - 4GB Edge Memory / 8GB Sovereign Server Strict Scarcity Protocol
+{% endcomment %}
+
+{% render 'progressive-video-gateway' %}
+
+{% schema %}
+{
+  "name": "Video Gateway",
+  "tag": "section",
+  "class": "section-headartworks-video-gateway",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_title",
+      "label": "Gateway Title",
+      "default": "The Cleveland Studio Sanctuary Pour"
+    },
+    {
+      "type": "text",
+      "id": "video_subtitle",
+      "label": "Gateway Subtitle",
+      "default": "Artisan Soy Candles, Cold-Process Saponification & Sacred Smoke"
+    },
+    {
+      "type": "text",
+      "id": "desktop_video_url",
+      "label": "Desktop Video Stream MP4 URL",
+      "default": "https://cdn.shopify.com/videos/c/o/v/headartworks-studio-macro-dark.mp4"
+    },
+    {
+      "type": "text",
+      "id": "poster_avif",
+      "label": "High-Priority AVIF Poster URL",
+      "default": "https://headartworks.com/assets/video-gateway-poster.avif"
+    },
+    {
+      "type": "text",
+      "id": "poster_webp",
+      "label": "Fallback WebP Poster URL",
+      "default": "https://headartworks.com/assets/video-gateway-poster.webp"
+    },
+    {
+      "type": "text",
+      "id": "poster_jpg",
+      "label": "Legacy JPEG Poster URL",
+      "default": "https://headartworks.com/assets/video-gateway-poster.jpg"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Progressive Video Gateway (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

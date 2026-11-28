@@ -1,0 +1,607 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // FOUNDER'S LEDGER & LOCAL TRUST MATRIX
+  File: sections/founder-ledger.liquid
+  Dependencies: CSS Variables, Schema.org LocalBusiness, Schema.org ArtisanStore
+  Compliance:
+    - WCAG 2.1 AA Strictly Enforced
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Full Geo-Sovereignty Anchor: Cleveland, Bedford, Solon, Lakewood (Cuyahoga County)
+    - Microdata for AI Answer Engines (Perplexity, Gemini, ChatGPT)
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<style>
+  :root {
+    --color-obsidian: #0B0B0E;
+    --color-gold: #D4AF37;
+    --color-terracotta: #C86446;
+    --color-surface: #141419;
+    --color-surface-elevated: #1B1B22;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-gold: rgba(212, 175, 55, 0.3);
+    --color-text-main: #F5F5F7;
+    --color-text-muted: #8E8E93;
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-mono: "SF Mono", Consolas, Menlo, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .founder-ledger-section {
+    background-color: var(--color-obsidian, #0B0B0E);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    color: var(--color-text-main, #F5F5F7);
+    box-sizing: border-box;
+  }
+
+  .ledger-container {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    padding-bottom: 1.5rem;
+  }
+
+  .ledger-kicker {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-gold, #D4AF37);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ledger-pulse-dot {
+    color: #10B981;
+    animation: ledgerPulse 2s infinite ease-in-out;
+  }
+
+  @keyframes ledgerPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+  }
+
+  .ledger-title {
+    font-family: var(--font-heading, serif);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .ledger-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-muted, #8E8E93);
+    max-width: 580px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Bento Layout for Process & Origin */
+  .ledger-bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+
+  .ledger-cell {
+    background: var(--color-surface, #141419);
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .ledger-cell:hover {
+    border-color: var(--color-gold, #D4AF37);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 16px rgba(212, 175, 55, 0.12);
+  }
+
+  .cell-span-8 { grid-column: span 8; }
+  .cell-span-4 { grid-column: span 4; }
+  .cell-span-6 { grid-column: span 6; }
+  .cell-span-12 { grid-column: span 12; }
+
+  @media (max-width: 990px) {
+    .cell-span-8, .cell-span-4, .cell-span-6 {
+      grid-column: span 12;
+    }
+  }
+
+  /* Technical Reticles */
+  .corner-reticle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-color: var(--color-gold, #D4AF37);
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  .reticle-tl { top: 6px; left: 6px; border-top: 1px solid; border-left: 1px solid; }
+  .reticle-tr { top: 6px; right: 6px; border-top: 1px solid; border-right: 1px solid; }
+  .reticle-bl { bottom: 6px; left: 6px; border-bottom: 1px solid; border-left: 1px solid; }
+  .reticle-br { bottom: 6px; right: 6px; border-bottom: 1px solid; border-right: 1px solid; }
+
+  /* Cell Interior Typographies */
+  .cell-tagline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-gold, #D4AF37);
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.5rem;
+  }
+
+  .cell-metric-tag {
+    color: var(--color-terracotta, #C86446);
+  }
+
+  .cell-heading {
+    font-family: var(--font-heading, serif);
+    font-size: 1.45rem;
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.25;
+  }
+
+  .cell-description {
+    font-size: 0.85rem;
+    color: var(--color-text-muted, #8E8E93);
+    line-height: 1.6;
+    margin: 0 0 1.25rem 0;
+  }
+
+  /* Process Matrix Table */
+  .process-matrix-table {
+    background: var(--color-obsidian, #0B0B0E);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .matrix-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .matrix-key {
+    color: var(--color-terracotta, #C86446);
+  }
+
+  .matrix-val {
+    color: var(--color-text-main, #F5F5F7);
+    text-align: right;
+  }
+
+  .cell-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold, #D4AF37);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.75rem;
+  }
+
+  /* Cuyahoga County Local Engine & Pop-Up Registry Card */
+  .local-engine-card {
+    background: linear-gradient(135deg, rgba(20, 20, 25, 0.95) 0%, rgba(11, 11, 14, 0.98) 100%);
+    border: 1px solid var(--color-border-gold);
+  }
+
+  .event-banner {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .event-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    color: #10B981;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .event-title {
+    font-family: var(--font-heading, serif);
+    font-size: 1.15rem;
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0.2rem 0;
+  }
+
+  .event-details {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--color-gold, #D4AF37);
+  }
+
+  .regional-vectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .vector-pill {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-main, #F5F5F7);
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+<section
+  class="founder-ledger-section"
+  id="founder-ledger-{{ section.id }}"
+  aria-labelledby="ledger-title-{{ section.id }}"
+>
+  <div class="ledger-container">
+    <!-- Header Block -->
+    <div class="ledger-header">
+      <div>
+        <div class="ledger-kicker">
+          <span class="ledger-pulse-dot">●</span>
+          <span>Cuyahoga County Regional Engine // Saponification Ledger</span>
+        </div>
+        <h2 id="ledger-title-{{ section.id }}" class="ledger-title">
+          {{ section.settings.heading | default: "The Founder's Ledger & Local Trust Matrix" }}
+        </h2>
+      </div>
+      <p class="ledger-subtitle">
+        {{ section.settings.subheading | default: "Transparent material documentation, small-batch physical provenance, and our active Cuyahoga County market schedule. Zero dropshipping, zero synthetic extenders." }}
+      </p>
+    </div>
+
+    <!-- Asymmetrical 12-Column Process & Trust Bento -->
+    <div class="ledger-bento">
+      <!-- Cell A: The Poured Batch (Midwest Soy Alchemy) [Span 8] -->
+      <article class="ledger-cell cell-span-8" aria-labelledby="cell-a-title">
+        <div class="corner-reticle reticle-tl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-tr" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-bl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-br" aria-hidden="true"></div>
+
+        <div>
+          <div class="cell-tagline">
+            <span>Cell A // Thermal Batching</span>
+            <span class="cell-metric-tag">120°F – 125°F Pour Anchor</span>
+          </div>
+          <h3 id="cell-a-title" class="cell-heading">The Poured Batch: Midwest Soy Chemistry</h3>
+          <p class="cell-description">
+            We source 100% domestic, non-GMO soy wax from regional Midwestern grain co-ops. Heated slowly to 185°F to bind unadulterated botanical essences, then rested and hand-poured at precisely 120°F–125°F into weighted obsidian and titanium alloy vessels. Every braided cotton wick is hand-centered and tensioned for an even, soot-free melt pool.
+          </p>
+
+          <div class="process-matrix-table">
+            <div class="matrix-row">
+              <span class="matrix-key">Melting Point:</span>
+              <span class="matrix-val">120°F (Sub-boil molecular stability)</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Wick Construction:</span>
+              <span class="matrix-val">Double-braided, lead-free cotton</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Throw Radius:</span>
+              <span class="matrix-val">Cold: 5ft / Hot: 14ft (Phthalate-free sillage)</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Clean Burn Life:</span>
+              <span class="matrix-val">65+ Hours verified duration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell-bottom-bar">
+          <span>Provenance: Ohio & Midwest Harvest</span>
+          <span>Zero Paraffin · Zero Lead</span>
+        </div>
+      </article>
+
+      <!-- Cell B: The Cold-Process Cure (Saponification Timeline) [Span 4] -->
+      <article class="ledger-cell cell-span-4" aria-labelledby="cell-b-title">
+        <div class="corner-reticle reticle-tl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-tr" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-bl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-br" aria-hidden="true"></div>
+
+        <div>
+          <div class="cell-tagline">
+            <span>Cell B // Saponification</span>
+            <span class="cell-metric-tag">4 to 6 Week Slow Cure</span>
+          </div>
+          <h3 id="cell-b-title" class="cell-heading">The Cold-Process Lipid Cure</h3>
+          <p class="cell-description">
+            Unlike commercial bars that strip natural glycerin to resell in lotions, our unrefined Ghana shea and virgin coconut bars cure for 42 uninterrupted days on raw cedar racks.
+          </p>
+
+          <div class="process-matrix-table">
+            <div class="matrix-row">
+              <span class="matrix-key">Active Cure:</span>
+              <span class="matrix-val">42 Days Saponification</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Glycerin:</span>
+              <span class="matrix-val">100% Naturally Bound</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Detergents:</span>
+              <span class="matrix-val">0% SLS / SLES Free</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell-bottom-bar">
+          <span>Cold-Pressed Lipids</span>
+          <span>Zero Chemical Hardeners</span>
+        </div>
+      </article>
+
+      <!-- Cell C: The Pure Dip (Natural Bamboo Punk Immersion) [Span 4] -->
+      <article class="ledger-cell cell-span-4" aria-labelledby="cell-c-title">
+        <div class="corner-reticle reticle-tl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-tr" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-bl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-br" aria-hidden="true"></div>
+
+        <div>
+          <div class="cell-tagline">
+            <span>Cell C // Resins & Smoke</span>
+            <span class="cell-metric-tag">Bamboo Punk Immersion</span>
+          </div>
+          <h3 id="cell-c-title" class="cell-heading">The Pure Dip: Natural Bamboo Immersion</h3>
+          <p class="cell-description">
+            Wildcrafted Somalian frankincense tears and earthy myrrh dissolved into pure alcohol-free botanical essences. Natural bamboo and hardwood charcoal punks are steeped for 72 hours, absorbing therapeutic-grade resins for smoke that purifies without chemical burn.
+          </p>
+
+          <div class="process-matrix-table">
+            <div class="matrix-row">
+              <span class="matrix-key">Punk Core:</span>
+              <span class="matrix-val">Organic Bamboo & Hardwood</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Steep Duration:</span>
+              <span class="matrix-val">72-Hour Continuous Dip</span>
+            </div>
+            <div class="matrix-row">
+              <span class="matrix-key">Smoke Purity:</span>
+              <span class="matrix-val">100% Phthalate & DPG Free</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell-bottom-bar">
+          <span>Non-Carcinogenic</span>
+          <span>Clean Botanical Ash</span>
+        </div>
+      </article>
+
+      <!-- Cell D: Cuyahoga County Local Engine & Pop-Up Registry [Span 8] -->
+      <article class="ledger-cell cell-span-8 local-engine-card" aria-labelledby="cell-d-title">
+        <div class="corner-reticle reticle-tl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-tr" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-bl" aria-hidden="true"></div>
+        <div class="corner-reticle reticle-br" aria-hidden="true"></div>
+
+        <div>
+          <div class="cell-tagline">
+            <span>Cell D // Regional Footprint</span>
+            <span class="cell-metric-tag">Cuyahoga Geo-Vector Engine</span>
+          </div>
+          <h3 id="cell-d-title" class="cell-heading">Cuyahoga County Local Engine & Pop-Up Registry</h3>
+          <p class="cell-description">
+            Handcrafted in Greater Cleveland with permanent stockist partnerships and live artisan pop-ups across Northeast Ohio. Direct physical provenance for conscious patrons who demand locally-sourced ritual goods.
+          </p>
+
+          <!-- Live Event / Pop-Up Card -->
+          <div class="event-banner">
+            <div class="event-status">
+              <span class="ledger-pulse-dot">●</span>
+              <span>Next Verified Physical Pop-Up</span>
+            </div>
+            <h4 class="event-title">
+              {{ section.settings.pop_up_title | default: "The West Side Market Artisan Annex & Pop-Up" }}
+            </h4>
+            <div class="event-details">
+              <span>{{ section.settings.pop_up_date | default: "Every Wednesday & Saturday · 9:00 AM – 4:00 PM EST" }}</span>
+              <span style="margin: 0 0.5rem; opacity: 0.5;">|</span>
+              <span>{{ section.settings.pop_up_location | default: "1979 W 25th St, Cleveland, OH 44113" }}</span>
+            </div>
+          </div>
+
+          <!-- Regional Vector Moat -->
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gold);">
+              Active Northeast Ohio Vectors:
+            </span>
+            <div class="regional-vectors">
+              <span class="vector-pill">Cleveland (Ohio City & Tremont)</span>
+              <span class="vector-pill">Bedford & Southeast Studio</span>
+              <span class="vector-pill">Solon & Chagrin Falls</span>
+              <span class="vector-pill">Lakewood & Gold Coast</span>
+              <span class="vector-pill">Rocky River</span>
+              <span class="vector-pill">Shaker Square</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell-bottom-bar">
+          <span>Lat: 41.4993° N // Long: -81.6944° W</span>
+          <span>Verified Local Maker</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Structured LocalBusiness / Maker Schema for Google Local Pack & AI Search Engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://headartworks.com/#localbusiness",
+      "name": "Head Artworks LLC",
+      "legalName": "Head Artworks LLC",
+      "url": "https://headartworks.com",
+      "logo": "https://headartworks.com/assets/video-gateway-poster.jpg",
+      "description": "Artisan soy candles, cold-process soaps, and botanical incense handcrafted in Greater Cleveland, Cuyahoga County, Ohio. Pure non-GMO Midwest soy wax and 6-week cured lipid bars.",
+      "telephone": "+1-216-555-0199",
+      "priceRange": "$$",
+      "currenciesAccepted": "USD",
+      "paymentAccepted": "Cash, Credit Card, Apple Pay, Shopify Pay",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Greater Cleveland Studio Annex",
+        "addressLocality": "Cleveland",
+        "addressRegion": "OH",
+        "postalCode": "44113",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.4993,
+        "longitude": -81.6944
+      },
+      "areaServed": [
+        "Cleveland",
+        "Bedford",
+        "Solon",
+        "Lakewood",
+        "Chagrin Falls",
+        "Tremont",
+        "Ohio City",
+        "Cuyahoga County"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/headartworks",
+        "https://headartworks.com/.well-known/ucp"
+      ]
+    },
+    {
+      "@type": "ArtisanStore",
+      "@id": "https://headartworks.com/#artisanstore",
+      "name": "Head Artworks Handcrafted Studio",
+      "parentOrganization": {
+        "@id": "https://headartworks.com/#localbusiness"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Head Artworks Sensory Formulations",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Artisan Soy Candles",
+            "description": "100% Midwestern soy wax hand-poured at 120°F"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Cold-Process Soaps",
+            "description": "6-week cured unrefined Ghana shea and coconut lipid bars"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Botanical Incense",
+            "description": "72-hour bamboo punk immersion in wildcrafted resins"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Founder's Trust Ledger",
+  "tag": "section",
+  "class": "section-founder-ledger",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Founder's Ledger & Local Trust Matrix"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Transparent material documentation, small-batch physical provenance, and our active Cuyahoga County market schedule. Zero dropshipping, zero synthetic extenders."
+    },
+    {
+      "type": "text",
+      "id": "pop_up_title",
+      "label": "Next Pop-Up Event Title",
+      "default": "The West Side Market Artisan Annex & Pop-Up"
+    },
+    {
+      "type": "text",
+      "id": "pop_up_date",
+      "label": "Event Date / Hours",
+      "default": "Every Wednesday & Saturday · 9:00 AM – 4:00 PM EST"
+    },
+    {
+      "type": "text",
+      "id": "pop_up_location",
+      "label": "Event Location / Address",
+      "default": "1979 W 25th St, Cleveland, OH 44113"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder's Ledger & Local Trust Matrix (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

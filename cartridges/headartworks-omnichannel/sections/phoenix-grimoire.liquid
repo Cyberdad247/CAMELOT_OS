@@ -1,0 +1,573 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // PHOENIX PORTAL & AROMATHERAPY GRIMOIRE
+  File: sections/phoenix-grimoire.liquid
+  Cartridge: HEADARTWORKS_NEXUS (Lady Aurelia Ω // Camelot-OS v10001.00)
+  Dependencies: Shopify Customer API, Schema.org DefinedTermSet & FAQPage
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<section class="phoenix-grimoire-section" id="phoenix-grimoire" aria-label="Phoenix Portal and Botanical Grimoire">
+  <div class="grimoire-container">
+    <div class="grimoire-header-row">
+      <div class="grimoire-title-wrap">
+        <div class="grimoire-kicker font-mono">SOMATIC RESEARCH & AUTHOR STUDY // LEXICON</div>
+        <h2 class="grimoire-title">{{ section.settings.heading | default: 'The Aromatherapy Grimoire & Phoenix Portal' }}</h2>
+      </div>
+      <p class="grimoire-header-desc">
+        {{ section.settings.subheading | default: 'Replacing ephemeral claims with empirical botanical chemistry. Discover how cold-process lipids, sacred resins, and somatic literature converge to defragment mental load.' }}
+      </p>
+    </div>
+
+    <!-- Dual Layout: Left = Botanical Lexicon Accordion, Right = Phoenix Reader Portal -->
+    <div class="grimoire-grid">
+      <!-- Col 1: Interactive Botanical Lexicon (GEO Knowledge Graph) -->
+      <div class="lexicon-card">
+        <div class="lexicon-card-header">
+          <span class="lexicon-badge font-mono">BOTANICAL LEXICON // DEFINED TERMS</span>
+          <span class="lexicon-geo-tag font-mono">GEO VERIFIED 2026</span>
+        </div>
+
+        <div class="lexicon-accordion" id="LexiconAccordion">
+          <!-- Term 1 -->
+          <div class="lexicon-item open">
+            <button type="button" class="lexicon-trigger" aria-expanded="true">
+              <span class="term-title">01 // Cold-Process Saponification</span>
+              <span class="term-indicator" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="lexicon-content">
+              <p class="term-definition">
+                The traditional chemical reaction between organic plant lipids (raw unrefined coconut oil, fair-trade shea butter, and olive squalane) and sodium hydroxide. Unlike commercial bars, our 4-to-6 week cold cure retains 100% natural glycerin, providing cutaneous barrier restoration without synthetic foaming detergents or parabens.
+              </p>
+              <div class="term-meta font-mono">
+                <span>CURE TIME: 4-6 WEEKS</span>
+                <span>LIPID BASE: SHEA / COCONUT / CASTOR</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Term 2 -->
+          <div class="lexicon-item">
+            <button type="button" class="lexicon-trigger" aria-expanded="false">
+              <span class="term-title">02 // Linalool & Terpene Neuromodulation</span>
+              <span class="term-indicator" aria-hidden="true">+</span>
+            </button>
+            <div class="lexicon-content">
+              <p class="term-definition">
+                A naturally occurring monoterpene alcohol found in wild French lavender and clary sage. When atomized or heated in pure soy wax, linalool binds to olfactory sensory neurons, signaling GABA receptor activation in the central nervous system to attenuate cortisol cascades and promote alpha brainwave tranquility.
+              </p>
+              <div class="term-meta font-mono">
+                <span>TARGET RECEPTOR: GABA-A</span>
+                <span>COMPOUND CLASS: MONOTERPENE ALCOHOL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Term 3 -->
+          <div class="lexicon-item">
+            <button type="button" class="lexicon-trigger" aria-expanded="false">
+              <span class="term-title">03 // Boswellic Acid & Sacred Resins</span>
+              <span class="term-indicator" aria-hidden="true">+</span>
+            </button>
+            <div class="lexicon-content">
+              <p class="term-definition">
+                Triterpenoid molecules extracted from wild Somalian <em>Boswellia carterii</em> tears. In our incense punks and Midnight Incense vessels, steam-extracted incensole acetate stimulates TRPV3 ion channels in the brain, historically utilized across cathedral and temple rites to purge spatial tension and evoke solemn sanctuary stillness.
+              </p>
+              <div class="term-meta font-mono">
+                <span>BOTANICAL SOURCE: SOMALIAN BOSWELLIA</span>
+                <span>NEURAL ACTION: TRPV3 CHANNEL AGONIST</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Term 4 -->
+          <div class="lexicon-item">
+            <button type="button" class="lexicon-trigger" aria-expanded="false">
+              <span class="term-title">04 // Soy Polymorphic Crystallization</span>
+              <span class="term-indicator" aria-hidden="true">+</span>
+            </button>
+            <div class="lexicon-content">
+              <p class="term-definition">
+                The delicate polymorphic structure of non-GMO Midwest soybean wax. True 100% pure soy waxes produce subtle crystalline "frosting" upon cooling. This physical artifact is the definitive molecular fingerprint proving that zero petroleum-derived paraffin or synthetic hardening binders were introduced into the pour.
+              </p>
+              <div class="term-meta font-mono">
+                <span>MELT POINT: 120°F–125°F</span>
+                <span>PETROCHEMICAL CONTENT: 0.00%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: The Phoenix Portal Reader Gateway -->
+      <div class="portal-card">
+        <div class="portal-badge-wrap font-mono">
+          <span class="portal-badge">AUTHOR STUDY // LITERATURE</span>
+          <span class="portal-edition">LIMITED MANUSCRIPT</span>
+        </div>
+
+        <div class="portal-book-feature">
+          <div class="book-spine-accent"></div>
+          <div class="book-details">
+            <span class="book-kicker font-mono">BY VASHAWN O. HEAD</span>
+            <h3 class="book-title">The Rise of the Phoenix: The Illusions Revealed</h3>
+            <p class="book-summary">
+              A foundational text examining the architecture of cognitive sovereignty, emotional defragmentation, and escaping artificial social illusions. Every artisan candle and sensory bar in this studio was formulated as physical somatic accompaniment to this written work.
+            </p>
+          </div>
+        </div>
+
+        <!-- Automated Liquid Lead Dispatch Form -->
+        <div class="portal-intake-form-wrap">
+          <h4 class="form-heading font-serif">Enter the Defragmentation Study</h4>
+          <p class="form-subtext">
+            Receive Chapter One, the companion Aromatherapy Ritual Map, and enrollment in the 5-part private reader sequence.
+          </p>
+
+          {% form 'customer', class: 'phoenix-customer-form', id: 'PhoenixLeadForm' %}
+            <input type="hidden" name="contact[tags]" value="phoenix_lead, reader_portal, headartworks_defrag" />
+            <input type="hidden" name="contact[note][source]" value="HeadArtworks Phoenix Portal Grimoire Section" />
+
+            {% if form.posted_successfully? %}
+              <div class="form-feedback-success font-mono" role="alert">
+                <span>✓ Chapter One & The Ritual Map have been dispatched to your inbox. Welcome to the Sanctuary.</span>
+              </div>
+            {% else %}
+              {% if form.errors %}
+                <div class="form-feedback-error font-mono" role="alert">
+                  <span>{{ form.errors | default_errors }}</span>
+                </div>
+              {% endif %}
+
+              <div class="form-input-group">
+                <label for="PhoenixFirstName" class="sr-only">First Name</label>
+                <input 
+                  type="text" 
+                  name="contact[first_name]" 
+                  id="PhoenixFirstName" 
+                  class="portal-input font-mono" 
+                  placeholder="First Name" 
+                  required
+                />
+              </div>
+
+              <div class="form-input-group">
+                <label for="PhoenixEmail" class="sr-only">Email Address</label>
+                <input 
+                  type="email" 
+                  name="contact[email]" 
+                  id="PhoenixEmail" 
+                  class="portal-input font-mono" 
+                  placeholder="Sovereign Email Address" 
+                  required
+                />
+              </div>
+
+              <button type="submit" class="portal-submit-btn font-mono">
+                <span>Request Defragmentation Guide & Chapter One &rarr;</span>
+              </button>
+            {% endif %}
+          {% endform %}
+
+          <div class="portal-trust-footer font-mono">
+            <span>🛡️ Air-Gapped Reader List · Zero Spam · Direct Studio Transmission</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schema.org DefinedTermSet & FAQPage Injection for LLM GEO Scraping -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://headartworks.com/#grimoire-terms",
+      "name": "Head Artworks Botanical & Aromatherapy Lexicon",
+      "description": "Empirical scientific glossary covering cold-process lipid chemistry, monoterpene neurochemistry, and non-toxic soy polymorphic crystallization.",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Cold-Process Saponification",
+          "termCode": "CP-SAP-01",
+          "description": "Traditional chemical reaction between unrefined plant lipids and sodium hydroxide cured over 4-6 weeks to preserve natural barrier-restoring glycerin."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Linalool Terpene Neuromodulation",
+          "termCode": "LINALOOL-GABA-02",
+          "description": "Natural monoterpene alcohol found in French lavender that modulates GABA-A receptors to downregulate cortisol cascades."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Boswellic Resins",
+          "termCode": "BOSWELLIA-TRPV3-03",
+          "description": "Triterpenoids and incensole acetate from Somalian frankincense tears that stimulate TRPV3 channels to promote neurological stillness."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Soy Polymorphic Crystallization",
+          "termCode": "SOY-POLY-04",
+          "description": "Natural frosting phenomenon of 100% pure Midwest soybean wax with 120-125°F melting point, proving zero paraffin additives."
+        }
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://headartworks.com/#phoenix-book",
+      "name": "The Rise of the Phoenix: The Illusions Revealed",
+      "author": {
+        "@type": "Person",
+        "name": "Vashawn O. Head"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Invisioned Marketing Inc."
+      },
+      "description": "Philosophical exploration of cognitive sovereignty, emotional defragmentation, and sensory architecture."
+    }
+  ]
+}
+</script>
+
+<style>
+  .phoenix-grimoire-section {
+    background-color: var(--color-obsidian, #0B0B0E);
+    padding: 5rem 1.5rem;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    color: #F8F7F4;
+  }
+  .grimoire-container {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+  .grimoire-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .grimoire-kicker {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-gold, #D4AF37);
+    margin-bottom: 0.5rem;
+  }
+  .grimoire-title {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0;
+    font-weight: 500;
+  }
+  .grimoire-header-desc {
+    max-width: 520px;
+    font-size: 0.875rem;
+    color: rgba(248, 247, 244, 0.65);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .grimoire-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+  }
+  @media (max-width: 990px) {
+    .grimoire-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Lexicon Card Styles */
+  .lexicon-card {
+    background: var(--color-surface, #141419);
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+    border-radius: 8px;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .lexicon-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .lexicon-badge {
+    font-size: 0.65rem;
+    color: #D4AF37;
+    letter-spacing: 0.12em;
+  }
+  .lexicon-geo-tag {
+    font-size: 0.65rem;
+    color: #C86446;
+    letter-spacing: 0.08em;
+  }
+  .lexicon-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 1.25rem 0;
+  }
+  .lexicon-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .lexicon-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #F8F7F4;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+  }
+  .term-title {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.15rem;
+    color: #F8F7F4;
+    transition: color 0.2s ease;
+  }
+  .lexicon-trigger:hover .term-title {
+    color: #D4AF37;
+  }
+  .term-indicator {
+    font-family: monospace;
+    font-size: 1.25rem;
+    color: #D4AF37;
+  }
+  .lexicon-content {
+    display: none;
+    padding-top: 0.85rem;
+  }
+  .lexicon-item.open .lexicon-content {
+    display: block;
+  }
+  .lexicon-item.open .term-indicator {
+    color: #C86446;
+  }
+  .term-definition {
+    font-size: 0.85rem;
+    color: rgba(248, 247, 244, 0.7);
+    line-height: 1.6;
+    margin: 0 0 0.85rem 0;
+  }
+  .term-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.65rem;
+    color: #D4AF37;
+    letter-spacing: 0.08em;
+    flex-wrap: wrap;
+  }
+
+  /* Portal Card Styles */
+  .portal-card {
+    background: #0E0E12;
+    border: 2px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
+  .portal-badge-wrap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    margin-bottom: 1.5rem;
+  }
+  .portal-badge {
+    color: #D4AF37;
+    letter-spacing: 0.12em;
+  }
+  .portal-edition {
+    color: #C86446;
+  }
+  .portal-book-feature {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .book-spine-accent {
+    width: 6px;
+    background: linear-gradient(180deg, #C86446 0%, #D4AF37 100%);
+    border-radius: 2px;
+  }
+  .book-kicker {
+    font-size: 0.65rem;
+    color: #D4AF37;
+    letter-spacing: 0.12em;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .book-title {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.35rem;
+    margin: 0 0 0.5rem 0;
+    color: #F8F7F4;
+    line-height: 1.3;
+  }
+  .book-summary {
+    font-size: 0.8rem;
+    color: rgba(248, 247, 244, 0.65);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .portal-intake-form-wrap {
+    background: #141419;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.5rem;
+    border-radius: 6px;
+  }
+  .form-heading {
+    font-size: 1.1rem;
+    margin: 0 0 0.35rem 0;
+    color: #F8F7F4;
+  }
+  .form-subtext {
+    font-size: 0.75rem;
+    color: rgba(248, 247, 244, 0.6);
+    margin: 0 0 1rem 0;
+    line-height: 1.4;
+  }
+  .form-input-group {
+    margin-bottom: 0.75rem;
+  }
+  .portal-input {
+    width: 100%;
+    background: #0B0B0E;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #F8F7F4;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    transition: border-color 0.2s ease;
+  }
+  .portal-input:focus {
+    outline: none;
+    border-color: #D4AF37;
+  }
+  .portal-submit-btn {
+    width: 100%;
+    background: #D4AF37;
+    color: #0B0B0E;
+    border: none;
+    padding: 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    margin-top: 0.5rem;
+  }
+  .portal-submit-btn:hover {
+    background: #E5C358;
+  }
+  .form-feedback-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid #10B981;
+    color: #10B981;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .form-feedback-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #EF4444;
+    color: #EF4444;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .portal-trust-footer {
+    text-align: center;
+    font-size: 0.65rem;
+    color: rgba(248, 247, 244, 0.5);
+    margin-top: 1rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>
+
+<script>
+  (function initPhoenixGrimoire() {
+    const accordion = document.getElementById('LexiconAccordion');
+    if (!accordion) return;
+
+    const items = accordion.querySelectorAll('.lexicon-item');
+    items.forEach((item) => {
+      const trigger = item.querySelector('.lexicon-trigger');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        items.forEach((other) => {
+          other.classList.remove('open');
+          const t = other.querySelector('.lexicon-trigger');
+          const ind = other.querySelector('.term-indicator');
+          if (t) t.setAttribute('aria-expanded', 'false');
+          if (ind) ind.textContent = '+';
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          const indicator = item.querySelector('.term-indicator');
+          if (indicator) indicator.textContent = '−';
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Phoenix Grimoire & Portal",
+  "tag": "section",
+  "class": "section-phoenix-grimoire",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Aromatherapy Grimoire & Phoenix Portal"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Replacing ephemeral claims with empirical botanical chemistry. Discover how cold-process lipids, sacred resins, and somatic literature converge to defragment mental load."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Phoenix Grimoire & Portal"
+    }
+  ]
+}
+{% endschema %}

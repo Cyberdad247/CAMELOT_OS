@@ -1,0 +1,154 @@
+{% comment %}
+  Section: featured-sensory-grid.liquid
+  Head Artworks LLC — Stage 2: The Cabin & Controls
+  Renders the shelf of sensory-product-card items with direct on-shelf ingredients & mood.
+{% endcomment %}
+
+<section class="sensory-grid-section" aria-labelledby="shelf-heading-{{ section.id }}">
+  <div class="sensory-grid-container">
+    <div class="sensory-grid-header">
+      <div>
+        <span class="sensory-grid-kicker">Direct-on-Shelf Formulation</span>
+        <h2 id="shelf-heading-{{ section.id }}" class="sensory-grid-title">
+          {{ section.settings.heading | default: 'The Sensory Shelf' }}
+        </h2>
+      </div>
+      <p class="sensory-grid-subtitle">
+        {{ section.settings.subheading | default: 'Every formulation reveals its raw ingredients, room throw radius, and olfactory mood directly on the shelf.' }}
+      </p>
+    </div>
+
+    <div class="sensory-products-shelf">
+      {%- assign collection = section.settings.collection -%}
+      {%- if collection != blank and collection.products.size > 0 -%}
+        {%- for product in collection.products limit: section.settings.products_to_show -%}
+          {% render 'sensory-product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Default fallback cards for previewing {%- endcomment -%}
+        {% render 'sensory-product-card' %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sensory-grid-section {
+    background-color: #0B0B0E;
+    color: #F8F7F4;
+    padding: 4rem 1.5rem;
+    box-sizing: border-box;
+  }
+  .sensory-grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .sensory-grid-header {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .sensory-grid-kicker {
+    font-family: monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #C86446;
+  }
+  .sensory-grid-title {
+    font-family: serif;
+    font-size: 2.25rem;
+    margin: 0.25rem 0;
+    color: #F8F7F4;
+  }
+  .sensory-grid-subtitle {
+    font-size: 0.85rem;
+    color: rgba(248, 247, 244, 0.7);
+    max-width: 650px;
+  }
+  .sensory-products-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.75rem;
+  }
+
+  /* =========================================================================
+     THE GLIDING SHELVES: Native Mobile Snap Carousel (Zero Lag, Instagram-style)
+     ========================================================================= */
+  @media (max-width: 768px) {
+    .sensory-grid-section {
+      padding: 3rem 1rem;
+    }
+
+    .sensory-products-shelf {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      gap: 1.25rem;
+      padding: 0.5rem 1rem 1.5rem 1rem;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      scrollbar-width: none; /* Firefox */
+      touch-action: pan-x;
+    }
+
+    .sensory-products-shelf::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Edge */
+    }
+
+    /* Individual Product Card in Carousel Mode */
+    .sensory-products-shelf > * {
+      flex: 0 0 82vw;
+      max-width: 320px;
+      min-width: 270px;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      box-sizing: border-box;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Sensory Shelf Grid",
+  "tag": "section",
+  "class": "section-sensory-shelf",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "The Sensory Shelf"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Every formulation reveals its raw ingredients, room throw radius, and olfactory mood directly on the shelf."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sensory Shelf Grid (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,314 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // SOVEREIGN FOOTER LEDGER & AGENT INGRESS
+  File: sections/sovereign-footer.liquid
+  Cartridge: HEADARTWORKS_NEXUS (Lady Aurelia Ω // Camelot-OS v10001.00)
+  Dependencies: Schema.org Organization, CSS Custom Properties, WebMCP Hook
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<style>
+  .sovereign-footer-section {
+    background-color: #070709;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4.5rem 1.5rem 2.5rem 1.5rem;
+    color: var(--color-text-muted, #8E8E93);
+    font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-container {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+  }
+
+  @media (max-width: 990px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .footer-brand-title {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.5rem;
+    color: #F5F5F7;
+    margin: 0 0 0.75rem 0;
+    font-weight: 500;
+  }
+
+  .footer-brand-copy {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    max-width: 380px;
+    margin-bottom: 1.25rem;
+    color: rgba(245, 245, 247, 0.65);
+  }
+
+  .footer-provenance-tag {
+    font-family: var(--font-mono, "SF Mono", Consolas, monospace);
+    font-size: 0.6875rem;
+    color: var(--color-gold, #D4AF37);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    background: rgba(212, 175, 55, 0.05);
+  }
+
+  .footer-col-title {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    color: #F5F5F7;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .footer-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .footer-link {
+    color: var(--color-text-muted, #8E8E93);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-link:hover {
+    color: var(--color-gold, #D4AF37);
+  }
+
+  .footer-concierge-card {
+    background: #0E0E12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.25rem;
+    border-radius: 6px;
+  }
+
+  .concierge-phone {
+    font-family: var(--font-mono, monospace);
+    font-size: 1.1rem;
+    color: #D4AF37;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+  }
+
+  .concierge-hours {
+    font-size: 0.75rem;
+    color: rgba(245, 245, 247, 0.55);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .footer-sub-ledger {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+  }
+
+  .sub-ledger-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .agency-airgap-link {
+    color: #6E6E75;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .agency-airgap-link:hover {
+    color: var(--color-gold, #D4AF37);
+  }
+
+  .footer-agent-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .agent-pill {
+    color: #D4AF37;
+    text-decoration: none;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+  }
+
+  .agent-pill:hover {
+    background: #D4AF37;
+    color: #070709;
+  }
+
+  .footer-seal-tag {
+    color: rgba(212, 175, 55, 0.7);
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+<footer class="sovereign-footer-section" aria-label="Storefront Ledger Footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <!-- Col 1: Brand & Provenance Anchor -->
+      <div class="footer-col-brand">
+        <h3 class="footer-brand-title">Head Artworks</h3>
+        <p class="footer-brand-copy">
+          Sensory architecture for sovereign sanctuaries. Slow-poured domestic soy candles, 6-week cold-process lipid bars, and botanical resin incense handcrafted in Northeast Ohio.
+        </p>
+        <span class="footer-provenance-tag">
+          PROVENANCE: GREATER CLEVELAND, OH (41.4993° N, 81.6944° W)
+        </span>
+      </div>
+
+      <!-- Col 2: Sensory Collections -->
+      <div class="footer-col-nav">
+        <span class="footer-col-title">Sensory Collections</span>
+        <ul class="footer-links-list">
+          <li><a href="#featured-sensory-grid" class="footer-link">Slow-Poured Soy Vessels</a></li>
+          <li><a href="#featured-sensory-grid" class="footer-link">Cold-Process Shea Bars</a></li>
+          <li><a href="#featured-sensory-grid" class="footer-link">Midnight Frankincense Cones</a></li>
+          <li><a href="#head-lights-bundle" class="footer-link">The Head Lights Edit</a></li>
+          <li><a href="#scent-journey-finder" class="footer-link">Atmospheric Room Sprays</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Sanctuary & Verification Proof -->
+      <div class="footer-col-proof">
+        <span class="footer-col-title">Sanctuary & Proof</span>
+        <ul class="footer-links-list">
+          <li><a href="#founder-ledger" class="footer-link">The Founder's Ledger</a></li>
+          <li><a href="#scent-journey-finder" class="footer-link">Scent Journey Finder</a></li>
+          <li><a href="#phoenix-grimoire" class="footer-link">The Botanical Grimoire</a></li>
+          <li><a href="#phoenix-grimoire" class="footer-link">The Rise of the Phoenix</a></li>
+          <li><a href="/llms.txt" class="footer-link">Autonomous Agent llms.txt</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Studio Concierge & Direct Ingress -->
+      <div class="footer-col-concierge">
+        <span class="footer-col-title">Studio Concierge</span>
+        <div class="footer-concierge-card">
+          <a href="tel:2165864607" class="concierge-phone">216-586-4607</a>
+          <p class="concierge-hours">
+            Studio Inquiries & Bespoke Pour Reservations<br />
+            Greater Cleveland, OH · Direct Phone / SMS
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Ledger: Corporate Airgap, Legal & Autonomous Agent Hooks -->
+    <div class="footer-sub-ledger">
+      <div class="sub-ledger-left">
+        <span>&copy; {{ 'now' | date: '%Y' }} Head Artworks LLC. All Rights Reserved.</span>
+        <span>&middot;</span>
+        <a href="https://invisionedmarketing.com" target="_blank" rel="noopener noreferrer" class="agency-airgap-link">
+          Architectural Forge: Invisioned Marketing Inc.
+        </a>
+      </div>
+
+      <div class="footer-agent-links font-mono">
+        <a href="/llms.txt" class="agent-pill" title="Deterministic LLM discovery feed">/llms.txt</a>
+        <a href="/.well-known/ucp" class="agent-pill" title="Universal Commerce Protocol entry">/.well-known/ucp</a>
+        <span class="footer-seal-tag">[Ω-TITAN-Σ:HEADARTWORKS_NEXUS]</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Schema.org Organization & LocalBusiness Injection -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ArtisanStore",
+      "@id": "https://headartworks.com/#store",
+      "name": "Head Artworks",
+      "legalName": "Head Artworks LLC",
+      "url": "https://headartworks.com",
+      "telephone": "+1-216-586-4607",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cleveland",
+        "addressRegion": "OH",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.4993,
+        "longitude": -81.6944
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Invisioned Marketing Inc.",
+        "url": "https://invisionedmarketing.com"
+      }
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Sovereign Footer Ledger",
+  "tag": "section",
+  "class": "section-sovereign-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "telephone",
+      "label": "Studio Phone",
+      "default": "216-586-4607"
+    },
+    {
+      "type": "text",
+      "id": "location_tag",
+      "label": "Provenance Anchor",
+      "default": "Greater Cleveland, OH (41.4993° N, 81.6944° W)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sovereign Footer Ledger"
+    }
+  ]
+}
+{% endschema %}

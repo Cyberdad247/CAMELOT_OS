@@ -1,0 +1,55 @@
+{% comment %}
+  Section: head-lights-bundle.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Stage 2 (Section 4) & Stage 3: "The Head Lights Edit" Bundle Engine & WebMCP Registry
+  Compliance:
+    - WCAG 2.1 AA Compliant
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Atomic Multi-Variant Checkout Mutation
+{% endcomment %}
+
+<section class="section-head-lights-bundle" id="section-bundle-{{ section.id }}">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 4rem 1.5rem;">
+    {% render 'head-lights-bundle' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Head Lights Edit Bundle",
+  "tag": "section",
+  "class": "section-head-lights-bundle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bundle_title",
+      "label": "Bundle Title",
+      "default": "The Head Lights Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "bundle_description",
+      "label": "Bundle Description",
+      "default": "Complete atmospheric installation for your private sanctuary: one 12oz Hand-Poured Soy Candle in an architectural vessel finish, one 3.4oz Royal Oud & Bergamot Atmospheric Spray, and one 24-count sealed tin of Raw Charcoal Midnight Incense Cones."
+    },
+    {
+      "type": "text",
+      "id": "bundle_price",
+      "label": "Bundle Price",
+      "default": "$78.00 USD"
+    },
+    {
+      "type": "text",
+      "id": "bundle_original_price",
+      "label": "Original Retail Price",
+      "default": "$92.00"
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Head Lights Edit Bundle (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

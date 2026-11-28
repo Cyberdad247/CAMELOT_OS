@@ -1,3 +1,27 @@
+---
+document_id: GOV-ALEXANDRIAN-001
+artifact_type: GOVERNANCE_SPEC
+version: 4.1.0
+status: CANONICAL
+authority_layer: L0
+owner: king_arthur
+applies_to:
+  - Camelot-OS
+  - Cybertronia
+  - Camelot-VPS
+supersedes: []
+related:
+  - GOV-CONST-001
+implementation_state: COMPLETE
+last_verified: 2026-10-24
+traces: []
+contracts: []
+code_paths:
+  - control_plane/
+tests: []
+evidence: []
+---
+
 <!-- Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved. -->
 # ⚜️ THE ALEXANDRIAN HUMANISTIC MORALISTIC EMBEDDING CONTRACT (v4.0)
 @context|camelot-os.dev/ukg/v10001/alexandrian_moralistic_embedding @type|Sovereign_Humanistic_Ethical_Manifest id|Ω_ALEXANDRIAN_HUMANISTIC_CRUCIBLE_V4

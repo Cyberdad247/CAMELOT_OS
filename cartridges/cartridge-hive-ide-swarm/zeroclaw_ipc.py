@@ -53,12 +53,30 @@ class CgroupsV2QuotaExceeded(MemoryError):
 
 @dataclass
 class ZeroClawRingBuffer:
-    """Lock-free ring buffer in shared memory simulating memfd_create / POSIX shm."""
+    """
+    Lock-free ring buffer in shared memory.
+    Binds to real OS-level memory mapping (mmap) with graceful fallback to bytearray.
+    Enables cross-process zero-copy payload transfer without token duplication.
+    """
     buffer_id: str
     capacity_bytes: int = 131072  # 128 KB
     head: int = 0
     tail: int = 0
-    _storage: bytearray = field(default_factory=lambda: bytearray(131072))
+    use_os_mmap: bool = True
+    _storage: Any = None
+    _mmap_obj: Any = None
+
+    def __post_init__(self):
+        if self._storage is None:
+            if self.use_os_mmap:
+                try:
+                    # Anonymous OS memory map (Windows and POSIX compatible)
+                    self._mmap_obj = mmap.mmap(-1, self.capacity_bytes)
+                    self._storage = self._mmap_obj
+                except Exception:
+                    self._storage = bytearray(self.capacity_bytes)
+            else:
+                self._storage = bytearray(self.capacity_bytes)
 
     def write_packet(self, payload: bytes) -> int:
         payload_len = len(payload)
@@ -96,6 +114,14 @@ class ZeroClawRingBuffer:
             
         self.tail = (data_start + payload_len) % self.capacity_bytes
         return bytes(packet)
+
+    def close(self):
+        """Release OS mmap resources cleanly."""
+        if self._mmap_obj is not None:
+            try:
+                self._mmap_obj.close()
+            except Exception:
+                pass
 
 
 class WASMComponentRuntime:

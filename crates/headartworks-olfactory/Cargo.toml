@@ -1,0 +1,14 @@
+[package]
+name = "headartworks-olfactory"
+version = "10000.56.0"
+edition = "2021"
+authors = ["Sir Octavian <octavian@camelot.os>", "Sir Codex <codex@camelot.os>"]
+description = "Head Artworks Singularity — SIMD Olfactory Tensor Matcher & Semantic NLP Stripper"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[[bin]]
+name = "scent_matcher"
+path = "src/main.rs"

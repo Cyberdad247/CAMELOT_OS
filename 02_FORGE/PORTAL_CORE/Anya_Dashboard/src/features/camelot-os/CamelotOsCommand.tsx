@@ -24,6 +24,7 @@ import type { CamelotOsState, FileState, FrontierNode, MemoryTier } from './type
 
 const statusTone: Record<string, string> = {
   OK: 'text-emerald-300 border-emerald-500/30 bg-emerald-950/20',
+  SNAPSHOT: 'text-cyan-300 border-cyan-500/30 bg-cyan-950/20',
   LIVE_UI: 'text-cyan-300 border-cyan-500/30 bg-cyan-950/20',
   QUEUE_CLEAR: 'text-emerald-300 border-emerald-500/30 bg-emerald-950/20',
   QUEUE_PENDING: 'text-amber-300 border-amber-500/30 bg-amber-950/20',
@@ -69,7 +70,16 @@ function Metric({ label, value, icon: Icon }: { label: string; value: string | n
 }
 
 function MemoryTierRow({ tier }: { tier: MemoryTier }) {
-  const Icon = tier.id === 'flash' ? Zap : tier.id === 'short' ? Cloud : Archive;
+  const Icon =
+    tier.id === 'flash'
+      ? Zap
+      : tier.id === 'vector'
+      ? Database
+      : tier.id === 'tissue'
+      ? HardDrive
+      : tier.id === 'cloudbrain' || tier.id === 'short'
+      ? Cloud
+      : Archive;
   return (
     <div className="grid gap-3 border-t border-slate-800/70 px-5 py-4 md:grid-cols-[160px_1fr_220px]">
       <div className="flex items-start gap-3">
@@ -280,9 +290,9 @@ export default function CamelotOsCommand() {
           <section className="overflow-hidden rounded-lg border border-slate-800/70 bg-slate-900/35">
             <div className="px-5 py-4">
               <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-slate-200">
-                <BrainCircuit className="h-4 w-4 text-cyan-300" /> Cloudbrain Memory Routing
+                <BrainCircuit className="h-4 w-4 text-cyan-300" /> 4-Tier Hybrid WorldTree Memory Cascade
               </h2>
-              <p className="mt-1 text-xs text-slate-500">Flash for now, Short for NotebookLM synthesis, Long for durable archive and LT memory.</p>
+              <p className="mt-1 text-xs text-slate-500">Tier 1 Flash Redis/Sidecar (&lt;10ms) → Tier 2 Qdrant/MemCastle (&lt;50ms) → Tier 3 Local Living Tissue VKG/UKG → Tier 4 Sovereign CloudBrain (275+ notebooks).</p>
             </div>
             {state.memory_tiers.map((tier) => <MemoryTierRow key={tier.id} tier={tier} />)}
           </section>

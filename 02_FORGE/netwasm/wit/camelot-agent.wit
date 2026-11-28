@@ -1,0 +1,28 @@
+package camelot:agent@0.1.0;
+
+/// Host capabilities exposed by Camelot-OS Wasmtime Sandbox to the guest agent.
+interface host-services {
+    /// Emit a log line to Sir Octavian / Helios telemetry.
+    log: func(level: string, message: string);
+
+    /// Scoped VFS read guarded by Capability Lease.
+    vfs-read: func(path: string) -> result<string, string>;
+
+    /// Emit structured operator evidence envelope to the provenance ledger.
+    emit-evidence: func(topic: string, payload: string) -> string;
+}
+
+/// Guest interface implemented by NetWasm C# micro-agents.
+interface guest-agent {
+    /// Initialize the agent with configuration JSON.
+    init: func(config-json: string) -> result<string, string>;
+
+    /// Execute a task step and return the result envelope JSON.
+    execute-step: func(task-payload: string) -> result<string, string>;
+}
+
+/// The complete world combining host lease capabilities and guest agent execution.
+world camelot-micro-agent {
+    import host-services;
+    export guest-agent;
+}

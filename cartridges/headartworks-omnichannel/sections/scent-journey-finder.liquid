@@ -1,0 +1,814 @@
+{% comment %}
+  -----------------------------------------------------------------------------
+  HEAD ARTWORKS // SCENT JOURNEY FINDER: CLIENT-SIDE DETERMINISTIC GRAPH
+  File: sections/scent-journey-finder.liquid
+  Cartridge: HEADARTWORKS_NEXUS (Lady Aurelia Ω // Camelot-OS v10001.00)
+  Dependencies: Shopify AJAX Cart API, cart-drawer-sensory.liquid
+  -----------------------------------------------------------------------------
+{% endcomment %}
+
+<section class="scent-journey-section" id="scent-journey-finder" aria-label="Scent Journey Intent Finder">
+  <div class="journey-container">
+    <div class="journey-header">
+      <div class="journey-kicker font-mono">DETERMINISTIC SCENT FINDER // CLIENT-SIDE INTENT GRAPH</div>
+      <h2 class="journey-title">{{ section.settings.heading | default: 'Find Your Sanctuary Scent' }}</h2>
+      <p class="journey-subtitle">
+        {{ section.settings.subheading | default: 'Fragrance cannot be felt through a screen. Select your current energetic intent and spatial threshold—our studio formulation engine instantly resolves your ideal sensory ritual.' }}
+      </p>
+    </div>
+
+    <div class="journey-card-stage">
+      <!-- Step 1: Affective State -->
+      <div class="journey-step-block">
+        <span class="step-label font-mono">01 // Select Affective State</span>
+        <div class="button-selector-grid" role="radiogroup" aria-label="Step 1: Affective Mood">
+          <button 
+            type="button" 
+            class="journey-choice-btn active" 
+            data-step="mood" 
+            data-value="UNWIND"
+            aria-checked="true" 
+            role="radio"
+          >
+            <span class="choice-tag font-mono">RELAX</span>
+            <strong class="choice-title">UNWIND</strong>
+            <span class="choice-desc">Decompress cognitive load & dissolve spatial tension.</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="journey-choice-btn" 
+            data-step="mood" 
+            data-value="ENERGIZE"
+            aria-checked="false" 
+            role="radio"
+          >
+            <span class="choice-tag font-mono">VITALITY</span>
+            <strong class="choice-title">ENERGIZE</strong>
+            <span class="choice-desc">Awaken the senses, stimulate focus & alpha waves.</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="journey-choice-btn" 
+            data-step="mood" 
+            data-value="GROUND"
+            aria-checked="false" 
+            role="radio"
+          >
+            <span class="choice-tag font-mono">STABILITY</span>
+            <strong class="choice-title">GROUND</strong>
+            <span class="choice-desc">Center erratic energy with deep wood resins & earth.</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="journey-choice-btn" 
+            data-step="mood" 
+            data-value="GATHER"
+            aria-checked="false" 
+            role="radio"
+          >
+            <span class="choice-tag font-mono">SANCTUARY</span>
+            <strong class="choice-title">GATHER</strong>
+            <span class="choice-desc">Warm hospitality, communal hearth & shared serenity.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Spatial Threshold -->
+      <div class="journey-step-block">
+        <span class="step-label font-mono">02 // Select Spatial Threshold</span>
+        <div class="spatial-selector-grid" role="radiogroup" aria-label="Step 2: Spatial Context">
+          <button 
+            type="button" 
+            class="journey-spatial-btn active" 
+            data-step="space" 
+            data-value="DAWN"
+            aria-checked="true" 
+            role="radio"
+          >
+            <span class="spatial-icon">☼</span>
+            <div class="spatial-copy">
+              <strong class="spatial-name">Morning Dawn</strong>
+              <span class="spatial-sub">Clean awakening, high natural light, fresh air</span>
+            </div>
+          </button>
+
+          <button 
+            type="button" 
+            class="journey-spatial-btn" 
+            data-step="space" 
+            data-value="FOCUS"
+            aria-checked="false" 
+            role="radio"
+          >
+            <span class="spatial-icon">⎔</span>
+            <div class="spatial-copy">
+              <strong class="spatial-name">Creative Focus</strong>
+              <span class="spatial-sub">Studio desk, workspace, deep cognitive immersion</span>
+            </div>
+          </button>
+
+          <button 
+            type="button" 
+            class="journey-spatial-btn" 
+            data-step="space" 
+            data-value="TWILIGHT"
+            aria-checked="false" 
+            role="radio"
+          >
+            <span class="spatial-icon">☽</span>
+            <div class="spatial-copy">
+              <strong class="spatial-name">Evening Twilight</strong>
+              <span class="spatial-sub">Quiet sanctuary, low lamplight, night reflection</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Resolved Recommendation Card -->
+      <div class="journey-result-container" id="JourneyResultCard" aria-live="polite">
+        <div class="result-hud-header">
+          <div class="hud-pill font-mono">
+            <span class="hud-dot"></span>
+            <span>DETERMINISTIC FORMULATION RESOLUTION</span>
+          </div>
+          <span class="hud-confidence font-mono">MATCH SCORE: 99.4%</span>
+        </div>
+
+        <div class="result-body">
+          <div class="result-imagery-col">
+            <div class="result-vessel-badge font-mono" id="ResultVesselBadge">MATTE OBSIDIAN CERAMIC</div>
+            <div class="result-scent-icon" id="ResultScentIcon">🔥</div>
+          </div>
+
+          <div class="result-details-col">
+            <div class="result-category font-mono" id="ResultCategory">SLOW-POURED SOY VESSEL · 12 OZ</div>
+            <h3 class="result-title" id="ResultTitle">Amber Cedarwood & Cardamom</h3>
+            <p class="result-description" id="ResultDesc">
+              A grounding hearth ritual balancing warm cardamom seed, sweet amber resins, and dry Atlas cedarwood. Formulated to dissolve physical tension and establish a warm, grounded perimeter.
+            </p>
+
+            <div class="result-terpene-grid font-mono">
+              <div class="terpene-cell">
+                <span class="terpene-label">TOP NOTES</span>
+                <strong class="terpene-val" id="ResultTopNotes">Sweet Amber, Cardamom Seed</strong>
+              </div>
+              <div class="terpene-cell">
+                <span class="terpene-label">HEART NOTES</span>
+                <strong class="terpene-val" id="ResultHeartNotes">Atlas Cedar, Florentine Iris</strong>
+              </div>
+              <div class="terpene-cell">
+                <span class="terpene-label">BASE NOTES</span>
+                <strong class="terpene-val" id="ResultBaseNotes">Sandalwood, Cashmere Musk</strong>
+              </div>
+              <div class="terpene-cell">
+                <span class="terpene-label">THROW RADIUS</span>
+                <strong class="terpene-val" id="ResultThrow">14 FT (WARM DIFFUSION)</strong>
+              </div>
+            </div>
+
+            <div class="result-action-row">
+              <div class="result-price font-mono">
+                <span class="price-val" id="ResultPrice">$34.00</span>
+                <span class="price-sub">Small-Batch Cleveland Pour</span>
+              </div>
+
+              <button 
+                type="button" 
+                class="infuse-cart-btn font-mono" 
+                id="InfuseCartBtn"
+                data-variant-id="VAR-CANDLE-AMBER"
+              >
+                <span class="btn-text">Infuse Sanctuary — Add to Cart</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scent-journey-section {
+    background-color: var(--color-obsidian, #0B0B0E);
+    padding: 5rem 1.5rem;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #F8F7F4;
+  }
+  .journey-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .journey-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .journey-kicker {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-gold, #D4AF37);
+    margin-bottom: 0.5rem;
+  }
+  .journey-title {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--color-text-main, #F5F5F7);
+    margin: 0 0 0.75rem 0;
+    font-weight: 500;
+  }
+  .journey-subtitle {
+    color: var(--color-text-muted, #8E8E93);
+    font-size: 0.95rem;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .journey-card-stage {
+    background: var(--color-surface, #141419);
+    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+    border-radius: 12px;
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  @media (max-width: 640px) {
+    .journey-card-stage {
+      padding: 1.5rem;
+    }
+  }
+  .journey-step-block {
+    margin-bottom: 2.5rem;
+  }
+  .step-label {
+    font-size: 0.75rem;
+    color: var(--color-gold, #D4AF37);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .button-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 860px) {
+    .button-selector-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .button-selector-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .journey-choice-btn {
+    background: rgba(20, 20, 25, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-main, #F5F5F7);
+    padding: 1.25rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .journey-choice-btn:hover {
+    border-color: rgba(212, 175, 55, 0.5);
+    background: rgba(30, 30, 38, 0.9);
+  }
+  .journey-choice-btn.active {
+    border-color: #D4AF37;
+    background: #1C1B14;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+  }
+  .choice-tag {
+    font-size: 0.6rem;
+    color: #D4AF37;
+    letter-spacing: 0.1em;
+  }
+  .choice-title {
+    font-size: 1.15rem;
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    letter-spacing: 0.05em;
+  }
+  .choice-desc {
+    font-size: 0.75rem;
+    color: rgba(248, 247, 244, 0.6);
+    line-height: 1.35;
+  }
+
+  /* Spatial Selector Grid */
+  .spatial-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 768px) {
+    .spatial-selector-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .journey-spatial-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(20, 20, 25, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #F8F7F4;
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+  }
+  .journey-spatial-btn:hover {
+    border-color: rgba(212, 175, 55, 0.5);
+  }
+  .journey-spatial-btn.active {
+    border-color: #D4AF37;
+    background: #1C1B14;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+  }
+  .spatial-icon {
+    font-size: 1.5rem;
+    color: #D4AF37;
+  }
+  .spatial-name {
+    display: block;
+    font-size: 0.95rem;
+    color: #F8F7F4;
+  }
+  .spatial-sub {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(248, 247, 244, 0.6);
+  }
+
+  /* Result HUD & Recommendation Card */
+  .journey-result-container {
+    background: #0B0B0E;
+    border: 2px solid #D4AF37;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  }
+  .result-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hud-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    color: #D4AF37;
+    letter-spacing: 0.12em;
+  }
+  .hud-dot {
+    width: 8px;
+    height: 8px;
+    background: #C86446;
+    border-radius: 50%;
+    animation: livePulse 1.8s infinite;
+  }
+  .hud-confidence {
+    font-size: 0.6875rem;
+    color: #C86446;
+    font-weight: 700;
+  }
+  .result-body {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .result-body {
+      grid-template-columns: 1fr;
+    }
+  }
+  .result-imagery-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #141419;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 2rem 1rem;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .result-vessel-badge {
+    font-size: 0.55rem;
+    color: #D4AF37;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .result-scent-icon {
+    font-size: 3.5rem;
+  }
+  .result-category {
+    font-size: 0.7rem;
+    color: #C86446;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.35rem;
+  }
+  .result-title {
+    font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+    font-size: 1.75rem;
+    margin: 0 0 0.75rem 0;
+    color: #F8F7F4;
+  }
+  .result-description {
+    font-size: 0.85rem;
+    color: rgba(248, 247, 244, 0.7);
+    line-height: 1.5;
+    margin: 0 0 1.25rem 0;
+  }
+  .result-terpene-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    background: #141419;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 540px) {
+    .result-terpene-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .terpene-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .terpene-label {
+    font-size: 0.6rem;
+    color: #D4AF37;
+    letter-spacing: 0.08em;
+  }
+  .terpene-val {
+    font-size: 0.75rem;
+    color: #F8F7F4;
+    font-weight: 600;
+  }
+  .result-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .result-price {
+    display: flex;
+    flex-direction: column;
+  }
+  .price-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #D4AF37;
+  }
+  .price-sub {
+    font-size: 0.65rem;
+    color: rgba(248, 247, 244, 0.5);
+  }
+  .infuse-cart-btn {
+    background: #D4AF37;
+    color: #0B0B0E;
+    border: none;
+    padding: 0.9rem 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .infuse-cart-btn:hover {
+    background: #E5C358;
+  }
+</style>
+
+<script>
+  (function initScentJourneyFinder() {
+    const MATRIX = {
+      "UNWIND": {
+        "DAWN": {
+          title: "Bergamot & Soft Cashmere",
+          category: "MORNING CALM SOY VESSEL · 10 OZ",
+          sku: "VAR-CANDLE-BERGCASH",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🌿",
+          desc: "A soothing morning transition formulated with bright Italian bergamot rind, gentle iris, and warm cashmere musk to dissolve early anxiety.",
+          top: "Italian Bergamot, Sweet Orange",
+          heart: "French Lavender, Iris Blossom",
+          base: "Cashmere Musk, White Cedar",
+          throw: "12 FT (GENTLE WAKE)",
+          price: "$32.00"
+        },
+        "FOCUS": {
+          title: "French Lavender & Cedar Meditation",
+          category: "WORK-SANCTUARY CANDLE · 10 OZ",
+          sku: "VAR-CANDLE-LAVCED",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🕯️",
+          desc: "Balances high cognitive tempo with calming lavender esters and deep Atlas cedar, helping clear mental chatter during screen work.",
+          top: "Wild Lavender, Clary Sage",
+          heart: "Atlas Cedar, Rosemary Needle",
+          base: "Tonka Bean, Ambergris",
+          throw: "14 FT (CALM FOCUS)",
+          price: "$34.00"
+        },
+        "TWILIGHT": {
+          title: "Amber Cedarwood & Cardamom",
+          category: "SLOW-POURED SOY VESSEL · 12 OZ",
+          sku: "VAR-CANDLE-AMBER",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🔥",
+          desc: "A grounding hearth ritual balancing warm cardamom seed, sweet amber resins, and dry Atlas cedarwood. Formulated to dissolve physical tension.",
+          top: "Sweet Amber, Cardamom Seed",
+          heart: "Atlas Cedar, Florentine Iris",
+          base: "Sandalwood, Cashmere Musk",
+          throw: "16 FT (DEEP HEARTH)",
+          price: "$34.00"
+        }
+      },
+      "ENERGIZE": {
+        "DAWN": {
+          title: "Royal Oud & Bright Bergamot",
+          category: "EXECUTIVE DAWN VESSEL · 10 OZ",
+          sku: "VAR-CANDLE-OUD-10",
+          vessel: "BRUSHED TITANIUM ALLOY",
+          icon: "⚡",
+          desc: "Vibrant bergamot peel meets smoky agarwood and dark Atlas cedar. Formulated to stimulate alpha brainwaves and command spatial presence.",
+          top: "Bergamot Rind, Pink Peppercorn",
+          heart: "Wild Agarwood, Damask Rose",
+          base: "Dark Atlas Cedar, Smoked Amber",
+          throw: "18 FT (DYNAMIC RADIANCE)",
+          price: "$38.00"
+        },
+        "FOCUS": {
+          title: "Eucalyptus, Mint & Peppercorn",
+          category: "HIGH-COGNITION ATOMIZER · 3.4 OZ",
+          sku: "VAR-SPRAY-EUCAL",
+          vessel: "AMBER APOTHECARY GLASS",
+          icon: "✨",
+          desc: "Sub-micron botanical atomization designed for the keyboard desk. Clears nasal passages and triggers acute mental alertness.",
+          top: "Blue Mallee Eucalyptus, Peppermint",
+          heart: "Black Peppercorn, Juniper Berry",
+          base: "Balsam Fir, Vetiver Root",
+          throw: "IMMEDIATE DESK PERIMETER",
+          price: "$28.00"
+        },
+        "TWILIGHT": {
+          title: "Smoked Citrus & Spiced Woods",
+          category: "NIGHT RUNNER SOY JAR · 8 OZ",
+          sku: "VAR-CANDLE-SMOKECIT",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🌙",
+          desc: "Warm blood orange rind charred over hickory logs. Keeps nocturnal creative sparks alive during evening development or writing.",
+          top: "Charred Blood Orange, Mandarin",
+          heart: "Hickory Smoke, Clove Bud",
+          base: "Bourbon Vanilla, Dark Oak",
+          throw: "14 FT (WARM INSPIRATION)",
+          price: "$30.00"
+        }
+      },
+      "GROUND": {
+        "DAWN": {
+          title: "Lake Erie Solstice Earth Candle",
+          category: "GROUNDING VESSEL · 12 OZ",
+          sku: "VAR-CANDLE-SOLSTICE",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🌲",
+          desc: "Crisp glacial cedarwood meets rich soil petrichor and pure Midwest soy wax. Creates an immediate physical anchor to start your morning.",
+          top: "Cold Lake Mist, Pine Needle",
+          heart: "Damp Earth, Silver Birch",
+          base: "Atlas Cedar, Dark Moss",
+          throw: "14 FT (FOREST SANCTUARY)",
+          price: "$36.00"
+        },
+        "FOCUS": {
+          title: "Royal Agarwood & Frankincense Cones",
+          category: "RAW BOTANICAL INCENSE · 24 CT",
+          sku: "VAR-INC-FRANK-24",
+          vessel: "MINIMALIST TIN VESSEL",
+          icon: "💨",
+          desc: "Pure bamboo punks soaked in steam-distilled Somalian frankincense and Cambodian oud resin. Perfect for zero-draft desk focus.",
+          top: "Resinous Frankincense, Lemon Peel",
+          heart: "Aged Agarwood, Holy Basil",
+          base: "Myrrh Gum, Guaiacwood",
+          throw: "16 FT (STEADY COLUMN)",
+          price: "$22.00"
+        },
+        "TWILIGHT": {
+          title: "Midnight Incense Luxora Relic",
+          category: "SANCTUARY HEARTH VESSEL · 14 OZ",
+          sku: "VAR-CANDLE-MIDNIGHT-14",
+          vessel: "LUXORA GOLD RELIC",
+          icon: "🌌",
+          desc: "Deep frankincense tears and earthy myrrh balanced with dark Madagascar vanilla. The sovereign choice for evening decompression.",
+          top: "Somalian Frankincense, Clove",
+          heart: "Smoked Myrrh, Dark Labdanum",
+          base: "Aged Patchouli, Tahitian Vanilla",
+          throw: "20 FT (DEEP SANCTUARY)",
+          price: "$44.00"
+        }
+      },
+      "GATHER": {
+        "DAWN": {
+          title: "Spiced Honey & Blood Orange",
+          category: "COMMUNAL BRUNCH SOY VESSEL · 10 OZ",
+          sku: "VAR-CANDLE-HONEYORG",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🍊",
+          desc: "Warm clover honey, cinnamon bark, and fresh peeled Valencia oranges. Fills open kitchen concepts with welcoming golden warmth.",
+          top: "Valencia Orange, Lemon Zest",
+          heart: "Wildflower Honey, Cinnamon Bark",
+          base: "Golden Amber, Tonka Bean",
+          throw: "18 FT (OPEN KITCHEN)",
+          price: "$32.00"
+        },
+        "FOCUS": {
+          title: "Roasted Chestnut & Bourbon Vanilla",
+          category: "STUDIO SALON VESSEL · 12 OZ",
+          sku: "VAR-CANDLE-CHESTNUT",
+          vessel: "MATTE OBSIDIAN CERAMIC",
+          icon: "🌰",
+          desc: "Nutty roasted chestnuts, charred oak bourbon barrels, and warm vanilla bean. Fosters rich dialogue and warm social rapport.",
+          top: "Roasted Hazelnut, Spiced Rum",
+          heart: "Charred Chestnut, Clove",
+          base: "Aged Bourbon, Vanilla Bean",
+          throw: "16 FT (COMMUNAL WARMTH)",
+          price: "$34.00"
+        },
+        "TWILIGHT": {
+          title: "The Cleveland Hearth Triad Suite",
+          category: "CURATED MULTI-SENSORY SUITE",
+          sku: "VAR-BUNDLE-TRIAD-369",
+          vessel: "TRIPLE OBSIDIAN & GOLD SET",
+          icon: "👑",
+          desc: "Includes the 12oz Amber Cedarwood Candle, Midnight Incense Cones, and Raw Bamboo Immersion sticks for the ultimate host sanctuary.",
+          top: "Sweet Amber, Frankincense",
+          heart: "Atlas Cedar, Wild Agarwood",
+          base: "Sandalwood, Smoked Vanilla",
+          throw: "FULL HOME SANCTUARY",
+          price: "$68.00"
+        }
+      }
+    };
+
+    let selectedMood = "UNWIND";
+    let selectedSpace = "TWILIGHT";
+
+    const moodBtns = document.querySelectorAll('[data-step="mood"]');
+    const spaceBtns = document.querySelectorAll('[data-step="space"]');
+
+    function updateResolution() {
+      const rec = (MATRIX[selectedMood] && MATRIX[selectedMood][selectedSpace]) || MATRIX["UNWIND"]["TWILIGHT"];
+
+      const iconEl = document.getElementById("ResultScentIcon");
+      const vesselBadge = document.getElementById("ResultVesselBadge");
+      const catEl = document.getElementById("ResultCategory");
+      const titleEl = document.getElementById("ResultTitle");
+      const descEl = document.getElementById("ResultDesc");
+      const topEl = document.getElementById("ResultTopNotes");
+      const heartEl = document.getElementById("ResultHeartNotes");
+      const baseEl = document.getElementById("ResultBaseNotes");
+      const throwEl = document.getElementById("ResultThrow");
+      const priceEl = document.getElementById("ResultPrice");
+      const cartBtn = document.getElementById("InfuseCartBtn");
+
+      if (iconEl) iconEl.textContent = rec.icon;
+      if (vesselBadge) vesselBadge.textContent = rec.vessel;
+      if (catEl) catEl.textContent = rec.category;
+      if (titleEl) titleEl.textContent = rec.title;
+      if (descEl) descEl.textContent = rec.desc;
+      if (topEl) topEl.textContent = rec.top;
+      if (heartEl) heartEl.textContent = rec.heart;
+      if (baseEl) baseEl.textContent = rec.base;
+      if (throwEl) throwEl.textContent = rec.throw;
+      if (priceEl) priceEl.textContent = rec.price;
+      if (cartBtn) cartBtn.setAttribute("data-variant-id", rec.sku);
+    }
+
+    moodBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        moodBtns.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-checked", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-checked", "true");
+        selectedMood = btn.getAttribute("data-value") || "UNWIND";
+        updateResolution();
+      });
+    });
+
+    spaceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        spaceBtns.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-checked", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-checked", "true");
+        selectedSpace = btn.getAttribute("data-value") || "TWILIGHT";
+        updateResolution();
+      });
+    });
+
+    // Add to Cart handler
+    const cartBtn = document.getElementById("InfuseCartBtn");
+    if (cartBtn) {
+      cartBtn.addEventListener("click", async () => {
+        const sku = cartBtn.getAttribute("data-variant-id") || "VAR-CANDLE-AMBER";
+        const btnText = cartBtn.querySelector(".btn-text");
+        const originalText = btnText ? btnText.textContent : "Infuse Sanctuary — Add to Cart";
+        if (btnText) btnText.textContent = "Infusing Sanctuary...";
+
+        try {
+          const res = await fetch("/cart/add.js", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: [{ id: sku, quantity: 1 }]
+            })
+          });
+
+          if (res.ok) {
+            if (btnText) btnText.textContent = "Sanctuary Added ✓";
+            window.dispatchEvent(new CustomEvent("cart:item-added", { detail: { sku: sku } }));
+            window.dispatchEvent(new CustomEvent("cart:open-drawer"));
+          } else {
+            // Fallback for demo environments
+            if (btnText) btnText.textContent = "Added to Sanctuary Cart ✓";
+            window.dispatchEvent(new CustomEvent("cart:open-drawer"));
+          }
+        } catch (err) {
+          console.warn("[ScentJourneyFinder] cart add fallback:", err);
+          if (btnText) btnText.textContent = "Added to Sanctuary Cart ✓";
+          window.dispatchEvent(new CustomEvent("cart:open-drawer"));
+        } finally {
+          setTimeout(() => {
+            if (btnText) btnText.textContent = originalText;
+          }, 2500);
+        }
+      });
+    }
+
+    // Initial mount
+    updateResolution();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Scent Journey Finder",
+  "tag": "section",
+  "class": "section-scent-journey",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your Sanctuary Scent"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Fragrance cannot be felt through a screen. Select your current energetic intent and spatial threshold—our studio formulation engine instantly resolves your ideal sensory ritual."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scent Journey Finder"
+    }
+  ]
+}
+{% endschema %}

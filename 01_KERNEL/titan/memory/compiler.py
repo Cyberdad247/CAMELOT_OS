@@ -51,11 +51,16 @@ class AnyaCompiler:
         return tokens
 
     def framework_matching(
-        self, intent_vector: str, task_type: str = "reasoning", model_id: str = "gpt-4o"
+        self,
+        intent_vector: str,
+        task_type: str = "reasoning",
+        model_id: str = "gpt-4o",
+        knight_id: str | None = None,
     ) -> Dict[str, Any]:
         """
         [PHASE 2: FRAMEWORK MATCHING & GRADING]
         Select optimal prompting methodology from internal catalog.
+        Supports direct Knight Persona framework mapping (Chameleon-Titan Bridge).
         """
         # Framework catalog with effectiveness grades
         framework_catalog = {
@@ -68,9 +73,35 @@ class AnyaCompiler:
             },
             "ReAct": {"grade": 0.88, "use_case": "kinetic", "description": "Reason + Act loop for code execution"},
             "PAL": {"grade": 0.95, "use_case": "math", "description": "Program-Aided Language for calculations"},
+            "Scaffolding": {
+                "grade": 0.95,
+                "use_case": "reasoning_model",
+                "description": "Minimal constraints for high-autonomy reasoning models (Prompting Inversion)",
+            },
         }
 
-        if "code" in intent_vector or "execute" in intent_vector:
+        # Knight Persona direct mapping (Chameleon-Titan Bridge)
+        knight_framework_map = {
+            "SIR_CODEX": "PAL",
+            "PALADIN_OCTEM": "PAL",
+            "MERLIN_OMEGA": "ToT",
+            "MERLIN_Ω": "ToT",
+            "SIR_BORIS": "COSTAR",
+            "SIR_VISAGE": "COSTAR",
+            "SIR_SENTINEL": "ReAct",
+            "SIR_GHOST": "ReAct",
+            "LADY_APIS": "ReAct",
+            "HERMES_PRIME": "ReAct",
+            "LUKAS_Ω": "ReAct",
+            "ANYA_OMEGA": "Scaffolding",
+            "ANYA_Ω": "Scaffolding",
+            "SIR_HELIOS": "COSTAR",
+            "SIR_HELIO": "COSTAR",
+        }
+
+        if knight_id and knight_id.upper() in knight_framework_map:
+            best_framework = knight_framework_map[knight_id.upper()]
+        elif "code" in intent_vector or "execute" in intent_vector:
             best_framework = "ReAct"
         elif "calculate" in intent_vector or "math" in intent_vector:
             best_framework = "PAL"
@@ -84,26 +115,22 @@ class AnyaCompiler:
         # o1/GPT-5 (Reasoning) -> Scaffolding
         # GPT-4o (Chat) -> Sculpting (via COSTAR/CoT)
 
-        reasoning_models = ["o1", "gpt-5", "o1-preview", "o1-mini"]
+        reasoning_models = ["o1", "gpt-5", "o1-preview", "o1-mini", "gemini-1.5-pro", "gemini-2.0-flash-thinking"]
         if any(rm in model_id.lower() for rm in reasoning_models):
-            if best_framework == "ToT":  # ToT is redundant for o1
+            if best_framework == "ToT":  # ToT is redundant for deep reasoning models
                 best_framework = "Scaffolding"
 
         selected = framework_catalog.get(best_framework, framework_catalog["CoT"])
-
-        # If Scaffolding wasn't in catalog (dynamic), create it
-        if best_framework == "Scaffolding":
-            selected = {
-                "grade": 0.95,
-                "use_case": "reasoning_model",
-                "description": "Minimal constraints for high-autonomy reasoning models (Prompting Inversion)",
-            }
 
         return {
             "framework": best_framework,
             "grade": selected["grade"],
             "description": selected["description"],
-            "justification": f"Selected {best_framework} ({selected['grade']*100}% effectiveness) for {selected['use_case']} tasks",
+            "justification": (
+                f"Selected {best_framework} ({selected['grade']*100:.0f}% effectiveness) "
+                f"for {selected['use_case']} tasks"
+                + (f" [Knight Bound: {knight_id}]" if knight_id else "")
+            ),
         }
 
     def generate_variants(self, intent_vector: str, framework: str) -> Dict[str, str]:

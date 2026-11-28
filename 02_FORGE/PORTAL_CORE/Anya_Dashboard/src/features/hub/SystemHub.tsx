@@ -17,10 +17,32 @@ import VisualPlanOverlay from '@/features/knights/VisualPlanOverlay';
 import { useKnightStream } from '@/features/knights/useKnightStream';
 
 const STAT_CARDS = [
-  { label: 'Active Knights', value: '7', icon: Zap, color: 'text-fuchsia-400' },
-  { label: 'Tasks In Flight', value: '—', icon: Activity, color: 'text-blue-400' },
-  { label: 'LT Memories', value: '—', icon: Database, color: 'text-emerald-400' },
-  { label: 'Threat Level', value: 'LOW', icon: ShieldCheck, color: 'text-emerald-400' },
+  { label: 'Council Knights', value: '14', sub: 'LATTICE_SIGNAL', icon: Zap, color: 'text-fuchsia-400' },
+  { label: 'Memory Cascade', value: '4 Tiers', sub: 'WorldTree Hybrid', icon: Database, color: 'text-emerald-400' },
+  { label: 'RAM Governance', value: '4G / 8G', sub: 'Node / Sovereign Hub', icon: Activity, color: 'text-cyan-400' },
+  { label: 'Ingress Perimeter', value: 'ZERO-TRUST', sub: 'Warp Gate Keypass', icon: ShieldCheck, color: 'text-[#D4AF37]' },
+];
+
+const MESH_NODES = [
+  { name: 'vps_hub_kvm563', ip: '162.35.107.134', role: 'Sovereign Forefront Hub', ceiling: '≤8GB Hub / 3.6G cgroups', posture: 'VPS_FOREFRONT' },
+  { name: 'cybertronia', ip: '100.118.224.52', role: 'Windows Master & Local VFS', ceiling: '≤4GB Node', posture: 'LOCAL_FALLBACK' },
+  { name: 'vashawns-s26-ultra', ip: '100.106.246.126', role: 'Excalibur Kinetic Sentinel', ceiling: '≤4GB Node', posture: 'SCRCPY_TETHER' },
+  { name: 'lakesha', ip: '100.100.155.55', role: 'Multivoice Audio Sentinel', ceiling: '≤4GB Node', posture: 'AOEDE_S2S' },
+  { name: 'fothers-camelot', ip: '100.121.48.50', role: 'Distributed Squire Runner', ceiling: '≤4GB Node', posture: 'BUILD_WORKER' },
+];
+
+const MEMORY_CASCADE = [
+  { tier: 'T1 · Flash', engine: 'Redis + Go Bifrost Sidecar (:8011)', latency: '<10ms · 0 tokens' },
+  { tier: 'T2 · Vector', engine: 'Qdrant (:6333) + MemCastle SQLite-vec', latency: '<50ms · KNN' },
+  { tier: 'T3 · Tissue', engine: 'Open-Notebook VFS + VKG/UKG Crystals', latency: 'Air-gapped local' },
+  { tier: 'T4 · CloudBrain', engine: 'NotebookLM WorldTree (275+ notebooks)', latency: 'Macro synthesis' },
+];
+
+const CONSTITUTIONAL_LAWS = [
+  { title: 'Anya First / Anya Last', detail: 'Ingress AST sanitization & egress token compression middleware' },
+  { title: 'Triple-QFT Symbolect', detail: 'Compressed symbolic inter-agent RPCs — zero verbose English' },
+  { title: 'Reya Kinetic Fabric', detail: 'Rust/Go/Zig/WASM hotpath clamped to ≤350MB cgroups v2 slice' },
+  { title: 'HITL & SIR_GHOST', detail: 'Risk ≥ 50 pauses for approval; secrets route air-gapped local' },
 ];
 
 export default function SystemHub() {
@@ -33,7 +55,7 @@ export default function SystemHub() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-black tracking-tight text-slate-100">System Hub</h1>
-          <p className="text-sm text-slate-500 mt-0.5">CAMELOT Apex OS v400.1.0 — LATTICE_RADIANT</p>
+          <p className="text-sm text-slate-500 mt-0.5">CAMELOT-OS v10001-CYBERTRONIA — APEX MAX LIVING ARCHITECTURE</p>
         </div>
         {latestEvent && (
           <div className="rounded-lg border border-fuchsia-500/20 bg-fuchsia-950/20 px-3 py-1.5 max-w-xs">
@@ -68,9 +90,84 @@ export default function SystemHub() {
                 <Icon className={cn('h-4 w-4', s.color)} />
               </div>
               <p className={cn('text-2xl font-black', s.color)}>{s.value}</p>
+              <p className="text-[10px] text-slate-500 mt-1 font-mono">{s.sub}</p>
             </div>
           );
         })}
+      </div>
+
+      {/* Current Architecture Matrix: Forefront Mesh, 4-Tier Memory, and Constitutional Laws */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="rounded-xl border border-slate-800/60 bg-slate-900/50 p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              Sovereign Tailscale Mesh
+            </h2>
+            <span className="rounded-full border border-emerald-500/30 bg-emerald-950/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+              VPS_FOREFRONT
+            </span>
+          </div>
+          <div className="space-y-2">
+            {MESH_NODES.map((node) => (
+              <div
+                key={node.name}
+                className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/50 bg-slate-950/50 px-3 py-2"
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-200 truncate">{node.name}</p>
+                  <p className="text-[10px] text-slate-500 truncate">{node.role}</p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className="text-[10px] font-mono text-cyan-300">{node.ip}</p>
+                  <p className="text-[9px] text-slate-500">{node.ceiling}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-800/60 bg-slate-900/50 p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              4-Tier Hybrid WorldTree Memory
+            </h2>
+            <span className="text-[10px] font-mono text-fuchsia-300">Λ24 + VKG/UKG</span>
+          </div>
+          <div className="space-y-2">
+            {MEMORY_CASCADE.map((m) => (
+              <div
+                key={m.tier}
+                className="rounded-lg border border-slate-800/50 bg-slate-950/50 px-3 py-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold text-fuchsia-300">{m.tier}</p>
+                  <span className="text-[10px] font-mono text-emerald-400">{m.latency}</span>
+                </div>
+                <p className="text-[11px] text-slate-400 mt-0.5">{m.engine}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-800/60 bg-slate-900/50 p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+              Constitutional Laws &amp; Stack
+            </h2>
+            <span className="text-[10px] font-mono text-[#D4AF37]">React 19 · Next 15 · Rust</span>
+          </div>
+          <div className="space-y-2">
+            {CONSTITUTIONAL_LAWS.map((law) => (
+              <div
+                key={law.title}
+                className="rounded-lg border border-slate-800/50 bg-slate-950/50 px-3 py-2"
+              >
+                <p className="text-xs font-bold text-slate-200">{law.title}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">{law.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

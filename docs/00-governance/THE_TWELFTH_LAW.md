@@ -1,3 +1,29 @@
+---
+document_id: GOV-TWELFTH-LAW-001
+artifact_type: GOVERNANCE_SPEC
+version: 4.1.0
+status: CANONICAL
+authority_layer: L0
+owner: architecture.council
+applies_to:
+  - Camelot-OS
+  - Cybertronia
+  - Camelot-VPS
+supersedes: []
+related:
+  - GOV-CONST-001
+  - SAD-0001
+implementation_state: COMPLETE
+last_verified: 2026-10-24
+traces: []
+contracts: []
+code_paths:
+  - control_plane/infra/htmx_server.py
+tests:
+  - tests/control_plane/test_htmx_webgpu_and_jev.py
+evidence: []
+---
+
 <!-- Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved. -->
 # 🛡️ THE TWELFTH TITANIUM LAW OF CAMELOT-OS
 @context|camelot-os.dev/ukg/v10001/the_twelfth_law @type|Constitutional_Titanium_Law id|Ω_THE_TWELFTH_LAW_V10001

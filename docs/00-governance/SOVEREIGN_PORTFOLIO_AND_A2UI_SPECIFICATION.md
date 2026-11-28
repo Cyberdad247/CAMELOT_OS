@@ -1,3 +1,27 @@
+---
+document_id: GOV-SOVEREIGN-PORTFOLIO-001
+artifact_type: GOVERNANCE_SPEC
+version: 4.1.0
+status: CANONICAL
+authority_layer: L0
+owner: king_arthur
+applies_to:
+  - Camelot-OS
+  - Cybertronia
+  - Camelot-VPS
+supersedes: []
+related:
+  - GOV-CONST-001
+implementation_state: COMPLETE
+last_verified: 2026-10-24
+traces: []
+contracts: []
+code_paths:
+  - control_plane/
+tests: []
+evidence: []
+---
+
 # Sovereign Portfolio & A2UI Tri-Pane Architecture Specification
 @ctx|camelot-os.dev/ukg/v10001/sovereign_portfolio @typ|Sovereign_Governance_Specification id|KOA_REALM_MASTER_SESSION_2026_OCT
 

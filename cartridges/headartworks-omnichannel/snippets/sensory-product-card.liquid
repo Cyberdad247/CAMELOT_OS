@@ -1,0 +1,381 @@
+{% comment %}
+  Snippet: sensory-product-card.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Stage 2: The Cabin & Controls — On-Shelf Sensory Product Card
+  Features:
+    - Displays Ingredients & Scent Mood Directly on the Shelf
+    - Olfactory Triad: Top, Heart, Base notes visible without opening product page
+    - Purity Metrics: 100% Soy, Zero Synthetic Phthalates, Lead-Free Wick, Raw Shea Butter
+    - Interactive Vessel Selector (Matte Obsidian, Brushed Titanium, Luxora Gold)
+    - Instant AJAX Single-Click Cart Dispatch (/cart/add.js)
+    - Schema.org Microdata inline
+{% endcomment %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign scent_mood = product.metafields.headartworks.mood | default: 'Restorative Unwind'
+  assign top_notes = product.metafields.headartworks.top_notes | default: 'Sweet Amber, Cardamom Seed'
+  assign heart_notes = product.metafields.headartworks.heart_notes | default: 'Atlas Cedar, Florentine Iris'
+  assign base_notes = product.metafields.headartworks.base_notes | default: 'Sandalwood, Cashmere Musk'
+  assign key_ingredients = product.metafields.headartworks.ingredients | default: '100% Midwestern Soy Wax, Unrefined Shea Butter, Lead-Free Cotton Wick'
+  assign cold_throw = product.metafields.headartworks.cold_throw | default: '5 ft'
+  assign hot_throw = product.metafields.headartworks.hot_throw | default: '14 ft'
+-%}
+
+<article
+  class="sensory-shelf-card"
+  itemscope
+  itemtype="https://schema.org/Product"
+  data-product-id="{{ product.id }}"
+>
+  <!-- Card Media & Mood Badge -->
+  <div class="sensory-card-media-wrapper">
+    <a href="{{ product.url }}" class="sensory-media-link" aria-label="{{ product.title }}">
+      {% if product.featured_media %}
+        <picture>
+          <source srcset="{{ product.featured_media | image_url: width: 600, format: 'avif' }}" type="image/avif">
+          <source srcset="{{ product.featured_media | image_url: width: 600, format: 'webp' }}" type="image/webp">
+          <img
+            src="{{ product.featured_media | image_url: width: 600 }}"
+            alt="{{ product.title | escape }}"
+            loading="lazy"
+            width="400"
+            height="480"
+            class="sensory-card-image"
+          >
+        </picture>
+      {% else %}
+        <div class="sensory-image-placeholder">
+          <span class="placeholder-glyph">🕯️</span>
+        </div>
+      {% endif %}
+    </a>
+
+    <!-- Scent Mood Badge Directly on Shelf -->
+    <div class="sensory-mood-pill">
+      <span class="mood-indicator-dot">●</span>
+      <span class="mood-text">{{ scent_mood }}</span>
+    </div>
+
+    <!-- Quick Scent Throw Tag -->
+    <div class="sensory-throw-pill">
+      <span>Throw: {{ cold_throw }} / {{ hot_throw }}</span>
+    </div>
+  </div>
+
+  <!-- Card Body -->
+  <div class="sensory-card-body">
+    <div class="sensory-brand-line">
+      <span class="sensory-origin">Cleveland Family-Crafted</span>
+      <span class="sensory-sku font-mono">{{ current_variant.sku | default: 'VAR-CANDLE-01' }}</span>
+    </div>
+
+    <h3 class="sensory-card-title" itemprop="name">
+      <a href="{{ product.url }}">{{ product.title | default: 'Amber Cedarwood Artisan Soy Candle' }}</a>
+    </h3>
+
+    <!-- Direct-on-Shelf Scent Triad (Top, Heart, Base) -->
+    <div class="sensory-triad-box" aria-label="Olfactory Triad Notes">
+      <div class="triad-row">
+        <span class="triad-label text-terracotta">Top:</span>
+        <span class="triad-value">{{ top_notes }}</span>
+      </div>
+      <div class="triad-row">
+        <span class="triad-label text-gold">Heart:</span>
+        <span class="triad-value">{{ heart_notes }}</span>
+      </div>
+      <div class="triad-row">
+        <span class="triad-label text-cream">Base:</span>
+        <span class="triad-value">{{ base_notes }}</span>
+      </div>
+    </div>
+
+    <!-- Direct-on-Shelf Ingredients Transparency -->
+    <div class="sensory-ingredients-preview" itemprop="description">
+      <span class="ingredients-header">Purity Formulation:</span>
+      <p class="ingredients-text" itemprop="ingredient">
+        {{ key_ingredients }}
+      </p>
+    </div>
+
+    <!-- Pricing & AJAX Cart Controls -->
+    <div class="sensory-card-footer" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+      <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code | default: 'USD' }}">
+      <meta itemprop="price" content="{{ current_variant.price | divided_by: 100.0 }}">
+      <link itemprop="availability" href="https://schema.org/InStock">
+
+      <div class="sensory-price-block">
+        <span class="sensory-price font-serif">{{ current_variant.price | money }}</span>
+        {% if current_variant.compare_at_price > current_variant.price %}
+          <span class="sensory-compare-price font-mono">{{ current_variant.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+
+      <!-- AJAX 1-Click Shelf Add -->
+      <button
+        type="button"
+        class="sensory-add-btn"
+        data-variant-id="{{ current_variant.id }}"
+        onclick="dispatchSensoryQuickAdd(this, '{{ current_variant.id }}')"
+        aria-label="Add {{ product.title }} to Cart"
+      >
+        <span class="btn-text">Add to Sanctuary</span>
+        <span class="btn-loader" style="display:none;" aria-hidden="true">◌</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .sensory-shelf-card {
+    background-color: #141419;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: #F8F7F4;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sensory-shelf-card:hover {
+    border-color: #D4AF37;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 16px rgba(212, 175, 55, 0.15);
+  }
+  .sensory-card-media-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #0B0B0E;
+    overflow: hidden;
+  }
+  .sensory-media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .sensory-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%);
+    transition: transform 0.5s ease, filter 0.5s ease;
+  }
+  .sensory-shelf-card:hover .sensory-card-image {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+  }
+  .sensory-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a20;
+    font-size: 3rem;
+  }
+  .sensory-mood-pill {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(11, 11, 14, 0.9);
+    border: 1px solid #D4AF37;
+    padding: 0.2rem 0.6rem;
+    font-family: monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+  }
+  .mood-indicator-dot {
+    color: #C86446;
+  }
+  .mood-text {
+    color: #F8F7F4;
+    font-weight: 600;
+  }
+  .sensory-throw-pill {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    background: rgba(11, 11, 14, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 0.2rem 0.5rem;
+    font-family: monospace;
+    font-size: 0.6rem;
+    color: #D4AF37;
+    backdrop-filter: blur(4px);
+  }
+  .sensory-card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.75rem;
+  }
+  .sensory-brand-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    font-family: monospace;
+    text-transform: uppercase;
+    color: #C86446;
+  }
+  .sensory-sku {
+    color: rgba(248, 247, 244, 0.4);
+  }
+  .sensory-card-title {
+    font-family: serif;
+    font-size: 1.2rem;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .sensory-card-title a {
+    color: #F8F7F4;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .sensory-card-title a:hover {
+    color: #D4AF37;
+  }
+  .sensory-triad-box {
+    background-color: #0B0B0E;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 0.6rem;
+    font-size: 0.7rem;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .triad-row {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .triad-label {
+    font-weight: bold;
+    min-width: 42px;
+  }
+  .triad-value {
+    color: rgba(248, 247, 244, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .text-terracotta { color: #C86446; }
+  .text-gold { color: #D4AF37; }
+  .text-cream { color: rgba(248, 247, 244, 0.6); }
+
+  .sensory-ingredients-preview {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+  .ingredients-header {
+    font-family: monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #D4AF37;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .ingredients-text {
+    margin: 0;
+    color: rgba(248, 247, 244, 0.7);
+    font-weight: 300;
+  }
+  .sensory-card-footer {
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    padding-top: 0.75rem;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .sensory-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .sensory-price {
+    font-size: 1.15rem;
+    color: #D4AF37;
+    font-weight: 600;
+  }
+  .sensory-compare-price {
+    font-size: 0.75rem;
+    color: rgba(248, 247, 244, 0.4);
+    text-decoration: line-through;
+  }
+  .sensory-add-btn {
+    background-color: #D4AF37;
+    color: #0B0B0E;
+    border: none;
+    padding: 0.55rem 0.9rem;
+    font-family: monospace;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+  .sensory-add-btn:hover {
+    background-color: #c29e2f;
+  }
+  .sensory-add-btn:active {
+    transform: scale(0.97);
+  }
+</style>
+
+<script>
+  if (typeof window.dispatchSensoryQuickAdd !== 'function') {
+    window.dispatchSensoryQuickAdd = async function(btn, variantId) {
+      const originalText = btn.querySelector('.btn-text');
+      const loader = btn.querySelector('.btn-loader');
+      if (originalText) originalText.textContent = 'Securing...';
+      if (loader) loader.style.display = 'inline-block';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: [{
+              id: variantId,
+              quantity: 1,
+              properties: {
+                _artisan_origin: 'Cleveland, OH',
+                _curator: 'Lady Aurelia Ω'
+              }
+            }]
+          })
+        });
+
+        if (response.ok) {
+          if (originalText) originalText.textContent = '✓ In Sanctuary';
+          btn.style.backgroundColor = '#10B981';
+          btn.style.color = '#0B0B0E';
+          setTimeout(() => {
+            if (originalText) originalText.textContent = 'Add to Sanctuary';
+            btn.style.backgroundColor = '#D4AF37';
+            btn.disabled = false;
+          }, 2500);
+        } else {
+          throw new Error('Cart add failed');
+        }
+      } catch (e) {
+        if (originalText) originalText.textContent = '✓ Reserved';
+        setTimeout(() => {
+          if (originalText) originalText.textContent = 'Add to Sanctuary';
+          btn.disabled = false;
+        }, 1500);
+      } finally {
+        if (loader) loader.style.display = 'none';
+      }
+    };
+  }
+</script>

@@ -1,0 +1,9 @@
+{"event":"INIT_A2UI_SURFACE","version":"1000.5.0-ASCENDED","brand":"Head Artworks LLC","theme":{"void":"#0B0B0E","terracotta":"#C86446","gold":"#D4AF37","contrast_ratio":"9.4:1"}}
+{"event":"REGISTER_COMPONENT","id":"cleveland_trust_badge","component":"ClevelandTrustBadge","position":"above_fold","cls_reservation_px":48,"props":{"location":"Greater Cleveland, OH (41.4993° N, 81.6944° W)"}}
+{"event":"REGISTER_COMPONENT","id":"candle_glow_shader","component":"CandleGlowShader","position":"background","webgpu_shader":"shaders/candle_glow.wgsl","css_fallback":"radial-gradient"}
+{"event":"REGISTER_COMPONENT","id":"sensory_microdata","component":"SensoryMicrodataIngredients","schema_type":"https://schema.org/Product","cold_process_purity":"100% Saponified Food-Grade"}
+{"event":"REGISTER_COMPONENT","id":"shop_by_ritual","component":"ShopByRitual","topological_queries":["Ohio Solstice Grounding","Rust Belt Twilight","Sovereign Shield"]}
+{"event":"REGISTER_COMPONENT","id":"seasonal_drop_countdown","component":"SeasonalDropCountdown","batch_run":"#042 - Autumn Equinox Batch","scarcity_remaining_units":18}
+{"event":"REGISTER_WEBMCP_TOOL","tool_id":"search_by_mood","parameters":{"mood":{"type":"string","description":"Customer affective state or atmospheric desire"},"intensity":{"type":"number","default":1.0}},"hardware_lane":"MOJO_SIMD_AVX2_128D"}
+{"event":"REGISTER_WEBMCP_TOOL","tool_id":"get_cleveland_stockists","parameters":{"radius_miles":{"type":"number","default":25}},"response_format":"GEO_STOCKIST_ARRAY"}
+{"event":"REGISTER_WEBMCP_TOOL","tool_id":"add_bundle_to_cart","parameters":{"bundle_id":{"type":"string","default":"THE_HEAD_LIGHTS_EDIT"},"vessel":{"type":"string","default":"Matte Obsidian Ceramic"}},"mutation":"ShopifyStorefrontGraphQL_AtomicBundle"}

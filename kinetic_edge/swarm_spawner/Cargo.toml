@@ -19,8 +19,4 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 anyhow = "1"
 
-[profile.release]
-opt-level = 3
-strip = true
-lto = true
-codegen-units = 1
+

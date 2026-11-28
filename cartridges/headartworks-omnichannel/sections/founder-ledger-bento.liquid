@@ -1,0 +1,41 @@
+{% comment %}
+  Section: founder-ledger-bento.liquid
+  Domain: Head Artworks LLC (headartworks.com)
+  Stage 2 (Section 3): The Trust & Founder Ledger (Local Cleveland Anchor + Physical Process Bento)
+  Compliance:
+    - WCAG 2.1 AA Compliant
+    - Zero Cumulative Layout Shift (CLS = 0.000)
+    - Schema.org LocalBusiness & ArtisanStore Rich Data
+{% endcomment %}
+
+<section class="section-headartworks-founder-ledger" id="founder-ledger-section-{{ section.id }}">
+  {% render 'founder-ledger-bento' %}
+</section>
+
+{% schema %}
+{
+  "name": "Founder Ledger Bento",
+  "tag": "section",
+  "class": "section-founder-ledger",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Craft Ledger & Saponification Bento"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "We replace generic marketing claims with open material documentation. Every candle pour, soap cure, and incense press is cataloged by small-batch run in our Greater Cleveland studio."
+    }
+  ],
+  "presets": [
+    {
+      "name": "The Founder's Ledger Bento (Head Artworks)",
+      "category": "Custom HeadArtworks Cabin"
+    }
+  ]
+}
+{% endschema %}

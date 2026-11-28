@@ -304,11 +304,15 @@ class BioHordeEngine:
 
         if self.mode == HordeMode.SWARM:
             # Passive: Ambient sensing, heartbeats, low-token monitoring (<150 tokens)
+            outbox_drain = self._drain_cloudbrain_outbox_if_pending()
+            memory_gov = self._govern_memory_if_pressure()
             pulse_data = {
                 "pulse": "AMBIENT_TELEMETRY",
                 "active_workers": len(self.workers),
                 "ram_usage_mb": sum(w.memory_cap_mb for w in self.workers.values()),
                 "status": "PASSIVE_FORAGING_OK",
+                "outbox_drain": outbox_drain,
+                "memory_governance": memory_gov,
             }
             self._record_camouflaged_telemetry(pulse_data)
         else:
@@ -358,6 +362,45 @@ class BioHordeEngine:
             "violations": violations_recorded,
             "duration_ms": round((time.time() - t_start) * 1000, 2),
         }
+
+    def _drain_cloudbrain_outbox_if_pending(self) -> Dict[str, Any]:
+        """Auto-drains pending mutations from the CloudBrain Outbox during ambient foraging pulses."""
+        try:
+            from vfs.cloudbrain_outbox import CloudBrainOutbox
+            import asyncio
+            outbox = CloudBrainOutbox()
+            pending = outbox.pending_count()
+            if pending > 0:
+                logger.info(f"[LADY_APIS] Draining {pending} items from CloudBrain Outbox during ambient pulse...")
+                try:
+                    try:
+                        loop = asyncio.get_running_loop()
+                    except RuntimeError:
+                        loop = None
+                    if loop and loop.is_running():
+                        asyncio.ensure_future(outbox.flush())
+                        return {"status": "FLUSH_SCHEDULED", "pending": pending}
+                    else:
+                        res = asyncio.run(outbox.flush())
+                        return res
+                except Exception as exc:
+                    return {"status": "DRAIN_FAILED", "error": str(exc), "pending": pending}
+            return {"status": "IDLE", "pending": 0}
+        except Exception as e:
+            return {"status": "UNAVAILABLE", "error": str(e)}
+
+    def _govern_memory_if_pressure(self) -> Dict[str, Any]:
+        """Runs PageKeeper memory check and trims working sets if pressure is detected."""
+        try:
+            from squires.pagekeeper import SquirePageKeeper
+            keeper = SquirePageKeeper(pressure_threshold_pct=80.0)
+            status = keeper.audit()
+            if status.pressure_detected:
+                governed = keeper.govern()
+                return {"status": "TRIMMED", "reclaimed_mb": governed.reclaimed_mb, "action": governed.action_taken}
+            return {"status": "NOMINAL", "utilization_pct": status.utilization_pct}
+        except Exception as e:
+            return {"status": "UNAVAILABLE", "error": str(e)}
 
     def execute_chimera_pipeline(self, objective: str) -> Dict[str, Any]:
         """Execute the 3-round Ancestral Chimera Research Swarm Protocol v400.0."""

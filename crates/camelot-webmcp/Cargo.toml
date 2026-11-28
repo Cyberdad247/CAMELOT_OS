@@ -1,0 +1,17 @@
+[package]
+name = "camelot-webmcp"
+version = "10000.56.0"
+edition = "2021"
+authors = ["Sir Helio <helio@camelot.os>", "Sir Codex <codex@camelot.os>"]
+description = "Dual-Tenant Bare-Metal WebMCP Registry & Memory-Safe WASM Membrane"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde-wasm-bindgen = "0.6"
+
+

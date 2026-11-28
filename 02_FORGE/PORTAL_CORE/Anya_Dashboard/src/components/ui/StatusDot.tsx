@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { runtimeConfig } from '@/config/runtime';
 import type { ServiceHealth } from '@/types/camelot';
 
 interface StatusDotProps {
@@ -57,10 +58,10 @@ export function StatusDot({ service, showLabel = false, className }: StatusDotPr
 }
 
 export const SERVICES: ServiceHealth[] = [
-  { name: 'morgana_bridge', label: 'Morgana', port: 8001, healthUrl: 'http://127.0.0.1:8001/bifrost/status', status: 'checking' },
-  { name: 'saltare', label: 'Saltare', port: 8085, healthUrl: 'http://127.0.0.1:8085/health', status: 'checking' },
-  { name: 'rotel', label: 'Rotel', port: 4317, healthUrl: 'http://127.0.0.1:4317/health', status: 'checking' },
-  { name: 'excalibur', label: 'Excalibur', port: 8000, healthUrl: 'http://127.0.0.1:8000/health', status: 'checking' },
-  { name: 'qdrant', label: 'Qdrant', port: 6333, healthUrl: 'http://127.0.0.1:6333/', status: 'checking' },
-  { name: 'modal_lt', label: 'Modal LT', port: 0, healthUrl: 'https://cyberdad247--camelot-lt-memory-health.modal.run', status: 'checking' },
+  { name: 'bifrost_gateway', label: 'Bifrost Gateway', port: 3001, healthUrl: runtimeConfig.bifrostGateway.healthUrl, status: 'checking' },
+  { name: 'go_router', label: 'Go Router SSE', port: 8077, healthUrl: runtimeConfig.goRouter.healthUrl, status: 'checking' },
+  { name: 'bifrost_sidecar', label: 'Bifrost Sidecar', port: 8011, healthUrl: runtimeConfig.bifrostSidecar.healthUrl, status: 'checking' },
+  { name: 'qdrant', label: 'Qdrant Vector', port: 6333, healthUrl: 'http://127.0.0.1:6333/', status: 'checking' },
+  { name: 'excalibur', label: 'Excalibur S26', port: 8000, healthUrl: 'http://127.0.0.1:8000/health', status: 'checking' },
+  { name: 'pwa_shell', label: 'Next.js 15 PWA', port: 3000, healthUrl: runtimeConfig.pwa.healthUrl, status: 'checking' },
 ];
