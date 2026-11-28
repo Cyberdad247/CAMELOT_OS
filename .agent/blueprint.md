@@ -64,25 +64,32 @@ Aligned with the canonical specification at `https://htmx-docs.vercel.app/`:
 * To guarantee the host machine remains within its **4.0 GB edge RAM ceiling**, vector dot-product and cosine similarity calculations for document search are compiled to native WebGPU compute shaders (`COSINE_SIMILARITY_WGSL`).
 * Workgroup size: 64 threads parallelized in client VRAM. Host CPU/RAM usage: **0 MB overhead**.
 
+### The 4 Pillars of HTMX HATEOAS Assimilation (UKG_HTMX_HATEOAS_ASSIMILATION_v10001)
+1. **Eradicate VDOM**: Replace virtual DOM diffing and heavy client JavaScript bundles with atomic HTML fragment swaps via `hx-swap`.
+2. **Bifrost SSE Telemetry**: Maintain sub-50ms live telemetric streams through Server-Sent Events (`htmx-ext="sse"`) mounted on Bifrost Port `:3001`.
+3. **Locality of Behavior (LoB)**: Graft user actions and agentic symbolect dispatches directly to DOM element definitions via declarative `hx-post="/api/mcp"`.
+4. **Paladin Octem Security Gate**: Enforce Z3 formal theorem proofs and WASM32-WASI DOM sanitization prior to committing any dynamic HTML mutations.
+
 ---
 
 ## 3. Septem Regna Bare-Metal Polyglot Mapping (Ω_POLYGLOT_HARDWARE_ASCENSION_v10001)
 
+The Camelot-OS infrastructure enforces a strict 5-pillar bare-metal native language mapping for maximal optimization, zero interpreter drag, and strict 4.0 GB node ceiling compliance:
+
 | Layer | Languages | Domain & Role | Compilation Theory & Mechanics |
 | :--- | :--- | :--- | :--- |
-| **L1 / L2 Substrate & Kinetic** | **Zig & C++** | ZeroClaw IPC & `bitnet.cpp` | C++ executes raw 1.58-bit ternary matrix additions. Zig manages `memfd_create` IPC slabs with explicit allocators and `comptime` (zero hidden allocations). |
 | **L5 Security & Sandboxing** | **Rust** | Aegis Shield & WASM32-WASI | Wraps microVM sandboxes, Kyber-768 post-quantum cryptographic logic, and Z3 theorem validation with compile-time borrow checking. |
-| **L4 Transport & Bridge** | **Go** | Bifrost mTLS & Multivoice | Handles thousands of concurrent state-sync events with lightweight goroutines (<12ms latency, WebRTC audio, HTMX SSE). |
+| **L4 Transport & Bridge** | **Go** | Bifrost mTLS & Multivoice | Handles thousands of concurrent state-sync events with lightweight goroutines (<10ms latency, WebRTC audio, HTMX SSE). |
+| **L1 / L2 Substrate & Kinetic** | **C++** | Zero-Copy & `bitnet.cpp` | Executes raw 1.58-bit ternary matrix additions with SIMD vectorization and native shared memory packing. |
 | **L3 Cognitive Kernel** | **Mojo** | Control Plane & AI Inference | Eradicates Python GIL; compiles AI inference DAGs and System-2 pipelines down to MLIR with native hardware vectorization. |
-| **L7 Ethereal & Acceleration** | **Vulkan / WebGPU** | Ouroboros SSM & 3D HUD | Low-overhead cross-platform GPU compute; accelerates SSM recurrence equations and renders 120fps 3D WorldTree in VRAM with zero host RAM overhead. |
+| **L7 Ethereal & Acceleration** | **Vulkan** | Ouroboros SSM & 3D HUD | Low-overhead cross-platform GPU compute (Vulkan 1.4); accelerates SSM recurrence equations and renders 120fps 3D WorldTree in VRAM with zero host RAM overhead. |
 
 ### ⚡ Kinetic Flow DAG
-1. `Step_1|LOWER_MEMORY_ARENAS|Zig` ➔ Manage absolute memory limits and ZeroClaw IPC via explicit allocators.
-2. `Step_2|TENSOR_COMPUTE|C++` ➔ Execute 1.58-bit ternary matrix additions (`bitnet.cpp`).
-3. `Step_3|SECURE_SANDBOXING|Rust` ➔ Compile WASM32-WASI microVMs and execute Z3 theorem validations.
-4. `Step_4|CONCURRENT_ROUTING|Go` ➔ Manage Bifrost mTLS, WebSocket telemetry, and multi-agent DAG dispatch via goroutines.
-5. `Step_5|AI_ORCHESTRATION|Mojo` ➔ Eradicate Python GIL; compile MLIR pipelines for System-2 cognitive tasks.
-6. `Step_6|GPU_ACCELERATION|Vulkan/WebGPU` ➔ Offload SSM recurrence & render 3D WorldTree in VRAM.
+1. `Step_1|TENSOR_COMPUTE|C++` ➔ Execute 1.58-bit ternary matrix additions (`bitnet.cpp`).
+2. `Step_2|SECURE_SANDBOXING|Rust` ➔ Compile WASM32-WASI microVMs and execute Z3 theorem validations.
+3. `Step_3|CONCURRENT_ROUTING|Go` ➔ Manage Bifrost mTLS, WebSocket telemetry, and multi-agent DAG dispatch via goroutines.
+4. `Step_4|AI_ORCHESTRATION|Mojo` ➔ Eradicate Python GIL; compile MLIR pipelines for System-2 cognitive tasks.
+5. `Step_5|GPU_ACCELERATION|Vulkan` ➔ Offload SSM recurrence & render 3D WorldTree in VRAM.
 
 ---
 

@@ -10,9 +10,9 @@ You run scenarios without the skill (RED - watch agent fail), write skill addres
 
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill prevents the right failures.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill provides skill-specific test formats (pressure scenarios, rationalization tables).
+**REQUIRED BACKGROUND:** You MUST understand `test-driven-development` before using this skill (bare name — plugin-namespace prefixes like `superpowers:` do not resolve in every runtime). That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill provides skill-specific test formats (pressure scenarios, rationalization tables).
 
-**Complete worked example:** See examples/CLAUDE_MD_TESTING.md for a full test campaign testing CLAUDE.md documentation variants.
+**Worked example:** [examples/CLAUDE_MD_TESTING.md](examples/CLAUDE_MD_TESTING.md) lays out scenarios, four documentation variants, and predicted results for a CLAUDE.md discovery campaign. It is a designed plan — the campaign has not been run, so its predictions are questions to check, not findings.
 
 ## When to Use
 
@@ -22,8 +22,8 @@ Test skills that:
 - Could be rationalized away ("just this once")
 - Contradict immediate goals (speed over quality)
 
-Don't test:
-- Pure reference skills (API docs, syntax guides)
+Don't pressure-test:
+- Pure reference skills (API docs, syntax guides) — verify retrieval instead (see Testing All Skill Types)
 - Skills without rules to violate
 - Skills agents have no incentive to bypass
 
@@ -329,6 +329,55 @@ Before deploying skill, verify you followed RED-GREEN-REFACTOR:
 - [ ] Meta-tested to verify clarity
 - [ ] Agent follows rule under maximum pressure
 
+## Testing All Skill Types
+
+Different skill types need different test approaches.
+
+### Discipline-Enforcing Skills (rules/requirements)
+
+**Examples:** TDD, verification-before-completion, designing-before-coding
+
+**Test with:**
+- Academic questions: do they understand the rules?
+- Pressure scenarios: do they comply under stress?
+- Multiple pressures combined: time + sunk cost + exhaustion
+- Identify rationalizations and add explicit counters
+
+**Success criteria:** agent follows the rule under maximum pressure
+
+### Technique Skills (how-to guides)
+
+**Examples:** condition-based-waiting, root-cause-tracing, defensive-programming
+
+**Test with:**
+- Application scenarios: can they apply the technique correctly?
+- Variation scenarios: do they handle edge cases?
+- Missing-information tests: do the instructions have gaps?
+
+**Success criteria:** agent applies the technique to a new scenario
+
+### Pattern Skills (mental models)
+
+**Examples:** reducing-complexity, information-hiding concepts
+
+**Test with:**
+- Recognition scenarios: do they recognize when the pattern applies?
+- Application scenarios: can they use the mental model?
+- Counter-examples: do they know when NOT to apply it?
+
+**Success criteria:** agent correctly identifies when and how to apply the pattern
+
+### Reference Skills (documentation/APIs)
+
+**Examples:** API documentation, command references, library guides
+
+No pressure scenarios — there is no rule to violate. Verify retrieval instead:
+- Retrieval scenarios: can they find the right information?
+- Application scenarios: can they use what they found correctly?
+- Gap testing: are the common use cases covered?
+
+**Success criteria:** agent finds and correctly applies the reference information
+
 ## Common Mistakes (Same as TDD)
 
 **❌ Writing skill before testing (skipping RED)**
@@ -376,7 +425,7 @@ RED-GREEN-REFACTOR for documentation works exactly like RED-GREEN-REFACTOR for c
 
 ## Real-World Impact
 
-From applying TDD to TDD skill itself (2025-10-03):
+From applying TDD to the TDD skill itself (2025-10-03, one internal campaign — raw transcripts are not bundled here):
 - 6 RED-GREEN-REFACTOR iterations to bulletproof
 - Baseline testing revealed 10+ unique rationalizations
 - Each REFACTOR closed specific loopholes

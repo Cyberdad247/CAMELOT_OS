@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_CODEX_V10001",
+  "knight_id": "sir_codex",
+  "knight_name": "Sir Codex",
+  "tier": "TIER_III",
+  "spark_id": "0xE3B8C190F4A2D765E8B1C9F0A3D4E5B6",
+  "cloudbrain_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e",
+  "memory_rss_ceiling_mb": 36,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.wasm.compile",
+    "wasm.rust.optimize",
+    "wasm.hotpath.execute",
+    "wasm.simd.accelerate",
+    "wasm.pill.package"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.518059+00:00",
+  "expires_at": "2027-11-11T03:33:52.518059+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0xe3b8c190f4a2d765deadbeefcafebabee8b1c9f0a3d4e5b6"
+}

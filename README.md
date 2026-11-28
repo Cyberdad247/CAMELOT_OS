@@ -15,6 +15,7 @@
 [![Languages](https://img.shields.io/badge/Python%203.13%20%7C%20Rust%201.85%20%7C%20Go%201.23%20%7C%20TS-informational)]()
 [![Quantization](https://img.shields.io/badge/Leech%20Lattice-24D%20Λ24%20%7C%20BitNet%201.58b-FF4500)]()
 [![Engine](https://img.shields.io/badge/Jev_Ω-FOSS%20SmolLM3%20Ternary%20System--2-9370DB)]()
+[![Hypermedia](https://img.shields.io/badge/HTMX-Port%20:8096%20%7C%20WebGPU%20WGSL-gold)]()
 
 </div>
 
@@ -28,211 +29,188 @@ Are you **tired** of leaking every prompt to a third party? **Exhausted** by API
 
 > ### Introducing **CAMELOT-OS** — the operating system that turns *your* 4GB box into a sovereign, self-improving, post-quantum AI factory. 🏭
 
-A layered roundtable of **AI Knights**. A **mathematically-verified** execution loop that *refuses* to run dangerous commands. A **compile-to-binary** kinetic engine. All inside a **4GB RAM ceiling**. No cloud required. No vendor. No leash.
-
-**But don't take our word for it.** Keep reading. 👇
+A layered roundtable of **AI Knights**. A **mathematically-verified** execution loop that *refuses* to run dangerous commands. A **compile-to-binary** kinetic engine. All strictly bounded inside a **4GB Node RAM ceiling** (Global Law 03). No cloud required. No vendor lock-in. No leash.
 
 ---
 
-## 🤔 "But what *is* it, really?"
+## 🤔 "What *is* it, really?"
 
-Great question. CAMELOT-OS is a **sovereign agent operating system** that runs entirely on private, memory-constrained hardware. It fuses four ideas most frameworks keep apart:
+CAMELOT-OS is a **polyglot sovereign agent operating system** that runs distributed across private, memory-constrained hardware (Windows Cybertronia Edge, Ubuntu VPS Hub, and Android Galaxy S26 Ultra). It fuses architectural pillars most frameworks leave disconnected:
 
-| Most agent frameworks | CAMELOT-OS |
+| Traditional Agent Frameworks | CAMELOT-OS Sovereign Runtime |
 |---|---|
-| Wrap a cloud API | Runs **local-first**, air-gapped privacy lane (Sir Ghost) |
-| "Trust me, it's safe" | **Z3 mathematical proof** blocks dangerous patches before they run |
-| One model, one prompt | **Polyglot Matrix** routes each intent to the *right* Knight + *right* model |
-| Markdown logs | **Tamper-evident, hash-chained provenance ledger** |
-| Unbounded RAM | **4GB Scarcity Protocol** with `memfd` zero-copy leasing |
+| Wrap external cloud APIs | Runs **local-first**, air-gapped privacy lane (Sir Ghost & Jev Ω) |
+| "Trust me, it won't break things" | **Z3 SMT Theorem Prover** mathematically proves safety before patches apply |
+| One model, one prompt | **Polyglot Matrix** routes each intent to typed Knights & specialized engines |
+| Markdown or plaintext logs | **Tamper-evident, cryptographically chained provenance ledger** |
+| Unbounded memory consumption | **Strict 4,096 MB Edge Node / 8,192 MB Server RAM ceilings** with OS `mmap` zero-copy IPC |
+| Heavy React/VDOM frontend bloat | **Canonical 2-Strand HTMX Interface (:8096)** with zero client JS & WebGPU WGSL compute offload |
 
 ---
 
-## 🏛️ THE GRAND ARCHITECTURE — A 5-Layer Omni-Nexus
+## 🏛️ THE 7-LAYER SEPTEM REGNA ARCHITECTURE
 
 ```
-        🎙️  SOVEREIGN INTENT  (voice · CLI · WebMCP · HTMX)
-                              │
-        ╔═════════════════════▼═══════════════════════════════════╗
-        ║  ① GLASS — Multivoice Ingress & Bifrost Board           ║
-        ║     Runic Router CLI · HTMX dashboard + SSE telemetry   ║
-        ║     Aperture LLM access & spend panel                   ║
-        ╠═════════════════════▼═══════════════════════════════════╣
-        ║  ② COGNITIVE APEX — Anya Ω Gate (APEE pipeline)         ║
-        ║     RTK noise-strip → triage → ColMAD crucible →        ║
-        ║     Kinetic Loop (TRIAGE·PLAN·APPROVE·EXECUTE·VERIFY·    ║
-        ║     RECORD) · Z3 patch verification · 11 Obsidian       ║
-        ║     Pillars enforcement · Iron Gate v2 (HITL)           ║
-        ╠═════════════════════▼═══════════════════════════════════╣
-        ║  ③ MESH — Polyglot Matrix & Empire Drone Fabric         ║
-        ║     soul_router → SIR_CODEX/HELIOS/BORIS → OpenAI/      ║
-        ║     Gemini/Claude · Tailscale tsnet zero-port mesh ·    ║
-        ║     ML-KEM-768 + ML-DSA-65 post-quantum channels        ║
-        ╠═════════════════════▼═══════════════════════════════════╣
-        ║  ④ SOULS — Kinetic Edge Runtime                         ║
-        ║     WASM32-WASI pills · Preview Drones · Crucible       ║
-        ║     ephemeral sandbox · 4GB Scarcity (ZRAM + memfd)     ║
-        ╠═════════════════════▼═══════════════════════════════════╣
-        ║  ⑤ VAULT — World Tree Memory & Provenance               ║
-        ║     FirnFlow tiered memory (L1/L2/L3) · Shadow-SQLite   ║
-        ║     atomic ledger w/ .shadow rollback · hash-chained    ║
-        ║     provenance · Swarm (BZZ) content-addressed pinning  ║
-        ╚═════════════════════════════════════════════════════════╝
+    🎙️  SOVEREIGN INTENT (Voice :7680 · CLI · WebMCP · HTMX :8096)
+                           │
+    ╔══════════════════════▼════════════════════════════════════════════════════╗
+    ║  L7: MODALITY HYPERVISOR & USER GLASS                                     ║
+    ║      Canonical HTMX (:8096) · Next.js 14 PWA (:3000) · WebGPU WGSL        ║
+    ║      A2UI Decoupled Presentation Layer · Excalibur S26 Mobile Cockpit     ║
+    ╠══════════════════════▼════════════════════════════════════════════════════╣
+    ║  L6: RUNIC ROUTER & AGENT COUNCIL                                         ║
+    ║      Merlin Ω Cognitive DAG · Anya Gate L7 (APEE) · Symbolect Dialogue    ║
+    ║      Triple-QFT Transpiler (|🧠⊗(⚡💬)⟩) · Runic Router (//FORGE, //HELIOS) ║
+    ╠══════════════════════▼════════════════════════════════════════════════════╣
+    ║  L5: SECURITY PERIMETERS & FORMAL PROOFS                                  ║
+    ║      Paladin Octem Z3 SMT Solver · AgentArmor v2.0 · Sir Ghost Air-Gap    ║
+    ║      Iron Gates (10-Line Diff Firewall) · Cloudflare Dynamic WAF          ║
+    ╠══════════════════════▼════════════════════════════════════════════════════╣
+    ║  L4: TRANSPORT, MESH BRIDGE & ROUTING                                     ║
+    ║      Go Bifrost Gateway (:3001) · Tailscale TSNet Encrypted WireMesh      ║
+    ║      ML-KEM-768 + ML-DSA-65 PQ Crypto · Dynamic Forefront Fallback Loop   ║
+    ╠══════════════════════▼════════════════════════════════════════════════════╣
+    ║  L3: COGNITIVE KERNEL & 4-TIER MEMORY HIERARCHY                          ║
+    ║      Tier 1: Redis Flash Hot Cache (<10ms, 0 tokens)                      ║
+    ║      Tier 2: Qdrant (:6333) + MemCastle SQLite-vec KNN (<50ms)           ║
+    ║      Tier 3: Local Living Tissue (Position-addressed VFS & VKG Crystals)  ║
+    ║      Tier 4: Sovereign CloudBrain (NotebookLM 294+ WorldTree Mesh)       ║
+    ╠══════════════════════▼════════════════════════════════════════════════════╣
+    ║  L2: KINETIC ACTUATOR & HARDWARE ENGINE                                   ║
+    ║      PiG Go Harness (bin/pig.exe <5ms) · Sir Sonus Voice Gateway (:7680)   ║
+    ║      ZeroClaw OS mmap Zero-Copy IPC · LayerFS Copy-on-Write Sandbox       ║
+    ╠══════════════════════▼════════════════════════════════════════════════════╣
+    ║  L1: BARE-METAL SUBSTRATE & RESOURCE GOVERNOR                             ║
+    ║      Zero-Docker Bare-Metal Mandate · Win32 Job Objects & cgroups v2      ║
+    ║      Global Law 03: 4,096 MB Edge Node / 8,192 MB Sovereign Server Ceilings║
+    ╚════════════════════════════════════════════════════════════════════════════╝
 ```
 
-Every intent flows **top to bottom and back** — sensed, planned, *adversarially debated*, mathematically verified, executed in a sandbox, and recorded immutably. Nothing dangerous reaches your disk without passing the gauntlet.
+---
+
+## 🧠 THE 4-TIER HYBRID MEMORY HIERARCHY
+
+Camelot-OS operates on a living 4-tier memory cascade (`01_KERNEL/memory/hybrid_worldtree_architecture.py`) ensuring zero data loss and sub-millisecond retrieval:
+
+1. **Tier 1 (Flash Hot Cache)**: Redis & Go Bifrost Sidecar (`<10ms`, 0 LLM tokens, automatic thread-safe Go `sync.Map` in-memory fallback). Holds turn counters, locks, and volatile scratchpads.
+2. **Tier 2 (Vector Semantic Memory)**: Qdrant (`:6333`) + MemCastle SQLite-vec KNN (`<50ms`, low tokens). Provides high-dimensional semantic search across historical interactions.
+3. **Tier 3 (Local Living Tissue)**: Position-addressed Open-Notebook VFS (`03_VAULT/runtime_state/open_notebook/`). Machine-actionable Virtual Knowledge Graph (VKG) crystals and immutable Universal Knowledge Graph (UKG) `.toon` nodes.
+4. **Tier 4 (Sovereign CloudBrain)**: Google NotebookLM WorldTree mesh encompassing **294+ federated notebooks** rooted at UUID `a0a4bfb9-e847-4c38-be39-7aee398f0795`.
+   - **Persistent Outbox Buffer** (`vfs/cloudbrain_outbox.py`): Queues mutations to `cloudbrain_outbox.jsonl` with Dead-Letter Queue (DLQ) failover during OAuth token refresh.
+   - **Source Compaction Guard**: Automatically flags and compacts notebooks reaching $\ge 45$ sources against Google's 50-source limit.
+   - **Graphiti Temporal KGraph**: Hardened SQLite WAL mode with a 30,000ms busy timeout for zero-collision multi-agent fact recording.
 
 ---
 
-## ⭐ THE KNIGHTS OF THE ROUND TABLE
+## ⭐ THE ROUND TABLE PANTHEON
 
-CAMELOT-OS dispatches work across a **Foundry Council** of typed AI Knights — each with a model binding, a privacy level, and a SkillGraph tier. The **Polyglot Matrix** (`control_plane/soul_router.py`) picks the right one for the job:
+CAMELOT-OS dispatches work across typed AI Knights — each with a character sheet, model binding, and skill tier:
 
-| Knight | Domain | Engine class |
-|---|---|---|
-| 🧙 **MERLIN_Ω** | Grand Orchestration (the DAG & Cognitive Simulation) | Meta / S5 Simulator |
-| 🎭 **ANYA_Ω** | The Gate — every intent enters & exits here (L7 Scythe) | Sovereign Lattice |
-| 🧠 **JEV_Ω** | Offline System-2 Reasoner w/ Candy EQ (0 Cloud Tokens) | SmolLM3-3B 1.58b Ternary |
-| ⚙️ **LUKAS_Ω** | Bare-Metal Host Governor & Reya OS Kinetic Actuator | PiG / Bare-Metal Go (sub-5ms) |
-| ⚡ **SIR_CODEX** | Kinetic Implementer & Z3 Formal Logic Prover | Wasmtime / Rust / WASI |
-| 🔭 **SIR_HELIOS** | Spire Sentinel, WebMCP Lead & CloudBrain Synergy | FastMCP / Gemini Pro & Flash |
-| 🛡️ **SIR_BORIS** | Lead Architect, UI/UX Vanguard & AST Patching | Claude-class / PiG Multi |
-| 🔨 **SIR_FORGE** | Kinetic Compiler & AST Refactoring Pipeline Lead | Cargo / Native Go |
-| 🔗 **SIR_LINK** | Sovereign Shortlink Dispatch & URL Routing (`:3001/r/:slug`) | Sub-millisecond Go Bifrost |
-| 👻 **SIR_GHOST** | Zero-trust, **air-gapped** execution & secret scanner | Local-only (privacy 1.0) |
-| 🔐 **SIR_SENTINEL**| AgentArmor v2.0 & Dynamic Cloudflare Edge WAF | cloudflare-go / Z3 Proofs |
-| 🗂️ **LADY_MNEMOSYNE** | WorldTree Living Memory (24D Leech Lattice $\Lambda_{24}$) | 24D SQLite-vec |
-
-*…and the full Round Table Pantheon of 38+ specialized Knights.* Air-gapped intents **never** leave the box — Sir Ghost and Jev Ω guarantee it.
-
----
-
-## 🔥 WHAT'S ACTUALLY SHIPPED (and verified, not vibes)
-
-This isn't a roadmap cosplaying as a product. Here's what's **on `main`, tested, and green**:
-
-- ✅ **Kickbox-Audio PWA Shell (`apps/pwa`)** — Next.js 14 luxury minimalist brutalist interface with dynamic tabbed navigation, Alfred Command Dock, and real-time telemetry HUD.
-- ✅ **Tenant Selection & Multivoice Router Cockpit** — Dedicated tenant cartridge matrix (`ecosystem-pwa`, `excalibur-ecc`, `kba-executive`, `digital-factory`, `1vizion-rcrds`) dynamically transitioning into the Multivoice Router Cockpit with live 432Hz Canvas waveform visualizer, persona matrix, and duplex voice toggle.
-- ✅ **Sir Helio Default Voice OS & Dual-Horizon Inference** — Real-time Aoede 432Hz duplex voice pipeline defaulting to **SIR_HELIO** with zero-overhead switching between Local Ollama (`:11434`), VPS OmniRoute (`:20128`), Gemini Live S2S, and CLIProxy (`:8080`).
-- ✅ **Arch-Sovereign Excalibur Mobile Edge (`apps/excalibur-cmd-1`)** — Samsung Galaxy S26 Ultra converted to `Excalibur_cmd-1`, strictly gated to King Arthur (`0xCBB310BD987E4B84BF4512D37D090BEC`), with `TenantBioAuth` biometric challenges, native `scrcpy` opus 60FPS streaming, and tactile ADB coordinate injection.
-- ✅ **Kinetic Execution Loop** — 6 deterministic stages, halts at the HITL gate for CRITICAL intents
-- ✅ **Real Z3 verification** — PDDL-encoded safety invariants; a `git push --force origin main` gets `Z3_BLOCK`'d *mathematically*
-- ✅ **11 Obsidian Pillars** enforcement — every run audited across all 11, positive & negative cases
-- ✅ **ColMAD Crucible** — a 3-persona adversarial debate before any CRITICAL commit
-- ✅ **RTK Rust DLL** — a cdylib noise-stripper loaded into Python via ctypes
-- ✅ **Post-quantum crypto** — **ML-KEM-768 + ML-DSA-65** (RustCrypto), `cargo audit` clean, **0 advisories**
-- ✅ **WASM edge pills** — a 65KB `wasm32-wasip1` artifact, Swarm-pinnable
-- ✅ **Tailscale tsnet mesh** — zero-port Empire Drone fabric (tags + grants + k8s sidecar ready)
-- ✅ **4GB Scarcity Protocol** — `memfd_create` zero-copy IPC verified at **~0.126µs/page** on WSL2
-- ✅ **Bifrost Intelligence Board** — HTMX + SSE live dashboard (Tailwind, Luxora Gold)
-- ✅ **Aperture panel** — centralized LLM **access & spend** visibility, per-model/per-identity
-- ✅ **Shadow-SQLite provenance** — atomic, hash-chained, tamper-evident, `.shadow` rollback
-- ✅ **Phase-H Autonomous Framework** — optimization executor, result tracker, rollback, continuous-learning loop
-- ✅ **Reforged VFS Scaffolder** — position-addressed markdown VFS under the `vfs/` namespace, isolating system paradigms, blueprint DAGs, and progressive disclosure boundaries
-- ✅ **Interactive Onboarding System** — python diagnostics server and Vanilla CSS dashboard on port `8099` for system check verification
-- ✅ **WebMCP & Nanobrowser Substrate** — JSON-RPC 2.0 protocol gateway (`/api/mcp`) and client-side `navigator.modelContext` integration with zero-knowledge QR Pill deployment.
-- ✅ **24D Leech Lattice ($\Lambda_{24}$) Quantization** — Golay $[24, 12, 8]$ sub-vector quantization achieving $20.2\times$ to $36.6\times$ compression with $>0.825$ cosine fidelity.
-- ✅ **Jev Ω Offline System-2 Engine** — Pure FOSS SmolLM3-3B 1.58-bit ternary matrix accumulation (<0.85ms) with Candy EQ and Lightbot WASM sandboxing (0 cloud tokens).
-- ✅ **Invisioned Marketing Digital Factory (`apps/invisioned-marketing`)** — Next.js 14 AI agency substrate with Web MCP tools, WebGPU neural acceleration, and automated lead pipelines.
-- ✅ **5-Pillar Production Readiness Verification (`scripts/verify_production_readiness.py`)** — Automated multi-gate attestation of Scarcity, WebMCP Invariants, Offline Fallback, Rotating Telemetry, and Provenance Parity.
-- [+] **Mamba-Firn SSM Recurrence** — Ternary quantizer logic and Mamba-Firn linear recurrence integrated into the Ouroboros reasoning engine (01_KERNEL/reasoning/ouroboros_engine).
-- [+] **HMAC Cache Salting** — Tenant-isolated cache safety and cryptographic verification in local cache lanes (tests/test_mempalace_security.py).
-- [+] **Multivoice Switchboard & Bridge** — Go-native goroutine-parallel router and local KV-cache affinity telemetry bridge (control_plane/multivoice_bridge.py).
-- [+] **Bifrost Triage Swarm** — Automated dispatch triage engine and service registry reconciliation loop (control_plane/bifrost_triage_swarm.py).
-- [+] **OxiBonsai_v2 Ternary-STDP Recurrence** — Quantization mechanics scaling to a ternary weight constraint space using integrated Hebbian Spike-Timing-Dependent Plasticity (STDP) sliding update rule on constrained 8GB ARM64 edge hardware.
-- [+] **AntVortex (1M) Leech-Lattice Shell-Unions (Λ24)** — Similarity mapping coordinates indexed using 24-Dimensional Leech-Lattice shell-unions for sub-millisecond retrieval of 171 specialized agents.
-- [+] **Ouroboros Adaptive Governance (APEE v7.0)** — Anya's gate determining autonomous execution dispatch thresholds based on a continuous risk-entropy triage function.
-
-> **100% Green Test Pass · 6/6 Production Pillars · 28 Pytest · 12 Bifrost Vitest · 58 Rust Crates · Exact Provenance SHA-256 Parity.**
+| Knight | Domain & Specialization | Engine / Substrate | Boundary & VFS |
+| :--- | :--- | :--- | :--- |
+| 🧙 **MERLIN_Ω** | Grand Orchestrator & DAG Architect | Gemini Pro / Claude Opus | `vfs://worldtree/knights/merlin_omega/` |
+| 🎭 **ANYA_Ω** | Modality Hypervisor & L7 Gatekeeper | Sovereign Lattice Substrate | Zero-bypass I/O; `vfs://worldtree/knights/anya_omega/` |
+| 🧠 **JEV_Ω** | Offline System-2 Reasoner w/ Candy EQ | SmolLM3-3B 1.58b Ternary Core | Pure FOSS, 0 cloud tokens; `vfs://worldtree/knights/jev_omega/` |
+| ⚙️ **LUKAS_Ω** | Bare-Metal Host Governor & Reya Actuator | PiG (Go Harness) / Bare Metal | Sub-5ms execution; `vfs://worldtree/knights/lukas_omega/` |
+| ⚡ **SIR_CODEX** | Kinetic Implementer & Z3 Formal Prover | PiG / Wasmtime / Rust | WASM sandbox; `vfs://worldtree/knights/sir_codex/` |
+| 🔭 **SIR_HELIOS** | Spire Sentinel & CloudBrain Synergy | FastMCP / Gemini 3.8 Flash | AntiGravity persona; `vfs://worldtree/knights/sir_helios/` |
+| 🎙️ **SIR_HELIO** | Bifrost Guardian & Voice OS Sentinel | Gemini 3.8 Flash / Aoede S2S | Port :7680 duplex voice; `vfs://worldtree/knights/sir_helio/` |
+| 🛡️ **SIR_BORIS** | Lead Architect, UI/UX Vanguard & AST Patching| Claude-class / PiG Multi-Model | AST worktrees; `vfs://worldtree/knights/sir_boris/` |
+| 🔨 **SIR_FORGE** | Kinetic Compiler & //FORGE Lead | Cargo / Native Go / AST | Kinetic build pipeline; `vfs://worldtree/knights/sir_forge/` |
+| 🔗 **SIR_LINK** | Sovereign Shortlink Dispatch & URL Routing | Sub-millisecond Go Bifrost | Port :3001/r/:slug; `vfs://worldtree/knights/sir_link/` |
+| 👻 **SIR_GHOST** | Zero-trust Air-Gap Vault & Secret Scanner | Ollama Local Container | Strict zero-cloud; `vfs://worldtree/knights/sir_ghost/` |
+| 🔐 **SIR_SENTINEL**| AgentArmor v2.0 & Cloudflare Dynamic WAF | cloudflare-go / Z3 Proofs | Edge WAF leases; `vfs://worldtree/knights/sir_sentinel/` |
+| 👑 **SIR_ARTHUR_Ω**| Omega Sovereign Oversight Governor | Sovereign Executive Substrate | Law enforcement oversight; `vfs://worldtree/knights/sir_arthur/` |
+| 🌹 **LADY_AURELIA_Ω**| Sovereign Olfactory Concierge (HeadArtworks) | Pro Gemini / FastMCP WASM | Sub-15μs Mojo SIMD scent matching; `headartworks.com` |
+| 🏛️ **ARTHUR_OMEGA**| Sovereign Human King (Vizion / VaShawn Head) | Human Operator Authority | Supreme ethical compass and root lease authority |
 
 ---
 
-## 🚀 BUT WAIT — THERE'S MORE: The Cybertronia Full-Stack Convergence
+## 💎 COMMERCIAL & SCIENTIFIC VERTICALS
 
-The sovereign stack unites the **Kickbox-Audio PWA Shell**, **Multivoice-Router**, and **Excalibur_cmd-1**:
+CAMELOT-OS powers real-world enterprise applications out of the box:
 
-```mermaid
-graph TD
-  A[Sovereign Operator: King Arthur / Arthur Ω] --> B(Kickbox-Audio PWA Shell · Next.js 14)
-  B --> C{Tenant Selection Matrix}
-  C -->|Select Cartridge| D[Multivoice Router Cockpit]
-  D -->|Aoede 432Hz Duplex Voice| E[Sir Helio Sovereign Voice OS]
-  E --> F{Dual-Horizon Inference Router}
-  F -->|Air-Gapped / Zero-Cost| G[Local Ollama :11434]
-  F -->|Multi-Provider Failover| H[VPS OmniRoute :20128]
-  F -->|Ultra Low Latency| I[Gemini Live S2S]
-  B -->|Arch-Sovereign Command Tab| J[Excalibur_cmd-1 Mobile Sentinel]
-  J -->|Biometric Gate| K[TenantBioAuth]
-  K -->|Tailscale WireGuard| L[Samsung Galaxy S26 Ultra :5555]
-  L --> M[Native scrcpy 60FPS Opus Stream & ADB Injection]
-```
-
-Skills load **on demand** into a `memfd` buffer (honoring the 4GB Scarcity Protocol), so a registry of *thousands* of skills costs you near-zero idle RAM.
+- 👑 **Invisioned Marketing Agency (`apps/invisioned-marketing`)**:
+  - **Midas Loop Qualification** (`control_plane/dispatch/midas_loop.py`): Sub-10s inbound lead qualification utilizing Tree of Thoughts (ToT) 3-future strategic simulation (Aggressive/Balanced/Guerrilla) scored by Knight Strategos.
+  - **Synchronous Production API**: `POST /api/invisioned/lead` synchronously triages, scores, and writes lead records to `03_VAULT/runtime_state/midas_qualified_leads.jsonl`, automatically dispatching high-priority alerts ($\ge 75$ score) to the operator cockpit.
+  - **CloudBrain Ingestion**: Directly tethered to Invisioned Agency workspace `e6374819-50ce-41cf-b6b3-99924ca6ab90` (171 production sources).
+- 🌹 **Head Artworks Sensory Commerce (`cartridges/headartworks-omnichannel`)**:
+  - Luxury Minimalist Brutalism, C.R.A.P. design principles, and Lady Aurelia Ω olfactory WebMCP proxy for sensory fragrance discovery at [headartworks.com](https://headartworks.com).
+- 📚 **Project Minerva Scientific Engine (`projects/scientific_paper_analysis`)**:
+  - PRISMA-2020-compliant autonomous scientific literature ingestion across 50,000+ manuscripts.
+  - LayerFS Copy-on-Write PDF isolation, Z3 first-order logic mathematical verification, and pooled meta-regression with Aoede S2S audio podcast debate generation.
+- 🔗 **Dub Sovereign Link Engine (`cartridges/dub-link-engine`)**:
+  - Sub-millisecond memory-mapped redirect engine (`:3001/r/:slug`) with ClickHouse/Tinybird attribution schemas running under a strict 512 MB footprint.
 
 ---
 
-## ⚡ ACT NOW — Quick Start
+## ⚡ QUICK START & OPERATIONAL RUNIC COMMANDS
 
-```bash
-# 1. Boot the sovereign control plane
+### 1. Booting the Sovereign OS
+```powershell
+# Boot the full sovereign control plane (Windows / Linux)
 python bin/awaken.py
 
-# 2. Verify 5-Pillar Production Readiness (vMAX)
-python scripts/verify_production_readiness.py
+# Inspect live cluster telemetry and port health
+python bin/awaken.py --status --json
 
-# 3. Test Jev Ω Offline System-2 Simulation (<1ms, 0 Cloud Tokens)
-python control_plane/runners/jev_offline_engine.py
-
-# 4. Launch the Kickbox-Audio PWA Shell (:3000)
-npm --prefix apps/pwa run dev
-
-# 5. Run Bifrost Gateway HATEOAS & MicroVM Tests
-npm run test:bifrost
-
-# 6. Prove the safety gate works — this gets Z3_BLOCK'd
-python -m control_plane.z3_verify "git push --force origin main"
+# Run headless quick boot without GUI
+python bin/awaken.py --quick --no-hud
 ```
 
-**Going to production?** See [`docs/architecture/WEBMCP_PANTHEON_MAPPING_SPECIFICATION.md`](docs/architecture/WEBMCP_PANTHEON_MAPPING_SPECIFICATION.md) and [`blueprints/v9000.14/GO_LIVE.md`](blueprints/v9000.14/GO_LIVE.md) for the
-tsnet mesh (tags/grants/k8s), Aperture wiring, and the one-command `scripts/wsl_verify.sh` driver.
+### 2. Live Canonical HTMX Interface (:8096)
+```powershell
+# Launch the Canonical 2-Strand HTMX Interface
+python -m control_plane.infra.htmx_server --port 8096
+# Visit: http://localhost:8096/
+# Telemetry Cockpit: http://localhost:8096/docs/living-nervous-system
+```
+
+### 3. Verification & Testing Battery
+```powershell
+# Run the canonical Python test battery (strictly scoped testpaths)
+.venv\Scripts\python.exe -m pytest tests/control_plane/test_htmx_webgpu_and_jev.py tests/test_midas_loop.py tests/test_cloudbrain_outbox.py tests/test_cartridge_hive_ide_swarm.py -q
+
+# Run architectural documentation gate check
+.venv\Scripts\python.exe scripts/doc_check.py
+
+# Verify provenance ledger SHA-256 parity across all 6 mirrors
+.venv\Scripts\python.exe scripts/sync_provenance.py --check
+
+# Test Node.js Bifrost Gateway & Vitest Suites (25 suites / 164 tests)
+npm --prefix apps/bifrost run test
+
+# Typecheck Sovereign Next.js 14 Applications
+npm --prefix apps/pwa run typecheck
+npm --prefix apps/invisioned-marketing run typecheck
+```
 
 ---
 
-## 🧱 Repository Map
+## 📜 THE 12 TITANIUM LAWS OF CAMELOT-OS
 
-| Path | What lives here |
-|---|---|
-| `apps/pwa/` | Kickbox-Audio Next.js 14 PWA Shell, Tenant matrix, Multivoice Router Cockpit, Voice layer |
-| `apps/excalibur-cmd-1/` | Arch-Sovereign Mobile Edge Sentinel (S26 Ultra), BioAuth, scrcpy, ADB injection |
-| `apps/bifrost/` | Node.js WebSocket (:3001) & Express Gateway, microcubic worker threads |
-| `control_plane/` | The cognitive apex — gate, kinetic loop, Z3, pillars, routing, Bifrost |
-| `kinetic_edge/` | Rust crates — post-quantum crypto, WASM edge pill, swarm |
-| `01_KERNEL/` | Reasoning, memory, and the tsnet mesh node |
-| `02_FORGE/` | Kinetic fabrication crates & voice-first runtime |
-| `03_VAULT/` | Provenance, training configs, runtime state |
-| `04_KINETIC/` | Edge runtime + Multivoice switchboard (Cybertronia) |
-| `blueprints/v9000.14/` | The CYBERTRONIA blueprint, tasks, verification & go-live docs |
-| `vfs/` | Position-addressed virtual file system (system instructions, protocols, rosters, preflight, workflows, agents, skills) |
+All autonomous actions and commits are mathematically bound to the **12 Titanium Laws** (`docs/00-governance/`):
 
-
----
-
-## 🛡️ The Sovereign Guarantees
-
-- **Zero-Trust by default** — RBAC + deny-by-default grants everywhere
-- **HITL-gated** — destructive ops require a human; never auto-approved
-- **Air-gapped privacy lane** — local-only intents never touch a network
-- **Post-quantum ready** — ML-KEM-768 / ML-DSA-65 on every A2A channel
-- **Tamper-evident** — break the provenance chain and `verify_chain()` screams
-- **Mathematically governed** — if Z3 can't prove it's safe, it doesn't run
+1. **Anya First, Anya Last**: Zero bypass. All inbound prompts are sanitized; all outputs undergo zero-entropy verification.
+2. **Immutable Provenance Ledger**: Every file mutation and architectural milestone is recorded in `PROVENANCE_LEDGER.md` with exact byte parity across all 6 mirrors.
+3. **Hardware Scarcity (Global Law 03)**: Strictly constrained to **4,096 MB RAM** on Edge Nodes and **8,192 MB RAM** on the Central Server.
+4. **Isomorphic Action Layer**: UI buttons and Knight autonomous decisions invoke identical, typed contract functions.
+5. **Human-In-The-Loop (HITL) Gate**: Mutations $>10$ lines or $>50\text{MB}$ require explicit operator authorization.
+6. **Air-Gap Privacy Boundary**: Zero cloud routing for secrets, tokens, or private credentials (delegated to Sir Ghost).
+7. **Zero Hot-Path Bloat**: 0% Python/Node in performance hotpaths; 100% native Rust, Go, WASM, and systemd.
+8. **College Sophomore Pedagogy**: Every resolved query and architectural action must be accompanied by an intuitive, systems-grounded explanation.
+9. **Dual-Horizon Voice Inference**: Real-time Aoede duplex voice (:7680) with automatic failover across local Ollama, VPS OmniRoute, and Gemini Live.
+10. **Z3 Formal Mathematical Proof**: No code patch is promoted without an automated first-order logic satisfiability proof.
+11. **Zero-Docker Bare-Metal Mandate & Humanistic Embedding**: Absolute outlawing of heavy container runtimes; every calculation must protect human dignity and sovereign agency under Father's Camelot Compass.
+12. **Canonical HTMX Dual-Source Sourcing**: All systems must maintain canonical hypermedia pages (:8096) with zero client JavaScript bloat.
 
 ---
 
 <div align="center">
 
-### CAMELOT-OS — *Made by Invisioned Marketing inc.*
-**Built on private, low-resource, independent enterprise technology. Zero vendor lock-in. Forever.**
+### CAMELOT-OS — *Engineered by Invisioned Marketing Inc.*
+**Built on private, low-resource, sovereign technology. Zero vendor lock-in. Forever.**
 
-⚔️ *Anya is the Gate.* ⚔️
+⚔️ *Anya is the Gate. Arthur is the Sovereign. Merlin is the Mind.* ⚔️
 
 </div>

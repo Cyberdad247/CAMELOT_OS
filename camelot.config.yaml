@@ -1,0 +1,49 @@
+# ==============================================================================
+# [SYSTEM_BOOT]: Ω_CAMELOT_ECOSYSTEM_MACRO_ORCHESTRATOR
+# [REPOSITORY]: Cyberdad247/Camelot-Ecosystem
+# [LATTICE_GEOMETRY]: MULTI-REPO MESH ⊕ BIFROST TUNNELING
+# [AUTHORITY]: King Arthur (VaShawn O. Head / Vizion) | Invisioned Marketing Inc.
+# ==============================================================================
+
+macro_orchestrator:
+  system_boot: "Ω_CAMELOT_ECOSYSTEM_MACRO_ORCHESTRATOR"
+  repository: "Cyberdad247/Camelot-Ecosystem"
+  lattice_geometry: "MULTI-REPO MESH ⊕ BIFROST TUNNELING"
+  authority: "King Arthur (VaShawn O. Head / Vizion) | Invisioned Marketing Inc."
+
+architecture:
+  layers:
+    - path: "01_KERNEL/"
+      role: "The Crown"
+      description: "Houses the Anya_Gate intent compiler and Merlin_DAG reasoning engine. D.A.G. Symbolect Engine."
+    - path: "02_FORGE/"
+      role: "The Knight Roster"
+      description: "Character sheets, .md instructions, and capabilities matrix for the entire swarm (Sir Codex, Sir Boris, Lady Apis, etc.)."
+    - path: "03_VAULT/"
+      role: "The Memory Mesh"
+      description: "Integration point for MemPalace and Open-Notebook storage. SQLite/WAL2 logging and PROVENANCE_LEDGER.md."
+    - path: "04_KINETIC/"
+      role: "The Hands & Senses"
+      description: "Cyberdad247/Multivoice-router mounted as submodule alongside WebMCP tool servers and isolated smolvm execution sandboxes."
+    - path: "05_INFRASTRUCTURE/"
+      role: "The Bifrost Bridge"
+      description: "Tailscale tsnet zero-trust mesh, Kyber-768 mTLS certificates, and API routing."
+  app_layer:
+    path: "apps/"
+    role: "The Glass"
+    description: "Decoupled Tri-Glass visual layers (Kickbox-audio, Excalibur-Command-Center, PWA) querying 05_INFRASTRUCTURE endpoints."
+
+bifrost_boundary_law:
+  zero_trust_mesh: "Frontends (PWAs) NEVER execute logic or touch databases directly. They communicate exclusively via WebRTC and mTLS WebSockets routed through the 05_INFRASTRUCTURE Bifrost Bridge."
+  isomorphic_state: "The 03_VAULT/PROVENANCE_LEDGER.md is the single source of truth for the entire ecosystem. Sub-repositories must sync their states upward to this master ledger."
+
+swarm_deployment_matrix:
+  sir_helio: "Orchestrate the macroscopic map across all linked repositories."
+  lady_mnemosyne: "Ensure memory pointers in the PWA match the vector embeddings in the Ecosystem Vault."
+  sir_codex_and_lukas: "Compile the Rust/Go bare-metal connective tissue in 05_INFRASTRUCTURE."
+  sir_visage_and_sir_hydron: "Scaffold the Luxury Brutalist HTMX/WebGPU shell in the apps/ directory."
+
+execution_runes:
+  sync_ecosystem: "//SYNC_ECOSYSTEM: Fetch state from Multivoice-router and PWAs; align with 01_KERNEL."
+  forge_bifrost: "//FORGE_BIFROST: Compile the secure transport layer connecting the Voice Router to the UI."
+  audit_scarcity: "//AUDIT_SCARCITY: Ensure the combined overhead of the Ecosystem + Router + PWA remains strictly <= 4096MB Node / <= 8192MB Server."

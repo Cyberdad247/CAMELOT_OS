@@ -1,5 +1,7 @@
 # Testing CLAUDE.md Skills Documentation
 
+> **Status: designed, not run.** This file specifies scenarios, four documentation variants, a testing protocol, and *expected* results. No campaign has been executed against it — the predictions below are hypotheses to check, not findings. "Next Steps" is the remaining work. Treat it as a template for how to set up a comparison, and re-verify paths (`~/.claude/skills/` here vs `~/.agents/skills/` in this install) before running it.
+
 Testing different documentation variants to find what actually makes agents discover and use skills under pressure.
 
 ## Test Scenarios

@@ -1,0 +1,65 @@
+name: Bifrost Edge Mesh & Decentralized Cellular CI/CD
+
+on:
+  push:
+    paths:
+      - 'control_plane/mesh/**'
+      - 'apps/pwa/src/app/api/sms/**'
+      - 'apps/bifrost/src/sms_gateway_adapter.ts'
+      - '03_VAULT/runtime_state/mesh/**'
+      - 'tests/test_bifrost_edge_enroll.py'
+      - 'tests/test_inbound_sms_router.py'
+      - '.github/workflows/bifrost_edge_ci.yml'
+  pull_request:
+    paths:
+      - 'control_plane/mesh/**'
+      - 'apps/pwa/src/app/api/sms/**'
+      - 'apps/bifrost/src/sms_gateway_adapter.ts'
+      - '03_VAULT/runtime_state/mesh/**'
+      - 'tests/test_bifrost_edge_enroll.py'
+      - 'tests/test_inbound_sms_router.py'
+      - '.github/workflows/bifrost_edge_ci.yml'
+
+jobs:
+  pwa-edge-typecheck:
+    name: Vercel Edge SMS Route Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm --prefix apps/pwa install
+      - name: TypeScript Typecheck
+        run: npm --prefix apps/pwa run typecheck
+
+  mesh-python-tests:
+    name: Mesh Transceiver & Edge Enrollment PyTests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Test Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest requests
+      - name: Run Mesh Unit Tests
+        run: |
+          python -m pytest tests/test_bifrost_edge_enroll.py tests/test_inbound_sms_router.py -v
+
+  provenance-parity-check:
+    name: Provenance Ledger Mirror Alignment (Titanium Law II)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify Provenance SHA-256 Parity
+        run: python scripts/sync_provenance.py --check

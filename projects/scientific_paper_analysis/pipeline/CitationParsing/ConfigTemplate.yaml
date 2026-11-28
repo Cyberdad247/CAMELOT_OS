@@ -1,0 +1,21 @@
+# Configuration Template for CitationParsing
+# System: Project Minerva - Sovereign Scientific Research Paper Analysis Engine
+component_id: "minerva_pipeline_citationparsing"
+version: "2.0.0"
+
+runtime_governance:
+  max_memory_mb: 512
+  worker_concurrency: 4
+  timeout_seconds: 60
+  circuit_breaker:
+    max_retries: 3
+    base_backoff_ms: 500
+    max_backoff_ms: 10000
+
+storage:
+  cas_root: "03_VAULT/runtime_state/citationparsing/cas/"
+  dead_letter_sink: "03_VAULT/quarantine/citationparsing_dead_letter.jsonl"
+  log_level: "INFO"
+
+credentials:
+  api_key_env_flag: "MINERVA_CITATIONPARSING_KEY_PRESENT"

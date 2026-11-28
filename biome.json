@@ -11,6 +11,10 @@
       "**/dist/**",
       "**/node_modules/**",
       "**/migrations/**",
+      "**/wasm/**/pkg/**",
+      "**/.agent/cartridges/**",
+      "**/cartridges/**",
+      "**/scratch/**",
       "package-lock.json"
     ]
   },

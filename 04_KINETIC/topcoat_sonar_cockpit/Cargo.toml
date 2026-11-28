@@ -1,0 +1,19 @@
+[package]
+name = "topcoat-sonar-cockpit"
+version = "10001.0.0"
+edition = "2021"
+authors = ["CAMELOT Apex OS — Sir Helios & Anya Omega"]
+description = "Phase 1 Topcoat Full-Stack Rust Cockpit for Watchtower Sonar Telemetry"
+
+[dependencies]
+tokio = { version = "1.35", features = ["full", "rt-multi-thread"] }
+axum = { version = "0.7", features = ["ws"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+futures-util = "0.3"
+headartworks-olfactory = { path = "../../crates/headartworks-olfactory" }
+reqwest = { version = "0.11", default-features = false, features = ["json"] }

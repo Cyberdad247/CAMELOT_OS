@@ -47,10 +47,14 @@ def _print(msg: str, style: str = "") -> None:
 def cmd_scan(root: Path, args: argparse.Namespace) -> None:
     from .scan import scan
     console = _console()
-    records = list(scan(root))
+    paths: list[Path] = getattr(args, "resolved_paths", [root])
+    records = []
+    for p in paths:
+        records.extend(list(scan(p)))
 
+    title_target = str(root) if len(paths) == 1 else f"{len(paths)} targets ({', '.join(p.name for p in paths)})"
     if _RICH:
-        table = Table(title=f"SCAN — {root}", show_lines=False)
+        table = Table(title=f"SCAN — {title_target}", show_lines=False)
         table.add_column("File", style="cyan", max_width=60)
         table.add_column("Ext", style="green", width=8)
         table.add_column("Lines", justify="right", width=8)
@@ -109,8 +113,14 @@ def cmd_ghost(root: Path, args: argparse.Namespace) -> None:
     from .ghost import triage
     from .scan import scan
 
-    _print("👻 GHOST scanning for secrets/TODOs...", "dim")
-    records = list(scan(root))
+    paths: list[Path] = getattr(args, "resolved_paths", [root])
+    if len(paths) > 1:
+        _print(f"👻 GHOST scanning {len(paths)} targets ({', '.join(p.name for p in paths)}) for secrets/TODOs...", "dim")
+    else:
+        _print("👻 GHOST scanning for secrets/TODOs...", "dim")
+    records = []
+    for p in paths:
+        records.extend(list(scan(p)))
     report = triage(iter(records))
     summary = report.summary()
 
@@ -605,9 +615,9 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument(
         "path",
-        nargs="?",
-        default=".",
-        help="Root directory to analyze (default: current dir)",
+        nargs="*",
+        default=["."],
+        help="Root director(ies) to analyze (default: current dir)",
     )
     parser.add_argument("--query", nargs="+", help="Search query (vector: keywords; graph: graft ask; tokenpress: text to compress)")
     parser.add_argument("--top-k", type=int, default=10, help="Number of vector results (default: 10)")
@@ -627,11 +637,20 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--json", action="store_true", help="output machine-readable JSON")
 
     args = parser.parse_args(argv)
-    root = Path(args.path).resolve()
+    raw_paths = args.path if isinstance(args.path, list) else [args.path]
+    if not raw_paths:
+        raw_paths = ["."]
 
-    if not root.exists():
-        _print(f"❌ Path not found: {root}", "red")
-        sys.exit(1)
+    resolved_paths: list[Path] = []
+    for p in raw_paths:
+        resolved = Path(p).resolve()
+        if not resolved.exists():
+            _print(f"❌ Path not found: {resolved}", "red")
+            sys.exit(1)
+        resolved_paths.append(resolved)
+
+    root = resolved_paths[0]
+    args.resolved_paths = resolved_paths
 
     dispatch = {
         "scan":       cmd_scan,

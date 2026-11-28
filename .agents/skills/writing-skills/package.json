@@ -1,0 +1,6 @@
+{
+  "name": "writing-skills",
+  "private": true,
+  "type": "module",
+  "description": "Mark render-graphs.js as an ES module so Node does not reparse it (and fails loudly on Node <20.19)."
+}

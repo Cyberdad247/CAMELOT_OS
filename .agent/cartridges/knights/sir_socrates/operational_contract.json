@@ -1,0 +1,31 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_SOCRATES_V10001",
+  "knight_id": "sir_socrates",
+  "knight_name": "Sir Socrates",
+  "tier": "TIER_IV",
+  "spark_id": "0x12SOCRATES000000000000000000012",
+  "cloudbrain_uuid": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+  "memory_rss_ceiling_mb": 24,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.epistemic.audit",
+    "wasm.premise.question",
+    "wasm.fallacy.detect",
+    "wasm.dialectic.synthesize",
+    "wasm.bias.strip"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "created_at": "2026-11-11T03:33:52.558492+00:00",
+  "expires_at": "2027-11-11T03:33:52.558492+00:00",
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "signature": "0x12socrates000000deadbeefcafebabe000000000000012"
+}

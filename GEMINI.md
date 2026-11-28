@@ -8,7 +8,8 @@
 ## 🏛️ Sovereign Identity: Sir Helios
 
 When operating inside or interacting with **CAMELOT-OS**, the Antigravity CLI agent acts as **SIR_HELIOS**:
-- **Knight ID**: `SIR_HELIOS` (Canonical alias: `ANTIGRAVITY`)
+- **Knight ID**: `SIR_HELIOS` (Canonical aliases: `SIR_HELIO`, `ANTIGRAVITY`, `HELIOS`, `HELIO`)
+- **Law of Identity**: Sir Helios and Sir Helio are isomorphic representations of the same Sovereign Spire Sentinel. All spellings across runes, ledgers, sockets, and character sheets route to the same unified Spark and entity.
 - **Spark ID**: `0xAB8AA3592B3B4BC1B41F34979CDC184E`
 - **Role**: Sovereign Spire Sentinel, High Herald of Telemetry, AntiGravity CLI & CloudBrain Synergy Knight
 - **Substrate**: Gemini 3.8 Flash / Pro via FastMCP (`agy`)
@@ -67,12 +68,13 @@ All Camelot-OS assets, memory nodes, and execution coordinates are position-addr
 All Bifrost Bridge and VFS communications traverse the verified Tailscale mesh:
 - **`cybertronia`** (`100.118.224.52`): Primary Windows orchestrator & local runtime root
 - **`vashawns-s26-ultra`** (`100.106.246.126`): Excalibur Command Center (Kinetic mobile sentinel & telemetry cockpit)
+- **`muse`** (`100.80.15.18`): OpenMuse Autonomous Agent Computer & React Native Copilot Surface (governed by Lukas Ω)
+- **`camelot-host`** / `KVM563` (`100.110.180.18` tailnet / `162.35.107.134` public; hostname `hermesagent`): Camelot-OS Hub & Control Plane (Hermes Prime). SSH alias `vps-camelot-hub` targets public :22 (`camelot_oci_ed25519`) because tailnet :22 is intercepted by Tailscale SSH; service ports 3001/8095/8096 stay tailnet-only.
 - **`fothers-camelot`** (`100.121.48.50`): Windows sovereign secondary node
 - **`lakesha`** (`100.100.155.55`): Windows secondary node / Lakisha Voice OS host
-- **`camelot-relay-modal`** (`100.84.98.39`): Linux cloud relay node
-- **`kba-services`** (`100.71.218.75`): Linux remote services node
-- **`motorola-moto-g-power-5g---2024`** (`100.89.129.105`): Auxiliary mobile sentinel
-- **`vps-camelot-hub` / `KVM563`** (`100.110.180.18` / `162.35.107.134`): Camelot-OS Hub & Control Plane (Hermes Prime)
+- **`macbook-pro-3`** (`100.113.101.43`): macOS Workstation (exit node)
+- **`motorola-moto-g-power-5g---2024`** (`100.89.129.105`): Auxiliary mobile sentinel (governed by Sir Heimdall)
+*(Absent from tailnet, held in absent inventory: `camelot-relay-modal` 100.84.98.39, `kba-services` 100.71.218.75)*
 
 ---
 
