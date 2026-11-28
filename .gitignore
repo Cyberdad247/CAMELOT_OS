@@ -343,3 +343,19 @@ appendonly.aof.*
 03_VAULT/runtime_state/consolidation/
 **/firebase-applet-config.json
 **/local_modal.toml
+
+# Standalone client / scratch / snapshot directories outside monorepo spine
+LisaCustomKeychains.com/
+scratch/
+snapshots/
+
+# Ephemeral runtime_state queues, caches, and telemetry dumps
+03_VAULT/runtime_state/telemetry_snapshots/
+03_VAULT/runtime_state/handshakes/
+03_VAULT/runtime_state/hitl_sms_gate/
+03_VAULT/runtime_state/sms_inbox/
+03_VAULT/runtime_state/sms_batches/
+03_VAULT/runtime_state/sms_outbox/
+03_VAULT/runtime_state/model_research_cache.json
+03_VAULT/runtime_state/hardware_sonar_echo.json
+03_VAULT/runtime_state/squire_desktop_swarm_log.json
