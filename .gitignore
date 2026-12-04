@@ -359,3 +359,19 @@ snapshots/
 03_VAULT/runtime_state/model_research_cache.json
 03_VAULT/runtime_state/hardware_sonar_echo.json
 03_VAULT/runtime_state/squire_desktop_swarm_log.json
+03_VAULT/runtime_state/excalibur_telemetry.json
+03_VAULT/runtime_state/helios_session_keepalive.json
+03_VAULT/runtime_state/mesh_heartbeats.json
+hive-core/telemetry/telemetry_buffer.json
+
+# SQLite WAL / SHM journal files (never version live DB locks/journals)
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+
+# Ephemeral root triage / stderr outputs & credentials guard
+03_VAULT/credentials/
+*.err
+*.out
+

@@ -1,0 +1,85 @@
+# CAMELOT-OS Production .dockerignore
+# Prevents multi-GB workspace bloat from entering the Docker build context.
+
+# Version control & worktrees
+.git
+.gitignore
+.gitattributes
+.worktrees
+.pre-commit-config.yaml
+
+# Local environments & dependencies
+node_modules
+**/node_modules
+.venv
+.venv_camelot
+**/venv
+__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.next
+.turbo
+dist
+build
+out
+
+# Rust build artifacts (keep only explicit release wasm when needed via negative rule)
+target
+!target/wasm32-wasip1/release/camelot-edge.wasm
+
+# Vendored, staging, and analysis directories (multi-GB)
+.camelot
+.analysis
+.cache
+.colony
+.claude
+.codex
+.cursor
+.gemini
+.opencode
+.omp
+.vscode
+.vercel
+.antigravity_backups
+.runtime_logs
+.secrets_backup
+02_FORGE/KINETIC_ARMORY
+02_FORGE/PORTAL_CORE/Modal/morgana/venv
+02_FORGE/tools
+03_VAULT/models
+03_VAULT/knowledge_vault
+03_VAULT/runtime_state
+03_VAULT/credentials
+03_VAULT/memory
+deploy/multivoice-router
+graft
+tools
+99_ARCHIVE
+logs
+data
+tmp
+temp
+
+# Secrets, runtime dumps, logs & local artifacts
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*.log
+*.err
+*.out
+*.pid
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.rdb
+*.aof
+*.pdf
+colony_report.md
+colony_dedup_report.md

@@ -68,12 +68,20 @@ dependencies = [
     "prometheus-client>=0.19.0",
     "reportlab",
     "croniter",
-    "gradio",
+]
+
+[project.optional-dependencies]
+
+# Development & test tooling — install with: pip install -e ".[dev]"
+dev = [
     "pytest",
     "pytest-rerunfailures>=15.0",
 ]
 
-[project.optional-dependencies]
+# Optional standalone Gradio UI tools — install with: pip install -e ".[ui]"
+ui = [
+    "gradio",
+]
 
 # Heavy ML / voice stack — install with: pip install -e ".[voice]"
 voice = [
@@ -107,6 +115,8 @@ web = [
 
 # All optional groups — install with: pip install -e ".[all]"
 all = [
+    "camelot-os[dev]",
+    "camelot-os[ui]",
     "camelot-os[voice]",
     "camelot-os[gateway]",
     "camelot-os[web]",

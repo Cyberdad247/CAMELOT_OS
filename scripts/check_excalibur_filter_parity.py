@@ -115,7 +115,7 @@ def _extract_watched_strings(run_no_comments: str) -> list[str]:
     """
     # The char class `[\(\[]` opens with either `(` or `[`; the closing
     # class `[\])]` likewise closes with the matching brace.
-    tuple_match = re.search(r"watched\s*=\s*[[\(](.*?)[\])]", run_no_comments, re.DOTALL)
+    tuple_match = re.search(r"watched\s*=\s*[\[\(](.*?)[\])]", run_no_comments, re.DOTALL)
     if tuple_match is None:
         fail(
             "CRLF step `run:` does not contain a `watched = (...)` tuple "

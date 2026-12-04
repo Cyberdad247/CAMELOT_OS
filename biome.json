@@ -15,6 +15,14 @@
       "**/.agent/cartridges/**",
       "**/cartridges/**",
       "**/scratch/**",
+      "03_VAULT/**",
+      "02_FORGE/KINETIC_ARMORY/**",
+      "docs/reports/**",
+      "tools/secret-photo-viewer/**",
+      "graft/**",
+      ".worktrees/**",
+      "HELIO_PATCH.json",
+      "UKG_MEMORY.jsonld",
       "package-lock.json"
     ]
   },
