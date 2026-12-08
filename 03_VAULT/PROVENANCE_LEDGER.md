@@ -8875,3 +8875,29 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `pytest squires: 16 passed (0.73s); scan cache benchmark (200 files): cold=3734.4ms vs warm=25.6ms (145.85x speedup) + mtime invalidation verified; turbo.json validated`
 - **Tag**: PERF_P2
+| 2026-12-08T10:05:11.029862+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //FORGE_UI_DAG, Complexity: 9] | HYDRATED |
+| 2026-12-08T10:05:11.030272+00:00 | HYDRATION_MGR | HYDRATE [Intent: //FORGE_UI_DAG, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-08T10:05:12.646166+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//FORGE_SOURCE Phase_1' to Cloud Brain] | HYDRATED |
+| 2026-12-08T10:05:12.646879+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //FORGE_SOURCE Phase_1] | HYDRATED |
+| 2026-12-08T10:05:15.269102+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //FORGE_SOURCE Phase_1, Complexity: 9] | HYDRATED |
+| 2026-12-08T10:05:15.269763+00:00 | HYDRATION_MGR | HYDRATE [Intent: //FORGE_SOURCE Phase_1, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-08T10:07:04.172473+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//FORGE_UI_DAG' to Cloud Brain] | HYDRATED |
+| 2026-12-08T10:07:04.173283+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //FORGE_UI_DAG] | HYDRATED |
+| 2026-12-08T10:07:06.778175+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //FORGE_UI_DAG, Complexity: 9] | HYDRATED |
+| 2026-12-08T10:07:06.778836+00:00 | HYDRATION_MGR | HYDRATE [Intent: //FORGE_UI_DAG, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-08T10:07:08.053689+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//FORGE_SOURCE Phase_1' to Cloud Brain] | HYDRATED |
+| 2026-12-08T10:07:08.054085+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //FORGE_SOURCE Phase_1] | HYDRATED |
+| 2026-12-08T10:07:10.686774+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //FORGE_SOURCE Phase_1, Complexity: 9] | HYDRATED |
+| 2026-12-08T10:07:10.687405+00:00 | HYDRATION_MGR | HYDRATE [Intent: //FORGE_SOURCE Phase_1, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-08T10:07:36.399632+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: //SWARM build auth] | HYDRATED |
+| 2026-12-08T10:07:36.405574+00:00 | HYDRATION_MGR | HYDRATE [Intent: //SWARM build auth, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL] | HYDRATED |
+| 2026-12-08T10:08:38.565870+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: //SWARM build auth] | HYDRATED |
+| 2026-12-08T10:08:38.572308+00:00 | HYDRATION_MGR | HYDRATE [Intent: //SWARM build auth, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL] | HYDRATED |
+---
+## [2026-12-08] Modularize runic_router.py (-56% size: 3,575 -> 1,560 lines)
+- **Actor**: ANYA
+- **Scope**:
+  - control_plane/runes/runic_router.py, control_plane/runes/aliases.py, control_plane/runes/router_cli.py, control_plane/runes/handlers/forge_swarm_handlers.py, control_plane/runes/handlers/ops_governance_handlers.py
+- **Verification performed**:
+  - `87/87 baseline rune tests passing (incl. 22/22 test_hermes_prime_runes.py); runic_router CLI and camelot_cli verified`
+- **Tag**: REFACTOR_RUNES
