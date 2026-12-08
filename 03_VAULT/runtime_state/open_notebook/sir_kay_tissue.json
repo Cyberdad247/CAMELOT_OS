@@ -29,5 +29,22 @@
     ],
     "status": "LIVING_CLOUDBRAIN_EMBEDDED",
     "updated_at": "2026-10-12T17:19:56.260039+00:00"
+  },
+  {
+    "knight_id": "SIR_KAY",
+    "artifact_type": "engineering_department_charter",
+    "department_id": "dept_kinetic_engineering",
+    "blueprint_path": ".hive/agents/OMEGA_SIR_KAY_BLUEPRINT_v1.0.nkg.md",
+    "architecture_doc": "docs/architecture/ENGINEERING_DEPARTMENT.md",
+    "worldtree_root": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "technical_lead": "SIR_CODEX",
+    "roster": [
+      "SIR_FORGE",
+      "SIR_DEBUG",
+      "SIR_RUSTCLAW",
+      "SIR_ALEX"
+    ],
+    "status": "DKESI_SYNCHRONIZED",
+    "updated_at": "2026-12-08T10:19:00+00:00"
   }
 ]

@@ -8921,3 +8921,11 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `pytest 8 rune suites: 80 passed (11.71s, 0 reruns); CLI //CONTEXT and //SWARM dispatch verified`
 - **Tag**: REFACTOR_RUNES_P2
+---
+## [2026-12-08] Fix Sir Kay DKESI Tissue & Unify docs/AGENTS.md + docs/GEMINI.md to Root SSOT
+- **Actor**: ANYA
+- **Scope**:
+  - 03_VAULT/runtime_state/open_notebook/sir_kay_tissue.json, docs/AGENTS.md, docs/GEMINI.md
+- **Verification performed**:
+  - `pytest test_sir_kay_dkesi_runes.py: 8 passed (88/88 across all 9 rune suites); doc_check.py run-all: 4/4 PASS`
+- **Tag**: SSOT_FIX
