@@ -1,7 +1,9 @@
 const fs = require('fs');
 const content = fs.readFileSync('Makefile', 'utf-8');
 
-let newContent = content + `
+let newContent =
+  content +
+  `
 build-bitnet:
 	@echo "=> Setting up BitNet Python Environment..."
 	mkdir -p venv

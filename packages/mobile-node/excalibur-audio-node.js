@@ -11,7 +11,9 @@ function captureSnippet(duration = 5) {
   } catch (e) {}
 
   try {
-    execSync('termux-microphone-record -l '+ duration + ' -f '+ AUDIO_FILE, { timeout: (duration + 3) * 1000 });
+    execSync('termux-microphone-record -l ' + duration + ' -f ' + AUDIO_FILE, {
+      timeout: (duration + 3) * 1000,
+    });
     return fs.existsSync(AUDIO_FILE) ? AUDIO_FILE : null;
   } catch (e) {
     return null;
@@ -42,7 +44,9 @@ const server = http.createServer((req, res) => {
 
   if (req.url.startsWith('/capture') && req.method === 'POST') {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
     req.on('end', () => {
       let duration = 5;
       try {
@@ -67,7 +71,9 @@ const server = http.createServer((req, res) => {
 
   if (req.url === '/speak' && req.method === 'POST') {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
     req.on('end', () => {
       try {
         const payload = JSON.parse(body);
@@ -84,20 +90,25 @@ const server = http.createServer((req, res) => {
 
   if (req.url === '/status' || req.url === '/') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-      node: 'EXCALIBUR_VOICE_NODE',
-      device: 'Samsung Galaxy S26 Ultra',
-      status: 'ONLINE',
-      capabilities: ['MICROPHONE_CAPTURE', 'TTS_VOICE_OUTPUT']
-    }, null, 2));
+    res.end(
+      JSON.stringify(
+        {
+          node: 'EXCALIBUR_VOICE_NODE',
+          device: 'Samsung Galaxy S26 Ultra',
+          status: 'ONLINE',
+          capabilities: ['MICROPHONE_CAPTURE', 'TTS_VOICE_OUTPUT'],
+        },
+        null,
+        2,
+      ),
+    );
     return;
   }
-
 
   res.writeHead(404);
   res.end();
 });
 
-server.listen(PORT-0, '0.0.0.0', () => {
+server.listen(PORT - 0, '0.0.0.0', () => {
   console.log('[EXCALIBUR_VOICE] Active on port ' + PORT);
 });

@@ -119,16 +119,17 @@ export const SensoryCartDrawer: React.FC<SensoryCartDrawerProps> = ({
     if (onUpdateQuantity) {
       onUpdateQuantity(id, delta);
     } else {
-      setCartItems((prev) =>
-        prev
-          .map((item) => {
-            if (item.id === id) {
-              const newQty = item.quantity + delta;
-              return newQty > 0 ? { ...item, quantity: newQty } : null;
-            }
-            return item;
-          })
-          .filter(Boolean) as CartItem[]
+      setCartItems(
+        (prev) =>
+          prev
+            .map((item) => {
+              if (item.id === id) {
+                const newQty = item.quantity + delta;
+                return newQty > 0 ? { ...item, quantity: newQty } : null;
+              }
+              return item;
+            })
+            .filter(Boolean) as CartItem[],
       );
     }
   };
@@ -227,7 +228,12 @@ export const SensoryCartDrawer: React.FC<SensoryCartDrawerProps> = ({
                 className="p-1.5 text-[#F8F7F4]/70 hover:text-[#D4AF37] border border-transparent hover:border-[#D4AF37]/30 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -335,7 +341,9 @@ export const SensoryCartDrawer: React.FC<SensoryCartDrawerProps> = ({
               <div className="space-y-1 text-xs font-mono">
                 <div className="flex justify-between text-[#F8F7F4]/80">
                   <span>Subtotal</span>
-                  <span className="text-sm font-bold text-[#F8F7F4]">${subtotal.toFixed(2)} USD</span>
+                  <span className="text-sm font-bold text-[#F8F7F4]">
+                    ${subtotal.toFixed(2)} USD
+                  </span>
                 </div>
                 <div className="flex justify-between text-[#F8F7F4]/60 text-[11px]">
                   <span>Shipping & Taxes</span>

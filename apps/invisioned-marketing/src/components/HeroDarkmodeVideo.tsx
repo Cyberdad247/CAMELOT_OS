@@ -63,11 +63,14 @@ export default function HeroDarkmodeVideo({
               }
             }
             if (video && video.paused) {
-              video.play().then(() => {
-                setIsPlaying(true);
-              }).catch(() => {
-                setIsPlaying(false);
-              });
+              video
+                .play()
+                .then(() => {
+                  setIsPlaying(true);
+                })
+                .catch(() => {
+                  setIsPlaying(false);
+                });
             }
           } else {
             // Scarcity Protocol: pause video offscreen to conserve CPU/GPU
@@ -78,7 +81,7 @@ export default function HeroDarkmodeVideo({
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     if (stageRef.current) {
@@ -137,7 +140,9 @@ export default function HeroDarkmodeVideo({
       <div className="relative z-40 max-w-[900px] mx-auto px-6 py-12 text-center flex flex-col items-center">
         {/* Cleveland Trust Badge */}
         <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#D4AF37] bg-[#0B0B0E]/85 border border-[#D4AF37]/40 px-3.5 py-1.5 rounded mb-6 backdrop-blur-md shadow-2xl">
-          <span className="text-[#10B981] animate-pulse" aria-hidden="true">●</span>
+          <span className="text-[#10B981] animate-pulse" aria-hidden="true">
+            ●
+          </span>
           <span>Cleveland Studio Pours · 100% Domestic Soy Wax</span>
         </div>
 

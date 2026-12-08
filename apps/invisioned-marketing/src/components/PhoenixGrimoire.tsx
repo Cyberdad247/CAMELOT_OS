@@ -78,7 +78,10 @@ export const PhoenixGrimoire: React.FC = () => {
   };
 
   return (
-    <section className="w-full max-w-6xl mx-auto my-16 px-4" aria-label="Phoenix Portal and Botanical Grimoire">
+    <section
+      className="w-full max-w-6xl mx-auto my-16 px-4"
+      aria-label="Phoenix Portal and Botanical Grimoire"
+    >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
           <div className="text-xs uppercase tracking-widest text-[#D4AF37] font-mono mb-2">
@@ -89,7 +92,8 @@ export const PhoenixGrimoire: React.FC = () => {
           </h2>
         </div>
         <p className="text-sm text-[#F8F7F4]/65 max-w-md leading-relaxed">
-          Replacing ephemeral claims with empirical botanical chemistry. Discover how cold-process lipids, sacred resins, and somatic literature converge to defragment mental load.
+          Replacing ephemeral claims with empirical botanical chemistry. Discover how cold-process
+          lipids, sacred resins, and somatic literature converge to defragment mental load.
         </p>
       </div>
 
@@ -107,7 +111,10 @@ export const PhoenixGrimoire: React.FC = () => {
             {LEXICON_TERMS.map((term) => {
               const isOpen = openTermId === term.id;
               return (
-                <div key={term.id} className="border-b border-white/5 pb-4 last:border-b-0 last:pb-0">
+                <div
+                  key={term.id}
+                  className="border-b border-white/5 pb-4 last:border-b-0 last:pb-0"
+                >
                   <button
                     type="button"
                     onClick={() => setOpenTermId(isOpen ? '' : term.id)}
@@ -117,9 +124,7 @@ export const PhoenixGrimoire: React.FC = () => {
                     <span className="font-serif text-lg text-[#F8F7F4] group-hover:text-[#D4AF37] transition-colors">
                       {term.number} // {term.title}
                     </span>
-                    <span className="font-mono text-xl text-[#D4AF37]">
-                      {isOpen ? '−' : '+'}
-                    </span>
+                    <span className="font-mono text-xl text-[#D4AF37]">{isOpen ? '−' : '+'}</span>
                   </button>
 
                   {isOpen && (
@@ -158,7 +163,9 @@ export const PhoenixGrimoire: React.FC = () => {
                   The Rise of the Phoenix: The Illusions Revealed
                 </h3>
                 <p className="text-xs text-[#F8F7F4]/65 leading-relaxed">
-                  A foundational text examining cognitive sovereignty, emotional defragmentation, and escaping artificial social illusions. Every artisan candle and sensory bar was formulated as somatic accompaniment to this written work.
+                  A foundational text examining cognitive sovereignty, emotional defragmentation,
+                  and escaping artificial social illusions. Every artisan candle and sensory bar was
+                  formulated as somatic accompaniment to this written work.
                 </p>
               </div>
             </div>
@@ -168,12 +175,14 @@ export const PhoenixGrimoire: React.FC = () => {
                 Enter the Defragmentation Study
               </h4>
               <p className="text-xs text-[#F8F7F4]/60 mb-4 leading-relaxed">
-                Receive Chapter One, the companion Aromatherapy Ritual Map, and enrollment in the 5-part private reader sequence.
+                Receive Chapter One, the companion Aromatherapy Ritual Map, and enrollment in the
+                5-part private reader sequence.
               </p>
 
               {submitted ? (
                 <div className="p-3 bg-emerald-950/40 border border-emerald-500/50 text-emerald-400 font-mono text-xs">
-                  ✓ Chapter One & The Ritual Map have been dispatched to your inbox. Welcome to the Sanctuary.
+                  ✓ Chapter One & The Ritual Map have been dispatched to your inbox. Welcome to the
+                  Sanctuary.
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">

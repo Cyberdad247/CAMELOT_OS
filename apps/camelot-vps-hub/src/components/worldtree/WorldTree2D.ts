@@ -37,7 +37,11 @@ export class WorldTree2D {
   // Continuous morph parameter (0 = pure 2D, 1 = lifted 3D preview)
   morphFactor = 0;
 
-  constructor(container: HTMLElement, graphData: WorldTreeGraphData, options: WorldTree2DOptions = {}) {
+  constructor(
+    container: HTMLElement,
+    graphData: WorldTreeGraphData,
+    options: WorldTree2DOptions = {},
+  ) {
     this.container = container;
     this.graphData = graphData;
     this.options = options;
@@ -162,20 +166,24 @@ export class WorldTree2D {
       this.draggedNode = null;
     });
 
-    canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const zoomFactor = e.deltaY < 0 ? 1.12 : 0.89;
-      const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
+    canvas.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const zoomFactor = e.deltaY < 0 ? 1.12 : 0.89;
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
 
-      // Zoom centered at mouse position
-      const newZoom = Math.max(0.2, Math.min(3.5, this.zoom * zoomFactor));
-      this.panX = mouseX - (mouseX - this.panX) * (newZoom / this.zoom);
-      this.panY = mouseY - (mouseY - this.panY) * (newZoom / this.zoom);
-      this.zoom = newZoom;
-      this.requestRedraw();
-    }, { passive: false });
+        // Zoom centered at mouse position
+        const newZoom = Math.max(0.2, Math.min(3.5, this.zoom * zoomFactor));
+        this.panX = mouseX - (mouseX - this.panX) * (newZoom / this.zoom);
+        this.panY = mouseY - (mouseY - this.panY) * (newZoom / this.zoom);
+        this.zoom = newZoom;
+        this.requestRedraw();
+      },
+      { passive: false },
+    );
 
     canvas.addEventListener('contextmenu', (e) => {
       e.preventDefault();
@@ -192,7 +200,7 @@ export class WorldTree2D {
   screenToGraph(screenX: number, screenY: number) {
     return {
       x: (screenX - this.panX) / this.zoom,
-      y: (screenY - this.panY) / this.zoom
+      y: (screenY - this.panY) / this.zoom,
     };
   }
 
@@ -200,8 +208,8 @@ export class WorldTree2D {
     // When morphFactor > 0, orthographic projection simulates perspective angle shift
     const zOffset = graphZ * this.morphFactor * 0.4;
     return {
-      x: (graphX * this.zoom) + this.panX,
-      y: ((graphY - zOffset) * this.zoom) + this.panY
+      x: graphX * this.zoom + this.panX,
+      y: (graphY - zOffset) * this.zoom + this.panY,
     };
   }
 
@@ -223,7 +231,7 @@ export class WorldTree2D {
   }
 
   getNodeRadius(node: GraphNode): number {
-    return Math.max(7, Math.min(22, 5 + (node.trust_tier * 3)));
+    return Math.max(7, Math.min(22, 5 + node.trust_tier * 3));
   }
 
   isNodeFilteredOut(node: GraphNode): boolean {
@@ -318,9 +326,9 @@ export class WorldTree2D {
     const links = this.graphData.links;
     const nodes = this.graphData.nodes;
     const nodeMap = new Map<string, GraphNode>();
-    nodes.forEach(n => nodeMap.set(n.id, n));
+    nodes.forEach((n) => nodeMap.set(n.id, n));
 
-    links.forEach(link => {
+    links.forEach((link) => {
       const sourceId = typeof link.source === 'object' ? link.source.id : link.source;
       const targetId = typeof link.target === 'object' ? link.target.id : link.target;
       const source = nodeMap.get(sourceId);
@@ -332,7 +340,8 @@ export class WorldTree2D {
       const p1 = this.graphToScreen(source.x, source.y, source.z);
       const p2 = this.graphToScreen(target.x, target.y, target.z);
 
-      const isSelected = this.selectedNode && 
+      const isSelected =
+        this.selectedNode &&
         (this.selectedNode.id === source.id || this.selectedNode.id === target.id);
 
       ctx.save();
@@ -343,7 +352,7 @@ export class WorldTree2D {
       ctx.beginPath();
       if (this.morphFactor > 0.05) {
         const midX = (p1.x + p2.x) / 2;
-        const midY = (p1.y + p2.y) / 2 - (40 * this.morphFactor * this.zoom);
+        const midY = (p1.y + p2.y) / 2 - 40 * this.morphFactor * this.zoom;
         ctx.moveTo(p1.x, p1.y);
         ctx.quadraticCurveTo(midX, midY, p2.x, p2.y);
       } else {
@@ -371,7 +380,7 @@ export class WorldTree2D {
     const nodes = this.graphData.nodes;
     const hasSearch = Boolean(this.options.searchQuery?.trim());
 
-    nodes.forEach(node => {
+    nodes.forEach((node) => {
       const isFiltered = this.isNodeFilteredOut(node);
       const isSearchMatch = hasSearch && this.isNodeSearchMatched(node);
       const isSelected = this.selectedNode?.id === node.id;
@@ -405,7 +414,14 @@ export class WorldTree2D {
         ctx.stroke();
       } else if (node.state === 'running') {
         const glowRadius = radius + 6 + 2 * Math.sin(this.pulseTick * 4);
-        const grad = ctx.createRadialGradient(screen.x, screen.y, radius, screen.x, screen.y, glowRadius);
+        const grad = ctx.createRadialGradient(
+          screen.x,
+          screen.y,
+          radius,
+          screen.x,
+          screen.y,
+          glowRadius,
+        );
         grad.addColorStop(0, 'rgba(0, 229, 255, 0.6)');
         grad.addColorStop(1, 'rgba(0, 229, 255, 0)');
         ctx.fillStyle = grad;
@@ -464,7 +480,11 @@ export class WorldTree2D {
         // State & Risk Badge
         ctx.font = `${Math.max(8, Math.round(9 * this.zoom))}px monospace`;
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText(`[${node.risk_tier} • T${node.trust_tier}]`, screen.x, screen.y + radius + 24 * this.zoom);
+        ctx.fillText(
+          `[${node.risk_tier} • T${node.trust_tier}]`,
+          screen.x,
+          screen.y + radius + 24 * this.zoom,
+        );
       }
 
       ctx.restore();

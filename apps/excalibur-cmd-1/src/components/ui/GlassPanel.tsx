@@ -42,7 +42,7 @@ export const GlassPanel = ({
         'relative rounded-xl border backdrop-blur-xl transition-all duration-300',
         densityStyles[density],
         tier ? tierStyles[tier] : glowStyles[glow],
-        className
+        className,
       )}
       {...props}
     >

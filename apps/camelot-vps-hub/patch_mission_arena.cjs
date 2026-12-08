@@ -4,12 +4,12 @@ const content = fs.readFileSync('src/components/MissionArena.tsx', 'utf-8');
 // 1. First, make sure we import ILease and ITaskExecutionRequest from SentinelPolicyEngine
 let newContent = content.replace(
   "import { SentinelPolicyEngine } from './SentinelPolicyEngine';",
-  "import { SentinelPolicyEngine, ILease, ITaskExecutionRequest } from './SentinelPolicyEngine';"
+  "import { SentinelPolicyEngine, ILease, ITaskExecutionRequest } from './SentinelPolicyEngine';",
 );
 
 // 2. Add state for activeLeases, showSentinel, and currentRequest
 newContent = newContent.replace(
-  "const [minimizedAgents, setMinimizedAgents] = useState(false);",
+  'const [minimizedAgents, setMinimizedAgents] = useState(false);',
   `const [minimizedAgents, setMinimizedAgents] = useState(false);
   const [showSentinel, setShowSentinel] = useState(false);
   const [activeLeases, setActiveLeases] = useState<ILease[]>([
@@ -20,11 +20,12 @@ newContent = newContent.replace(
       allowedEffects: ['read_file', 'write_file', 'execute_wasm']
     }
   ]);
-  const [currentRequest, setCurrentRequest] = useState<ITaskExecutionRequest | null>(null);`
+  const [currentRequest, setCurrentRequest] = useState<ITaskExecutionRequest | null>(null);`,
 );
 
 // 3. Replace handleRun with the new one and add handleAuthorize, handleReject
-const handleRunRegex = /const handleRun = \(\) => \{([\s\S]*?)z3ProofStatus: requireValidLease \? 'PROVED' \: 'UNSAT'\n    \};\n\n    setTimeout\(\(\) => \{\n      onDispatchMission\?\.\(newMission\);\n      setIsDispatching\(false\);\n      setCustomPrompt\(''\);\n    \}, 1200\);\n  \};/m;
+const handleRunRegex =
+  /const handleRun = \(\) => \{([\s\S]*?)z3ProofStatus: requireValidLease \? 'PROVED' \: 'UNSAT'\n    \};\n\n    setTimeout\(\(\) => \{\n      onDispatchMission\?\.\(newMission\);\n      setIsDispatching\(false\);\n      setCustomPrompt\(''\);\n    \}, 1200\);\n  \};/m;
 
 // If the regex doesn't match, we will just use split/replace
 const newHandleRun = `const handleRun = () => {
@@ -92,17 +93,17 @@ const newHandleRun = `const handleRun = () => {
   };`;
 
 // Let's do a more robust string replacement for handleRun
-const handleRunStart = "const handleRun = () => {";
+const handleRunStart = 'const handleRun = () => {';
 const splitContent = newContent.split(handleRunStart);
 if (splitContent.length > 1) {
-    const remainingPart = splitContent[1];
-    // Find the end of handleRun
-    const endOfHandleRun = "}, 1200);\n  };";
-    const endSplit = remainingPart.split(endOfHandleRun);
-    
-    if (endSplit.length > 1) {
-        newContent = splitContent[0] + newHandleRun + endSplit.slice(1).join(endOfHandleRun);
-    }
+  const remainingPart = splitContent[1];
+  // Find the end of handleRun
+  const endOfHandleRun = '}, 1200);\n  };';
+  const endSplit = remainingPart.split(endOfHandleRun);
+
+  if (endSplit.length > 1) {
+    newContent = splitContent[0] + newHandleRun + endSplit.slice(1).join(endOfHandleRun);
+  }
 }
 
 // 4. Inject SentinelPolicyEngine right after the first <div className="max-w-7xl... ">
@@ -116,7 +117,7 @@ newContent = newContent.replace(
           onAuthorize={handleAuthorize}
           onReject={handleReject}
         />
-      )}`
+      )}`,
 );
 
 fs.writeFileSync('src/components/MissionArena.tsx', newContent);

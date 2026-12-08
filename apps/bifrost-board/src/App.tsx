@@ -23,10 +23,11 @@ const useSystemStore = create<SystemState>((set) => ({
     '485657f4238121506cd73c468cb2db2cc5b708c19a6a9fcd665b622411bb625e',
     'fe0db0d83aa85cf41052779c5f7b1f97ac3590bf4d240fc3607aff59a476427d',
   ],
-  addHash: (hash) => set((state) => ({ 
-    ledgerHashes: [hash, ...state.ledgerHashes].slice(0, 10),
-    activeVMs: state.activeVMs + 1 
-  })),
+  addHash: (hash) =>
+    set((state) => ({
+      ledgerHashes: [hash, ...state.ledgerHashes].slice(0, 10),
+      activeVMs: state.activeVMs + 1,
+    })),
 }));
 
 export default function BifrostBoard() {
@@ -38,7 +39,9 @@ export default function BifrostBoard() {
       <header className="border-b border-camelot-gold/30 bg-obsidian-smoke p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Shield className="text-camelot-gold h-6 w-6" />
-          <h1 className="text-xl font-bold tracking-widest text-camelot-gold uppercase">Camelot-OS</h1>
+          <h1 className="text-xl font-bold tracking-widest text-camelot-gold uppercase">
+            Camelot-OS
+          </h1>
           <span className="px-2 py-1 text-xs bg-camelot-violet/20 text-camelot-violet border border-camelot-violet/50 rounded-sm">
             v10001.0.0-CYBERTRONIA
           </span>
@@ -46,14 +49,15 @@ export default function BifrostBoard() {
         <div className="flex items-center gap-4 text-sm font-mono">
           <div className="flex items-center gap-2">
             <Cpu className="h-4 w-4 text-camelot-cyan" />
-            <span>4.0GB NODE CAP: <span className="text-green-400">HOLDING (96.8 MB)</span></span>
+            <span>
+              4.0GB NODE CAP: <span className="text-green-400">HOLDING (96.8 MB)</span>
+            </span>
           </div>
         </div>
       </header>
 
       {/* Main Grid */}
       <main className="p-6 grid grid-cols-12 gap-6">
-        
         {/* Left Panel: Telemetry & Excalibur Cockpit */}
         <div className="col-span-12 lg:col-span-4 space-y-6">
           <div className="border border-camelot-gold/20 bg-obsidian-smoke/50 p-4 rounded backdrop-blur">
@@ -77,7 +81,11 @@ export default function BifrostBoard() {
           </div>
 
           {/* Excalibur Mobile Cockpit */}
-          <ExcaliburCockpit tailscaleIp="100.106.246.126" model="Samsung Galaxy S26 Ultra" status="ONLINE" />
+          <ExcaliburCockpit
+            tailscaleIp="100.106.246.126"
+            model="Samsung Galaxy S26 Ultra"
+            status="ONLINE"
+          />
 
           {/* Sir Sonus Voice Gateway */}
           <VoiceHUD gatewayPort={7680} status="ONLINE" />
@@ -112,9 +120,12 @@ export default function BifrostBoard() {
                 <p className="text-gray-600 italic">Awaiting kinetic execution receipts...</p>
               ) : (
                 ledgerHashes.map((hash, i) => (
-                  <div key={i} className="p-2.5 bg-black/50 border-l-2 border-camelot-violet rounded flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    key={i}
+                    className="p-2.5 bg-black/50 border-l-2 border-camelot-violet rounded flex flex-wrap items-center justify-between gap-2"
+                  >
                     <div className="flex items-center gap-2">
-                      <span className="text-gray-500 font-bold">[SEALED RECEIPT]</span> 
+                      <span className="text-gray-500 font-bold">[SEALED RECEIPT]</span>
                       <span className="text-camelot-cyan select-all">{hash}</span>
                     </div>
                     <span className="text-[10px] text-green-400 font-bold">Z3 VERIFIED</span>

@@ -55,8 +55,8 @@ describe('Excalibur VPS Camelot-OS Hub & Voice Bridge Router', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.length).toBe(6);
-    
-    const ids = res.body.map(p => p.id);
+
+    const ids = res.body.map((p) => p.id);
     expect(ids).toContain('sir-helios');
     expect(ids).toContain('merlin-omega');
     expect(ids).toContain('anya-omega');

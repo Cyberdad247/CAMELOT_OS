@@ -27,7 +27,8 @@ vi.mock('./components/AlfredDock', () => ({
 }));
 
 vi.mock('./components/ExcaliburAuthCartridge', () => ({
-  ExcaliburAuthCartridge: () => React.createElement('div', { 'data-testid': 'excalibur-auth-cartridge' }),
+  ExcaliburAuthCartridge: () =>
+    React.createElement('div', { 'data-testid': 'excalibur-auth-cartridge' }),
 }));
 
 vi.mock('./components/auth/OnboardingFlow', () => ({
@@ -40,15 +41,12 @@ vi.mock('./components/dashboard/DesktopGrid', () => ({
 
 vi.mock('./components/TenantCarousel', () => ({
   TenantCarousel: ({ leaseId, operator }: { leaseId: string | null; operator: string }) =>
-    React.createElement(
-      'nav',
-      { 'data-testid': 'tenant-carousel' },
-      `${operator}:${leaseId}`,
-    ),
+    React.createElement('nav', { 'data-testid': 'tenant-carousel' }, `${operator}:${leaseId}`),
 }));
 
 vi.mock('./components/CartridgeLoadingFallback', () => ({
-  CartridgeLoadingFallback: () => React.createElement('div', { 'data-testid': 'cartridge-loading' }),
+  CartridgeLoadingFallback: () =>
+    React.createElement('div', { 'data-testid': 'cartridge-loading' }),
 }));
 
 vi.mock('./components/ErrorBoundary', () => ({

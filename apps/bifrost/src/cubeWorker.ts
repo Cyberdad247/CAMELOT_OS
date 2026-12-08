@@ -12,13 +12,33 @@ async function run(): Promise<void> {
 
   try {
     if (cmd.action === 'add_transaction') {
-      await SovereignDB.postTransaction('command', 'add_transaction', cmd.amount, 'default-account');
+      await SovereignDB.postTransaction(
+        'command',
+        'add_transaction',
+        cmd.amount,
+        'default-account',
+      );
     } else if (cmd.action === 'remind') {
-      await SovereignDB.logMessage('default-thread', 'SYSTEM', `Reminder set for ${cmd.who}`, 'LOGGED');
+      await SovereignDB.logMessage(
+        'default-thread',
+        'SYSTEM',
+        `Reminder set for ${cmd.who}`,
+        'LOGGED',
+      );
     } else if (cmd.action === 'order') {
-      await SovereignDB.logMessage('default-thread', 'SYSTEM', `Order placed: ${cmd.item}`, 'LOGGED');
+      await SovereignDB.logMessage(
+        'default-thread',
+        'SYSTEM',
+        `Order placed: ${cmd.item}`,
+        'LOGGED',
+      );
     } else {
-      await SovereignDB.logMessage('default-thread', 'SYSTEM', `Unrecognized command: ${cmd.raw}`, 'LOGGED');
+      await SovereignDB.logMessage(
+        'default-thread',
+        'SYSTEM',
+        `Unrecognized command: ${cmd.raw}`,
+        'LOGGED',
+      );
     }
 
     const result: CubeResult = { taskId: task.id, command: cmd, persisted: true };

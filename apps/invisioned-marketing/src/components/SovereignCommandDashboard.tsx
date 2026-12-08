@@ -33,15 +33,10 @@ export function SovereignCommandDashboard() {
           ...node,
           latency: Math.max(
             4,
-            node.latency + (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 3)
+            node.latency + (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 3),
           ),
-          status:
-            Math.random() > 0.85
-              ? 'ACTIVE'
-              : Math.random() > 0.5
-              ? 'ANALYZING'
-              : node.status,
-        }))
+          status: Math.random() > 0.85 ? 'ACTIVE' : Math.random() > 0.5 ? 'ANALYZING' : node.status,
+        })),
       );
       setPipelineValue((prev) => prev + Math.floor(Math.random() * 500));
     }, 2500);
@@ -59,7 +54,13 @@ export function SovereignCommandDashboard() {
           </h1>
           <span className="text-xs font-mono text-[#00E5FF] tracking-widest uppercase flex items-center gap-2 mt-1">
             {/* Network Icon SVG */}
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <rect x="16" y="16" width="6" height="6" rx="1" />
               <rect x="2" y="16" width="6" height="6" rx="1" />
               <rect x="9" y="2" width="6" height="6" rx="1" />
@@ -88,9 +89,17 @@ export function SovereignCommandDashboard() {
         {/* Pipeline Value Widget (Spans 4 cols) */}
         <div className="md:col-span-4 bg-[#121217] border border-[#2A2A35] rounded-2xl p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-gold/50 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)]">
           <div className="flex justify-between items-center text-slate-400">
-            <span className="text-xs font-mono uppercase tracking-wider">Active Pipeline (B2B)</span>
+            <span className="text-xs font-mono uppercase tracking-wider">
+              Active Pipeline (B2B)
+            </span>
             {/* TrendingUp Icon SVG */}
-            <svg className="w-4 h-4 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-4 h-4 text-[#D4AF37]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
               <polyline points="17 6 23 6 23 12" />
             </svg>
@@ -113,7 +122,13 @@ export function SovereignCommandDashboard() {
           <div className="flex justify-between items-center text-slate-400 mb-4 border-b border-[#2A2A35] pb-2">
             <span className="text-xs font-mono uppercase flex items-center gap-2">
               {/* Users Icon SVG */}
-              <svg className="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                className="w-4 h-4 text-slate-300"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -136,13 +151,15 @@ export function SovereignCommandDashboard() {
                       node.status === 'ACTIVE'
                         ? 'bg-emerald-400 animate-pulse'
                         : node.status === 'ANALYZING'
-                        ? 'bg-[#D4AF37] animate-pulse'
-                        : 'bg-slate-600'
+                          ? 'bg-[#D4AF37] animate-pulse'
+                          : 'bg-slate-600'
                     }`}
                   />
                   <div>
                     <span className="text-sm font-bold text-white block">{node.role}</span>
-                    <span className="text-[10px] font-mono text-slate-500 uppercase">{node.id}</span>
+                    <span className="text-[10px] font-mono text-slate-500 uppercase">
+                      {node.id}
+                    </span>
                   </div>
                 </div>
 
@@ -152,8 +169,8 @@ export function SovereignCommandDashboard() {
                       node.status === 'ACTIVE'
                         ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
                         : node.status === 'ANALYZING'
-                        ? 'border-[#D4AF37]/40 text-[#D4AF37] bg-[#D4AF37]/10'
-                        : 'border-slate-700 text-slate-400 bg-slate-800'
+                          ? 'border-[#D4AF37]/40 text-[#D4AF37] bg-[#D4AF37]/10'
+                          : 'border-slate-700 text-slate-400 bg-slate-800'
                     }`}
                   >
                     {node.status}
@@ -172,7 +189,13 @@ export function SovereignCommandDashboard() {
           <div className="flex justify-between items-center text-slate-400">
             <span className="text-xs font-mono uppercase">Perimeter Verification</span>
             {/* ShieldCheck Icon SVG */}
-            <svg className="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-4 h-4 text-emerald-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
               <path d="m9 12 2 2 4-4" />
             </svg>
@@ -182,7 +205,8 @@ export function SovereignCommandDashboard() {
               Zero-Trust APEE v7.0
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              Kyber-768 mTLS tunnel active on Tailscale dark mesh. Zero unverified AST code injection.
+              Kyber-768 mTLS tunnel active on Tailscale dark mesh. Zero unverified AST code
+              injection.
             </p>
             <div className="mt-3 flex items-center gap-2">
               <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded">
@@ -200,7 +224,13 @@ export function SovereignCommandDashboard() {
           <div className="flex justify-between items-center text-slate-400">
             <span className="text-xs font-mono uppercase">WorldTree Memory Mesh</span>
             {/* Database Icon SVG */}
-            <svg className="w-4 h-4 text-[#00E5FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-4 h-4 text-[#00E5FF]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <ellipse cx="12" cy="5" rx="9" ry="3" />
               <path d="M3 5V19A9 3 0 0 0 21 19V5" />
               <path d="M3 12A9 3 0 0 0 21 12" />

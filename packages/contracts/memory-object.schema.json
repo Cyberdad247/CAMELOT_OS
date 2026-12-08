@@ -61,12 +61,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUSPENDED",
-        "REVOKED",
-        "SUPERSEDED"
-      ]
+      "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "SUPERSEDED"]
     },
     "derived_from": {
       "type": "array",
@@ -125,13 +120,7 @@
     },
     "memory_class": {
       "type": "string",
-      "enum": [
-        "episodic",
-        "semantic",
-        "relational",
-        "enterprise",
-        "procedural"
-      ]
+      "enum": ["episodic", "semantic", "relational", "enterprise", "procedural"]
     },
     "content_digest": {
       "type": "string",

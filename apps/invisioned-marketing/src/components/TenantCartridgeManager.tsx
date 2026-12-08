@@ -17,12 +17,48 @@ export interface CartridgeDescriptor {
 }
 
 export const AVAILABLE_CARTRIDGES: CartridgeDescriptor[] = [
-  { id: 'crt_01', name: 'Midas Lead Capture', ramCost: 45, category: 'Conversion', description: 'Zero-latency client intent conversion funnel' },
-  { id: 'crt_02', name: 'B2B ROI Calculator', ramCost: 65, category: 'Sales', description: '2.5D spatial client handoff & interactive pricing' },
-  { id: 'crt_03', name: 'SEO Forensic Scout', ramCost: 120, category: 'Intel', description: 'Organic entity audit & backlink graph miner' },
-  { id: 'crt_04', name: 'Client Portal Comm', ramCost: 85, category: 'UX', description: 'Real-time WebSocket client briefing feed' },
-  { id: 'crt_05', name: 'Agentic Ads Swarm', ramCost: 210, category: 'Ops', description: 'Multi-channel B2B campaign ROI optimizer' },
-  { id: 'crt_06', name: 'WebGPU Spatial Hub', ramCost: 315, category: 'Visual', description: 'Holographic 3D workspace turntable' },
+  {
+    id: 'crt_01',
+    name: 'Midas Lead Capture',
+    ramCost: 45,
+    category: 'Conversion',
+    description: 'Zero-latency client intent conversion funnel',
+  },
+  {
+    id: 'crt_02',
+    name: 'B2B ROI Calculator',
+    ramCost: 65,
+    category: 'Sales',
+    description: '2.5D spatial client handoff & interactive pricing',
+  },
+  {
+    id: 'crt_03',
+    name: 'SEO Forensic Scout',
+    ramCost: 120,
+    category: 'Intel',
+    description: 'Organic entity audit & backlink graph miner',
+  },
+  {
+    id: 'crt_04',
+    name: 'Client Portal Comm',
+    ramCost: 85,
+    category: 'UX',
+    description: 'Real-time WebSocket client briefing feed',
+  },
+  {
+    id: 'crt_05',
+    name: 'Agentic Ads Swarm',
+    ramCost: 210,
+    category: 'Ops',
+    description: 'Multi-channel B2B campaign ROI optimizer',
+  },
+  {
+    id: 'crt_06',
+    name: 'WebGPU Spatial Hub',
+    ramCost: 315,
+    category: 'Visual',
+    description: 'Holographic 3D workspace turntable',
+  },
 ];
 
 export const MAX_RAM_ENVELOPE = 512; // 512MB Strict Worker / WASM Limit
@@ -82,7 +118,7 @@ export function TenantCartridgeManager() {
 
       if (evictedList.length > 0) {
         setEvictedNotice(
-          `[LRU EVICTION INTERCEPT]: Evicted ${evictedList.join(', ')} to viking:// persistent block storage. Hardware envelope locked under 512MB.`
+          `[LRU EVICTION INTERCEPT]: Evicted ${evictedList.join(', ')} to viking:// persistent block storage. Hardware envelope locked under 512MB.`,
         );
       }
     }, 180);
@@ -130,7 +166,13 @@ export function TenantCartridgeManager() {
       <div className="bg-[#121217] border border-[#2A2A35] rounded-xl p-5 mb-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-4 h-4 text-gold"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <rect x="4" y="4" width="16" height="16" rx="2" />
               <rect x="9" y="9" width="6" height="6" />
               <line x1="9" y1="1" x2="9" y2="4" />
@@ -163,8 +205,8 @@ export function TenantCartridgeManager() {
               ramPercentage > 85
                 ? 'bg-red-500'
                 : ramPercentage > 60
-                ? 'bg-amber-400'
-                : 'bg-emerald-400'
+                  ? 'bg-amber-400'
+                  : 'bg-emerald-400'
             }`}
             style={{ width: `${ramPercentage}%` }}
           />
@@ -211,9 +253,7 @@ export function TenantCartridgeManager() {
                 <h3 className="text-base font-black text-white uppercase tracking-tight">
                   {cart.name}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
-                  {cart.description}
-                </p>
+                <p className="text-xs text-slate-400 mt-1">{cart.description}</p>
               </div>
 
               <div className="mt-5 pt-3 border-t border-slate-800 flex justify-between items-center">
@@ -252,7 +292,8 @@ export function TenantCartridgeManager() {
           Lady Mnemosyne State Freezer Active &bull; Viking WAL2 Block Storage
         </span>
         <span>
-          ENVELOPE GOVERNOR: <span className="text-emerald-400 font-bold">512MB WASM LIMIT (STRICT)</span>
+          ENVELOPE GOVERNOR:{' '}
+          <span className="text-emerald-400 font-bold">512MB WASM LIMIT (STRICT)</span>
         </span>
       </footer>
     </div>

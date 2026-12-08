@@ -1,16 +1,16 @@
 :root {
   /* Sovereign Palette Tokens */
   --obsidian-void: #050510;
-  --obsidian-subtle: #0B0B1A;
-  --luxora-gold: #D4AF37;
-  --luxora-gold-dim: #8C7424;
-  --royal-purple: #4B0082;
-  --royal-purple-glow: #9D4EDD;
-  --vellum-pure: #F1EFF4;
-  --vellum-muted: #9E9AA7;
-  --cyan-warp: #00F0FF;
-  --garnet-alert: #DE4258;
-  --emerald-seal: #10B981;
+  --obsidian-subtle: #0b0b1a;
+  --luxora-gold: #d4af37;
+  --luxora-gold-dim: #8c7424;
+  --royal-purple: #4b0082;
+  --royal-purple-glow: #9d4edd;
+  --vellum-pure: #f1eff4;
+  --vellum-muted: #9e9aa7;
+  --cyan-warp: #00f0ff;
+  --garnet-alert: #de4258;
+  --emerald-seal: #10b981;
 
   /* Backward Compatibility Aliases */
   --obsidian: var(--obsidian-void);
@@ -18,9 +18,9 @@
   --garnet: var(--garnet-alert);
 
   /* Typography Stacks */
-  --font-display: 'Cinzel', serif;
-  --font-body: 'Spectral', serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: "Cinzel", serif;
+  --font-body: "Spectral", serif;
+  --font-mono: "JetBrains Mono", monospace;
 
   /* Glass Elevation Bases */
   --glass-bg: rgba(5, 5, 16, 0.75);
@@ -43,7 +43,7 @@
   --z-airlock: 100;
 
   /* High-Contrast Focus Ring */
-  --focus-ring: 2px solid #D4AF37;
+  --focus-ring: 2px solid #d4af37;
   --focus-offset: 2px;
 }
 
@@ -53,7 +53,9 @@
     --transition-medium: 0ms;
     --transition-slow: 0ms;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;

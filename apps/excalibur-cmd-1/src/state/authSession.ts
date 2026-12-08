@@ -43,7 +43,7 @@ export function generateSovereignLease(operator = 'VaShawn O. Head (Vizion)'): A
     deviceAttestation: 'Samsung Galaxy S26 Ultra (Hardware Enclave Knox/PRF)',
     issuedAt: Date.now(),
     expiresAt: Date.now() + 24 * 60 * 60 * 1000,
-    scopes: ['vault:read', 'vault:write', 'dsp:stream', 'cgroup:4gb_enforce', 'z3:solve']
+    scopes: ['vault:read', 'vault:write', 'dsp:stream', 'cgroup:4gb_enforce', 'z3:solve'],
   };
   saveSession(session);
   return session;

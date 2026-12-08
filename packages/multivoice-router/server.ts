@@ -16,21 +16,23 @@ async function startServer() {
   const PORT = 3000;
 
   // Cookie session setup for OAuth
-  app.use(cookieSession({
-    name: 'session',
-    keys: [process.env.SESSION_SECRET || 'persona-live-secret'],
-    maxAge: 24 * 60 * 60 * 1000, // 24 hours
-    secure: true,
-    sameSite: 'none',
-    httpOnly: true,
-  }) as any);
+  app.use(
+    cookieSession({
+      name: 'session',
+      keys: [process.env.SESSION_SECRET || 'persona-live-secret'],
+      maxAge: 24 * 60 * 60 * 1000, // 24 hours
+      secure: true,
+      sameSite: 'none',
+      httpOnly: true,
+    }) as any,
+  );
 
   app.use(express.json());
 
   const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
-    `${process.env.APP_URL}/auth/google/callback`
+    `${process.env.APP_URL}/auth/google/callback`,
   );
 
   // Auth Routes
@@ -56,7 +58,7 @@ async function startServer() {
     try {
       const { tokens } = await oauth2Client.getToken(code as string);
       (req as any).session.tokens = tokens;
-      
+
       res.send(`
         <html>
           <body>
@@ -79,8 +81,8 @@ async function startServer() {
   });
 
   app.get('/api/auth/status', (req, res) => {
-    res.json({ 
-      google: !!(req as any).session?.tokens 
+    res.json({
+      google: !!(req as any).session?.tokens,
     });
   });
 
@@ -95,20 +97,20 @@ async function startServer() {
     if (!ip) return res.status(400).json({ error: 'Bridge IP is required' });
 
     const targetUrl = `${protocol || 'http'}://${ip}:${port || 80}${path || '/'}`;
-    
+
     try {
       const response = await fetch(targetUrl, {
         method: method || 'GET',
         headers: { 'Content-Type': 'application/json' },
         body: data ? JSON.stringify(data) : undefined,
         // Set a short timeout for bridge queries
-        signal: AbortSignal.timeout(5000)
+        signal: AbortSignal.timeout(5000),
       });
 
       if (!response.ok) {
-        return res.status(response.status).json({ 
+        return res.status(response.status).json({
           error: `Bridge returned error: ${response.statusText}`,
-          details: await response.text()
+          details: await response.text(),
         });
       }
 
@@ -116,10 +118,10 @@ async function startServer() {
       res.json(result);
     } catch (error) {
       console.error('Bridge Query Error:', error);
-      res.status(500).json({ 
-        error: 'Failed to reach bridge', 
+      res.status(500).json({
+        error: 'Failed to reach bridge',
         message: error instanceof Error ? error.message : 'Unknown error',
-        hint: 'Ensure Tailscale is connected and the bridge is reachable at ' + targetUrl
+        hint: 'Ensure Tailscale is connected and the bridge is reachable at ' + targetUrl,
       });
     }
   });
@@ -162,11 +164,23 @@ async function startServer() {
       timestamp: new Date().toISOString(),
       status: 'ONLINE',
       services: [
-        { name: 'Bifrost Gateway', port: VPS_SOVEREIGN_HUB.ports.bifrostGateway, protocol: 'http/ws' },
-        { name: 'Aoede S2S Multivoice Engine', port: VPS_SOVEREIGN_HUB.ports.aoedeVoice, protocol: 'http/ws' },
-        { name: 'Wasmtime PTY & Metrics', port: VPS_SOVEREIGN_HUB.ports.wasmtimePty, protocol: 'http/json' },
+        {
+          name: 'Bifrost Gateway',
+          port: VPS_SOVEREIGN_HUB.ports.bifrostGateway,
+          protocol: 'http/ws',
+        },
+        {
+          name: 'Aoede S2S Multivoice Engine',
+          port: VPS_SOVEREIGN_HUB.ports.aoedeVoice,
+          protocol: 'http/ws',
+        },
+        {
+          name: 'Wasmtime PTY & Metrics',
+          port: VPS_SOVEREIGN_HUB.ports.wasmtimePty,
+          protocol: 'http/json',
+        },
         { name: 'Qdrant Vector DB', port: VPS_SOVEREIGN_HUB.ports.qdrantVector, protocol: 'http' },
-      ]
+      ],
     });
   });
 
@@ -186,7 +200,7 @@ async function startServer() {
         online: false,
         error: e instanceof Error ? e.message : 'Timeout reaching VPS Bifrost gateway',
         targetUrl,
-        hint: 'Verify Tailscale connection to 100.110.180.18'
+        hint: 'Verify Tailscale connection to 100.110.180.18',
       });
     }
   });
@@ -203,7 +217,7 @@ async function startServer() {
         online: false,
         error: e instanceof Error ? e.message : 'Timeout reaching VPS Aoede voice engine',
         targetUrl,
-        hint: 'Verify Aoede daemon listening on port 7680 on 100.110.180.18'
+        hint: 'Verify Aoede daemon listening on port 7680 on 100.110.180.18',
       });
     }
   });
@@ -224,14 +238,14 @@ async function startServer() {
           mode: mode || 'single',
           engine: engine || 'vps_audio_dsp_7680',
           sample_rate: sampleRate || 16000,
-          timestamp: new Date().toISOString()
+          timestamp: new Date().toISOString(),
         }),
-        signal: AbortSignal.timeout(8000)
+        signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) {
         return res.status(response.status).json({
           error: `VPS Voice engine error: ${response.statusText}`,
-          details: await response.text()
+          details: await response.text(),
         });
       }
       const result = await response.json();
@@ -248,7 +262,7 @@ async function startServer() {
         tier: 'vps_sovereign_hub',
         costUsd: 0,
         simulatedDurationMs: Math.round(text.length * 55),
-        message: 'VPS voice relay received; simulated offline sovereign synthesis active'
+        message: 'VPS voice relay received; simulated offline sovereign synthesis active',
       });
     }
   });
@@ -259,9 +273,9 @@ async function startServer() {
     const tailnet = process.env.TAILSCALE_TAILNET;
 
     if (!apiKey || !tailnet) {
-      return res.status(400).json({ 
+      return res.status(400).json({
         error: 'Tailscale API not configured',
-        details: 'Missing TAILSCALE_API_KEY or TAILSCALE_TAILNET in environment variables.'
+        details: 'Missing TAILSCALE_API_KEY or TAILSCALE_TAILNET in environment variables.',
       });
     }
 
@@ -269,16 +283,16 @@ async function startServer() {
       const auth = Buffer.from(`${apiKey}:`).toString('base64');
       const response = await fetch(`https://api.tailscale.com/api/v2/tailnet/${tailnet}/devices`, {
         headers: {
-          'Authorization': `Basic ${auth}`
-        }
+          Authorization: `Basic ${auth}`,
+        },
       });
 
       if (!response.ok) {
         const errorText = await response.text();
         console.error(`Tailscale API error [${response.status}]:`, errorText);
-        return res.status(response.status).json({ 
+        return res.status(response.status).json({
           error: `Tailscale API Error: ${response.statusText}`,
-          details: errorText
+          details: errorText,
         });
       }
 
@@ -359,13 +373,15 @@ async function startServer() {
       await docs.documents.batchUpdate({
         documentId: docId,
         requestBody: {
-          requests: [{
-            insertText: {
-              location: { index: 1 }, // Insert at the beginning after the title or at the start
-              text: `\n\n[CLOUD BRAIN LOG - ${new Date().toISOString()}]\n${content}\n`
-            }
-          }]
-        }
+          requests: [
+            {
+              insertText: {
+                location: { index: 1 }, // Insert at the beginning after the title or at the start
+                text: `\n\n[CLOUD BRAIN LOG - ${new Date().toISOString()}]\n${content}\n`,
+              },
+            },
+          ],
+        },
       });
       res.json({ success: true });
     } catch (error) {
@@ -385,7 +401,7 @@ async function startServer() {
 
     try {
       const doc = await docs.documents.create({
-        requestBody: { title: title || 'Persona Cloud Brain' }
+        requestBody: { title: title || 'Persona Cloud Brain' },
       });
       res.json({ docId: doc.data.documentId, title: doc.data.title });
     } catch (error) {

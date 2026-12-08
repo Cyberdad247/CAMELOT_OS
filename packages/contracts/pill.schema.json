@@ -60,12 +60,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUSPENDED",
-        "REVOKED",
-        "SUPERSEDED"
-      ]
+      "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "SUPERSEDED"]
     },
     "derived_from": {
       "type": "array",
@@ -127,10 +122,7 @@
       "minLength": 1
     },
     "module_digest": {
-      "type": [
-        "string",
-        "null"
-      ],
+      "type": ["string", "null"],
       "pattern": "^sha256:[0-9a-f]{64}$"
     },
     "allowed_tools": {
@@ -153,12 +145,7 @@
     "resource_limits": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "max_actions",
-        "max_memory_mb",
-        "timeout_s",
-        "network_mode"
-      ],
+      "required": ["max_actions", "max_memory_mb", "timeout_s", "network_mode"],
       "properties": {
         "max_actions": {
           "type": "integer",
@@ -174,23 +161,13 @@
         },
         "network_mode": {
           "type": "string",
-          "enum": [
-            "disabled",
-            "scoped"
-          ]
+          "enum": ["disabled", "scoped"]
         }
       }
     },
     "cognition_ceiling": {
       "type": "string",
-      "enum": [
-        "L0",
-        "L1",
-        "L2",
-        "L3",
-        "L4",
-        "L5"
-      ]
+      "enum": ["L0", "L1", "L2", "L3", "L4", "L5"]
     },
     "authority_semantics": {
       "type": "string",

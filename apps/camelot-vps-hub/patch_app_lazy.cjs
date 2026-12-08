@@ -3,7 +3,10 @@ const fs = require('fs');
 let content = fs.readFileSync('src/App.tsx', 'utf-8');
 
 // Add Suspense and lazy
-content = content.replace("import React, { useState } from 'react';", "import React, { useState, Suspense, lazy } from 'react';");
+content = content.replace(
+  "import React, { useState } from 'react';",
+  "import React, { useState, Suspense, lazy } from 'react';",
+);
 
 const importsToReplace = [
   "import { MasterWorldTreeDeck } from './components/MasterWorldTreeDeck';",
@@ -16,7 +19,7 @@ const importsToReplace = [
   "import { MasterBootstrapScript } from './components/MasterBootstrapScript';",
   "import { OperatorConsoleHtmx } from './components/OperatorConsoleHtmx';",
   "import { VpsHubInitiationConsole } from './components/VpsHubInitiationConsole';",
-  "import { DocumentationForge } from './components/DocumentationForge';"
+  "import { DocumentationForge } from './components/DocumentationForge';",
 ];
 
 const lazyImports = `
@@ -33,15 +36,19 @@ const VpsHubInitiationConsole = lazy(() => import('./components/VpsHubInitiation
 const DocumentationForge = lazy(() => import('./components/DocumentationForge').then(m => ({ default: m.DocumentationForge })));
 `;
 
-importsToReplace.forEach(imp => {
+importsToReplace.forEach((imp) => {
   content = content.replace(imp, '');
 });
 
 // Insert lazy imports after the OmarchyManager import
-content = content.replace("import { OmarchyManager } from './utils/OmarchyManager';", "import { OmarchyManager } from './utils/OmarchyManager';\n" + lazyImports);
+content = content.replace(
+  "import { OmarchyManager } from './utils/OmarchyManager';",
+  "import { OmarchyManager } from './utils/OmarchyManager';\n" + lazyImports,
+);
 
 // Wrap main content in Suspense
-const mainStart = '<main className={`flex-1 w-full ${(activeTab === \'vps_init\' || activeTab === \'docs\' || activeTab === \'deck\' || activeTab === \'operator\') ? \'p-0\' : \'p-2 sm:p-4\'}`}>';
+const mainStart =
+  "<main className={`flex-1 w-full ${(activeTab === 'vps_init' || activeTab === 'docs' || activeTab === 'deck' || activeTab === 'operator') ? 'p-0' : 'p-2 sm:p-4'}`}>";
 const suspenseStart = `<Suspense fallback={
           <div className="flex-1 flex flex-col items-center justify-center min-h-[500px]">
             <div className="w-12 h-12 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
@@ -49,8 +56,14 @@ const suspenseStart = `<Suspense fallback={
           </div>
         }>`;
 
-content = content.replace(mainStart + '        {isCurrentTabMinimized ? (', mainStart + '\n        ' + suspenseStart + '\n        {isCurrentTabMinimized ? (');
+content = content.replace(
+  mainStart + '        {isCurrentTabMinimized ? (',
+  mainStart + '\n        ' + suspenseStart + '\n        {isCurrentTabMinimized ? (',
+);
 
-content = content.replace('          </>\n        )}\n      </main>', '          </>\n        )}\n        </Suspense>\n      </main>');
+content = content.replace(
+  '          </>\n        )}\n      </main>',
+  '          </>\n        )}\n        </Suspense>\n      </main>',
+);
 
 fs.writeFileSync('src/App.tsx', content);

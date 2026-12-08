@@ -37,7 +37,7 @@ export const OpenMuseCanvas: React.FC<OpenMuseCanvasProps> = ({ initialPayload }
         label: 'Scope 2 HITL Gate Authorized 👤✅',
         action: 'CONFIRMED',
       },
-    ]
+    ],
   );
   const [mounted, setMounted] = useState<boolean>(false);
 

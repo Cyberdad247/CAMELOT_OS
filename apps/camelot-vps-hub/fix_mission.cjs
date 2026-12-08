@@ -8,6 +8,9 @@ let content = fs.readFileSync('src/components/MissionArena.tsx', 'utf-8');
 // ...
 // const [showSentinel, setShowSentinel] = useState(false);
 
-content = content.replace("  const [showSentinel, setShowSentinel] = useState(false);\n  const [minimizedReceipts", "  const [minimizedReceipts");
+content = content.replace(
+  '  const [showSentinel, setShowSentinel] = useState(false);\n  const [minimizedReceipts',
+  '  const [minimizedReceipts',
+);
 
 fs.writeFileSync('src/components/MissionArena.tsx', content);

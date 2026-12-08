@@ -44,7 +44,8 @@ const PRODUCTS: SensoryProduct[] = [
     topNotes: 'Sweet Amber, Cardamom',
     heartNotes: 'Atlas Cedar, Iris',
     baseNotes: 'Sandalwood, Cashmere',
-    ingredients: '100% Midwestern domestic soy wax, lead-free braided cotton wick, therapeutic grade essential oils.',
+    ingredients:
+      '100% Midwestern domestic soy wax, lead-free braided cotton wick, therapeutic grade essential oils.',
   },
   {
     id: 'royal-oud-spray',
@@ -60,7 +61,8 @@ const PRODUCTS: SensoryProduct[] = [
     topNotes: 'Bergamot, Pink Peppercorn',
     heartNotes: 'Royal Agarwood, Rose',
     baseNotes: 'Dark Cedar, Smoked Amber',
-    ingredients: 'Organic cane alcohol, therapeutic grade agarwood extract, distilled botanical hydrosols. Zero phthalates.',
+    ingredients:
+      'Organic cane alcohol, therapeutic grade agarwood extract, distilled botanical hydrosols. Zero phthalates.',
   },
   {
     id: 'midnight-incense',
@@ -76,7 +78,8 @@ const PRODUCTS: SensoryProduct[] = [
     topNotes: 'Raw Frankincense, Black Tea',
     heartNotes: 'Somalian Myrrh, Vanilla',
     baseNotes: 'Rich Leather, Vetiver',
-    ingredients: 'Raw hardwood charcoal, natural makko wood binder, pure Somalian botanical tree resins.',
+    ingredients:
+      'Raw hardwood charcoal, natural makko wood binder, pure Somalian botanical tree resins.',
   },
 ];
 
@@ -101,7 +104,10 @@ export default function SensoryShelfGlider({ onAddToCart }: SensoryShelfGliderPr
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#C86446] font-semibold">
             Direct-on-Shelf Formulation
           </span>
-          <h3 id="shelf-grid-heading" className="text-3xl sm:text-4xl font-serif text-[#F9F8F6] mt-1">
+          <h3
+            id="shelf-grid-heading"
+            className="text-3xl sm:text-4xl font-serif text-[#F9F8F6] mt-1"
+          >
             The Sensory Shelf
           </h3>
         </div>
@@ -153,7 +159,9 @@ export default function SensoryShelfGlider({ onAddToCart }: SensoryShelfGliderPr
                   {product.title}
                 </h4>
                 <div className="flex items-baseline space-x-2 mt-1">
-                  <span className="text-lg font-serif text-[#D4AF37] font-bold">{product.priceUsd} USD</span>
+                  <span className="text-lg font-serif text-[#D4AF37] font-bold">
+                    {product.priceUsd} USD
+                  </span>
                   {product.originalPriceUsd && (
                     <span className="text-xs font-mono text-[#F9F8F6]/40 line-through">
                       {product.originalPriceUsd}

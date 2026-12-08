@@ -95,7 +95,7 @@ export class RealtimeVoiceClient {
     if (!list) return;
     this.listeners.set(
       eventType,
-      list.filter((h) => h !== handler)
+      list.filter((h) => h !== handler),
     );
   }
 
@@ -176,13 +176,20 @@ export class RealtimeVoiceClient {
     };
   }
 
-  public async gather(options: {
-    source?: GatherSource;
-    maxDigits?: number;
-    timeoutMs?: number;
-    finishOnKey?: string;
-  } = {}): Promise<{ digits: string; speech: string }> {
-    const { source = 'SPEECH_AND_DTMF', maxDigits = 1, timeoutMs = 4000, finishOnKey = '#' } = options;
+  public async gather(
+    options: {
+      source?: GatherSource;
+      maxDigits?: number;
+      timeoutMs?: number;
+      finishOnKey?: string;
+    } = {},
+  ): Promise<{ digits: string; speech: string }> {
+    const {
+      source = 'SPEECH_AND_DTMF',
+      maxDigits = 1,
+      timeoutMs = 4000,
+      finishOnKey = '#',
+    } = options;
     this.send({
       type: 'conversation.item.create',
       item: {
@@ -194,10 +201,12 @@ export class RealtimeVoiceClient {
     return { digits: '', speech: '' };
   }
 
-  public async stream(options: {
-    direction?: StreamDirection;
-    format?: StreamAudioFormat;
-  } = {}): Promise<VoiceVerbResult> {
+  public async stream(
+    options: {
+      direction?: StreamDirection;
+      format?: StreamAudioFormat;
+    } = {},
+  ): Promise<VoiceVerbResult> {
     const { direction = 'BOTH', format = 'PCM16' } = options;
     return {
       verb: 'Stream',

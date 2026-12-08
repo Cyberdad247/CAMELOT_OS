@@ -20,17 +20,20 @@ interface SovereignSession {
 }
 
 const activeSessions = new Map<string, SovereignSession>();
-const pendingChallenges = new Map<string, { nonce: string; createdAt: number; targetDevice: string }>();
+const pendingChallenges = new Map<
+  string,
+  { nonce: string; createdAt: number; targetDevice: string }
+>();
 
 // Generate a new QR device challenge nonce
 authRouter.get('/challenge', (req: Request, res: Response) => {
   const challengeId = `chal_${crypto.randomBytes(8).toString('hex')}`;
   const nonce = `0x${crypto.randomBytes(32).toString('hex')}`;
-  
+
   pendingChallenges.set(challengeId, {
     nonce,
     createdAt: Date.now(),
-    targetDevice: 'S26-Ultra-Sovereign'
+    targetDevice: 'S26-Ultra-Sovereign',
   });
 
   res.json({
@@ -43,8 +46,8 @@ authRouter.get('/challenge', (req: Request, res: Response) => {
       challengeId,
       nonce,
       target: 'S26',
-      operator: 'VaShawn O. Head (Vizion)'
-    })
+      operator: 'VaShawn O. Head (Vizion)',
+    }),
   });
 });
 
@@ -62,9 +65,12 @@ authRouter.post('/verify-tri-modal', (req: Request, res: Response) => {
     const payload = triModalSchema.parse(req.body);
 
     // Compute cryptographic vector hashes (Zero-knowledge proof simulation for Vault)
-    const faceVectorStr = payload.faceVector.map(n => n.toFixed(4)).join(',');
+    const faceVectorStr = payload.faceVector.map((n) => n.toFixed(4)).join(',');
     const faceVectorHash = crypto.createHash('sha256').update(faceVectorStr).digest('hex');
-    const voiceprintHash = crypto.createHash('sha256').update(`voice_${payload.voiceSampleLength}_${Date.now()}`).digest('hex');
+    const voiceprintHash = crypto
+      .createHash('sha256')
+      .update(`voice_${payload.voiceSampleLength}_${Date.now()}`)
+      .digest('hex');
     const qrSignature = crypto.createHash('sha256').update(payload.deviceSignature).digest('hex');
 
     // Issue Sovereign Lease ID (Ed25519 structure)
@@ -78,9 +84,9 @@ authRouter.post('/verify-tri-modal', (req: Request, res: Response) => {
       biometrics: {
         faceVectorHash: `0x${faceVectorHash.substring(0, 16)}...`,
         voiceprintHash: `0x${voiceprintHash.substring(0, 16)}...`,
-        qrSignature: `0x${qrSignature.substring(0, 16)}...`
+        qrSignature: `0x${qrSignature.substring(0, 16)}...`,
       },
-      allowedCartridges: ['excalibur-ecc', 'kba-executive', 'digital-factory', '1vizion-rcrds']
+      allowedCartridges: ['excalibur-ecc', 'kba-executive', 'digital-factory', '1vizion-rcrds'],
     };
 
     activeSessions.set(leaseId, session);
@@ -96,8 +102,8 @@ authRouter.post('/verify-tri-modal', (req: Request, res: Response) => {
       seal: '⚜️_SOVEREIGN_TRUTH',
       sentinelAttestation: {
         vaultStatus: 'SEALED_MATCH',
-        ed25519Signature: `0x${crypto.randomBytes(32).toString('hex')}`
-      }
+        ed25519Signature: `0x${crypto.randomBytes(32).toString('hex')}`,
+      },
     });
   } catch (error) {
     res.status(400).json({ error: 'Tri-modal verification failed', details: error });
@@ -118,9 +124,15 @@ authRouter.post('/bio-auth', (req: Request, res: Response) => {
       biometrics: {
         faceVectorHash: `0x${crypto.randomBytes(8).toString('hex')}...`,
         voiceprintHash: `0x${crypto.randomBytes(8).toString('hex')}...`,
-        qrSignature: `0x${crypto.randomBytes(8).toString('hex')}...`
+        qrSignature: `0x${crypto.randomBytes(8).toString('hex')}...`,
       },
-      allowedCartridges: ['ecosystem-pwa', 'excalibur-ecc', 'kba-executive', 'digital-factory', '1vizion-rcrds']
+      allowedCartridges: [
+        'ecosystem-pwa',
+        'excalibur-ecc',
+        'kba-executive',
+        'digital-factory',
+        '1vizion-rcrds',
+      ],
     };
 
     activeSessions.set(leaseId, session);
@@ -136,8 +148,8 @@ authRouter.post('/bio-auth', (req: Request, res: Response) => {
       seal: '⚜️_SOVEREIGN_TRUTH',
       sentinelAttestation: {
         vaultStatus: 'SEALED_MATCH',
-        ed25519Signature: `0x${crypto.randomBytes(32).toString('hex')}`
-      }
+        ed25519Signature: `0x${crypto.randomBytes(32).toString('hex')}`,
+      },
     });
   } catch (err) {
     res.status(400).json({ error: 'Bio-auth validation error', details: err });
@@ -160,7 +172,7 @@ authRouter.get('/session', (req: Request, res: Response) => {
 
   res.json({
     authenticated: true,
-    session
+    session,
   });
 });
 

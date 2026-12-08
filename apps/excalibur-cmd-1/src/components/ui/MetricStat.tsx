@@ -41,7 +41,7 @@ export const MetricStat = ({
     <div
       className={cn(
         'flex flex-col p-2.5 rounded-lg border border-white/10 bg-[#050510]/60 backdrop-blur-md',
-        className
+        className,
       )}
       {...props}
     >
@@ -51,7 +51,7 @@ export const MetricStat = ({
           <span
             className={cn(
               'text-[10px] font-bold',
-              delta > 0 ? 'text-[#10B981]' : delta < 0 ? 'text-[#DE4258]' : 'text-[#9E9AA7]'
+              delta > 0 ? 'text-[#10B981]' : delta < 0 ? 'text-[#DE4258]' : 'text-[#9E9AA7]',
             )}
           >
             {delta > 0 ? `+${delta}%` : `${delta}%`}
@@ -79,8 +79,8 @@ export const MetricStat = ({
               percentage >= criticalThreshold
                 ? 'bg-[#DE4258]'
                 : percentage >= warningThreshold
-                ? 'bg-[#F59E0B]'
-                : 'bg-[#D4AF37]'
+                  ? 'bg-[#F59E0B]'
+                  : 'bg-[#D4AF37]',
             )}
             style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }}
           />

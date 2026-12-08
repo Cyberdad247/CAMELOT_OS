@@ -1,9 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -14,8 +11,8 @@ export default {
         camelot: {
           gold: '#D4AF37',
           violet: '#9D4EDD',
-          cyan: '#00E5FF'
-        }
+          cyan: '#00E5FF',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -24,4 +21,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

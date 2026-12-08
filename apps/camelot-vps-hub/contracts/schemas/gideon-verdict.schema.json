@@ -19,6 +19,13 @@
     "timestamp": { "type": "string", "format": "date-time" },
     "verifier_signature": { "type": "string" }
   },
-  "required": ["verdict_id", "target_manifest_id", "verified", "checks_performed", "timestamp", "verifier_signature"],
+  "required": [
+    "verdict_id",
+    "target_manifest_id",
+    "verified",
+    "checks_performed",
+    "timestamp",
+    "verifier_signature"
+  ],
   "additionalProperties": false
 }

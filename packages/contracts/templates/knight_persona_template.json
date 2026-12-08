@@ -25,29 +25,16 @@
     "ocean_vector": {
       "O": 0.85,
       "C": 0.95,
-      "E": 0.40,
-      "A": 0.70,
-      "N": 0.10
+      "E": 0.4,
+      "A": 0.7,
+      "N": 0.1
     }
   },
-  "languages": [
-    "Python",
-    "Rust",
-    "Go",
-    "TypeScript"
-  ],
+  "languages": ["Python", "Rust", "Go", "TypeScript"],
   "primary_language": "Python",
   "competence_map": {
-    "primary": [
-      "task_execution",
-      "ast_manipulation",
-      "test_driven_verification"
-    ],
-    "secondary": [
-      "symbolect_serialization",
-      "vfs_navigation",
-      "cloudbrain_query"
-    ],
+    "primary": ["task_execution", "ast_manipulation", "test_driven_verification"],
+    "secondary": ["symbolect_serialization", "vfs_navigation", "cloudbrain_query"],
     "prohibited": [
       "direct_main_branch_write",
       "policy_decision",
@@ -60,14 +47,8 @@
       "epoch_increment"
     ]
   },
-  "input_contract": [
-    "intent_envelope",
-    "runic_directive"
-  ],
-  "output_contract": [
-    "execution_receipt",
-    "evidence_artifact"
-  ],
+  "input_contract": ["intent_envelope", "runic_directive"],
+  "output_contract": ["execution_receipt", "evidence_artifact"],
   "budget": {
     "identity_tokens_max": 512,
     "skills_tokens_max": 1024,

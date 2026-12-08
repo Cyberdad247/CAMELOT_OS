@@ -127,7 +127,9 @@ export class MediaPipeMultiPersonaEngine {
   /**
    * Initializes or binds to the MediaPipe Audio Tasks WASM/WebGPU runtime.
    */
-  public async initialize(modelPath: string = '/models/tts/camelot_knights.litertlm'): Promise<void> {
+  public async initialize(
+    modelPath: string = '/models/tts/camelot_knights.litertlm',
+  ): Promise<void> {
     this.activeModelPath = modelPath;
     // Simulates or binds to @mediapipe/tasks-audio FilesetResolver & TextToSpeech
     this.isLoaded = true;
@@ -142,7 +144,8 @@ export class MediaPipeMultiPersonaEngine {
     timbreReloadRequired: boolean;
   } {
     const resolvedSpeaker =
-      typeof speakerOrKnightId === 'string' && this.knightSpeakerMap[speakerOrKnightId] !== undefined
+      typeof speakerOrKnightId === 'string' &&
+      this.knightSpeakerMap[speakerOrKnightId] !== undefined
         ? this.knightSpeakerMap[speakerOrKnightId]
         : speakerOrKnightId;
 
@@ -173,7 +176,7 @@ export class MediaPipeMultiPersonaEngine {
    */
   public async synthesizeStreaming(
     text: string,
-    options: StreamingTtsOptions = {}
+    options: StreamingTtsOptions = {},
   ): Promise<{
     status: 'COMPLETED' | 'CANCELLED';
     chunksProduced: number;
@@ -207,7 +210,7 @@ export class MediaPipeMultiPersonaEngine {
 
         const clause = clauses[i];
         // 24kHz sample rate: simulate clause synthesis PCM buffer (e.g. ~50ms per character vocoded)
-        const durationSec = Math.max(0.4, (clause.length * 0.045));
+        const durationSec = Math.max(0.4, clause.length * 0.045);
         const sampleCount = Math.floor(24000 * durationSec);
         const float32Pcm = new Float32Array(sampleCount);
 

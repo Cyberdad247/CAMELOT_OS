@@ -67,7 +67,13 @@ interface EcosystemState {
   setLastVoiceTranscript: (transcript: string) => void;
   setBiometricVerified: (verified: boolean) => void;
   claimContract: (contractId: string) => void;
-  addReceipt: (receipt: { id: string; item: string; amount: string; date: string; seal: string }) => void;
+  addReceipt: (receipt: {
+    id: string;
+    item: string;
+    amount: string;
+    date: string;
+    seal: string;
+  }) => void;
   resetAuth: () => void;
 }
 
@@ -79,8 +85,14 @@ export const INITIAL_KNIGHTS: KnightPersonality[] = [
     avatar: '🎙️',
     role: 'Primary Synthesizer',
     domain: 'Real-Time Voice, Memory Recall, Security Gating',
-    oceanScores: { openness: 92, conscientiousness: 98, extraversion: 65, agreeableness: 88, neuroticism: 12 },
-    quote: 'Always at your service, Sovereign. The audio physics lattices remain pure.'
+    oceanScores: {
+      openness: 92,
+      conscientiousness: 98,
+      extraversion: 65,
+      agreeableness: 88,
+      neuroticism: 12,
+    },
+    quote: 'Always at your service, Sovereign. The audio physics lattices remain pure.',
   },
   {
     id: 'anya',
@@ -89,8 +101,14 @@ export const INITIAL_KNIGHTS: KnightPersonality[] = [
     avatar: '🎭',
     role: 'Security Hypervisor',
     domain: 'ANYA_IS_THE_GATE, Biometrics, Zero-Trust Intercepts',
-    oceanScores: { openness: 85, conscientiousness: 96, extraversion: 78, agreeableness: 70, neuroticism: 18 },
-    quote: 'The gate is absolute. No synthetic impersonation shall cross the threshold.'
+    oceanScores: {
+      openness: 85,
+      conscientiousness: 96,
+      extraversion: 78,
+      agreeableness: 70,
+      neuroticism: 18,
+    },
+    quote: 'The gate is absolute. No synthetic impersonation shall cross the threshold.',
   },
   {
     id: 'merlin',
@@ -99,8 +117,14 @@ export const INITIAL_KNIGHTS: KnightPersonality[] = [
     avatar: '🧠',
     role: 'DAG Orchestrator',
     domain: 'GraphRAG MemPalace, Kinetic Task Queues, 1.58b Ouroboros',
-    oceanScores: { openness: 99, conscientiousness: 94, extraversion: 40, agreeableness: 82, neuroticism: 8 },
-    quote: 'Decomposing complex commercial intent into mathematically verified DAG steps.'
+    oceanScores: {
+      openness: 99,
+      conscientiousness: 94,
+      extraversion: 40,
+      agreeableness: 82,
+      neuroticism: 8,
+    },
+    quote: 'Decomposing complex commercial intent into mathematically verified DAG steps.',
   },
   {
     id: 'boris',
@@ -109,8 +133,14 @@ export const INITIAL_KNIGHTS: KnightPersonality[] = [
     avatar: '⚔️',
     role: 'Interface Sovereign',
     domain: 'Obsidian/Gold/Purple Rhythms, S26 Edge Layouts, Mobile Ergonomics',
-    oceanScores: { openness: 78, conscientiousness: 90, extraversion: 85, agreeableness: 75, neuroticism: 15 },
-    quote: 'The visual rhythm must cut like Valyrian steel. Zero UI slop.'
+    oceanScores: {
+      openness: 78,
+      conscientiousness: 90,
+      extraversion: 85,
+      agreeableness: 75,
+      neuroticism: 15,
+    },
+    quote: 'The visual rhythm must cut like Valyrian steel. Zero UI slop.',
   },
   {
     id: 'codex',
@@ -119,9 +149,15 @@ export const INITIAL_KNIGHTS: KnightPersonality[] = [
     avatar: '🛠️',
     role: 'Low-Level Enforcer',
     domain: 'WASM32 Scorpion Sting, 4GB Memory Boundary, DuckDB-WASM Slabs',
-    oceanScores: { openness: 80, conscientiousness: 99, extraversion: 30, agreeableness: 80, neuroticism: 5 },
-    quote: 'Zero copy, zero leak, strictly bounded under 4GB cgroup.'
-  }
+    oceanScores: {
+      openness: 80,
+      conscientiousness: 99,
+      extraversion: 30,
+      agreeableness: 80,
+      neuroticism: 5,
+    },
+    quote: 'Zero copy, zero leak, strictly bounded under 4GB cgroup.',
+  },
 ];
 
 export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
@@ -132,9 +168,10 @@ export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
     price: 'CORE',
     status: 'installed',
     version: 'v1000-EXCALIBUR',
-    description: 'Holographic Globe, Global Node Inventory, 4GB Telemetry and Sovereign Identity Visor.',
+    description:
+      'Holographic Globe, Global Node Inventory, 4GB Telemetry and Sovereign Identity Visor.',
     ramFootprint: '18.4 MB',
-    author: 'Invisioned Marketing Inc.'
+    author: 'Invisioned Marketing Inc.',
   },
   {
     id: 'kba-executive',
@@ -145,7 +182,7 @@ export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
     version: 'v2.4-Sovereign',
     description: 'Paladin Octem Z3 Prover, S-Corp Tax Allocation, and Strategic Governance DAGs.',
     ramFootprint: '14.2 MB',
-    author: 'Invisioned Marketing Inc.'
+    author: 'Invisioned Marketing Inc.',
   },
   {
     id: 'digital-factory',
@@ -156,7 +193,7 @@ export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
     version: 'v3.1-WASM',
     description: 'DuckDB-WASM Columnar Lakehouse, SQL Terminal, and Midas Loop lead generation.',
     ramFootprint: '22.1 MB',
-    author: 'Invisioned Marketing Inc.'
+    author: 'Invisioned Marketing Inc.',
   },
   {
     id: '1vizion-rcrds',
@@ -165,9 +202,10 @@ export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
     price: '$950 / mo',
     status: 'installed',
     version: 'v4.0-EBU',
-    description: 'EBU R128 Broadcast Loudness Metering (-14 LUFS), 3000x3000px artwork validation & ISRC binding.',
+    description:
+      'EBU R128 Broadcast Loudness Metering (-14 LUFS), 3000x3000px artwork validation & ISRC binding.',
     ramFootprint: '16.5 MB',
-    author: '1VIZION RCRDS ⨷'
+    author: '1VIZION RCRDS ⨷',
   },
   {
     id: 'artisan-goods',
@@ -176,9 +214,10 @@ export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
     price: '$450.00',
     status: 'available',
     version: 'v1.2-Obsidian',
-    description: 'Direct S26 e-commerce bridge for luxury handcrafted physical artisan artifacts and seals.',
+    description:
+      'Direct S26 e-commerce bridge for luxury handcrafted physical artisan artifacts and seals.',
     ramFootprint: '9.8 MB',
-    author: 'Head Artworks LLC'
+    author: 'Head Artworks LLC',
   },
   {
     id: 'midas-crawler',
@@ -187,10 +226,11 @@ export const INITIAL_CARTRIDGES: CartridgeMetadata[] = [
     price: '$1,200 / mo',
     status: 'available',
     version: 'v5.0-Omni',
-    description: 'Autonomous multi-source lead synthesis with real-time enterprise egress audit generation.',
+    description:
+      'Autonomous multi-source lead synthesis with real-time enterprise egress audit generation.',
     ramFootprint: '19.0 MB',
-    author: 'Invisioned Marketing Inc.'
-  }
+    author: 'Invisioned Marketing Inc.',
+  },
 ];
 
 export const INITIAL_CONTRACTS: GuildContract[] = [
@@ -202,7 +242,12 @@ export const INITIAL_CONTRACTS: GuildContract[] = [
     timeEstimate: '3h 15m',
     status: 'OPEN',
     sponsor: 'Invisioned Marketing Inc.',
-    dagSteps: ['Ingest network topology', 'Audit 40% egress waste', 'Generate executive pitch', 'Seal with ⚜️_SOVEREIGN_TRUTH']
+    dagSteps: [
+      'Ingest network topology',
+      'Audit 40% egress waste',
+      'Generate executive pitch',
+      'Seal with ⚜️_SOVEREIGN_TRUTH',
+    ],
   },
   {
     id: 'CON-712',
@@ -212,7 +257,11 @@ export const INITIAL_CONTRACTS: GuildContract[] = [
     timeEstimate: '45m',
     status: 'OPEN',
     sponsor: '1VIZION RCRDS ⨷',
-    dagSteps: ['Validate -14 LUFS', 'Verify 3000x3000px 300DPI artwork', 'Embed ISRC / Records Unchained 71228']
+    dagSteps: [
+      'Validate -14 LUFS',
+      'Verify 3000x3000px 300DPI artwork',
+      'Embed ISRC / Records Unchained 71228',
+    ],
   },
   {
     id: 'CON-713',
@@ -222,8 +271,12 @@ export const INITIAL_CONTRACTS: GuildContract[] = [
     timeEstimate: '5h 00m',
     status: 'OPEN',
     sponsor: 'Camelot Sovereign UKG',
-    dagSteps: ['Formulate memory bounds assertions', 'Run Z3 neurosymbolic solver', 'Enforce 4GB ceiling in cgroup']
-  }
+    dagSteps: [
+      'Formulate memory bounds assertions',
+      'Run Z3 neurosymbolic solver',
+      'Enforce 4GB ceiling in cgroup',
+    ],
+  },
 ];
 
 export const useEcosystemStore = create<EcosystemState>()(
@@ -241,9 +294,27 @@ export const useEcosystemStore = create<EcosystemState>()(
       biometricVerified: true,
       activeContracts: INITIAL_CONTRACTS,
       receipts: [
-        { id: 'REC-901', item: '1VIZION RCRDS Distribution License', amount: '$950.00', date: '2026-09-08', seal: '71228-SEALED' },
-        { id: 'REC-902', item: 'DuckDB-WASM S-Corp MicroVM Node', amount: '$420.00', date: '2026-09-07', seal: 'VAULT-VERIFIED' },
-        { id: 'REC-903', item: 'Head Artworks Obsidian Sigil Masterpiece', amount: '$450.00', date: '2026-09-05', seal: 'PROVENANCE-ANCHOR' }
+        {
+          id: 'REC-901',
+          item: '1VIZION RCRDS Distribution License',
+          amount: '$950.00',
+          date: '2026-09-08',
+          seal: '71228-SEALED',
+        },
+        {
+          id: 'REC-902',
+          item: 'DuckDB-WASM S-Corp MicroVM Node',
+          amount: '$420.00',
+          date: '2026-09-07',
+          seal: 'VAULT-VERIFIED',
+        },
+        {
+          id: 'REC-903',
+          item: 'Head Artworks Obsidian Sigil Masterpiece',
+          amount: '$450.00',
+          date: '2026-09-05',
+          seal: 'PROVENANCE-ANCHOR',
+        },
       ],
 
       setTenantID: (id) => set({ tenantID: id }),
@@ -259,21 +330,21 @@ export const useEcosystemStore = create<EcosystemState>()(
       },
       installCartridge: (id) => {
         const installed = get().installedCartridges.map((cart) =>
-          cart.id === id ? { ...cart, status: 'installed' as const } : cart
+          cart.id === id ? { ...cart, status: 'installed' as const } : cart,
         );
         const currentActive = get().activeCartridges;
         set({
           installedCartridges: installed,
-          activeCartridges: currentActive.includes(id) ? currentActive : [...currentActive, id]
+          activeCartridges: currentActive.includes(id) ? currentActive : [...currentActive, id],
         });
       },
       uninstallCartridge: (id) => {
         const installed = get().installedCartridges.map((cart) =>
-          cart.id === id ? { ...cart, status: 'available' as const } : cart
+          cart.id === id ? { ...cart, status: 'available' as const } : cart,
         );
         set({
           installedCartridges: installed,
-          activeCartridges: get().activeCartridges.filter((c) => c !== id)
+          activeCartridges: get().activeCartridges.filter((c) => c !== id),
         });
       },
       setDeviceMode: (mode) => set({ deviceMode: mode }),
@@ -284,13 +355,19 @@ export const useEcosystemStore = create<EcosystemState>()(
       claimContract: (contractId) => {
         set({
           activeContracts: get().activeContracts.map((c) =>
-            c.id === contractId ? { ...c, status: 'CLAIMED' as const } : c
-          )
+            c.id === contractId ? { ...c, status: 'CLAIMED' as const } : c,
+          ),
         });
       },
       addReceipt: (receipt) => set({ receipts: [receipt, ...get().receipts] }),
-      resetAuth: () => set({ authToken: null, biometricVerified: false, tenantID: null, activeView: 'onboarding' })
+      resetAuth: () =>
+        set({
+          authToken: null,
+          biometricVerified: false,
+          tenantID: null,
+          activeView: 'onboarding',
+        }),
     }),
-    { name: 'camelot-ecosystem-store' }
-  )
+    { name: 'camelot-ecosystem-store' },
+  ),
 );

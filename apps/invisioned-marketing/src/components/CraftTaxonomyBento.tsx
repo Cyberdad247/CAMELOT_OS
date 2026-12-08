@@ -30,7 +30,8 @@ const CATEGORIES: CraftCategory[] = [
     num: '01',
     badge: 'Flagship Formulation',
     title: 'Artisan Soy Candles',
-    description: '100% Midwestern domestic soy wax poured into hand-turned obsidian ceramic, brushed titanium, and gold relic vessels. Lead-free braided cotton wicks for a 65+ hour clean burn.',
+    description:
+      '100% Midwestern domestic soy wax poured into hand-turned obsidian ceramic, brushed titanium, and gold relic vessels. Lead-free braided cotton wicks for a 65+ hour clean burn.',
     footerMeta: 'Cold Throw: 5ft · Hot Throw: 14ft',
     ctaText: 'Explore Pours →',
     href: '#sensory-shelf',
@@ -40,7 +41,8 @@ const CATEGORIES: CraftCategory[] = [
     num: '02',
     badge: 'Atmospheric Aura',
     title: 'Fine Body Sprays',
-    description: 'Organic sugarcane alcohol carrier infused with pure botanical extracts and agarwood resins. High-diffusion personal projection for skin, hair, and private sanctuaries.',
+    description:
+      'Organic sugarcane alcohol carrier infused with pure botanical extracts and agarwood resins. High-diffusion personal projection for skin, hair, and private sanctuaries.',
     footerMeta: '3.4oz Glass Flacons',
     ctaText: 'Explore Sprays →',
     href: '#sensory-shelf',
@@ -50,7 +52,8 @@ const CATEGORIES: CraftCategory[] = [
     num: '03',
     badge: 'Somatic Alchemy',
     title: 'Cold-Process Soaps',
-    description: 'Slow 6-week studio cold saponification preserving active botanical glycerin. Formulated with unrefined organic shea butter and raw castor for a dense, restorative lather.',
+    description:
+      'Slow 6-week studio cold saponification preserving active botanical glycerin. Formulated with unrefined organic shea butter and raw castor for a dense, restorative lather.',
     footerMeta: '5.5oz Hand-Cut Bars',
     ctaText: 'Explore Bars →',
     href: '#sensory-shelf',
@@ -60,7 +63,8 @@ const CATEGORIES: CraftCategory[] = [
     num: '04',
     badge: 'Sacred Smoke',
     title: 'Raw Charcoal Incense',
-    description: 'Bamboo charcoal cones saturated with wild Somalian myrrh, frankincense, and black tea resins. Formulated with zero synthetic burning accelerants.',
+    description:
+      'Bamboo charcoal cones saturated with wild Somalian myrrh, frankincense, and black tea resins. Formulated with zero synthetic burning accelerants.',
     footerMeta: '24-Cone Sealed Tins',
     ctaText: 'Explore Incense →',
     href: '#sensory-shelf',
@@ -70,7 +74,8 @@ const CATEGORIES: CraftCategory[] = [
     num: '05',
     badge: 'Flameless Dispersion',
     title: 'Aromatic Wax Tarts',
-    description: 'High-throw pure soy break-apart melts for ceramic warmers. Continuous slow aromatic diffusion for private chambers and creative workspaces.',
+    description:
+      'High-throw pure soy break-apart melts for ceramic warmers. Continuous slow aromatic diffusion for private chambers and creative workspaces.',
     footerMeta: '6-Cube Snap Clamshells',
     ctaText: 'View Melts →',
     href: '#sensory-shelf',
@@ -80,7 +85,8 @@ const CATEGORIES: CraftCategory[] = [
     num: 'PORTAL 01',
     badge: '● Encrypted Archive',
     title: 'The Phoenix Portal',
-    description: 'The sovereign literature archive for high-density truth-seekers and esoteric research. Connected directly to automated customer lead defragmentation.',
+    description:
+      'The sovereign literature archive for high-density truth-seekers and esoteric research. Connected directly to automated customer lead defragmentation.',
     footerMeta: '[?key=truth] Ingress',
     ctaText: 'Unlock Entry ⚚',
     href: '#grimoire',
@@ -93,7 +99,8 @@ const CATEGORIES: CraftCategory[] = [
     num: 'PORTAL 02',
     badge: '● Local Anchor',
     title: 'Cleveland Studio & Stockists',
-    description: 'Visit physical retail partner locations across Greater Cleveland: West Side Market Artisan Annex, Tremont Craft Collective, and Chagrin Falls Sanctuary.',
+    description:
+      'Visit physical retail partner locations across Greater Cleveland: West Side Market Artisan Annex, Tremont Craft Collective, and Chagrin Falls Sanctuary.',
     footerMeta: '41.4993° N, 81.6944° W',
     ctaText: 'Find Stockists 📍',
     href: '#stockists',

@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Terminal as TerminalIcon, 
-  Play, 
-  RotateCcw, 
-  CheckCircle2, 
-  AlertTriangle, 
-  ChevronRight, 
-  Sparkles, 
-  Copy, 
-  ShieldAlert, 
+import {
+  Terminal as TerminalIcon,
+  Play,
+  RotateCcw,
+  CheckCircle2,
+  AlertTriangle,
+  ChevronRight,
+  Sparkles,
+  Copy,
+  ShieldAlert,
   FastForward,
   CornerDownLeft,
   Minus,
@@ -19,7 +19,7 @@ import {
   Flame,
   Binary,
   Eye,
-  Radio
+  Radio,
 } from 'lucide-react';
 import { BootstrapPhase, TerminalLog } from '../types';
 import confetti from 'canvas-confetti';
@@ -37,7 +37,7 @@ const AVAILABLE_COMMANDS = [
   '//RUN_MISSION sir_boris',
   '//RUN_MISSION sir_helio',
   'camelot-vitals',
-  'cgroup-inspect'
+  'cgroup-inspect',
 ];
 
 interface BootstrapTerminalProps {
@@ -61,7 +61,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
   activePhaseId,
   terminalLogs,
   onRunCustomCommand,
-  vpsIp
+  vpsIp,
 }) => {
   const [commandInput, setCommandInput] = useState('');
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -159,7 +159,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
 
     if (value.trim()) {
       const filtered = AVAILABLE_COMMANDS.filter((cmd) =>
-        cmd.toLowerCase().startsWith(value.trim().toLowerCase())
+        cmd.toLowerCase().startsWith(value.trim().toLowerCase()),
       );
       setSuggestions(filtered);
       setShowSuggestions(filtered.length > 0);
@@ -194,7 +194,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
         if (activeSuggestionIndex >= 0) {
           e.preventDefault();
           const cmd = suggestions[activeSuggestionIndex];
-          
+
           setCommandHistory((prev) => [...prev, cmd]);
           setHistoryIndex(-1);
           const lower = cmd.toLowerCase();
@@ -221,7 +221,8 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
     if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (commandHistory.length > 0) {
-        const newIndex = historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1);
+        const newIndex =
+          historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1);
         setHistoryIndex(newIndex);
         setCommandInput(commandHistory[newIndex]);
         setShowSuggestions(false);
@@ -265,11 +266,14 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
   };
 
   return (
-    <div className={`p-2 sm:p-4 max-w-7xl mx-auto transition-all ${fullscreenTerminal ? 'fixed inset-0 z-50 bg-[#030712] max-w-none p-4' : 'grid grid-cols-1 lg:grid-cols-12 gap-4'}`}>
-      
+    <div
+      className={`p-2 sm:p-4 max-w-7xl mx-auto transition-all ${fullscreenTerminal ? 'fixed inset-0 z-50 bg-[#030712] max-w-none p-4' : 'grid grid-cols-1 lg:grid-cols-12 gap-4'}`}
+    >
       {/* Left Column: Phase Progression & Directives */}
       {!fullscreenTerminal && (
-        <div className={`${minimizedPhases ? 'lg:col-span-2' : 'lg:col-span-4'} space-y-4 transition-all`}>
+        <div
+          className={`${minimizedPhases ? 'lg:col-span-2' : 'lg:col-span-4'} space-y-4 transition-all`}
+        >
           {/* Progress Card */}
           <div className="bg-[#0e131f] border border-amber-950/80 rounded-xl p-4 shadow-lg">
             <div className="flex items-center justify-between mb-3">
@@ -286,15 +290,19 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                 <button
                   onClick={() => setMinimizedPhases(!minimizedPhases)}
                   className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-amber-300"
-                  title={minimizedPhases ? "Expand Phase list" : "Minimize Phase list"}
+                  title={minimizedPhases ? 'Expand Phase list' : 'Minimize Phase list'}
                 >
-                  {minimizedPhases ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                  {minimizedPhases ? (
+                    <Plus className="w-3.5 h-3.5" />
+                  ) : (
+                    <Minus className="w-3.5 h-3.5" />
+                  )}
                 </button>
               </div>
             </div>
 
             <div className="w-full bg-slate-900 rounded-full h-2 overflow-hidden mb-4 border border-slate-800">
-              <div 
+              <div
                 className="h-full bg-gradient-to-r from-amber-600 via-amber-400 to-emerald-400 rounded-full transition-all duration-500"
                 style={{ width: `${progressPercent}%` }}
               />
@@ -307,7 +315,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                 onClick={onExecuteAll}
                 disabled={isExecutingAll || progressPercent === 100}
                 className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded text-xs font-semibold font-terminal transition-all ${
-                  progressPercent === 100 
+                  progressPercent === 100
                     ? 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/40 cursor-default'
                     : 'bg-amber-500 hover:bg-amber-400 text-black shadow-[0_0_15px_rgba(245,158,11,0.25)] active:scale-95'
                 }`}
@@ -363,19 +371,21 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                       isCurrent
                         ? 'bg-amber-950/30 border-amber-500/50 shadow-md'
                         : isCompleted
-                        ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
-                        : 'bg-slate-950/40 border-slate-900 opacity-70'
+                          ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                          : 'bg-slate-950/40 border-slate-900 opacity-70'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-mono font-bold ${
-                          isCompleted 
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                            : isRunning
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse'
-                            : 'bg-slate-800 text-slate-400'
-                        }`}>
+                        <span
+                          className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-mono font-bold ${
+                            isCompleted
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                              : isRunning
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse'
+                                : 'bg-slate-800 text-slate-400'
+                          }`}
+                        >
                           {isCompleted ? '✓' : phase.id}
                         </span>
                         <h3 className="text-xs font-semibold text-slate-200">
@@ -383,13 +393,15 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                         </h3>
                       </div>
 
-                      <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                        isCompleted 
-                          ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/30'
-                          : isRunning
-                          ? 'bg-amber-950/80 text-amber-400 border border-amber-500/30 animate-pulse'
-                          : 'bg-slate-900 text-slate-500'
-                      }`}>
+                      <span
+                        className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                          isCompleted
+                            ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/30'
+                            : isRunning
+                              ? 'bg-amber-950/80 text-amber-400 border border-amber-500/30 animate-pulse'
+                              : 'bg-slate-900 text-slate-500'
+                        }`}
+                      >
                         {phase.status.toUpperCase()}
                       </span>
                     </div>
@@ -421,8 +433,9 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
       )}
 
       {/* Right Column: Interactive Terminal Box */}
-      <div className={`${fullscreenTerminal ? 'w-full h-full' : minimizedPhases ? 'lg:col-span-10' : 'lg:col-span-8'} flex flex-col h-[700px] bg-[#070a10] border border-amber-950/80 rounded-xl overflow-hidden shadow-2xl relative transition-all`}>
-        
+      <div
+        className={`${fullscreenTerminal ? 'w-full h-full' : minimizedPhases ? 'lg:col-span-10' : 'lg:col-span-8'} flex flex-col h-[700px] bg-[#070a10] border border-amber-950/80 rounded-xl overflow-hidden shadow-2xl relative transition-all`}
+      >
         {/* Terminal Title Bar */}
         <div className="bg-[#0c101a] px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs font-terminal">
           <div className="flex items-center gap-2">
@@ -431,7 +444,9 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
             </div>
-            <span className="text-slate-400 ml-2 font-mono">root@{vpsIp}:~ (cgroups-v2: native)</span>
+            <span className="text-slate-400 ml-2 font-mono">
+              root@{vpsIp}:~ (cgroups-v2: native)
+            </span>
           </div>
 
           <div className="flex items-center gap-3 text-[11px] text-slate-400">
@@ -444,8 +459,8 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
             <button
               onClick={() => setMatrixActive(!matrixActive)}
               className={`px-2 py-0.5 rounded border text-[10px] font-mono transition-all ${
-                matrixActive 
-                  ? 'bg-emerald-950 border-emerald-400 text-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.5)]' 
+                matrixActive
+                  ? 'bg-emerald-950 border-emerald-400 text-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
                   : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-emerald-400'
               }`}
               title="Classified Easter Egg: Toggle Matrix Green Rain Canvas"
@@ -460,8 +475,8 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                 confetti({ particleCount: 25, spread: 60, origin: { y: 0.6 } });
               }}
               className={`px-2 py-0.5 rounded border text-[10px] font-mono transition-all ${
-                odinVisionActive 
-                  ? 'bg-amber-950 border-amber-400 text-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.5)]' 
+                odinVisionActive
+                  ? 'bg-amber-950 border-amber-400 text-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.5)]'
                   : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-amber-300'
               }`}
               title="Classified Easter Egg: Manifest Odin World Tree Vision"
@@ -473,9 +488,13 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
             <button
               onClick={() => setFullscreenTerminal(!fullscreenTerminal)}
               className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-              title={fullscreenTerminal ? "Exit Fullscreen" : "Fullscreen Terminal"}
+              title={fullscreenTerminal ? 'Exit Fullscreen' : 'Fullscreen Terminal'}
             >
-              {fullscreenTerminal ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              {fullscreenTerminal ? (
+                <Minimize2 className="w-3.5 h-3.5" />
+              ) : (
+                <Maximize2 className="w-3.5 h-3.5" />
+              )}
             </button>
 
             <button
@@ -489,14 +508,14 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
 
         {/* Matrix Canvas Layer (If active) */}
         {matrixActive && (
-          <canvas 
-            ref={matrixCanvasRef} 
+          <canvas
+            ref={matrixCanvasRef}
             className="absolute inset-x-0 top-10 bottom-12 pointer-events-none opacity-40 z-10"
           />
         )}
 
         {/* Terminal Screen / Logs */}
-        <div 
+        <div
           id="terminal-stdout-container"
           className="flex-1 p-4 font-terminal text-xs leading-relaxed overflow-y-auto space-y-1.5 selection:bg-amber-500/30 selection:text-amber-200 bg-[#05080e] relative z-20 custom-scrollbar"
         >
@@ -504,7 +523,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
           {odinVisionActive && (
             <div className="p-3 bg-black/80 border border-amber-500/40 rounded-lg text-amber-300 font-mono text-[10px] space-y-1 animate-fadeIn">
               <pre className="text-amber-400">
-{`                  .---.
+                {`                  .---.
                  /     \\
                 | () () |   [ODIN'S ALL-SEEING WORLD TREE]
                  \\  _  /    ==============================
@@ -517,7 +536,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
 
           <div className="text-slate-500 pb-2 border-b border-slate-900 select-none">
             <pre className="text-[10px] text-amber-500/70 font-mono">
-{`   ___   _   __  __ ___ _    ___ _____       ___  ___ 
+              {`   ___   _   __  __ ___ _    ___ _____       ___  ___ 
   / __| /_\\ |  \\/  | __| |  / _ \\_   _|___  / _ \\/ __|
  | (__ / _ \\| |\\/| | _|| |_| (_) || | |___| (_) \\__ \\
   \\___/_/ \\_\\_|  |_|___|____\\___/ |_|      \\___/|___/
@@ -525,12 +544,19 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
   CAMELOT-OS vMAX OMEGA TITAN // CYBERTRONIA BAREMETAL`}
             </pre>
             <p className="text-[11px] text-slate-400 mt-1">
-              Type <span className="text-amber-300 font-semibold">//GO_LIVE</span>, <span className="text-amber-300 font-semibold">matrix</span>, <span className="text-amber-300 font-semibold">odin_vision</span>, <span className="text-amber-300 font-semibold">//RUN_MISSION sir_codex</span>, or <span className="text-amber-300 font-semibold">help</span>.
+              Type <span className="text-amber-300 font-semibold">//GO_LIVE</span>,{' '}
+              <span className="text-amber-300 font-semibold">matrix</span>,{' '}
+              <span className="text-amber-300 font-semibold">odin_vision</span>,{' '}
+              <span className="text-amber-300 font-semibold">//RUN_MISSION sir_codex</span>, or{' '}
+              <span className="text-amber-300 font-semibold">help</span>.
             </p>
           </div>
 
           {terminalLogs.map((log) => (
-            <div key={log.id} className="flex items-start gap-2 group hover:bg-slate-900/30 py-0.5 rounded px-1">
+            <div
+              key={log.id}
+              className="flex items-start gap-2 group hover:bg-slate-900/30 py-0.5 rounded px-1"
+            >
               <span className="text-slate-600 text-[10px] select-none font-mono shrink-0 pt-0.5">
                 {log.timestamp}
               </span>
@@ -539,9 +565,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                   P{log.phase}
                 </span>
               )}
-              <span className={`break-words ${getLogColor(log.level)}`}>
-                {log.message}
-              </span>
+              <span className={`break-words ${getLogColor(log.level)}`}>{log.message}</span>
             </div>
           ))}
 
@@ -549,8 +573,10 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
         </div>
 
         {/* Terminal Interactive Input Box */}
-        <form onSubmit={handleSubmit} className="border-t border-slate-800 bg-[#0b0f19] p-2.5 flex items-center gap-2 relative z-30">
-          
+        <form
+          onSubmit={handleSubmit}
+          className="border-t border-slate-800 bg-[#0b0f19] p-2.5 flex items-center gap-2 relative z-30"
+        >
           {/* Autocomplete Dropdown */}
           {showSuggestions && suggestions.length > 0 && (
             <div className="absolute bottom-full left-0 w-64 mb-1 ml-2 bg-[#0c101a] border border-slate-700/80 rounded shadow-[0_0_15px_rgba(0,0,0,0.5)] overflow-hidden z-50">
@@ -559,8 +585,8 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
                   key={suggestion}
                   onClick={() => selectSuggestion(suggestion)}
                   className={`px-3 py-1.5 text-xs font-mono cursor-pointer transition-colors ${
-                    idx === activeSuggestionIndex 
-                      ? 'bg-amber-500/20 text-amber-300 border-l-2 border-amber-500' 
+                    idx === activeSuggestionIndex
+                      ? 'bg-amber-500/20 text-amber-300 border-l-2 border-amber-500'
                       : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200 border-l-2 border-transparent'
                   }`}
                 >
@@ -605,7 +631,7 @@ export const BootstrapTerminal: React.FC<BootstrapTerminalProps> = ({
               'camelot-vitals',
               'cgroup-inspect',
               'matrix',
-              'odin_vision'
+              'odin_vision',
             ].map((cmd) => (
               <button
                 key={cmd}

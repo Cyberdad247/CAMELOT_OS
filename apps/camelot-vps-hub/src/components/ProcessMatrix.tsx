@@ -11,7 +11,7 @@ interface ProcessMatrixProps {
 export const ProcessMatrix: React.FC<ProcessMatrixProps> = ({
   services,
   onRestartService,
-  onInspectService
+  onInspectService,
 }) => {
   // Exact 7 processes from reference screenshot
   const displayProcesses = [
@@ -21,19 +21,17 @@ export const ProcessMatrix: React.FC<ProcessMatrixProps> = ({
     { name: 'notebooklm_py', pid: '14142', cpu: '6.5%', ram: '896 MB', status: 'RUNNING' },
     { name: 'graphify_engine', pid: '12231', cpu: '5.4%', ram: '732 MB', status: 'RUNNING' },
     { name: 'vfs_refractions', pid: '10001', cpu: '3.2%', ram: '420 MB', status: 'RUNNING' },
-    { name: 'mem_palace', pid: '8888', cpu: '2.1%', ram: '256 MB', status: 'RUNNING' }
+    { name: 'mem_palace', pid: '8888', cpu: '2.1%', ram: '256 MB', status: 'RUNNING' },
   ];
 
   return (
-    <div 
+    <div
       className="hud-panel hud-glint hud-depth-1 rounded-xl p-3 flex flex-col justify-between h-full group font-mono text-[10px]"
       id="bento-process-matrix"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-cyan-950/80 pb-1.5 mb-1.5">
-        <h3 className="text-xs font-bold text-cyan-300 uppercase tracking-wider">
-          PROCESS MATRIX
-        </h3>
+        <h3 className="text-xs font-bold text-cyan-300 uppercase tracking-wider">PROCESS MATRIX</h3>
         <div className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer">
           <Maximize2 className="w-3 h-3" />
         </div>
@@ -53,7 +51,7 @@ export const ProcessMatrix: React.FC<ProcessMatrixProps> = ({
           </thead>
           <tbody className="divide-y divide-cyan-950/40 text-[9px]">
             {displayProcesses.map((proc, idx) => (
-              <tr 
+              <tr
                 key={idx}
                 className="hover:bg-cyan-950/30 transition-colors group/row cursor-pointer"
                 onClick={() => onRestartService(proc.name)}

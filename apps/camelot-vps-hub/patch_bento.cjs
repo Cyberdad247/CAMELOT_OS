@@ -4,8 +4,8 @@ let content = fs.readFileSync('src/components/BentoGridOverview.tsx', 'utf-8');
 
 // Fix imports
 content = content.replace(
-  "import React, { useState, useEffect } from 'react';", 
-  "import React, { useState, useEffect, Suspense, lazy } from 'react';"
+  "import React, { useState, useEffect } from 'react';",
+  "import React, { useState, useEffect, Suspense, lazy } from 'react';",
 );
 
 const originalImports = `import { MemcastleModal } from './MemcastleModal';
@@ -46,4 +46,3 @@ const modalSectionNew = `{/* Exploration Modals */}
 content = content.replace(modalSectionOld, modalSectionNew);
 
 fs.writeFileSync('src/components/BentoGridOverview.tsx', content);
-

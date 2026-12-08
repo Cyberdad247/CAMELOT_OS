@@ -12,6 +12,13 @@
     "timestamp": { "type": "string", "format": "date-time" },
     "vfs_signature": { "type": "string" }
   },
-  "required": ["attestation_id", "workspace_id", "epoch", "merkle_root", "timestamp", "vfs_signature"],
+  "required": [
+    "attestation_id",
+    "workspace_id",
+    "epoch",
+    "merkle_root",
+    "timestamp",
+    "vfs_signature"
+  ],
   "additionalProperties": false
 }

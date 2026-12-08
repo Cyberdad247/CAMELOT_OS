@@ -2,7 +2,11 @@
 import { promises as fs } from 'node:fs';
 import crypto from 'node:crypto';
 import { type NextRequest, NextResponse } from 'next/server';
-import { escapeHtml, persistHybridRecord, readLedgerRecords } from '../../../../lib/invisionedStore';
+import {
+  escapeHtml,
+  persistHybridRecord,
+  readLedgerRecords,
+} from '../../../../lib/invisionedStore';
 
 interface InvisionedLeadPayload {
   name: string;
@@ -17,7 +21,9 @@ interface InvisionedLeadPayload {
  * Dispatches instant notification webhook (Resend / Email / Slack / Webhook)
  * Ensures zero-blocking: errors in webhook dispatch do NOT abort the lead commitment.
  */
-async function dispatchLeadNotification(record: Record<string, unknown>): Promise<{ delivered: boolean; detail?: string }> {
+async function dispatchLeadNotification(
+  record: Record<string, unknown>,
+): Promise<{ delivered: boolean; detail?: string }> {
   const resendApiKey = process.env.RESEND_API_KEY;
   const notifyEmail = process.env.LEAD_NOTIFY_EMAIL || 'vizion@invisionedmarketing.agency';
 
@@ -69,10 +75,7 @@ export async function POST(req: NextRequest) {
     const body = (await req.json()) as Partial<InvisionedLeadPayload>;
 
     if (!body.email || typeof body.email !== 'string' || !body.email.includes('@')) {
-      return NextResponse.json(
-        { error: 'Valid business email is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Valid business email is required' }, { status: 400 });
     }
 
     const leadId = `lead_${crypto.randomBytes(6).toString('hex')}`;
@@ -114,7 +117,10 @@ export async function POST(req: NextRequest) {
       status: 'QUALIFIED',
     };
 
-    const qualifiedPath = targetPath.replace('invisioned_leads.jsonl', 'midas_qualified_leads.jsonl');
+    const qualifiedPath = targetPath.replace(
+      'invisioned_leads.jsonl',
+      'midas_qualified_leads.jsonl',
+    );
     await fs.appendFile(qualifiedPath, JSON.stringify(midasQualification) + '\n', 'utf-8');
 
     // 3. Dispatch Bio-Kinetic 5-Minute Lead Notification Webhook
@@ -132,7 +138,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to persist lead record', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -144,7 +150,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to read leads ledger', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

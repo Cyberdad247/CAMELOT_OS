@@ -27,10 +27,10 @@ export class OmarchyManager {
   private static instance: OmarchyManager;
   private timer: number | null = null;
   private listeners: Set<(vitals: OmarchySystemVitals, slices: SliceMetric[]) => void> = new Set();
-  
+
   // Strict 8GB limit
-  private readonly HOST_MEMORY_LIMIT = 8192; 
-  
+  private readonly HOST_MEMORY_LIMIT = 8192;
+
   private constructor() {
     this.startSimulation();
   }
@@ -55,7 +55,7 @@ export class OmarchyManager {
     this.timer = window.setInterval(() => {
       const vitals = this.generateMockVitals();
       const slices = this.generateMockSlices();
-      this.listeners.forEach(cb => cb(vitals, slices));
+      this.listeners.forEach((cb) => cb(vitals, slices));
     }, 2000);
   }
 
@@ -70,9 +70,9 @@ export class OmarchyManager {
     const memoryUsed = 1200 + Math.random() * 800; // Fluctuates between 1.2GB and 2GB
     const usagePercent = memoryUsed / this.HOST_MEMORY_LIMIT;
     let status: 'NOMINAL' | 'WARNING' | 'CRITICAL' = 'NOMINAL';
-    
+
     if (usagePercent > 0.85) status = 'CRITICAL';
-    else if (usagePercent > 0.70) status = 'WARNING';
+    else if (usagePercent > 0.7) status = 'WARNING';
 
     return {
       cpuUsage: 15 + Math.random() * 20,
@@ -83,7 +83,7 @@ export class OmarchyManager {
       temperature: 42 + Math.random() * 5,
       uptime: Math.floor(Date.now() / 1000) % 1000000, // mock uptime
       activeSlices: 4,
-      status
+      status,
     };
   }
 
@@ -94,29 +94,29 @@ export class OmarchyManager {
         memoryCurrent: (150 + Math.random() * 50).toFixed(0) + 'M',
         memoryLimit: '1152M',
         tasks: 24,
-        status: 'ACTIVE'
+        status: 'ACTIVE',
       },
       {
         name: 'camelot-control.slice',
         memoryCurrent: (80 + Math.random() * 30).toFixed(0) + 'M',
         memoryLimit: '1024M',
         tasks: 12,
-        status: 'ACTIVE'
+        status: 'ACTIVE',
       },
       {
         name: 'camelot-data.slice',
         memoryCurrent: (600 + Math.random() * 200).toFixed(0) + 'M',
         memoryLimit: '3072M',
         tasks: 120,
-        status: 'ACTIVE'
+        status: 'ACTIVE',
       },
       {
         name: 'camelot-workers.slice',
         memoryCurrent: (100 + Math.random() * 100).toFixed(0) + 'M',
         memoryLimit: '2304M',
         tasks: 8,
-        status: 'ACTIVE'
-      }
+        status: 'ACTIVE',
+      },
     ];
   }
 }

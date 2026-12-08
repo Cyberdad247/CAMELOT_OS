@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
-import { 
-  Layers, 
-  Search, 
-  Cpu, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ExternalLink, 
-  Terminal, 
-  RefreshCw, 
-  X, 
-  Zap, 
-  Database, 
-  Radio, 
-  Boxes, 
+import {
+  Layers,
+  Search,
+  Cpu,
+  ShieldCheck,
+  CheckCircle2,
+  ExternalLink,
+  Terminal,
+  RefreshCw,
+  X,
+  Zap,
+  Database,
+  Radio,
+  Boxes,
   Lock,
   Flame,
   Minus,
@@ -24,7 +24,7 @@ import {
   Key,
   Brain,
   Github,
-  Server
+  Server,
 } from 'lucide-react';
 import { CamelotService, ServiceCategory, SystemVitals } from '../types';
 import confetti from 'canvas-confetti';
@@ -44,7 +44,7 @@ export const VKGHud: React.FC<VKGHudProps> = ({
   onRestartService,
   onExecuteCommand,
   onOpenOperatorConsole,
-  onOpenVpsInitiation
+  onOpenVpsInitiation,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -60,7 +60,7 @@ export const VKGHud: React.FC<VKGHudProps> = ({
   const [shadowStreamLogs, setShadowStreamLogs] = useState<string[]>([
     '[SHADOW_INIT]: DMA Ring Buffer allocated at physical address 0x0000DEADBEEF',
     '[ZERO_COPY]: 64-byte aligned SIMD vector pipeline listening on port 9999',
-    '[ENCRYPT]: Sovereign Zero-Trust key exchange (AES-GCM-256) valid'
+    '[ENCRYPT]: Sovereign Zero-Trust key exchange (AES-GCM-256) valid',
   ]);
 
   const categories: { id: string; label: string; icon: any }[] = [
@@ -70,12 +70,12 @@ export const VKGHud: React.FC<VKGHudProps> = ({
     { id: 'data_memory', label: 'Data & Memory', icon: Database },
     { id: 'runtimes_routing', label: 'Runtimes & WASI', icon: Radio },
     { id: 'intelligence_tools', label: 'Intelligence & Distillation', icon: Boxes },
-    { id: 'security_mesh', label: 'Security & Mesh', icon: Lock }
+    { id: 'security_mesh', label: 'Security & Mesh', icon: Lock },
   ];
 
   const filteredServices = services.filter((s) => {
     const matchesCat = selectedCategory === 'all' || s.category === selectedCategory;
-    const matchesSearch = 
+    const matchesSearch =
       s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.unitName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.language.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -106,9 +106,9 @@ export const VKGHud: React.FC<VKGHudProps> = ({
   const handleTestRingBuffer = () => {
     const newLat = Number((0.02 + Math.random() * 0.04).toFixed(3));
     setDmaRingBufferLatency(newLat);
-    setShadowStreamLogs(prev => [
+    setShadowStreamLogs((prev) => [
       `[DMA_PROBE]: Pinged physical RAM offset 0xDEADBEEF -> ${newLat}ms latency (0 dropped frames)`,
-      ...prev.slice(0, 4)
+      ...prev.slice(0, 4),
     ]);
   };
 
@@ -121,7 +121,6 @@ export const VKGHud: React.FC<VKGHudProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto p-2 sm:p-4 space-y-4 font-mono">
-      
       {/* Top Banner & Telemetry Overview */}
       <div className="bg-[#0e131f] border border-amber-950/80 rounded-xl p-4 sm:p-5 shadow-xl transition-all">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -133,7 +132,8 @@ export const VKGHud: React.FC<VKGHudProps> = ({
               </h2>
             </div>
             <p className="text-xs text-slate-400 font-terminal mt-1">
-              Visual Knowledge Graph displaying all 28 supervised native baremetal processes running under cgroups v2.
+              Visual Knowledge Graph displaying all 28 supervised native baremetal processes running
+              under cgroups v2.
             </p>
           </div>
 
@@ -171,13 +171,15 @@ export const VKGHud: React.FC<VKGHudProps> = ({
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-              <span>{showShadowChannel ? 'SHADOW CHANNEL: ACTIVE' : '[CLASSIFIED: SHADOW 0xDEADBEEF]'}</span>
+              <span>
+                {showShadowChannel ? 'SHADOW CHANNEL: ACTIVE' : '[CLASSIFIED: SHADOW 0xDEADBEEF]'}
+              </span>
             </button>
 
             <button
               onClick={() => setMinimizedBanner(!minimizedBanner)}
               className="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300"
-              title={minimizedBanner ? "Expand Summary Stats" : "Minimize Summary Stats"}
+              title={minimizedBanner ? 'Expand Summary Stats' : 'Minimize Summary Stats'}
             >
               {minimizedBanner ? <Plus className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
             </button>
@@ -204,16 +206,12 @@ export const VKGHud: React.FC<VKGHudProps> = ({
 
             <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
               <div className="text-[10px] text-slate-500">cgroups v2 Confinement</div>
-              <div className="text-cyan-400 font-bold text-sm mt-0.5">
-                STRICT (7.2G CAP)
-              </div>
+              <div className="text-cyan-400 font-bold text-sm mt-0.5">STRICT (7.2G CAP)</div>
             </div>
 
             <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
               <div className="text-[10px] text-slate-500">Supervision Engine</div>
-              <div className="text-purple-300 font-bold text-sm mt-0.5">
-                systemd --user
-              </div>
+              <div className="text-purple-300 font-bold text-sm mt-0.5">systemd --user</div>
             </div>
           </div>
         )}
@@ -269,7 +267,9 @@ export const VKGHud: React.FC<VKGHudProps> = ({
               </span>
               <div className="p-2 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono text-slate-300 space-y-1 h-20 overflow-y-auto custom-scrollbar">
                 {shadowStreamLogs.map((log, idx) => (
-                  <div key={idx} className="text-purple-300/90">{log}</div>
+                  <div key={idx} className="text-purple-300/90">
+                    {log}
+                  </div>
                 ))}
               </div>
             </div>
@@ -336,12 +336,12 @@ export const VKGHud: React.FC<VKGHudProps> = ({
                       {service.name}
                     </h3>
                   </div>
-                  <span className="text-[10px] text-slate-500 font-mono">
-                    {service.unitName}
-                  </span>
+                  <span className="text-[10px] text-slate-500 font-mono">{service.unitName}</span>
                 </div>
 
-                <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${getLanguageColor(service.language)}`}>
+                <span
+                  className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${getLanguageColor(service.language)}`}
+                >
                   {service.language}
                 </span>
               </div>
@@ -398,7 +398,9 @@ export const VKGHud: React.FC<VKGHudProps> = ({
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-slate-400">Category:</span>
-                  <span className="text-cyan-300 font-bold uppercase">{activeService.category}</span>
+                  <span className="text-cyan-300 font-bold uppercase">
+                    {activeService.category}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Language / Runtime:</span>
@@ -410,13 +412,17 @@ export const VKGHud: React.FC<VKGHudProps> = ({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Allocated / Current RAM:</span>
-                  <span className="text-slate-200">{activeService.allocatedRamMB}MB / {activeService.currentRamMB}MB</span>
+                  <span className="text-slate-200">
+                    {activeService.allocatedRamMB}MB / {activeService.currentRamMB}MB
+                  </span>
                 </div>
               </div>
 
               <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
                 <span className="text-slate-500 text-[10px] block mb-1">Architecture Summary:</span>
-                <p className="text-slate-300 leading-relaxed text-[11px]">{activeService.description}</p>
+                <p className="text-slate-300 leading-relaxed text-[11px]">
+                  {activeService.description}
+                </p>
               </div>
             </div>
 
@@ -450,7 +456,6 @@ export const VKGHud: React.FC<VKGHudProps> = ({
           </div>
         </div>
       )}
-
     </div>
   );
 };

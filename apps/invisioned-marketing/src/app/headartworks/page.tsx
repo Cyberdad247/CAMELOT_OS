@@ -45,12 +45,16 @@ const STOCKISTS: Stockist[] = [
 ];
 
 export default function HeadArtworksOmniChannelPage() {
-  const [selectedVessel, setSelectedVessel] = useState<'Matte Obsidian Ceramic' | 'Brushed Titanium Alloy' | 'Luxora Gold Relic'>('Matte Obsidian Ceramic');
+  const [selectedVessel, setSelectedVessel] = useState<
+    'Matte Obsidian Ceramic' | 'Brushed Titanium Alloy' | 'Luxora Gold Relic'
+  >('Matte Obsidian Ceramic');
   const [isCheckingOut, setIsCheckingOut] = useState<boolean>(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState<boolean>(false);
   const [cartCount, setCartCount] = useState<number>(1);
   const [activeRitual, setActiveRitual] = useState<number>(0);
-  const [activeIngredientTab, setActiveIngredientTab] = useState<'ingredients' | 'notes' | 'process'>('ingredients');
+  const [activeIngredientTab, setActiveIngredientTab] = useState<
+    'ingredients' | 'notes' | 'process'
+  >('ingredients');
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -91,9 +95,17 @@ export default function HeadArtworksOmniChannelPage() {
         build_ritual_bundle: async (mood: string) => {
           const moodLower = (mood || '').toLowerCase();
           let selected = 'AFTERGLOW_RITUAL';
-          if (moodLower.includes('morning') || moodLower.includes('awake') || moodLower.includes('light')) {
+          if (
+            moodLower.includes('morning') ||
+            moodLower.includes('awake') ||
+            moodLower.includes('light')
+          ) {
             selected = 'THE_SLOW_MORNING';
-          } else if (moodLower.includes('grand') || moodLower.includes('full') || moodLower.includes('suite')) {
+          } else if (
+            moodLower.includes('grand') ||
+            moodLower.includes('full') ||
+            moodLower.includes('suite')
+          ) {
             selected = 'CLEVELAND_369';
           }
           return {
@@ -121,21 +133,24 @@ export default function HeadArtworksOmniChannelPage() {
       tag: 'Atmospheric Clearing',
       scent: 'Amber Cedarwood + Midnight Frankincense',
       price: '$58.00',
-      description: 'Cardamom warmth balances crisp cedarwood, while pure soy flame provides gentle negative-ion air purification.',
+      description:
+        'Cardamom warmth balances crisp cedarwood, while pure soy flame provides gentle negative-ion air purification.',
     },
     {
       title: 'The Sovereign Executive Shield',
       tag: 'Clarity & High Focus',
       scent: 'Royal Oud & Bergamot Atmospheric Spray',
       price: '$64.00',
-      description: 'Vibrant bergamot peel meets dry smoky agarwood and dark Atlas cedar for executive discernment.',
+      description:
+        'Vibrant bergamot peel meets dry smoky agarwood and dark Atlas cedar for executive discernment.',
     },
     {
       title: 'Midnight Temple Sanctuary',
       tag: 'Sacred Reflection',
       scent: 'Midnight Raw Incense Cones & Cold-Process Bar',
       price: '$68.00',
-      description: 'Ancient frankincense tears and earthy myrrh balanced with smoked Tahitian vanilla and dark leather.',
+      description:
+        'Ancient frankincense tears and earthy myrrh balanced with smoked Tahitian vanilla and dark leather.',
     },
   ];
 
@@ -164,7 +179,8 @@ export default function HeadArtworksOmniChannelPage() {
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none -z-10"
         style={{
-          background: 'radial-gradient(ellipse 65% 50% at 50% 30%, rgba(200, 100, 70, 0.22) 0%, rgba(212, 175, 55, 0.08) 40%, rgba(11, 11, 14, 0.98) 75%)',
+          background:
+            'radial-gradient(ellipse 65% 50% at 50% 30%, rgba(200, 100, 70, 0.22) 0%, rgba(212, 175, 55, 0.08) 40%, rgba(11, 11, 14, 0.98) 75%)',
         }}
       />
 
@@ -178,10 +194,7 @@ export default function HeadArtworksOmniChannelPage() {
       {/* 3. Main Body */}
       <main className="max-w-6xl mx-auto px-6 py-12 space-y-16">
         {/* Piece 2: Sensory Hero & Lady Aurelia Concierge Ingress */}
-        <SensoryHeroGateway
-          selectedVessel={selectedVessel}
-          onVesselChange={setSelectedVessel}
-        />
+        <SensoryHeroGateway selectedVessel={selectedVessel} onVesselChange={setSelectedVessel} />
 
         {/* Piece 3A: Craft Taxonomy Bento Matrix */}
         <CraftTaxonomyBento />
@@ -196,10 +209,12 @@ export default function HeadArtworksOmniChannelPage() {
         <HeadLightsBundleEngine onVesselChange={(v) => setSelectedVessel(v)} />
 
         {/* Piece 6: Metaphysical Intent Architecture: Shop by Ritual */}
-        <ShopByRitualBento onSelectRitual={() => {
-          setCartCount((c) => c + 1);
-          setCartDrawerOpen(true);
-        }} />
+        <ShopByRitualBento
+          onSelectRitual={() => {
+            setCartCount((c) => c + 1);
+            setCartDrawerOpen(true);
+          }}
+        />
 
         {/* Piece 7: Live.Simple.Soap Cold-Process Saponification & Purity Transparency */}
         <PuritySaponificationBento />
@@ -215,10 +230,7 @@ export default function HeadArtworksOmniChannelPage() {
       <SovereignFooter />
 
       {/* Sovereign Sensory Cart Drawer with 432Hz Ambient Hearth Synth */}
-      <SensoryCartDrawer
-        isOpen={cartDrawerOpen}
-        onClose={() => setCartDrawerOpen(false)}
-      />
+      <SensoryCartDrawer isOpen={cartDrawerOpen} onClose={() => setCartDrawerOpen(false)} />
     </div>
   );
 }

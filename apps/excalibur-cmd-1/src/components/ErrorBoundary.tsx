@@ -1,5 +1,13 @@
 import React from 'react';
-import { AlertOctagon, RotateCcw, ShieldAlert, Cpu, Terminal, ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  AlertOctagon,
+  RotateCcw,
+  ShieldAlert,
+  Cpu,
+  Terminal,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react';
 
 interface Props {
   children: React.ReactNode;
@@ -31,7 +39,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
   }
 
   override componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
-    console.error(`[EXCALIBUR_AEGIS_SHIELD] Cartridge fault captured in ${this.props.cartridgeName || 'Subsystem'}:`, error, errorInfo);
+    console.error(
+      `[EXCALIBUR_AEGIS_SHIELD] Cartridge fault captured in ${this.props.cartridgeName || 'Subsystem'}:`,
+      error,
+      errorInfo,
+    );
     this.setState({ errorInfo });
   }
 
@@ -54,7 +66,10 @@ export class ErrorBoundary extends React.Component<Props, State> {
       const componentStack = this.state.errorInfo?.componentStack || '';
 
       return (
-        <div id="cartridge-error-boundary-container" className="h-full w-full flex items-center justify-center p-4 sm:p-8 bg-[#050510]">
+        <div
+          id="cartridge-error-boundary-container"
+          className="h-full w-full flex items-center justify-center p-4 sm:p-8 bg-[#050510]"
+        >
           <div
             id="cartridge-fault-chassis"
             className="max-w-2xl w-full border-2 border-red-500/80 bg-black/90 p-6 sm:p-8 shadow-[0_0_50px_rgba(239,68,68,0.35)] relative overflow-hidden"
@@ -90,7 +105,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
               {/* Explanatory telemetry message */}
               <p className="text-xs sm:text-sm font-['Spectral'] text-[#F1EFF4]/85 leading-relaxed">
-                The Excalibur Sentinel isolated this cartridge failure within an ephemeral micro-sandbox. The rest of the Command Center, VFS memory backplane, and telemetry services continue operating without interruption under the 4GB RAM ceiling.
+                The Excalibur Sentinel isolated this cartridge failure within an ephemeral
+                micro-sandbox. The rest of the Command Center, VFS memory backplane, and telemetry
+                services continue operating without interruption under the 4GB RAM ceiling.
               </p>
 
               {/* Error Summary Card */}
@@ -117,7 +134,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
                       <Terminal className="w-3.5 h-3.5" />
                       {this.state.showTrace ? 'HIDE STACK FORENSICS' : 'VIEW STACK FORENSICS'}
                     </span>
-                    {this.state.showTrace ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    {this.state.showTrace ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
                   </button>
 
                   {this.state.showTrace && (

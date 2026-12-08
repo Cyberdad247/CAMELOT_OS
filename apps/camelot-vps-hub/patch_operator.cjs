@@ -3,19 +3,19 @@ const content = fs.readFileSync('src/components/OperatorConsoleHtmx.tsx', 'utf-8
 
 let newContent = content.replace(
   "import React, { useState, useEffect, useRef } from 'react';",
-  "import React, { useState, useEffect, useRef } from 'react';\nimport { OmarchyManager, OmarchySystemVitals, SliceMetric } from '../utils/OmarchyManager';"
+  "import React, { useState, useEffect, useRef } from 'react';\nimport { OmarchyManager, OmarchySystemVitals, SliceMetric } from '../utils/OmarchyManager';",
 );
 
 // Add the state variables inside the component
 newContent = newContent.replace(
   "const [activeTab, setActiveTab] = useState<'approvals' | 'webgpu' | 'contracts' | 'architecture' | 'adversarial'>('approvals');",
-  "const [activeTab, setActiveTab] = useState<'approvals' | 'webgpu' | 'contracts' | 'architecture' | 'adversarial' | 'omarchy'>('approvals');\n  const [omarchyVitals, setOmarchyVitals] = useState<OmarchySystemVitals | null>(null);\n  const [omarchySlices, setOmarchySlices] = useState<SliceMetric[]>([]);\n\n  useEffect(() => {\n    const manager = OmarchyManager.getInstance();\n    const unsubscribe = manager.subscribe((vitals, slices) => {\n      setOmarchyVitals(vitals);\n      setOmarchySlices(slices);\n    });\n    return () => unsubscribe();\n  }, []);"
+  "const [activeTab, setActiveTab] = useState<'approvals' | 'webgpu' | 'contracts' | 'architecture' | 'adversarial' | 'omarchy'>('approvals');\n  const [omarchyVitals, setOmarchyVitals] = useState<OmarchySystemVitals | null>(null);\n  const [omarchySlices, setOmarchySlices] = useState<SliceMetric[]>([]);\n\n  useEffect(() => {\n    const manager = OmarchyManager.getInstance();\n    const unsubscribe = manager.subscribe((vitals, slices) => {\n      setOmarchyVitals(vitals);\n      setOmarchySlices(slices);\n    });\n    return () => unsubscribe();\n  }, []);",
 );
 
 // Add the new tab button
 newContent = newContent.replace(
   "{ id: 'adversarial', label: 'Adversarial Gauntlet', icon: ShieldCheck }",
-  "{ id: 'adversarial', label: 'Adversarial Gauntlet', icon: ShieldCheck },\n          { id: 'omarchy', label: 'Omarchy Monitor', icon: Server }"
+  "{ id: 'adversarial', label: 'Adversarial Gauntlet', icon: ShieldCheck },\n          { id: 'omarchy', label: 'Omarchy Monitor', icon: Server }",
 );
 
 // Add the new tab content
@@ -78,8 +78,9 @@ const omarchyTabContent = `
 `;
 
 newContent = newContent.replace(
-  "{/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}",
-  omarchyTabContent + "\n      {/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}"
+  '{/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}',
+  omarchyTabContent +
+    '\n      {/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}',
 );
 
 fs.writeFileSync('src/components/OperatorConsoleHtmx.tsx', newContent);

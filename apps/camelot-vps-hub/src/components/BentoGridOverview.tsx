@@ -1,17 +1,17 @@
 import React, { lazy, Suspense, useState } from 'react';
-import { 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
-  RotateCcw, 
-  CheckCircle2, 
-  Activity, 
-  Flame, 
-  Play, 
-  Terminal, 
-  Server, 
-  Database, 
-  Lock, 
+import {
+  ShieldCheck,
+  Cpu,
+  Layers,
+  RotateCcw,
+  CheckCircle2,
+  Activity,
+  Flame,
+  Play,
+  Terminal,
+  Server,
+  Database,
+  Lock,
   Sparkles,
   ExternalLink,
   Crown,
@@ -28,7 +28,7 @@ import {
   Code,
   Brain,
   BookOpen,
-  Github
+  Github,
 } from 'lucide-react';
 import { CamelotService, SystemVitals, BootstrapPhase, SovereignLaw, TerminalLog } from '../types';
 import { WorldTreeVisual } from './WorldTreeVisual';
@@ -40,8 +40,12 @@ import { SystemTelemetry } from './SystemTelemetry';
 import { ProcessMatrix } from './ProcessMatrix';
 import { SystemLogPanel } from './SystemLogPanel';
 import { SystemCommandsPanel } from './SystemCommandsPanel';
-const MemcastleModal = lazy(() => import('./MemcastleModal').then(m => ({ default: m.MemcastleModal })));
-const TwinBrainsModal = lazy(() => import('./TwinBrainsModal').then(m => ({ default: m.TwinBrainsModal })));
+const MemcastleModal = lazy(() =>
+  import('./MemcastleModal').then((m) => ({ default: m.MemcastleModal })),
+);
+const TwinBrainsModal = lazy(() =>
+  import('./TwinBrainsModal').then((m) => ({ default: m.TwinBrainsModal })),
+);
 import confetti from 'canvas-confetti';
 
 interface BentoGridOverviewProps {
@@ -71,7 +75,7 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
   onRestartService,
   onRunVitalsCheck,
   onExecuteCommand,
-  onOpenBootstrapScript
+  onOpenBootstrapScript,
 }) => {
   const [isMemcastleOpen, setIsMemcastleOpen] = useState(false);
   const [isTwinBrainsOpen, setIsTwinBrainsOpen] = useState(false);
@@ -86,19 +90,23 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
     vfs: false,
     slabs: false,
     commands: false,
-    centerTree: false
+    centerTree: false,
   });
 
   // Hidden Aspect: Sanctum of Excalibur & Z3 Kernel Theorem Inspector
   const [showSanctum, setShowSanctum] = useState(false);
-  const [activeProofEquation, setActiveProofEquation] = useState<string>('∀x. (x ∈ VFS_Nodes → LeaseValid(x) ∧ MemBound(x) ≤ 7.2GB)');
-  const [rawMemoryHex, setRawMemoryHex] = useState<string>('0x7FFF8A49B000: 43 41 4D 45 4C 4F 54 5F 4F 53 5F 56 4D 41 58 21');
+  const [activeProofEquation, setActiveProofEquation] = useState<string>(
+    '∀x. (x ∈ VFS_Nodes → LeaseValid(x) ∧ MemBound(x) ≤ 7.2GB)',
+  );
+  const [rawMemoryHex, setRawMemoryHex] = useState<string>(
+    '0x7FFF8A49B000: 43 41 4D 45 4C 4F 54 5F 4F 53 5F 56 4D 41 58 21',
+  );
   const [arthurBypassActive, setArthurBypassActive] = useState(false);
 
   const toggleCard = (cardKey: string) => {
-    setMinimizedCards(prev => ({
+    setMinimizedCards((prev) => ({
       ...prev,
-      [cardKey]: !prev[cardKey]
+      [cardKey]: !prev[cardKey],
     }));
   };
 
@@ -114,7 +122,7 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
       vfs: newState,
       slabs: newState,
       commands: newState,
-      centerTree: newState
+      centerTree: newState,
     });
   };
 
@@ -149,13 +157,14 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
 
   return (
     <div className="w-full max-w-[1720px] mx-auto p-2 sm:p-4 space-y-4 font-mono">
-      
       {/* Top Bento Toolbar with Minimization & Hidden Aspect */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0a1020]/90 border border-cyan-950/80 px-4 py-2 rounded-xl text-xs">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span className="font-bold text-cyan-300 tracking-wider uppercase">BENTO GRID ARCHITECTURE</span>
+            <span className="font-bold text-cyan-300 tracking-wider uppercase">
+              BENTO GRID ARCHITECTURE
+            </span>
           </div>
           <span className="text-slate-600">|</span>
           <span className="text-slate-400 text-[11px]">8 MODULAR REAL-TIME TELEMETRY PANELS</span>
@@ -194,7 +203,11 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
             onClick={handleToggleAllCards}
             className="flex items-center gap-1.5 px-3 py-1 rounded bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 text-[11px] transition-all"
           >
-            {countMin >= 5 ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
+            {countMin >= 5 ? (
+              <Maximize2 className="w-3.5 h-3.5" />
+            ) : (
+              <Minimize2 className="w-3.5 h-3.5" />
+            )}
             <span>{countMin >= 5 ? 'EXPAND ALL PANELS' : 'MINIMIZE ALL PANELS'}</span>
           </button>
 
@@ -248,19 +261,25 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setActiveProofEquation('∀t. (t ∈ WAL2_Blocks → Hash(t) == Seal_R6)')}
+                  onClick={() =>
+                    setActiveProofEquation('∀t. (t ∈ WAL2_Blocks → Hash(t) == Seal_R6)')
+                  }
                   className="px-2 py-1 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] text-amber-200 hover:bg-amber-900"
                 >
                   WAL2 Proof
                 </button>
                 <button
-                  onClick={() => setActiveProofEquation('∀m. (m ∈ Memory_Slabs → Alignment(m) == 64_Bytes)')}
+                  onClick={() =>
+                    setActiveProofEquation('∀m. (m ∈ Memory_Slabs → Alignment(m) == 64_Bytes)')
+                  }
                   className="px-2 py-1 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] text-amber-200 hover:bg-amber-900"
                 >
                   Slab Proof
                 </button>
                 <button
-                  onClick={() => setActiveProofEquation('∀l. (l ∈ Sentinel_Leases → Expire(l) ≤ 30_Seconds)')}
+                  onClick={() =>
+                    setActiveProofEquation('∀l. (l ∈ Sentinel_Leases → Expire(l) ≤ 30_Seconds)')
+                  }
                   className="px-2 py-1 rounded bg-amber-950/60 border border-amber-500/40 text-[10px] text-amber-200 hover:bg-amber-900"
                 >
                   Sentinel Proof
@@ -276,12 +295,21 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               </span>
               <div className="p-2 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono text-cyan-300 h-16 overflow-y-auto">
                 {rawMemoryHex}
-                <br />0x7FFF8A49B010: 53 45 4E 54 49 4E 45 4C 5F 4C 45 41 53 45 5F 31
-                <br />0x7FFF8A49B020: 00 00 00 00 00 00 00 00 FF FF FF FF 00 00 00 00
+                <br />
+                0x7FFF8A49B010: 53 45 4E 54 49 4E 45 4C 5F 4C 45 41 53 45 5F 31
+                <br />
+                0x7FFF8A49B020: 00 00 00 00 00 00 00 00 FF FF FF FF 00 00 00 00
               </div>
               <button
                 onClick={() => {
-                  setRawMemoryHex(`0x7FFF8A49B000: ${Array.from({length: 16}, () => Math.floor(Math.random()*256).toString(16).toUpperCase().padStart(2, '0')).join(' ')}`);
+                  setRawMemoryHex(
+                    `0x7FFF8A49B000: ${Array.from({ length: 16 }, () =>
+                      Math.floor(Math.random() * 256)
+                        .toString(16)
+                        .toUpperCase()
+                        .padStart(2, '0'),
+                    ).join(' ')}`,
+                  );
                 }}
                 className="w-full text-center px-2 py-1 rounded bg-cyan-950/60 border border-cyan-500/40 text-[10px] text-cyan-200 hover:bg-cyan-900"
               >
@@ -296,32 +324,39 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
                 ARTHUR R5/R6 ZERO-TRUST SEAL
               </span>
               <p className="text-[10px] text-slate-300">
-                Seal Status: <strong className="text-emerald-400">{arthurBypassActive ? 'OVERRIDE PROTOCOL ENGAGED' : 'UNBROKEN & VERIFIED'}</strong>
+                Seal Status:{' '}
+                <strong className="text-emerald-400">
+                  {arthurBypassActive ? 'OVERRIDE PROTOCOL ENGAGED' : 'UNBROKEN & VERIFIED'}
+                </strong>
               </p>
               <button
                 onClick={() => {
                   setArthurBypassActive(!arthurBypassActive);
-                  onExecuteCommand(arthurBypassActive ? 'seal-invariants --restore' : 'seal-invariants --debug-bypass');
+                  onExecuteCommand(
+                    arthurBypassActive
+                      ? 'seal-invariants --restore'
+                      : 'seal-invariants --debug-bypass',
+                  );
                 }}
                 className={`w-full text-center px-2.5 py-1.5 rounded text-[10px] font-bold border transition-all ${
-                  arthurBypassActive 
-                    ? 'bg-rose-950 border-rose-500 text-rose-200' 
+                  arthurBypassActive
+                    ? 'bg-rose-950 border-rose-500 text-rose-200'
                     : 'bg-emerald-950/80 border-emerald-500 text-emerald-200 hover:bg-emerald-900'
                 }`}
               >
-                {arthurBypassActive ? 'RESTORE CONSTITUTIONAL LOCK' : 'ENGAGE ZERO-TRUST AUDIT BYPASS'}
+                {arthurBypassActive
+                  ? 'RESTORE CONSTITUTIONAL LOCK'
+                  : 'ENGAGE ZERO-TRUST AUDIT BYPASS'}
               </button>
             </div>
           </div>
         </div>
       )}
-      
+
       {/* 3-Column Bento Grid Master Architecture */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start hud-perspective-field">
-        
         {/* ================= LEFT HUD COLUMN (Span 3) ================= */}
         <div className="lg:col-span-3 flex flex-col gap-4">
-          
           {/* Card 1: System Telemetry (8GB RAM // Real-time) */}
           <div className="relative border border-cyan-950/80 rounded-xl bg-slate-950/80 overflow-hidden shadow-lg transition-all">
             <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900/90 border-b border-cyan-950/80 text-[10px]">
@@ -329,22 +364,25 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('telemetry')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.telemetry ? "Expand" : "Minimize"}
+                title={minimizedCards.telemetry ? 'Expand' : 'Minimize'}
               >
-                {minimizedCards.telemetry ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                {minimizedCards.telemetry ? (
+                  <Plus className="w-3 h-3" />
+                ) : (
+                  <Minus className="w-3 h-3" />
+                )}
               </button>
             </div>
             {!minimizedCards.telemetry ? (
               <div className="p-1">
-                <SystemTelemetry 
-                  vitals={vitals} 
-                  onOpenDetails={() => onNavigateTab('scarcity')} 
-                />
+                <SystemTelemetry vitals={vitals} onOpenDetails={() => onNavigateTab('scarcity')} />
               </div>
             ) : (
               <div className="p-2 text-[10px] text-slate-400 flex items-center justify-between">
                 <span>8GB RAM Confinement</span>
-                <span className="text-amber-300 font-bold">{Math.round((vitals.usedRamMB / vitals.scarcityCapMB)*100)}%</span>
+                <span className="text-amber-300 font-bold">
+                  {Math.round((vitals.usedRamMB / vitals.scarcityCapMB) * 100)}%
+                </span>
               </div>
             )}
           </div>
@@ -356,15 +394,19 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('process')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.process ? "Expand" : "Minimize"}
+                title={minimizedCards.process ? 'Expand' : 'Minimize'}
               >
-                {minimizedCards.process ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                {minimizedCards.process ? (
+                  <Plus className="w-3 h-3" />
+                ) : (
+                  <Minus className="w-3 h-3" />
+                )}
               </button>
             </div>
             {!minimizedCards.process ? (
               <div className="p-1">
-                <ProcessMatrix 
-                  services={services} 
+                <ProcessMatrix
+                  services={services}
                   onRestartService={onRestartService}
                   onInspectService={(svc) => onNavigateTab('vkg')}
                 />
@@ -384,16 +426,18 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('ouroboros')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-amber-300"
-                title={minimizedCards.ouroboros ? "Expand" : "Minimize"}
+                title={minimizedCards.ouroboros ? 'Expand' : 'Minimize'}
               >
-                {minimizedCards.ouroboros ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                {minimizedCards.ouroboros ? (
+                  <Plus className="w-3 h-3" />
+                ) : (
+                  <Minus className="w-3 h-3" />
+                )}
               </button>
             </div>
             {!minimizedCards.ouroboros ? (
               <div className="p-1">
-                <OuroborosMatrix 
-                  onOpenDetails={() => setIsTwinBrainsOpen(true)}
-                />
+                <OuroborosMatrix onOpenDetails={() => setIsTwinBrainsOpen(true)} />
               </div>
             ) : (
               <div className="p-2 text-[10px] text-slate-400 flex items-center justify-between">
@@ -410,17 +454,14 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('logs')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.logs ? "Expand" : "Minimize"}
+                title={minimizedCards.logs ? 'Expand' : 'Minimize'}
               >
                 {minimizedCards.logs ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
               </button>
             </div>
             {!minimizedCards.logs ? (
               <div className="p-1">
-                <SystemLogPanel 
-                  logs={logs} 
-                  onExecuteCommand={onExecuteCommand}
-                />
+                <SystemLogPanel logs={logs} onExecuteCommand={onExecuteCommand} />
               </div>
             ) : (
               <div className="p-2 text-[10px] text-slate-400 flex items-center justify-between">
@@ -429,20 +470,25 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               </div>
             )}
           </div>
-
         </div>
 
         {/* ================= CENTER ARENA: THE SOVEREIGN WORLD TREE (Span 6) ================= */}
         <div className="lg:col-span-6 flex flex-col gap-4">
           <div className="relative border border-cyan-900/60 rounded-2xl bg-slate-950/90 overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-4 py-2 bg-slate-900/90 border-b border-cyan-950/80 text-xs">
-              <span className="font-bold text-amber-200">THE SOVEREIGN WORLD TREE (AXIS MUNDI)</span>
+              <span className="font-bold text-amber-200">
+                THE SOVEREIGN WORLD TREE (AXIS MUNDI)
+              </span>
               <button
                 onClick={() => toggleCard('centerTree')}
                 className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.centerTree ? "Expand tree visual" : "Minimize tree visual"}
+                title={minimizedCards.centerTree ? 'Expand tree visual' : 'Minimize tree visual'}
               >
-                {minimizedCards.centerTree ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                {minimizedCards.centerTree ? (
+                  <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  <Minus className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
             {!minimizedCards.centerTree ? (
@@ -469,7 +515,6 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
 
         {/* ================= RIGHT HUD COLUMN (Span 3) ================= */}
         <div className="lg:col-span-3 flex flex-col gap-4">
-          
           {/* Card 5: Graphify 3D->2D Depth Spatial Network */}
           <div className="relative border border-cyan-950/80 rounded-xl bg-slate-950/80 overflow-hidden shadow-lg transition-all">
             <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900/90 border-b border-cyan-950/80 text-[10px]">
@@ -477,16 +522,18 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('graphify')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.graphify ? "Expand" : "Minimize"}
+                title={minimizedCards.graphify ? 'Expand' : 'Minimize'}
               >
-                {minimizedCards.graphify ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                {minimizedCards.graphify ? (
+                  <Plus className="w-3 h-3" />
+                ) : (
+                  <Minus className="w-3 h-3" />
+                )}
               </button>
             </div>
             {!minimizedCards.graphify ? (
               <div className="p-1">
-                <GraphifyCanvas 
-                  onExpandModal={() => onNavigateTab('vkg')}
-                />
+                <GraphifyCanvas onExpandModal={() => onNavigateTab('vkg')} />
               </div>
             ) : (
               <div className="p-2 text-[10px] text-slate-400 flex items-center justify-between">
@@ -503,16 +550,14 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('vfs')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.vfs ? "Expand" : "Minimize"}
+                title={minimizedCards.vfs ? 'Expand' : 'Minimize'}
               >
                 {minimizedCards.vfs ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
               </button>
             </div>
             {!minimizedCards.vfs ? (
               <div className="p-1">
-                <VikingRefractions 
-                  onOpenDetails={() => onNavigateTab('laws')}
-                />
+                <VikingRefractions onOpenDetails={() => onNavigateTab('laws')} />
               </div>
             ) : (
               <div className="p-2 text-[10px] text-slate-400 flex items-center justify-between">
@@ -529,16 +574,18 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('slabs')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.slabs ? "Expand" : "Minimize"}
+                title={minimizedCards.slabs ? 'Expand' : 'Minimize'}
               >
-                {minimizedCards.slabs ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                {minimizedCards.slabs ? (
+                  <Plus className="w-3 h-3" />
+                ) : (
+                  <Minus className="w-3 h-3" />
+                )}
               </button>
             </div>
             {!minimizedCards.slabs ? (
               <div className="p-1">
-                <IpcMemorySlabs 
-                  onOpenDetails={() => setIsMemcastleOpen(true)}
-                />
+                <IpcMemorySlabs onOpenDetails={() => setIsMemcastleOpen(true)} />
               </div>
             ) : (
               <div className="p-2 text-[10px] text-slate-400 flex items-center justify-between">
@@ -555,9 +602,13 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               <button
                 onClick={() => toggleCard('commands')}
                 className="p-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedCards.commands ? "Expand" : "Minimize"}
+                title={minimizedCards.commands ? 'Expand' : 'Minimize'}
               >
-                {minimizedCards.commands ? <Plus className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                {minimizedCards.commands ? (
+                  <Plus className="w-3 h-3" />
+                ) : (
+                  <Minus className="w-3 h-3" />
+                )}
               </button>
             </div>
             {!minimizedCards.commands ? (
@@ -579,9 +630,7 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
               </div>
             )}
           </div>
-
         </div>
-
       </div>
 
       {/* Exploration Modals.
@@ -589,17 +638,10 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
           inside a Suspense boundary — without one React throws on the first
           render of a suspended lazy component rather than showing nothing. */}
       <Suspense fallback={null}>
-        <MemcastleModal 
-          isOpen={isMemcastleOpen} 
-          onClose={() => setIsMemcastleOpen(false)} 
-        />
+        <MemcastleModal isOpen={isMemcastleOpen} onClose={() => setIsMemcastleOpen(false)} />
 
-        <TwinBrainsModal
-          isOpen={isTwinBrainsOpen}
-          onClose={() => setIsTwinBrainsOpen(false)}
-        />
+        <TwinBrainsModal isOpen={isTwinBrainsOpen} onClose={() => setIsTwinBrainsOpen(false)} />
       </Suspense>
-
     </div>
   );
 };

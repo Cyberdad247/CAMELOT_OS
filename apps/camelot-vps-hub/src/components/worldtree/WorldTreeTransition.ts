@@ -28,7 +28,7 @@ export class WorldTreeTransition {
     graphData: WorldTreeGraphData,
     container2D: HTMLElement,
     container3D: HTMLElement,
-    options: WorldTreeTransitionOptions = {}
+    options: WorldTreeTransitionOptions = {},
   ) {
     this.graphData = graphData;
     this.container2D = container2D;
@@ -58,15 +58,15 @@ export class WorldTreeTransition {
       this.graph3D.pauseAnimation();
 
       // Copy 2D node positions directly to 3D to ensure node identity & position continuity
-      const rawNodes = this.graphData.nodes.map(n => ({
+      const rawNodes = this.graphData.nodes.map((n) => ({
         ...n,
         x: n.x,
         y: n.y,
-        z: 0
+        z: 0,
       }));
       this.graph3D.updateData({
         ...this.graphData,
-        nodes: rawNodes
+        nodes: rawNodes,
       });
 
       // Preserve selection state
@@ -116,8 +116,8 @@ export class WorldTreeTransition {
     if (this.graph3D && this.graph2D) {
       const g3dData = this.graph3D.graphData;
       if (g3dData?.nodes) {
-        g3dData.nodes.forEach(n3 => {
-          const n2 = this.graphData.nodes.find(n => n.id === n3.id);
+        g3dData.nodes.forEach((n3) => {
+          const n2 = this.graphData.nodes.find((n) => n.id === n3.id);
           if (n2) {
             n2.x = n3.x;
             n2.y = n3.y;
@@ -194,15 +194,16 @@ export class WorldTreeTransition {
     const startTime = performance.now();
     const duration = this.transitionDuration;
 
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       const step = (currentTime: number) => {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
 
         // Ease function (easeInOutCubic) per Section 2.4
-        const eased = progress < 0.5
-          ? 4 * progress * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        const eased =
+          progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 
         this.applyInterpolatedState(eased);
         this.currentProgress = eased;
@@ -227,16 +228,17 @@ export class WorldTreeTransition {
     const startTime = performance.now();
     const duration = this.transitionDuration;
 
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       const step = (currentTime: number) => {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
 
         // Inverse easeInOutCubic
         const invProgress = 1 - progress;
-        const eased = invProgress < 0.5
-          ? 4 * invProgress * invProgress * invProgress
-          : 1 - Math.pow(-2 * invProgress + 2, 3) / 2;
+        const eased =
+          invProgress < 0.5
+            ? 4 * invProgress * invProgress * invProgress
+            : 1 - Math.pow(-2 * invProgress + 2, 3) / 2;
 
         this.applyInterpolatedState(eased);
         this.currentProgress = eased;

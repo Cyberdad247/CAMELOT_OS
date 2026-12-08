@@ -113,9 +113,17 @@ export function TwinBrainNodeManager() {
               <p className="text-xs text-white/50 mt-1">{node.role}</p>
 
               <div className="mt-4 pt-3 border-t border-white/5 space-y-1 text-xs font-mono text-white/60">
-                <p>Tailscale: <span className="text-white/80">{node.tailscaleIp}</span></p>
-                {node.publicIp && <p>Public: <span className="text-white/80">{node.publicIp}</span></p>}
-                <p>Latency: <span className="text-emerald-400">{node.latencyMs}ms</span></p>
+                <p>
+                  Tailscale: <span className="text-white/80">{node.tailscaleIp}</span>
+                </p>
+                {node.publicIp && (
+                  <p>
+                    Public: <span className="text-white/80">{node.publicIp}</span>
+                  </p>
+                )}
+                <p>
+                  Latency: <span className="text-emerald-400">{node.latencyMs}ms</span>
+                </p>
               </div>
             </div>
           );
@@ -129,15 +137,36 @@ export function TwinBrainNodeManager() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-white/70">
           <div className="space-y-2">
-            <p><strong>Node Identity:</strong> {selectedNode.id}</p>
-            <p><strong>Primary Function:</strong> {selectedNode.role}</p>
-            <p><strong>CRDT State Hash:</strong> <span className="font-mono text-xs text-gold/80 truncate">{selectedNode.crdtHash}</span></p>
-            <p><strong>Automated Sync Cycle:</strong> Every {selectedNode.syncIntervalSec} seconds (Zero-divergence delta replication)</p>
+            <p>
+              <strong>Node Identity:</strong> {selectedNode.id}
+            </p>
+            <p>
+              <strong>Primary Function:</strong> {selectedNode.role}
+            </p>
+            <p>
+              <strong>CRDT State Hash:</strong>{' '}
+              <span className="font-mono text-xs text-gold/80 truncate">
+                {selectedNode.crdtHash}
+              </span>
+            </p>
+            <p>
+              <strong>Automated Sync Cycle:</strong> Every {selectedNode.syncIntervalSec} seconds
+              (Zero-divergence delta replication)
+            </p>
           </div>
           <div className="space-y-2">
-            <p><strong>Bifrost Boundary Policy:</strong> Strict Inbound-Only with mTLS / Tailscale Mesh Lock</p>
-            <p><strong>Capability Leases:</strong> Enforced by SIR_SENTINEL via Ed25519 signature verification</p>
-            <p><strong>Hardware Scarcity:</strong> cgroups v2 memory bounds (VPS: 512M / Edge: 350MB audio slice)</p>
+            <p>
+              <strong>Bifrost Boundary Policy:</strong> Strict Inbound-Only with mTLS / Tailscale
+              Mesh Lock
+            </p>
+            <p>
+              <strong>Capability Leases:</strong> Enforced by SIR_SENTINEL via Ed25519 signature
+              verification
+            </p>
+            <p>
+              <strong>Hardware Scarcity:</strong> cgroups v2 memory bounds (VPS: 512M / Edge: 350MB
+              audio slice)
+            </p>
             <div className="mt-3 pt-2">
               <button
                 type="button"

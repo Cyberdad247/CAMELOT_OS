@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(
   appRoot,
-  '../../02_FORGE/packages/voice-first-runtime/worklets/voice-capture.worklet.js'
+  '../../02_FORGE/packages/voice-first-runtime/worklets/voice-capture.worklet.js',
 );
 const target = resolve(appRoot, 'public/voice-capture.worklet.js');
 

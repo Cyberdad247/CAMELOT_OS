@@ -3,15 +3,15 @@ import { Persona, Source } from '../types/persona';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { ScrollArea } from './ui/scroll-area';
-import { 
-  Sparkles, 
-  FileSearch, 
-  Podcast, 
-  CheckCircle2, 
-  Loader2, 
+import {
+  Sparkles,
+  FileSearch,
+  Podcast,
+  CheckCircle2,
+  Loader2,
   AlertCircle,
   Brain,
-  MessageSquareQuote
+  MessageSquareQuote,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { GoogleGenAI } from '@google/genai';
@@ -37,38 +37,38 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
 
       const sourceContext = sources
-        .map(s => `SOURCE [${s.name}]:\n${s.content || s.url || 'Empty Content'}`)
+        .map((s) => `SOURCE [${s.name}]:\n${s.content || s.url || 'Empty Content'}`)
         .join('\n\n---\n\n');
 
-      let prompt = "";
-      let title = "";
+      let prompt = '';
+      let title = '';
 
       switch (type) {
         case 'summary':
-          title = "Executive Summary";
+          title = 'Executive Summary';
           prompt = `Based on the following sources, provide a comprehensive executive summary. 
           Use bullet points for key findings and highlight any recurring themes. 
           Respond in the persona of ${persona.name} (${persona.role}).\n\n${sourceContext}`;
           break;
         case 'podcast':
-          title = "Audio Overview Script";
+          title = 'Audio Overview Script';
           prompt = `Transform the provided sources into a dynamic "NotebookLM-style" podcast script. 
           There should be two hosts (AI-Persona ${persona.name} and a Co-Host). 
           Make it engaging, conversational, and deep-dive into the complex topics found in the sources.\n\n${sourceContext}`;
           break;
         case 'factcheck':
-          title = "Fact-Checking & Validation";
+          title = 'Fact-Checking & Validation';
           prompt = `Analyze the provided sources for potential contradictions or extraordinary claims. 
           Cross-reference information across the sources and highlight any discrepancies or particularly strong evidence found.\n\n${sourceContext}`;
           break;
       }
 
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [{ role: 'user', parts: [{ text: prompt }] }]
+        model: 'gemini-3-flash-preview',
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
       });
-      
-      const content = response.text || "No response generated.";
+
+      const content = response.text || 'No response generated.';
       setInsight({ title, content });
       toast.success(`${title} generated`);
     } catch (error) {
@@ -82,8 +82,8 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-4">
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="h-auto flex-col gap-2 p-4 bg-primary/5 hover:bg-primary/10 border-primary/20"
           onClick={() => generateInsight('summary')}
           disabled={disabled || isGenerating}
@@ -95,8 +95,8 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
           </div>
         </Button>
 
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="h-auto flex-col gap-2 p-4 bg-orange-500/5 hover:bg-orange-500/10 border-orange-500/20"
           onClick={() => generateInsight('podcast')}
           disabled={disabled || isGenerating}
@@ -108,8 +108,8 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
           </div>
         </Button>
 
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="h-auto flex-col gap-2 p-4 bg-green-500/5 hover:bg-green-500/10 border-green-500/20"
           onClick={() => generateInsight('factcheck')}
           disabled={disabled || isGenerating}
@@ -127,7 +127,9 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
           <div className="text-center">
             <p className="text-sm font-bold">Synthesizing Sources...</p>
-            <p className="text-[10px] text-muted-foreground">Cross-referencing insights using {persona.name}'s expertise.</p>
+            <p className="text-[10px] text-muted-foreground">
+              Cross-referencing insights using {persona.name}'s expertise.
+            </p>
           </div>
         </div>
       )}
@@ -140,7 +142,12 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
                 <Brain className="w-4 h-4 text-primary" />
                 {insight.title}
               </CardTitle>
-              <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setInsight(null)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-6 w-6"
+                onClick={() => setInsight(null)}
+              >
                 <AlertCircle className="w-3 h-3" />
               </Button>
             </div>
@@ -164,7 +171,10 @@ export function NotebookLMLab({ persona, sources, disabled }: NotebookLMLabProps
           </div>
           <div className="max-w-[250px]">
             <p className="text-sm font-bold">Ground your Thinking</p>
-            <p className="text-[10px]">Add sources in the "Sources" tab to enable NotebookLM-style synthesis and deep analysis.</p>
+            <p className="text-[10px]">
+              Add sources in the "Sources" tab to enable NotebookLM-style synthesis and deep
+              analysis.
+            </p>
           </div>
         </div>
       )}

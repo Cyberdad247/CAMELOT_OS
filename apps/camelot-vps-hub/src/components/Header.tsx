@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Terminal, 
-  Cpu, 
-  Activity, 
-  Copy, 
-  Play, 
-  Send, 
-  CheckCircle2, 
-  Server, 
-  Layers, 
-  Lock, 
+import {
+  ShieldCheck,
+  Terminal,
+  Cpu,
+  Activity,
+  Copy,
+  Play,
+  Send,
+  CheckCircle2,
+  Server,
+  Layers,
+  Lock,
   ScrollText,
   FileCode,
   Flame,
@@ -24,7 +24,7 @@ import {
   Key,
   HardDrive,
   BookOpen,
-  Bot
+  Bot,
 } from 'lucide-react';
 import { SystemVitals } from '../types';
 
@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
   copied,
   onCopyScript,
   isTabMinimized = false,
-  onToggleTabMinimize
+  onToggleTabMinimize,
 }) => {
   const [compactHeader, setCompactHeader] = useState(false);
   const ramPercent = Math.round((vitals.usedRamMB / vitals.scarcityCapMB) * 100);
@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'mission', label: 'Mission Arena', icon: Flame },
     { id: 'laws', label: 'Sovereign Laws & Ledger', icon: Lock },
     { id: 'scarcity', label: '8GB Scarcity Protocol', icon: Cpu },
-    { id: 'script', label: 'Master Bootstrap Script', icon: FileCode }
+    { id: 'script', label: 'Master Bootstrap Script', icon: FileCode },
   ];
 
   return (
@@ -79,12 +79,16 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#2E0854]/80 border border-[#D4AF37]/50 text-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.3)]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span className="font-bold text-[10px] uppercase tracking-wider">Ω_EXCALIBUR_V1000 // AEGIS SHIELD</span>
+              <span className="font-bold text-[10px] uppercase tracking-wider">
+                Ω_EXCALIBUR_V1000 // AEGIS SHIELD
+              </span>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-slate-300 text-[11px]">
               <span className="text-[#D4AF37] font-bold">ANYA_IS_THE_GATE</span>
               <span className="text-slate-600">|</span>
-              <span>HOST: <span className="text-cyan-200 font-semibold">{vitals.targetHost}</span></span>
+              <span>
+                HOST: <span className="text-cyan-200 font-semibold">{vitals.targetHost}</span>
+              </span>
               <span className="text-slate-600">|</span>
               <span className="text-purple-300">BitNet 1.58b Ternary Plane</span>
               <span className="text-slate-600">|</span>
@@ -148,7 +152,6 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Main Identity & Status Header */}
       <div className="px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        
         {/* Left: Glowing World Tree Logo & Title */}
         <div className="flex items-center gap-3.5">
           <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0c1e38] via-[#091428] to-[#120f26] border-2 border-cyan-400/60 flex items-center justify-center text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.35)]">
@@ -197,10 +200,12 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center justify-between gap-2 text-[10px]">
                 <span className="text-slate-400">8GB RAM</span>
-                <span className="font-bold text-cyan-300">{ramPercent}% ({((vitals.usedRamMB) / 1024).toFixed(1)}G)</span>
+                <span className="font-bold text-cyan-300">
+                  {ramPercent}% ({(vitals.usedRamMB / 1024).toFixed(1)}G)
+                </span>
               </div>
               <div className="w-20 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
-                <div 
+                <div
                   className="h-full bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full"
                   style={{ width: `${ramPercent}%` }}
                 />
@@ -212,12 +217,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => setCompactHeader(!compactHeader)}
             className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-[11px]"
-            title={compactHeader ? "Expand Header Ribbon" : "Compact Header"}
+            title={compactHeader ? 'Expand Header Ribbon' : 'Compact Header'}
           >
             {compactHeader ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
           </button>
         </div>
-
       </div>
 
       {/* Navigation Tabs */}
@@ -250,7 +254,11 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono text-slate-400 hover:text-cyan-300 bg-slate-900/70 border border-slate-800 rounded my-1 shrink-0 ml-2"
             title="Minimize active view"
           >
-            {isTabMinimized ? <Plus className="w-3 h-3 text-cyan-400" /> : <Minus className="w-3 h-3 text-cyan-400" />}
+            {isTabMinimized ? (
+              <Plus className="w-3 h-3 text-cyan-400" />
+            ) : (
+              <Minus className="w-3 h-3 text-cyan-400" />
+            )}
             <span>{isTabMinimized ? 'RESTORE VIEW' : 'MINIMIZE VIEW'}</span>
           </button>
         )}

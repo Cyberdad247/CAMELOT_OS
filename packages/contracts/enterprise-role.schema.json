@@ -62,12 +62,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUSPENDED",
-        "REVOKED",
-        "SUPERSEDED"
-      ]
+      "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "SUPERSEDED"]
     },
     "derived_from": {
       "type": "array",

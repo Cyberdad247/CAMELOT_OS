@@ -3,7 +3,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Swarm Command Nexus | Invisioned Marketing Inc.',
-  description: 'Real-time multi-agent execution telemetry, node resource governance, and task dispatch.',
+  description:
+    'Real-time multi-agent execution telemetry, node resource governance, and task dispatch.',
 };
 
 export const dynamic = 'force-dynamic';

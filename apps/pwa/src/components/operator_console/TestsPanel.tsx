@@ -20,7 +20,9 @@ export function TestsPanel({ tests }: { tests: TestRunResult[] }) {
       {tests.map((t) => (
         <li key={t.runId} className="border border-white/10 p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className={`font-mono text-[11px] uppercase ${STATUS_STYLE[t.status] ?? ''}`}>{t.status}</span>
+            <span className={`font-mono text-[11px] uppercase ${STATUS_STYLE[t.status] ?? ''}`}>
+              {t.status}
+            </span>
             <span className="font-mono text-[10px] text-white/40">
               {t.summary.passed}/{t.summary.total} passed · {t.summary.failed} failed
             </span>
@@ -30,11 +32,16 @@ export function TestsPanel({ tests }: { tests: TestRunResult[] }) {
               <span className="rounded border border-emerald-400/40 bg-emerald-400/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-300">
                 Receipt
               </span>
-              <span className="break-all font-mono text-[10px] text-emerald-200/70">{t.receiptRef}</span>
+              <span className="break-all font-mono text-[10px] text-emerald-200/70">
+                {t.receiptRef}
+              </span>
             </div>
           )}
           {t.suites.map((s) => (
-            <div key={s.name} className="mt-1 flex items-center justify-between text-[11px] text-white/50">
+            <div
+              key={s.name}
+              className="mt-1 flex items-center justify-between text-[11px] text-white/50"
+            >
               <span>
                 {s.name} · <span className="uppercase">{s.status}</span> · {s.durationMs}ms
               </span>

@@ -7,7 +7,10 @@ import React, { createContext, useContext, useState, useCallback, useId } from '
 export type Rule<T = any> = {
   required?: boolean;
   message?: string;
-  validator?: (value: T, allValues: Record<string, any>) => boolean | string | Promise<boolean | string>;
+  validator?: (
+    value: T,
+    allValues: Record<string, any>,
+  ) => boolean | string | Promise<boolean | string>;
 };
 
 export interface FormInstance<T extends Record<string, any> = Record<string, any>> {
@@ -24,7 +27,7 @@ export interface FormInstance<T extends Record<string, any> = Record<string, any
 const FormContext = createContext<FormInstance | null>(null);
 
 export function useForm<T extends Record<string, any> = Record<string, any>>(
-  initialValues?: Partial<T>
+  initialValues?: Partial<T>,
 ): [FormInstance<T>] {
   const [values, setValues] = useState<Record<string, any>>(initialValues || {});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -191,7 +194,8 @@ export function FormItem({
       id: (children.props as any).id || id,
       value,
       onChange: (e: any) => {
-        const val = e && e.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e;
+        const val =
+          e && e.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e;
         form.setFieldValue(name, val);
         if (existingOnChange) existingOnChange(e);
       },

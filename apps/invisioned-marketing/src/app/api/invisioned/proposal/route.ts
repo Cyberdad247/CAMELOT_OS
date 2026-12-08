@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     if (!body.clientName || !body.monthlyBudget || !body.signedBy) {
       return NextResponse.json(
         { error: 'clientName, monthlyBudget, and signedBy are required fields' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -45,7 +45,11 @@ export async function POST(req: NextRequest) {
       stagedCrystalRef: `vkg_crystal_${proposalId}`,
     };
 
-    const persistence = await persistHybridRecord('proposals', 'invisioned_proposals.jsonl', proposalRecord);
+    const persistence = await persistHybridRecord(
+      'proposals',
+      'invisioned_proposals.jsonl',
+      proposalRecord,
+    );
 
     return NextResponse.json({
       success: true,
@@ -58,7 +62,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to record proposal agreement', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -70,7 +74,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to read proposals ledger', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

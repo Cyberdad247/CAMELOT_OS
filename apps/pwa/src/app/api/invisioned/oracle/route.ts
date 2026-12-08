@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to process Oracle query', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

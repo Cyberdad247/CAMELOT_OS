@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 const ROUTER_DIR = fileURLToPath(
-  new URL('../../../../../02_FORGE/KINETIC_ARMORY/omnivoice-router', import.meta.url)
+  new URL('../../../../../02_FORGE/KINETIC_ARMORY/omnivoice-router', import.meta.url),
 );
 const TS_NODE_BIN = join(ROUTER_DIR, 'node_modules', 'ts-node', 'dist', 'bin.js');
 const PORT = 3002;
@@ -102,7 +102,7 @@ function ingest(options: IngestOptions = {}): Promise<IngestResult> {
           if (res.statusCode === 202 || res.statusCode === 409) createdSessions.add(session);
           resolve({ status: res.statusCode ?? 0, body: parsed });
         });
-      }
+      },
     );
     req.on('error', reject);
     req.end(body);

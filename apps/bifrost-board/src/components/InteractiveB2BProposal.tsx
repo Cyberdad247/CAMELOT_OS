@@ -3,7 +3,14 @@
 // Compatible with lucide-react
 
 import React, { useState, MouseEvent } from 'react';
-import { Calculator, ShieldCheck, ArrowRight, FileSignature, TrendingUp, Check } from 'lucide-react';
+import {
+  Calculator,
+  ShieldCheck,
+  ArrowRight,
+  FileSignature,
+  TrendingUp,
+  Check,
+} from 'lucide-react';
 
 export interface InteractiveB2BProposalProps {
   clientName?: string;
@@ -19,7 +26,10 @@ export function InteractiveB2BProposal({
   const [volume, setVolume] = useState<number>(initialVolume);
   const [isSigned, setIsSigned] = useState<boolean>(false);
   const [isHovered, setIsHovered] = useState<boolean>(false);
-  const [tilt, setTilt] = useState<{ rotateX: number; rotateY: number }>({ rotateX: 0, rotateY: 0 });
+  const [tilt, setTilt] = useState<{ rotateX: number; rotateY: number }>({
+    rotateX: 0,
+    rotateY: 0,
+  });
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -94,7 +104,10 @@ export function InteractiveB2BProposal({
             <div className="md:col-span-7 space-y-6">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <label htmlFor="volume-slider-bifrost" className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                  <label
+                    htmlFor="volume-slider-bifrost"
+                    className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2"
+                  >
                     <Calculator className="w-4 h-4 text-camelot-gold" />
                     Monthly Energy Consumption / Ad Spend
                   </label>
@@ -123,14 +136,26 @@ export function InteractiveB2BProposal({
 
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div className="bg-[#0B0B0E] p-3 rounded-lg border border-slate-800">
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block">Efficiency Yield</span>
-                  <span className="text-xl font-black text-emerald-400 font-mono">+{efficiencyGain}%</span>
-                  <span className="text-[10px] text-slate-500 block mt-0.5">Automated Arbitrage</span>
+                  <span className="text-[10px] font-mono uppercase text-slate-400 block">
+                    Efficiency Yield
+                  </span>
+                  <span className="text-xl font-black text-emerald-400 font-mono">
+                    +{efficiencyGain}%
+                  </span>
+                  <span className="text-[10px] text-slate-500 block mt-0.5">
+                    Automated Arbitrage
+                  </span>
                 </div>
                 <div className="bg-[#0B0B0E] p-3 rounded-lg border border-slate-800">
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block">Audited Baseline</span>
-                  <span className="text-xl font-black text-camelot-cyan font-mono">Z3 VERIFIED</span>
-                  <span className="text-[10px] text-slate-500 block mt-0.5">Formal Convexity Pass</span>
+                  <span className="text-[10px] font-mono uppercase text-slate-400 block">
+                    Audited Baseline
+                  </span>
+                  <span className="text-xl font-black text-camelot-cyan font-mono">
+                    Z3 VERIFIED
+                  </span>
+                  <span className="text-[10px] text-slate-500 block mt-0.5">
+                    Formal Convexity Pass
+                  </span>
                 </div>
               </div>
             </div>
@@ -146,7 +171,9 @@ export function InteractiveB2BProposal({
               </div>
 
               <div className="pt-2 border-t border-slate-800">
-                <span className="text-[10px] font-mono uppercase text-slate-400">ANNUAL NET BENEFIT</span>
+                <span className="text-[10px] font-mono uppercase text-slate-400">
+                  ANNUAL NET BENEFIT
+                </span>
                 <div className="text-2xl font-bold font-mono text-white mt-0.5">
                   ${annualBenefit.toLocaleString()}
                 </div>

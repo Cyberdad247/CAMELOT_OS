@@ -20,7 +20,9 @@ export default function OfflineFallback() {
             Living Tissue Active
           </h1>
           <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-            Network connectivity to the Cybertronia hub is temporarily suspended. Your local VFS cache, Lakisha HUD audio buffers, and client proposals remain securely encrypted on device.
+            Network connectivity to the Cybertronia hub is temporarily suspended. Your local VFS
+            cache, Lakisha HUD audio buffers, and client proposals remain securely encrypted on
+            device.
           </p>
         </div>
 

@@ -25,7 +25,8 @@ const RITUALS: RitualCard[] = [
     priceNumber: 58.0,
     description:
       'Cardamom warmth balances crisp cedarwood, while pure soy flame provides gentle negative-ion air purification. Formulated for space reset following intense creative or commercial cycles.',
-    ritualNote: 'Light at dusk; allow the melt pool to reach the vessel perimeter before entering meditation.',
+    ritualNote:
+      'Light at dusk; allow the melt pool to reach the vessel perimeter before entering meditation.',
     chamber: 'Hearth / Great Room',
     burnTime: '65+ Hours',
   },
@@ -38,7 +39,8 @@ const RITUALS: RitualCard[] = [
     priceNumber: 64.0,
     description:
       'Vibrant Italian bergamot peel meets dry smoky agarwood and dark Atlas cedar for executive discernment. Shields cognitive bandwidth from digital fatigue.',
-    ritualNote: 'Mist three pumps across workspace perimeter prior to high-stakes architecture reviews.',
+    ritualNote:
+      'Mist three pumps across workspace perimeter prior to high-stakes architecture reviews.',
     chamber: 'Private Study / Terminal Sanctum',
     burnTime: '800+ Atomized Sprays',
   },
@@ -51,7 +53,8 @@ const RITUALS: RitualCard[] = [
     priceNumber: 68.0,
     description:
       'Ancient frankincense tears and earthy myrrh balanced with smoked Tahitian vanilla and dark leather. Anchors the nervous system during deep evening contemplative rites.',
-    ritualNote: 'Ignite charcoal tip on heat-resistant stone plate; allow smoke column to rise undisturbed.',
+    ritualNote:
+      'Ignite charcoal tip on heat-resistant stone plate; allow smoke column to rise undisturbed.',
     chamber: 'Inner Sanctuary / Bedchamber',
     burnTime: '45 Mins per Cone · 24 Count',
   },
@@ -130,10 +133,8 @@ export const ShopByRitualBento: React.FC<ShopByRitualBentoProps> = ({
                 </div>
 
                 <h3 className="text-xl font-serif text-[#F8F7F4] leading-snug">{r.title}</h3>
-                
-                <p className="text-xs font-mono text-[#D4AF37]/90 font-medium">
-                  {r.scent}
-                </p>
+
+                <p className="text-xs font-mono text-[#D4AF37]/90 font-medium">{r.scent}</p>
 
                 <p className="text-xs text-[#F8F7F4]/70 font-light leading-relaxed">
                   {r.description}

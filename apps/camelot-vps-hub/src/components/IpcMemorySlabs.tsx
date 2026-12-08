@@ -12,7 +12,7 @@ export const IpcMemorySlabs: React.FC<IpcMemorySlabsProps> = ({ onOpenDetails })
   });
 
   return (
-    <div 
+    <div
       className="hud-panel hud-glint hud-depth-1 rounded-xl p-3 flex flex-col justify-between h-full group font-mono text-[10px]"
       id="bento-ipc-slabs"
     >
@@ -22,18 +22,18 @@ export const IpcMemorySlabs: React.FC<IpcMemorySlabsProps> = ({ onOpenDetails })
           <h3 className="text-xs font-bold text-cyan-300 uppercase tracking-wider">
             IPC & MEMORY SLAB SYNC
           </h3>
-          <span className="text-[9px] text-slate-400 block uppercase">
-            SUB-MILLISECOND LATENCY
-          </span>
+          <span className="text-[9px] text-slate-400 block uppercase">SUB-MILLISECOND LATENCY</span>
         </div>
-        <div className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer" onClick={onOpenDetails}>
+        <div
+          className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer"
+          onClick={onOpenDetails}
+        >
           <Maximize2 className="w-3 h-3" />
         </div>
       </div>
 
       {/* Main Grid: Latency & Throughput | Slab Matrix | 100% Ring Gauge */}
       <div className="grid grid-cols-12 gap-2 items-center my-1">
-        
         {/* Col 1: Latency & Throughput (Span 4) */}
         <div className="col-span-4 space-y-2">
           <div>
@@ -48,17 +48,15 @@ export const IpcMemorySlabs: React.FC<IpcMemorySlabsProps> = ({ onOpenDetails })
 
         {/* Col 2: Memory Slab Bins Grid (Span 4) */}
         <div className="col-span-4 flex flex-col items-center">
-          <span className="text-[8px] text-slate-400 uppercase block mb-1">
-            MEMORY SLAB BINS
-          </span>
+          <span className="text-[8px] text-slate-400 uppercase block mb-1">MEMORY SLAB BINS</span>
           <div className="grid grid-cols-8 gap-1 p-1 bg-[#020612]/90 rounded border border-cyan-950/80">
             {slabBins.map((color, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="w-1.5 h-1.5 rounded-full"
                 style={{
                   backgroundColor: color,
-                  boxShadow: `0 0 4px ${color}`
+                  boxShadow: `0 0 4px ${color}`,
                 }}
               />
             ))}
@@ -67,13 +65,9 @@ export const IpcMemorySlabs: React.FC<IpcMemorySlabsProps> = ({ onOpenDetails })
 
         {/* Col 3: Sync Status & 100% Circular Ring (Span 4) */}
         <div className="col-span-4 flex flex-col items-center text-center">
-          <span className="text-[7.5px] text-slate-400 uppercase font-semibold">
-            SYNC STATUS
-          </span>
-          <span className="text-[8px] text-emerald-400 font-bold uppercase mb-0.5">
-            OPTIMAL
-          </span>
-          
+          <span className="text-[7.5px] text-slate-400 uppercase font-semibold">SYNC STATUS</span>
+          <span className="text-[8px] text-emerald-400 font-bold uppercase mb-0.5">OPTIMAL</span>
+
           <div className="relative w-12 h-12 flex items-center justify-center">
             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 50 50">
               <circle cx="25" cy="25" r="20" fill="transparent" stroke="#0f172a" strokeWidth="5" />
@@ -95,7 +89,6 @@ export const IpcMemorySlabs: React.FC<IpcMemorySlabsProps> = ({ onOpenDetails })
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

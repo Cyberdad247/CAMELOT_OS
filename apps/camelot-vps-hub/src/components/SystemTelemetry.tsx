@@ -8,7 +8,9 @@ interface SystemTelemetryProps {
 }
 
 export const SystemTelemetry: React.FC<SystemTelemetryProps> = ({ vitals, onOpenDetails }) => {
-  const [history, setHistory] = useState<number[]>([72, 75, 71, 78, 82, 74, 76, 80, 78, 77, 81, 78]);
+  const [history, setHistory] = useState<number[]>([
+    72, 75, 71, 78, 82, 74, 76, 80, 78, 77, 81, 78,
+  ]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -36,7 +38,7 @@ export const SystemTelemetry: React.FC<SystemTelemetryProps> = ({ vitals, onOpen
     .join(' ');
 
   return (
-    <div 
+    <div
       className="hud-panel hud-glint hud-depth-2 rounded-xl p-3 flex flex-col justify-between h-full group font-mono"
       id="bento-system-telemetry"
     >
@@ -46,18 +48,18 @@ export const SystemTelemetry: React.FC<SystemTelemetryProps> = ({ vitals, onOpen
           <h3 className="text-xs font-bold text-cyan-300 uppercase tracking-wider">
             SYSTEM TELEMETRY
           </h3>
-          <span className="text-[9px] text-slate-400 block font-normal">
-            8GB RAM // REAL-TIME
-          </span>
+          <span className="text-[9px] text-slate-400 block font-normal">8GB RAM // REAL-TIME</span>
         </div>
-        <div className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer" onClick={onOpenDetails}>
+        <div
+          className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer"
+          onClick={onOpenDetails}
+        >
           <Maximize2 className="w-3 h-3" />
         </div>
       </div>
 
       {/* Main Row: Memory Allocation Ring + Utilization Sparkline */}
       <div className="grid grid-cols-2 gap-3 my-2 items-center">
-        
         {/* Left: Memory Allocation Donut Meter */}
         <div className="flex flex-col items-center text-center">
           <span className="text-[9px] text-slate-400 font-semibold uppercase tracking-wider mb-1">
@@ -96,7 +98,7 @@ export const SystemTelemetry: React.FC<SystemTelemetryProps> = ({ vitals, onOpen
           <span className="text-[9px] text-slate-400 font-semibold uppercase tracking-wider text-right">
             UTILIZATION OVER TIME
           </span>
-          
+
           <div className="relative h-14 w-full bg-[#020612]/90 rounded border border-cyan-950/80 p-1 flex items-center">
             {/* Axis Y scale markers */}
             <div className="absolute left-1 inset-y-1 flex flex-col justify-between text-[7px] text-slate-600 font-mono pointer-events-none">
@@ -117,11 +119,8 @@ export const SystemTelemetry: React.FC<SystemTelemetryProps> = ({ vitals, onOpen
             </svg>
           </div>
 
-          <div className="text-right text-[8px] text-slate-500 mt-1 font-mono">
-            60 SECONDS
-          </div>
+          <div className="text-right text-[8px] text-slate-500 mt-1 font-mono">60 SECONDS</div>
         </div>
-
       </div>
     </div>
   );

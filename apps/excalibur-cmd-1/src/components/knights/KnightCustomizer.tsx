@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { useEcosystemStore, INITIAL_KNIGHTS, KnightPersonality } from '../../state/useEcosystemStore';
+import {
+  useEcosystemStore,
+  INITIAL_KNIGHTS,
+  KnightPersonality,
+} from '../../state/useEcosystemStore';
 import { KnightCard } from './KnightCard';
 import { GlassPanel } from '../ui/GlassPanel';
 import { Sliders, Sparkles, Volume2, Shield, RotateCcw, Check } from 'lucide-react';
@@ -17,11 +21,11 @@ export function KnightCustomizer() {
               ...k,
               oceanScores: {
                 ...k.oceanScores,
-                [trait]: value
-              }
+                [trait]: value,
+              },
             }
-          : k
-      )
+          : k,
+      ),
     );
   };
 
@@ -86,7 +90,9 @@ export function KnightCustomizer() {
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-['JetBrains_Mono']">
               <span className="text-[#D4AF37] font-bold">Openness to Experience</span>
-              <span className="text-emerald-400 font-bold">{activeKnight.oceanScores.openness} / 100</span>
+              <span className="text-emerald-400 font-bold">
+                {activeKnight.oceanScores.openness} / 100
+              </span>
             </div>
             <input
               type="range"
@@ -97,7 +103,8 @@ export function KnightCustomizer() {
               className="w-full accent-[#D4AF37] cursor-pointer"
             />
             <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">
-              Affects speculative architectural proposals, GraphRAG memory queries, and novel prompt synthesis.
+              Affects speculative architectural proposals, GraphRAG memory queries, and novel prompt
+              synthesis.
             </p>
           </div>
 
@@ -105,7 +112,9 @@ export function KnightCustomizer() {
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-['JetBrains_Mono']">
               <span className="text-[#D4AF37] font-bold">Conscientiousness & Rigor</span>
-              <span className="text-emerald-400 font-bold">{activeKnight.oceanScores.conscientiousness} / 100</span>
+              <span className="text-emerald-400 font-bold">
+                {activeKnight.oceanScores.conscientiousness} / 100
+              </span>
             </div>
             <input
               type="range"
@@ -116,7 +125,8 @@ export function KnightCustomizer() {
               className="w-full accent-[#D4AF37] cursor-pointer"
             />
             <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">
-              Enforces strict 4GB RAM ceiling, Z3 SMT solver verification, and zero tolerance for syntax flaws.
+              Enforces strict 4GB RAM ceiling, Z3 SMT solver verification, and zero tolerance for
+              syntax flaws.
             </p>
           </div>
 
@@ -124,7 +134,9 @@ export function KnightCustomizer() {
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-['JetBrains_Mono']">
               <span className="text-[#D4AF37] font-bold">Extraversion (Voice Verbosity)</span>
-              <span className="text-emerald-400 font-bold">{activeKnight.oceanScores.extraversion} / 100</span>
+              <span className="text-emerald-400 font-bold">
+                {activeKnight.oceanScores.extraversion} / 100
+              </span>
             </div>
             <input
               type="range"
@@ -143,7 +155,9 @@ export function KnightCustomizer() {
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-['JetBrains_Mono']">
               <span className="text-[#D4AF37] font-bold">Agreeableness & Protocol Harmony</span>
-              <span className="text-emerald-400 font-bold">{activeKnight.oceanScores.agreeableness} / 100</span>
+              <span className="text-emerald-400 font-bold">
+                {activeKnight.oceanScores.agreeableness} / 100
+              </span>
             </div>
             <input
               type="range"
@@ -161,8 +175,12 @@ export function KnightCustomizer() {
           {/* Neuroticism */}
           <div className="space-y-2 md:col-span-2">
             <div className="flex justify-between text-xs font-['JetBrains_Mono']">
-              <span className="text-[#D4AF37] font-bold">Neuroticism (Security Alert Sensitivity)</span>
-              <span className="text-emerald-400 font-bold">{activeKnight.oceanScores.neuroticism} / 100</span>
+              <span className="text-[#D4AF37] font-bold">
+                Neuroticism (Security Alert Sensitivity)
+              </span>
+              <span className="text-emerald-400 font-bold">
+                {activeKnight.oceanScores.neuroticism} / 100
+              </span>
             </div>
             <input
               type="range"
@@ -173,7 +191,8 @@ export function KnightCustomizer() {
               className="w-full accent-[#D4AF37] cursor-pointer"
             />
             <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">
-              Sensitivity to memory leaks, out-of-bounds execution, and unverified inbound network telemetry.
+              Sensitivity to memory leaks, out-of-bounds execution, and unverified inbound network
+              telemetry.
             </p>
           </div>
         </div>

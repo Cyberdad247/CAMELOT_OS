@@ -15,7 +15,9 @@ export const MicroFPSMeter: React.FC<MicroFPSMeterProps> = ({
 }) => {
   const [fps, setFps] = useState<number>(targetFps);
   const frameCount = useRef(0);
-  const lastTime = useRef<number>(typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const lastTime = useRef<number>(
+    typeof performance !== 'undefined' ? performance.now() : Date.now(),
+  );
   const rafId = useRef<number | null>(null);
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export const MicroFPSMeter: React.FC<MicroFPSMeterProps> = ({
       className={cn(
         'inline-flex items-center gap-1.5 px-2 py-0.5 rounded border bg-[#050510]/80 backdrop-blur-sm font-mono text-[10px] select-none',
         badgeBorder,
-        className
+        className,
       )}
       title={`Client rendering rate: ${fps} FPS (Target: ${targetFps}Hz)`}
     >

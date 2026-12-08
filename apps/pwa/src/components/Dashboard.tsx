@@ -117,7 +117,8 @@ export function Dashboard() {
                   WorldTree Sovereign Mesh &amp; Knowledge Graph
                 </h2>
                 <p className="mt-1 font-mono text-xs text-white/50">
-                  WebGPU Structure-of-Arrays (SoA) · 60+ FPS Hardware Instancing · 4GB Edge Scarcity Protocol
+                  WebGPU Structure-of-Arrays (SoA) · 60+ FPS Hardware Instancing · 4GB Edge Scarcity
+                  Protocol
                 </p>
               </div>
               <WorldTreeWebGpuCanvas initialNodeCount={8192} className="min-h-[500px]" />
@@ -134,7 +135,7 @@ export function Dashboard() {
                         (performance as unknown as { memory: { usedJSHeapSize: number } }).memory
                           .usedJSHeapSize /
                         (1024 * 1024 * 1024)
-                      ).toFixed(2)
+                      ).toFixed(2),
                     )
                   : 1.15
               }

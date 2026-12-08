@@ -11,14 +11,14 @@ interface ThreeWorldTreeSceneProps {
 export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
   onHotspotClick,
   energyPulseTrigger = 0,
-  depthLayer = 5
+  depthLayer = 5,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mouseRef = useRef<{ x: number; y: number; targetX: number; targetY: number }>({
     x: 0,
     y: 0,
     targetX: 0,
-    targetY: 0
+    targetY: 0,
   });
 
   const shockwavesRef = useRef<{ mesh: THREE.Mesh; scale: number; opacity: number }[]>([]);
@@ -53,20 +53,27 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       // Temporarily suppress console.error and console.warn to avoid triggering error overlays for WebGL fallback
       console.error = () => {};
       console.warn = () => {};
-      
+
       const canvas = document.createElement('canvas');
-      canvas.addEventListener('webglcontextcreationerror', (e) => {
-        e.preventDefault();
-      }, false);
-      
-      const gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-      
+      canvas.addEventListener(
+        'webglcontextcreationerror',
+        (e) => {
+          e.preventDefault();
+        },
+        false,
+      );
+
+      const gl =
+        canvas.getContext('webgl2') ||
+        canvas.getContext('webgl') ||
+        canvas.getContext('experimental-webgl');
+
       if (!gl) {
         throw new Error('WebGL not supported');
       }
-      
+
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, canvas });
-      
+
       // Restore console methods
       console.error = originalError;
       console.warn = originalWarn;
@@ -74,7 +81,9 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       // Restore console methods
       console.error = originalError;
       console.warn = originalWarn;
-      console.log("WebGL is not supported or context could not be created in this environment. Proceeding without 3D background.");
+      console.log(
+        'WebGL is not supported or context could not be created in this environment. Proceeding without 3D background.',
+      );
       return;
     }
     renderer.setSize(width, height);
@@ -102,7 +111,15 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
     const particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const velocities: { vx: number; vy: number; vz: number; radius: number; angle: number; speed: number; yBase: number }[] = [];
+    const velocities: {
+      vx: number;
+      vy: number;
+      vz: number;
+      radius: number;
+      angle: number;
+      speed: number;
+      yBase: number;
+    }[] = [];
 
     const palette = [
       new THREE.Color('#22d3ee'),
@@ -110,14 +127,14 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       new THREE.Color('#fbbf24'),
       new THREE.Color('#c084fc'),
       new THREE.Color('#38bdf8'),
-      new THREE.Color('#f59e0b')
+      new THREE.Color('#f59e0b'),
     ];
 
     for (let i = 0; i < particleCount; i++) {
       const radius = 10 + Math.random() * 45;
       const angle = Math.random() * Math.PI * 2;
       const yBase = (Math.random() - 0.45) * 60;
-      
+
       positions[i * 3] = Math.cos(angle) * radius;
       positions[i * 3 + 1] = yBase;
       positions[i * 3 + 2] = Math.sin(angle) * radius * 0.4;
@@ -134,7 +151,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
         radius,
         angle,
         speed: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
-        yBase
+        yBase,
       });
     }
 
@@ -163,7 +180,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       transparent: true,
       opacity: 0.85,
       blending: THREE.AdditiveBlending,
-      depthWrite: false
+      depthWrite: false,
     });
 
     const particleSystem = new THREE.Points(particleGeo, particleMat);
@@ -186,7 +203,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       emissiveIntensity: 0.4,
       metalness: 0.9,
       roughness: 0.2,
-      wireframe: false
+      wireframe: false,
     });
     const ouroborosTorus = new THREE.Mesh(torusGeo, torusMat);
     ouroborosTorus.rotation.x = Math.PI * 0.45;
@@ -199,7 +216,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       wireframe: true,
       transparent: true,
       opacity: 0.35,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const ouroborosCage = new THREE.Mesh(cageGeo, cageMat);
     ouroborosCage.rotation.x = Math.PI * 0.45;
@@ -217,7 +234,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       wireframe: true,
       transparent: true,
       opacity: 0.45,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const leftBrainMesh = new THREE.Mesh(brainGeo, leftBrainMat);
     leftBrainGroup.add(leftBrainMesh);
@@ -231,7 +248,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       wireframe: true,
       transparent: true,
       opacity: 0.45,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const rightBrainMesh = new THREE.Mesh(brainGeo, rightBrainMat);
     rightBrainGroup.add(rightBrainMesh);
@@ -242,22 +259,32 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
     const leftCurve = new THREE.QuadraticBezierCurve3(
       new THREE.Vector3(-36, 1, 0),
       new THREE.Vector3(-18, -10, 10),
-      new THREE.Vector3(0, -6, 5)
+      new THREE.Vector3(0, -6, 5),
     );
     const rightCurve = new THREE.QuadraticBezierCurve3(
       new THREE.Vector3(36, 1, 0),
       new THREE.Vector3(18, -10, 10),
-      new THREE.Vector3(0, -6, 5)
+      new THREE.Vector3(0, -6, 5),
     );
 
     // Visible Conduits
     const leftConduitGeo = new THREE.BufferGeometry().setFromPoints(leftCurve.getPoints(50));
-    const leftConduitMat = new THREE.LineBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending });
+    const leftConduitMat = new THREE.LineBasicMaterial({
+      color: 0xc084fc,
+      transparent: true,
+      opacity: 0.15,
+      blending: THREE.AdditiveBlending,
+    });
     const leftConduit = new THREE.Line(leftConduitGeo, leftConduitMat);
     scene.add(leftConduit);
 
     const rightConduitGeo = new THREE.BufferGeometry().setFromPoints(rightCurve.getPoints(50));
-    const rightConduitMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending });
+    const rightConduitMat = new THREE.LineBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.15,
+      blending: THREE.AdditiveBlending,
+    });
     const rightConduit = new THREE.Line(rightConduitGeo, rightConduitMat);
     scene.add(rightConduit);
 
@@ -265,7 +292,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
     const photonGeo = new THREE.SphereGeometry(0.9, 12, 12);
     const leftPhotonMat = new THREE.MeshBasicMaterial({
       color: 0xf472b6,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const leftPhoton = new THREE.Mesh(photonGeo, leftPhotonMat);
     scene.add(leftPhoton);
@@ -273,14 +300,14 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
     // Right Photon
     const rightPhotonMat = new THREE.MeshBasicMaterial({
       color: 0x22d3ee,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const rightPhoton = new THREE.Mesh(photonGeo, rightPhotonMat);
     scene.add(rightPhoton);
 
     // 8. 3D Floating Viking Drakkar Vessel
     const shipGroup = new THREE.Group();
-    
+
     // 8b. Central Data Spine (Yggdrasil Core)
     const spineGeo = new THREE.CylinderGeometry(2, 2, 160, 12, 30, true);
     const spineMat = new THREE.MeshBasicMaterial({
@@ -288,7 +315,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       wireframe: true,
       transparent: true,
       opacity: 0.25,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const dataSpine = new THREE.Mesh(spineGeo, spineMat);
     scene.add(dataSpine);
@@ -299,18 +326,18 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       wireframe: true,
       transparent: true,
       opacity: 0.1,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const outerDataSpine = new THREE.Mesh(outerSpineGeo, outerSpineMat);
     scene.add(outerDataSpine);
-    
+
     // Hull
     const hullGeo = new THREE.CylinderGeometry(0.8, 1.4, 8, 8);
     const hullMat = new THREE.MeshStandardMaterial({
       color: 0x0284c7,
       emissive: 0x0369a1,
       metalness: 0.8,
-      roughness: 0.3
+      roughness: 0.3,
     });
     const hull = new THREE.Mesh(hullGeo, hullMat);
     hull.rotation.z = Math.PI / 2;
@@ -323,7 +350,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
       wireframe: true,
       transparent: true,
       opacity: 0.7,
-      side: THREE.DoubleSide
+      side: THREE.DoubleSide,
     });
     const sail = new THREE.Mesh(sailGeo, sailMat);
     sail.position.set(0, 3, 0);
@@ -464,21 +491,21 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
         transparent: true,
         opacity: 0.9,
         side: THREE.DoubleSide,
-        blending: THREE.AdditiveBlending
+        blending: THREE.AdditiveBlending,
       });
       const ringMesh = new THREE.Mesh(ringGeo, ringMat);
       ringMesh.position.set(0, 0, 10);
       shockwavesRef.current.push({
         mesh: ringMesh,
         scale: 1,
-        opacity: 0.9
+        opacity: 0.9,
       });
     }
   }, [energyPulseTrigger]);
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
+      ref={containerRef}
       className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden"
     />
   );

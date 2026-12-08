@@ -70,14 +70,16 @@ afterEach(() => {
 
 describe('operator session', () => {
   it('rejects an unauthenticated caller with 401', async () => {
-    const response = await POST(frameRequest({ token: null, url: 'http://camelot.example/api/voice/frames' }));
+    const response = await POST(
+      frameRequest({ token: null, url: 'http://camelot.example/api/voice/frames' }),
+    );
     expect(response.status).toBe(401);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('rejects a wrong operator token with 401', async () => {
     const response = await POST(
-      frameRequest({ token: 'not-the-token', url: 'http://camelot.example/api/voice/frames' })
+      frameRequest({ token: 'not-the-token', url: 'http://camelot.example/api/voice/frames' }),
     );
     expect(response.status).toBe(401);
     expect(fetchMock).not.toHaveBeenCalled();
@@ -98,9 +100,9 @@ describe('operator session', () => {
   it('denies a session with a tampered capability cookie', async () => {
     const request = frameRequest({ token: null, url: 'http://camelot.example/api/voice/frames' });
     // Hand-forged sidecar: valid JSON shape, unsigned payload.
-    const payload = Buffer.from(JSON.stringify({ version: 1, capabilities: ['voice.use'] })).toString(
-      'base64url'
-    );
+    const payload = Buffer.from(
+      JSON.stringify({ version: 1, capabilities: ['voice.use'] }),
+    ).toString('base64url');
     request.headers.set('cookie', `camelot_operator_caps=${payload}.forged-signature`);
     const response = await POST(request);
     expect(response.status).toBe(401);
@@ -188,7 +190,7 @@ describe('frame metadata', () => {
 describe('payload size', () => {
   it('rejects a declared length above the 3,200 byte frame bound', async () => {
     const response = await POST(
-      frameRequest({ declaredLength: 3_202, body: new Int16Array(1_601).buffer })
+      frameRequest({ declaredLength: 3_202, body: new Int16Array(1_601).buffer }),
     );
     expect(response.status).toBe(413);
     expect(fetchMock).not.toHaveBeenCalled();

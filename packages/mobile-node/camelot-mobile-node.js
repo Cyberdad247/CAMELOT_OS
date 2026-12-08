@@ -13,7 +13,7 @@ let voiceAuthState = {
   lastAuthTimestamp: new Date().toISOString(),
   confidence: 0.98,
   tier: 'PRIMARY_KING_ARTHUR',
-  biometric_algorithm: 'ONNX_D_VECTOR_256'
+  biometric_algorithm: 'ONNX_D_VECTOR_256',
 };
 
 const offlineQueue = [];
@@ -36,13 +36,15 @@ function getDeviceInfo() {
     battery: runTermuxApi('battery-status'),
     voice_auth: voiceAuthState,
     offline_queue_size: offlineQueue.length,
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
   };
 }
 
 function sendNotification(title, content) {
   try {
-    execSync(`termux-notification -t "${title}" -c "${content}" --id camelot_mobile`, { timeout: 2000 });
+    execSync(`termux-notification -t "${title}" -c "${content}" --id camelot_mobile`, {
+      timeout: 2000,
+    });
     return true;
   } catch (e) {
     return false;
@@ -71,13 +73,15 @@ const server = http.createServer((req, res) => {
 
   if (url === '/voice/auth' && req.method === 'POST') {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
     req.on('end', () => {
       try {
         const payload = JSON.parse(body);
         if (payload.confidence !== undefined) {
           voiceAuthState.confidence = payload.confidence;
-          voiceAuthState.authenticated = payload.confidence >= 0.60;
+          voiceAuthState.authenticated = payload.confidence >= 0.6;
           voiceAuthState.lastAuthTimestamp = new Date().toISOString();
         }
         res.writeHead(200);
@@ -92,7 +96,9 @@ const server = http.createServer((req, res) => {
 
   if (url === '/queue' && req.method === 'POST') {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
     req.on('end', () => {
       try {
         const payload = JSON.parse(body);
@@ -100,7 +106,7 @@ const server = http.createServer((req, res) => {
           id: `queue_${Date.now()}`,
           command: payload.command,
           timestamp: new Date().toISOString(),
-          signature: payload.signature || 'LOCAL_ED25519_PENDING'
+          signature: payload.signature || 'LOCAL_ED25519_PENDING',
         });
         res.writeHead(200);
         res.end(JSON.stringify({ success: true, queue_length: offlineQueue.length }));
@@ -114,7 +120,9 @@ const server = http.createServer((req, res) => {
 
   if (url === '/notify' && req.method === 'POST') {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
     req.on('end', () => {
       try {
         const payload = JSON.parse(body);
@@ -131,7 +139,9 @@ const server = http.createServer((req, res) => {
 
   if (url === '/speak' && req.method === 'POST') {
     let body = '';
-    req.on('data', chunk => { body += chunk; });
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
     req.on('end', () => {
       try {
         const payload = JSON.parse(body);

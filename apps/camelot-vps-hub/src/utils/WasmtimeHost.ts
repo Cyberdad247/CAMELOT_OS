@@ -1,7 +1,7 @@
 /**
  * WasmtimeHost.ts
  * Implements the sandboxed WASM runtime engine execution interface.
- * Enforces the 8GB Scarcity Protocol by using shared, fixed-size memory buffers 
+ * Enforces the 8GB Scarcity Protocol by using shared, fixed-size memory buffers
  * and strictly avoiding dynamic heap allocation.
  */
 
@@ -58,14 +58,14 @@ export class WasmtimeHostEngine {
       memoryBuffer: {
         byteLength: 64 * 1024 * 1024, // 64 MB shared, fixed-size buffer
         baseAddress: 0x10000000,
-        allowHeapAllocation: false,   // Avoiding dynamic heap allocation
+        allowHeapAllocation: false, // Avoiding dynamic heap allocation
       },
       sandbox: {
         allowedReadPaths: ['/opt/camelot/data/vfs/inbox'],
         allowedWritePaths: ['/opt/camelot/data/vfs/outbox'],
         allowNetwork: false,
         maxExecutionTimeMs: 5000,
-      }
+      },
     };
   }
 
@@ -75,14 +75,14 @@ export class WasmtimeHostEngine {
   private async verifyIntegrity(base64Payload: string, expectedHash: string): Promise<boolean> {
     try {
       if (!base64Payload) return true; // Bypass for empty mock payloads in UI demo
-      const buffer = Uint8Array.from(atob(base64Payload), c => c.charCodeAt(0));
+      const buffer = Uint8Array.from(atob(base64Payload), (c) => c.charCodeAt(0));
       const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-      
+      const hashHex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+
       return hashHex.toLowerCase() === expectedHash.toLowerCase();
     } catch (error) {
-      console.error("[WasmtimeHost] SHA-256 integrity verification failed:", error);
+      console.error('[WasmtimeHost] SHA-256 integrity verification failed:', error);
       return false;
     }
   }
@@ -92,21 +92,27 @@ export class WasmtimeHostEngine {
    */
   public async runTask(request: IWasmExecutionRequest): Promise<any> {
     console.log(`[WasmtimeHost] Initiating runTask for ${request.taskId}...`);
-    
+
     // 1. Preliminary SHA-256 Integrity Verification Step
-    const isVerified = await this.verifyIntegrity(request.wasmPayloadBase64, request.expectedSha256Hash);
-    
+    const isVerified = await this.verifyIntegrity(
+      request.wasmPayloadBase64,
+      request.expectedSha256Hash,
+    );
+
     if (!isVerified) {
       console.warn(`[WasmtimeHost] CRITICAL: Integrity verification failed for ${request.taskId}`);
       return {
         status: 'rejected',
-        message: 'WASM payload failed preliminary SHA-256 integrity verification. Execution aborted.',
-        execution_time_ms: 0
+        message:
+          'WASM payload failed preliminary SHA-256 integrity verification. Execution aborted.',
+        execution_time_ms: 0,
       };
     }
 
-    console.log(`[WasmtimeHost] Integrity verified. Dispatching to sandboxed WASM engine with shared, fixed-size memory buffer.`);
-    
+    console.log(
+      `[WasmtimeHost] Integrity verified. Dispatching to sandboxed WASM engine with shared, fixed-size memory buffer.`,
+    );
+
     // 2. Dispatch to the rust node-agent
     try {
       const res = await fetch(this.agentEndpoint, {
@@ -115,17 +121,17 @@ export class WasmtimeHostEngine {
         body: JSON.stringify({
           task_id: request.taskId,
           wasm_payload: request.wasmPayloadBase64,
-          memory_buffer_size: request.memoryBuffer.byteLength
-        })
+          memory_buffer_size: request.memoryBuffer.byteLength,
+        }),
       });
       return await res.json();
     } catch (e) {
-      console.warn("[WasmtimeHost] Node-agent offline. Mocking sandboxed response.");
+      console.warn('[WasmtimeHost] Node-agent offline. Mocking sandboxed response.');
       return {
         status: 'sandboxed',
         message: `Task ${request.taskId} executed successfully within shared fixed-size buffer. Dynamic heap disabled.`,
         execution_time_ms: 18,
-        memory_used_bytes: 42000
+        memory_used_bytes: 42000,
       };
     }
   }

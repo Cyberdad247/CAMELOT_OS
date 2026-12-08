@@ -27,9 +27,7 @@ export function KnightCard({ knight, isSelected, onSelect }: Props) {
               <h3 className="font-['Cinzel'] font-bold text-sm text-[#D4AF37] flex items-center gap-1.5">
                 {knight.name}
               </h3>
-              <p className="text-[10px] font-['JetBrains_Mono'] text-[#F1EFF4]/60">
-                {knight.role}
-              </p>
+              <p className="text-[10px] font-['JetBrains_Mono'] text-[#F1EFF4]/60">{knight.role}</p>
             </div>
           </div>
 
@@ -58,7 +56,9 @@ export function KnightCard({ knight, isSelected, onSelect }: Props) {
             </div>
             <div>
               <span className="text-white/40 block">C</span>
-              <span className="text-emerald-400 font-bold">{knight.oceanScores.conscientiousness}</span>
+              <span className="text-emerald-400 font-bold">
+                {knight.oceanScores.conscientiousness}
+              </span>
             </div>
             <div>
               <span className="text-white/40 block">E</span>

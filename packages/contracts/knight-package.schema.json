@@ -71,12 +71,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUSPENDED",
-        "REVOKED",
-        "SUPERSEDED"
-      ]
+      "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "SUPERSEDED"]
     },
     "persona_id": {
       "type": "string",
@@ -151,24 +146,11 @@
     },
     "max_risk_tier": {
       "type": "string",
-      "enum": [
-        "T0",
-        "T1",
-        "T2",
-        "T3",
-        "T4"
-      ]
+      "enum": ["T0", "T1", "T2", "T3", "T4"]
     },
     "max_cognition_ceiling": {
       "type": "string",
-      "enum": [
-        "L0",
-        "L1",
-        "L2",
-        "L3",
-        "L4",
-        "L5"
-      ]
+      "enum": ["L0", "L1", "L2", "L3", "L4", "L5"]
     },
     "prohibited_capabilities": {
       "type": "array",

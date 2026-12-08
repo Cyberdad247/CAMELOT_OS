@@ -1,29 +1,29 @@
-export type NodeState = 
-  | 'verified' 
-  | 'running' 
-  | 'approval_required' 
-  | 'failed' 
-  | 'quarantined' 
+export type NodeState =
+  | 'verified'
+  | 'running'
+  | 'approval_required'
+  | 'failed'
+  | 'quarantined'
   | 'stale';
 
 export type RiskTier = 'R1' | 'R2' | 'R3' | 'R4';
 
-export type NodeKind = 
-  | 'mission' 
-  | 'task' 
-  | 'manifest' 
-  | 'verifier' 
-  | 'service' 
-  | 'memory_palace' 
-  | 'drakkar_buffer' 
+export type NodeKind =
+  | 'mission'
+  | 'task'
+  | 'manifest'
+  | 'verifier'
+  | 'service'
+  | 'memory_palace'
+  | 'drakkar_buffer'
   | 'ssm_loop';
 
-export type LinkKind = 
-  | 'produced' 
-  | 'depends_on' 
-  | 'verifies' 
-  | 'flows_to' 
-  | 'synthesizes' 
+export type LinkKind =
+  | 'produced'
+  | 'depends_on'
+  | 'verifies'
+  | 'flows_to'
+  | 'synthesizes'
   | 'quarantines';
 
 export interface GraphNode {

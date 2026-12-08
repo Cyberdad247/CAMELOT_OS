@@ -24,7 +24,7 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
       onClick,
       ...props
     },
-    ref
+    ref,
   ) => {
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       if (disabled || loading) return;
@@ -36,9 +36,12 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
 
     const variantStyles = {
       gold: 'bg-[#050510]/85 border-[#D4AF37]/50 text-[#F1EFF4] hover:border-[#D4AF37] hover:bg-[#D4AF37]/15 shadow-[0_0_15px_rgba(212,175,55,0.15)] active:scale-[0.98]',
-      purple: 'bg-[#050510]/85 border-[#9D4EDD]/50 text-[#F1EFF4] hover:border-[#9D4EDD] hover:bg-[#4B0082]/30 shadow-[0_0_15px_rgba(157,78,221,0.2)] active:scale-[0.98]',
-      ghost: 'bg-transparent border-white/10 text-[#F1EFF4]/80 hover:text-white hover:border-white/30 hover:bg-white/5 active:scale-[0.98]',
-      danger: 'bg-[#DE4258]/10 border-[#DE4258]/50 text-[#DE4258] hover:border-[#DE4258] hover:bg-[#DE4258]/25 shadow-[0_0_15px_rgba(222,66,88,0.2)] active:scale-[0.98]',
+      purple:
+        'bg-[#050510]/85 border-[#9D4EDD]/50 text-[#F1EFF4] hover:border-[#9D4EDD] hover:bg-[#4B0082]/30 shadow-[0_0_15px_rgba(157,78,221,0.2)] active:scale-[0.98]',
+      ghost:
+        'bg-transparent border-white/10 text-[#F1EFF4]/80 hover:text-white hover:border-white/30 hover:bg-white/5 active:scale-[0.98]',
+      danger:
+        'bg-[#DE4258]/10 border-[#DE4258]/50 text-[#DE4258] hover:border-[#DE4258] hover:bg-[#DE4258]/25 shadow-[0_0_15px_rgba(222,66,88,0.2)] active:scale-[0.98]',
     };
 
     const sizeStyles = {
@@ -59,7 +62,7 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
           'disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100',
           variantStyles[variant],
           sizeStyles[size],
-          className
+          className,
         )}
         {...props}
       >
@@ -75,7 +78,7 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
         <span>{children}</span>
       </button>
     );
-  }
+  },
 );
 
 TacticalButton.displayName = 'TacticalButton';

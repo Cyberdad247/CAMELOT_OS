@@ -14,12 +14,48 @@ export interface CartridgeDescriptor {
 }
 
 export const AVAILABLE_CARTRIDGES: CartridgeDescriptor[] = [
-  { id: 'crt_01', name: 'Midas Lead Capture', ramCost: 45, category: 'Conversion', description: 'Zero-latency client intent conversion funnel' },
-  { id: 'crt_02', name: 'B2B ROI Calculator', ramCost: 65, category: 'Sales', description: '2.5D spatial client handoff & interactive pricing' },
-  { id: 'crt_03', name: 'SEO Forensic Scout', ramCost: 120, category: 'Intel', description: 'Organic entity audit & backlink graph miner' },
-  { id: 'crt_04', name: 'Client Portal Comm', ramCost: 85, category: 'UX', description: 'Real-time WebSocket client briefing feed' },
-  { id: 'crt_05', name: 'Agentic Ads Swarm', ramCost: 210, category: 'Ops', description: 'Multi-channel B2B campaign ROI optimizer' },
-  { id: 'crt_06', name: 'WebGPU Spatial Hub', ramCost: 315, category: 'Visual', description: 'Holographic 3D workspace turntable' },
+  {
+    id: 'crt_01',
+    name: 'Midas Lead Capture',
+    ramCost: 45,
+    category: 'Conversion',
+    description: 'Zero-latency client intent conversion funnel',
+  },
+  {
+    id: 'crt_02',
+    name: 'B2B ROI Calculator',
+    ramCost: 65,
+    category: 'Sales',
+    description: '2.5D spatial client handoff & interactive pricing',
+  },
+  {
+    id: 'crt_03',
+    name: 'SEO Forensic Scout',
+    ramCost: 120,
+    category: 'Intel',
+    description: 'Organic entity audit & backlink graph miner',
+  },
+  {
+    id: 'crt_04',
+    name: 'Client Portal Comm',
+    ramCost: 85,
+    category: 'UX',
+    description: 'Real-time WebSocket client briefing feed',
+  },
+  {
+    id: 'crt_05',
+    name: 'Agentic Ads Swarm',
+    ramCost: 210,
+    category: 'Ops',
+    description: 'Multi-channel B2B campaign ROI optimizer',
+  },
+  {
+    id: 'crt_06',
+    name: 'WebGPU Spatial Hub',
+    ramCost: 315,
+    category: 'Visual',
+    description: 'Holographic 3D workspace turntable',
+  },
 ];
 
 export const MAX_RAM_ENVELOPE = 512; // 512MB Strict Worker / WASM Limit
@@ -75,7 +111,7 @@ export function TenantCartridgeManager() {
 
       if (evictedList.length > 0) {
         setEvictedNotice(
-          `[LRU EVICTION INTERCEPT]: Evicted ${evictedList.join(', ')} to viking:// persistent block storage. Hardware envelope locked under 512MB.`
+          `[LRU EVICTION INTERCEPT]: Evicted ${evictedList.join(', ')} to viking:// persistent block storage. Hardware envelope locked under 512MB.`,
         );
       }
     }, 180);
@@ -143,8 +179,8 @@ export function TenantCartridgeManager() {
               ramPercentage > 85
                 ? 'bg-red-500'
                 : ramPercentage > 60
-                ? 'bg-amber-400'
-                : 'bg-emerald-400'
+                  ? 'bg-amber-400'
+                  : 'bg-emerald-400'
             }`}
             style={{ width: `${ramPercentage}%` }}
           />
@@ -191,9 +227,7 @@ export function TenantCartridgeManager() {
                 <h3 className="text-base font-black text-white uppercase tracking-tight">
                   {cart.name}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
-                  {cart.description}
-                </p>
+                <p className="text-xs text-slate-400 mt-1">{cart.description}</p>
               </div>
 
               <div className="mt-5 pt-3 border-t border-slate-800 flex justify-between items-center">
@@ -225,7 +259,8 @@ export function TenantCartridgeManager() {
           Lady Mnemosyne State Freezer Active &bull; Viking WAL2 Block Storage
         </span>
         <span>
-          ENVELOPE GOVERNOR: <span className="text-emerald-400 font-bold">512MB WASM LIMIT (STRICT)</span>
+          ENVELOPE GOVERNOR:{' '}
+          <span className="text-emerald-400 font-bold">512MB WASM LIMIT (STRICT)</span>
         </span>
       </footer>
     </div>

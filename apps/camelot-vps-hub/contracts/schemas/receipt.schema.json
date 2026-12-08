@@ -15,6 +15,15 @@
     "parent_receipt_hash": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" },
     "signature": { "type": "string" }
   },
-  "required": ["receipt_id", "timestamp", "tenant_id", "actor_id", "action_type", "resource_uri", "payload_hash", "signature"],
+  "required": [
+    "receipt_id",
+    "timestamp",
+    "tenant_id",
+    "actor_id",
+    "action_type",
+    "resource_uri",
+    "payload_hash",
+    "signature"
+  ],
   "additionalProperties": false
 }

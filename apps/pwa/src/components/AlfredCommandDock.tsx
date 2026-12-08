@@ -45,8 +45,8 @@ export function AlfredCommandDock() {
               isListening
                 ? 'border-emerald-400 bg-emerald-950/60 shadow-emerald-500/40 shadow-lg scale-105'
                 : isSpeaking
-                ? 'border-gold bg-gold/20 shadow-gold/50 shadow-lg scale-105'
-                : 'border-gold/40 bg-smoke-900'
+                  ? 'border-gold bg-gold/20 shadow-gold/50 shadow-lg scale-105'
+                  : 'border-gold/40 bg-smoke-900'
             }`}
           >
             <span className="text-2xl animate-pulse">👑</span>
@@ -54,7 +54,11 @@ export function AlfredCommandDock() {
           <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-obsidian">
             <span
               className={`h-2 w-2 rounded-full ${
-                isListening ? 'bg-emerald-400 animate-ping' : isSpeaking ? 'bg-gold animate-bounce' : 'bg-gold/40'
+                isListening
+                  ? 'bg-emerald-400 animate-ping'
+                  : isSpeaking
+                    ? 'bg-gold animate-bounce'
+                    : 'bg-gold/40'
               }`}
             />
           </span>
@@ -66,9 +70,7 @@ export function AlfredCommandDock() {
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-smoke-800 border border-gold/20 text-gold-light">
               KICKBOX WASM VAD
             </span>
-            <span className="text-[10px] font-mono text-white/40">
-              {audioLatencyMs}ms Latency
-            </span>
+            <span className="text-[10px] font-mono text-white/40">{audioLatencyMs}ms Latency</span>
           </div>
           <p className="text-xs text-white/60 font-mono truncate max-w-md mt-0.5">
             {transcription}

@@ -47,7 +47,10 @@ export default function ProgressiveVideoGateway({
   useEffect(() => {
     // 1. Check client accessibility & network constraints
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const hasSaveData = typeof navigator !== 'undefined' && 'connection' in navigator && (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    const hasSaveData =
+      typeof navigator !== 'undefined' &&
+      'connection' in navigator &&
+      (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 
     if (motionQuery.matches || hasSaveData) {
       setPrefersReducedMotion(true);
@@ -71,12 +74,15 @@ export default function ProgressiveVideoGateway({
             }
 
             if (video && video.paused) {
-              video.play().then(() => {
-                setIsPlaying(true);
-              }).catch(() => {
-                // Browser autoplay restrictions caught gracefully
-                setIsPlaying(false);
-              });
+              video
+                .play()
+                .then(() => {
+                  setIsPlaying(true);
+                })
+                .catch(() => {
+                  // Browser autoplay restrictions caught gracefully
+                  setIsPlaying(false);
+                });
             }
           } else {
             // Scarcity Protocol: halt GPU decoding registers offscreen
@@ -91,7 +97,7 @@ export default function ProgressiveVideoGateway({
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     if (containerRef.current) {
@@ -116,11 +122,14 @@ export default function ProgressiveVideoGateway({
           setIsVideoLoaded(true);
         }
       }
-      video.play().then(() => {
-        setIsPlaying(true);
-      }).catch(() => {
-        setIsPlaying(false);
-      });
+      video
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
     } else {
       video.pause();
       setIsPlaying(false);
@@ -133,11 +142,14 @@ export default function ProgressiveVideoGateway({
 
     if (audio.paused) {
       audio.volume = 0.35;
-      audio.play().then(() => {
-        setIsSoundActive(true);
-      }).catch((e) => {
-        console.warn('[VideoGateway]: Audio playback prevented:', e);
-      });
+      audio
+        .play()
+        .then(() => {
+          setIsSoundActive(true);
+        })
+        .catch((e) => {
+          console.warn('[VideoGateway]: Audio playback prevented:', e);
+        });
     } else {
       audio.pause();
       setIsSoundActive(false);
@@ -274,13 +286,7 @@ export default function ProgressiveVideoGateway({
       </div>
 
       {/* Audio Element for Soundscape (432Hz Warm Harmonic Wood Crackle) */}
-      <audio
-        ref={audioRef}
-        loop
-        preload="none"
-        src={audioUrl}
-        aria-hidden="true"
-      />
+      <audio ref={audioRef} loop preload="none" src={audioUrl} aria-hidden="true" />
     </section>
   );
 }

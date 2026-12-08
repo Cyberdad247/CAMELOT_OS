@@ -11,16 +11,26 @@ describe('operator console client schemas', () => {
       correlationId: 'cor_1',
       generatedAt: '2026-08-14T13:48:00Z',
       integrity: 'verified',
-      intent: {}, approval: {}, taskGraph: [], diffs: [], tests: [], receipts: [],
+      intent: {},
+      approval: {},
+      taskGraph: [],
+      diffs: [],
+      tests: [],
+      receipts: [],
     });
     expect(parsed.integrity).toBe('verified');
   });
 
   it('rejects an unknown schemaVersion (drift guard)', () => {
-    expect(() => OperatorTaskSnapshotSchema.parse({
-      schemaVersion: 'operator-task-snapshot/2',
-      taskId: 'task_1', correlationId: 'cor_1', generatedAt: 'x', integrity: 'verified',
-    })).toThrow();
+    expect(() =>
+      OperatorTaskSnapshotSchema.parse({
+        schemaVersion: 'operator-task-snapshot/2',
+        taskId: 'task_1',
+        correlationId: 'cor_1',
+        generatedAt: 'x',
+        integrity: 'verified',
+      }),
+    ).toThrow();
   });
 
   it('parses an evidence envelope with receipt reference', () => {
@@ -48,36 +58,44 @@ describe('operator console client schemas', () => {
       correlationId: 'cor_1',
       generatedAt: '2026-08-14T13:48:00Z',
       integrity: 'verified',
-      intent: {}, approval: {}, taskGraph: [],
-      diffs: [{
-        baseRevision: 'base',
-        candidateRevision: 'cand',
-        diffSha256: 'sha256:abc',
-        changedPaths: ['apps/pwa/src/app.tsx'],
-        addedLines: 5,
-        removedLines: 2,
-        generatedAt: '2026-08-14T13:48:00Z',
-        gideonVerdict: 'pass',
-        receiptRef: 'receipt://vfs/diff/01abc',
-      }],
-      tests: [{
-        schemaVersion: 'test-run-result/1',
-        runId: 'run_1',
-        taskId: 'task_1',
-        correlationId: 'cor_1',
-        runner: 'boris-gideon-adapter',
-        status: 'passed',
-        startedAt: '2026-08-14T13:48:00Z',
-        suites: [{
-          name: 'unit',
+      intent: {},
+      approval: {},
+      taskGraph: [],
+      diffs: [
+        {
+          baseRevision: 'base',
+          candidateRevision: 'cand',
+          diffSha256: 'sha256:abc',
+          changedPaths: ['apps/pwa/src/app.tsx'],
+          addedLines: 5,
+          removedLines: 2,
+          generatedAt: '2026-08-14T13:48:00Z',
+          gideonVerdict: 'pass',
+          receiptRef: 'receipt://vfs/diff/01abc',
+        },
+      ],
+      tests: [
+        {
+          schemaVersion: 'test-run-result/1',
+          runId: 'run_1',
+          taskId: 'task_1',
+          correlationId: 'cor_1',
+          runner: 'boris-gideon-adapter',
           status: 'passed',
-          durationMs: 120,
-          artifactRef: 'receipt://boris/test-report/run_1',
-        }],
-        summary: { total: 1, passed: 1, failed: 0, skipped: 0 },
-        outputHash: 'sha256:out',
-        receiptRef: 'receipt://boris/test-run/run_1',
-      }],
+          startedAt: '2026-08-14T13:48:00Z',
+          suites: [
+            {
+              name: 'unit',
+              status: 'passed',
+              durationMs: 120,
+              artifactRef: 'receipt://boris/test-report/run_1',
+            },
+          ],
+          summary: { total: 1, passed: 1, failed: 0, skipped: 0 },
+          outputHash: 'sha256:out',
+          receiptRef: 'receipt://boris/test-run/run_1',
+        },
+      ],
       receipts: [],
     });
     expect(parsed.diffs[0].receiptRef).toBe('receipt://vfs/diff/01abc');

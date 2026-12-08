@@ -35,13 +35,19 @@ export const MicroPingBadge: React.FC<MicroPingBadgeProps> = ({
     <div
       className={cn(
         'inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-white/10 bg-[#050510]/80 backdrop-blur-sm font-mono text-[10px] select-none',
-        className
+        className,
       )}
-      title={ip ? `${nodeName} (${ip}) - Latency: ${latencyMs}ms` : `${nodeName} - Latency: ${latencyMs}ms`}
+      title={
+        ip
+          ? `${nodeName} (${ip}) - Latency: ${latencyMs}ms`
+          : `${nodeName} - Latency: ${latencyMs}ms`
+      }
     >
       <Radio className="w-3 h-3 text-[#D4AF37]/80 shrink-0" />
       <span className="text-[#F1EFF4]/80 font-medium truncate max-w-[85px]">{nodeName}</span>
-      <span className={cn('w-1.5 h-1.5 rounded-full shrink-0 animate-pulse', dotColor, glowColor)} />
+      <span
+        className={cn('w-1.5 h-1.5 rounded-full shrink-0 animate-pulse', dotColor, glowColor)}
+      />
       <span className={cn('font-bold', textColor)}>
         {latencyMs >= 0 ? `${latencyMs}ms` : 'OFFLINE'}
       </span>

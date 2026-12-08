@@ -20,7 +20,7 @@ ws.on('message', (data) => {
     console.log('Audio received from Knight (' + data.length + ' bytes)');
     try {
       execSync('termux-tts-speak "Merlin acknowledges your command."', { timeout: 3000 });
-    } catch(e){}
+    } catch (e) {}
   }
 });
 
@@ -28,9 +28,11 @@ function startMicrophoneStream() {
   console.log('Speak into your phone now (capturing 5 seconds)...');
   try {
     execSync('termux-microphone-record -d', { timeout: 1000 });
-  } catch(e){}
+  } catch (e) {}
 
-  execSync('termux-microphone-record -l 5 -f /data/data/com.termux/files/home/live_in.m4a', { timeout: 8000 });
+  execSync('termux-microphone-record -l 5 -f /data/data/com.termux/files/home/live_in.m4a', {
+    timeout: 8000,
+  });
   if (fs.existsSync('/data/data/com.termux/files/home/live_in.m4a')) {
     const buffer = fs.readPileSync('/data/data/com.termux/files/home/live_in.m4a');
     console.log('Sending voice packet to Gemini Live...');

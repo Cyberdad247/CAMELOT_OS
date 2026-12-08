@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Lock, 
-  ScrollText, 
-  CheckCircle2, 
-  Scale, 
-  Key, 
-  FileCheck, 
-  History, 
+import {
+  ShieldCheck,
+  Lock,
+  ScrollText,
+  CheckCircle2,
+  Scale,
+  Key,
+  FileCheck,
+  History,
   Sparkles,
   Search,
   Minus,
@@ -15,7 +15,7 @@ import {
   Crown,
   Eye,
   Zap,
-  Code
+  Code,
 } from 'lucide-react';
 import { SOVEREIGN_LAWS, INITIAL_LEDGER_RECEIPTS } from '../data/bootstrapData';
 import { SovereignLaw, LedgerReceipt } from '../types';
@@ -30,7 +30,7 @@ interface SovereignLawsProps {
 export const SovereignLaws: React.FC<SovereignLawsProps> = ({
   laws = SOVEREIGN_LAWS,
   receipts = INITIAL_LEDGER_RECEIPTS,
-  onRunZ3Check
+  onRunZ3Check,
 }) => {
   const [selectedLaw, setSelectedLaw] = useState<SovereignLaw>(laws[0] || SOVEREIGN_LAWS[0]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -45,15 +45,19 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
   const [cipherDecrypted, setCipherDecrypted] = useState(false);
 
   const filteredLaws = laws.filter(
-    (l) => 
+    (l) =>
       l.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       l.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      l.axiom.toLowerCase().includes(searchQuery.toLowerCase())
+      l.axiom.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const handleDecrypt13th = (e: React.FormEvent) => {
     e.preventDefault();
-    if (cipherInput.trim().toUpperCase() === 'EXCALIBUR' || cipherInput.trim().toUpperCase() === 'AXIS_MUNDI' || cipherInput.trim().length >= 4) {
+    if (
+      cipherInput.trim().toUpperCase() === 'EXCALIBUR' ||
+      cipherInput.trim().toUpperCase() === 'AXIS_MUNDI' ||
+      cipherInput.trim().length >= 4
+    ) {
       setCipherDecrypted(true);
       confetti({ particleCount: 45, spread: 80, origin: { y: 0.6 } });
     }
@@ -68,7 +72,6 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto p-2 sm:p-4 space-y-4 font-mono">
-      
       {/* Top Banner */}
       <div className="bg-[#0e131f] border border-amber-950/80 rounded-xl p-4 sm:p-5 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -82,7 +85,8 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
               THE 8 IMMUTABLE SOVEREIGN LAWS & WAL2 LEDGER
             </h2>
             <p className="text-xs text-slate-400 font-terminal mt-1">
-              Deterministic constitutional constraints validated by Z3 formal solver, sealed by Arthur R5/R6, and receipted to SQLite WAL2.
+              Deterministic constitutional constraints validated by Z3 formal solver, sealed by
+              Arthur R5/R6, and receipted to SQLite WAL2.
             </p>
           </div>
 
@@ -97,7 +101,9 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
               }`}
             >
               <Crown className="w-3.5 h-3.5 text-amber-400" />
-              <span>{show13thLaw ? '13TH LAW: REVEALED' : '[CLASSIFIED: 13TH LAW OF SINGULARITY]'}</span>
+              <span>
+                {show13thLaw ? '13TH LAW: REVEALED' : '[CLASSIFIED: 13TH LAW OF SINGULARITY]'}
+              </span>
             </button>
 
             {onRunZ3Check && (
@@ -137,7 +143,10 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
           </div>
 
           {!cipherDecrypted ? (
-            <form onSubmit={handleDecrypt13th} className="p-4 bg-black/80 border border-amber-500/30 rounded-lg space-y-2">
+            <form
+              onSubmit={handleDecrypt13th}
+              className="p-4 bg-black/80 border border-amber-500/30 rounded-lg space-y-2"
+            >
               <span className="text-xs text-amber-300 font-bold block">
                 CYPHER ENCRYPTION ACTIVE: ENTER SOVEREIGN CODEWORD (Hint: EXCALIBUR)
               </span>
@@ -164,7 +173,9 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
                 <span>DECREE DECRYPTED: AXIOM XIII — THE LAW OF ZERO ENTROPY</span>
               </div>
               <p className="text-slate-300 leading-relaxed text-[11px]">
-                "No agent, process, or neural weight shall mutate the Root AST of Camelot-OS without passing through Arthur R5/R6 formal theorem proof. The memory graph remains pure, eternal, and sovereign across all physical hardware reboots."
+                "No agent, process, or neural weight shall mutate the Root AST of Camelot-OS without
+                passing through Arthur R5/R6 formal theorem proof. The memory graph remains pure,
+                eternal, and sovereign across all physical hardware reboots."
               </p>
               <div className="p-2 rounded bg-slate-950 border border-slate-800 text-[10px] text-amber-300 font-mono">
                 ∀state(t). (Entropy(state(t+1)) ≤ Entropy(state(t)) ∧ Axioms(1..12) == TRUE)
@@ -176,7 +187,6 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
 
       {/* Main Laws 2-Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        
         {/* Left Column: 8 Laws (Collapsible) */}
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
@@ -186,9 +196,13 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
             <button
               onClick={() => setMinimizedAxioms(!minimizedAxioms)}
               className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-              title={minimizedAxioms ? "Expand Axioms" : "Minimize Axioms"}
+              title={minimizedAxioms ? 'Expand Axioms' : 'Minimize Axioms'}
             >
-              {minimizedAxioms ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+              {minimizedAxioms ? (
+                <Plus className="w-3.5 h-3.5" />
+              ) : (
+                <Minus className="w-3.5 h-3.5" />
+              )}
             </button>
           </div>
 
@@ -240,7 +254,6 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
 
         {/* Right Column: Selected Law Detail & Ledger Receipts */}
         <div className="lg:col-span-5 space-y-4">
-          
           {/* Selected Law Details */}
           <div className="bg-[#0e131f] border border-cyan-950/80 rounded-xl p-4 shadow-lg space-y-3">
             <h3 className="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
@@ -252,9 +265,7 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
               <div className="text-sm font-bold text-amber-200">
                 Law #{selectedLaw.id}: {selectedLaw.title}
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {selectedLaw.description}
-              </p>
+              <p className="text-xs text-slate-300 leading-relaxed">{selectedLaw.description}</p>
               <div className="p-2 bg-slate-900 rounded border border-cyan-500/30 text-[11px] text-cyan-300 font-mono">
                 {selectedLaw.axiom}
               </div>
@@ -271,16 +282,23 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
               <button
                 onClick={() => setMinimizedLedger(!minimizedLedger)}
                 className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedLedger ? "Expand Ledger" : "Minimize Ledger"}
+                title={minimizedLedger ? 'Expand Ledger' : 'Minimize Ledger'}
               >
-                {minimizedLedger ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                {minimizedLedger ? (
+                  <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  <Minus className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
             {!minimizedLedger ? (
               <div className="space-y-2 max-h-[300px] overflow-y-auto custom-scrollbar text-xs">
                 {receipts.map((r) => (
-                  <div key={r.receiptId} className="p-2.5 bg-slate-950/80 border border-slate-800 rounded-lg space-y-1">
+                  <div
+                    key={r.receiptId}
+                    className="p-2.5 bg-slate-950/80 border border-slate-800 rounded-lg space-y-1"
+                  >
                     <div className="flex justify-between text-[11px]">
                       <span className="font-bold text-slate-300">{r.action}</span>
                       <span className="text-emerald-400 font-mono">Block #{r.blockHeight}</span>
@@ -298,11 +316,8 @@ export const SovereignLaws: React.FC<SovereignLawsProps> = ({
               </div>
             )}
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 };

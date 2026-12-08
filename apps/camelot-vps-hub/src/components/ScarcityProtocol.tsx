@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  Cpu, 
-  ShieldAlert, 
-  Activity, 
-  Layers, 
-  Server, 
-  Zap, 
-  CheckCircle2, 
+import {
+  Cpu,
+  ShieldAlert,
+  Activity,
+  Layers,
+  Server,
+  Zap,
+  CheckCircle2,
   AlertTriangle,
   Minus,
   Plus,
@@ -14,7 +14,7 @@ import {
   Key,
   Flame,
   RotateCcw,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 import { CamelotService, SystemVitals } from '../types';
 import confetti from 'canvas-confetti';
@@ -25,7 +25,11 @@ interface ScarcityProtocolProps {
   onOptimize?: () => void;
 }
 
-export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, services, onOptimize }) => {
+export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({
+  vitals,
+  services,
+  onOptimize,
+}) => {
   const ramPercent = Math.round((vitals.usedRamMB / vitals.scarcityCapMB) * 100);
 
   // Minimization states
@@ -38,10 +42,13 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
   const [swappinessValue, setSwappinessValue] = useState(10);
   const [vaultPurged, setVaultPurged] = useState(false);
 
-  const categoryMemory = services.reduce((acc, s) => {
-    acc[s.category] = (acc[s.category] || 0) + s.currentRamMB;
-    return acc;
-  }, {} as Record<string, number>);
+  const categoryMemory = services.reduce(
+    (acc, s) => {
+      acc[s.category] = (acc[s.category] || 0) + s.currentRamMB;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   const handlePurge = () => {
     setVaultPurged(true);
@@ -60,7 +67,6 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
 
   return (
     <div className="max-w-7xl mx-auto p-2 sm:p-4 space-y-4 font-mono">
-      
       {/* Top Banner */}
       <div className="bg-[#0e131f] border border-amber-950/80 rounded-xl p-4 sm:p-5 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -74,7 +80,8 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
               THE 8GB SCARCITY PROTOCOL & MEMORY LATTICE
             </h2>
             <p className="text-xs text-slate-400 font-terminal mt-1">
-              Strict bare-metal memory confinement bounded by Linux cgroups v2 controller. Hard cap enforced at 7.2GB (7,372MB) to prevent kernel OOM stalls.
+              Strict bare-metal memory confinement bounded by Linux cgroups v2 controller. Hard cap
+              enforced at 7.2GB (7,372MB) to prevent kernel OOM stalls.
             </p>
           </div>
 
@@ -89,7 +96,9 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
               }`}
             >
               <Cpu className="w-3.5 h-3.5 text-amber-400" />
-              <span>{showSwapVault ? 'SWAP VAULT: OPEN' : '[CLASSIFIED: ZERO-TRUST SWAP VAULT]'}</span>
+              <span>
+                {showSwapVault ? 'SWAP VAULT: OPEN' : '[CLASSIFIED: ZERO-TRUST SWAP VAULT]'}
+              </span>
             </button>
 
             {onOptimize && (
@@ -108,7 +117,9 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
         <div className="mt-4 pt-4 border-t border-slate-800 space-y-2">
           <div className="flex justify-between text-xs">
             <span className="text-slate-400">cgroups v2 Hard Cap Utilization:</span>
-            <span className="text-cyan-300 font-bold">{vitals.usedRamMB} MB / {vitals.scarcityCapMB} MB ({ramPercent}%)</span>
+            <span className="text-cyan-300 font-bold">
+              {vitals.usedRamMB} MB / {vitals.scarcityCapMB} MB ({ramPercent}%)
+            </span>
           </div>
           <div className="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
             <div
@@ -116,8 +127,8 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
                 ramPercent > 85
                   ? 'bg-rose-500'
                   : ramPercent > 70
-                  ? 'bg-amber-400'
-                  : 'bg-gradient-to-r from-cyan-400 to-emerald-400'
+                    ? 'bg-amber-400'
+                    : 'bg-gradient-to-r from-cyan-400 to-emerald-400'
               }`}
               style={{ width: `${ramPercent}%` }}
             />
@@ -190,7 +201,6 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
 
       {/* Main 2-Column Memory Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        
         {/* Left Column: Category Allocation Breakdown (Collapsible) */}
         <div className="lg:col-span-6 space-y-4">
           <div className="bg-[#0e131f] border border-cyan-950/80 rounded-xl p-4 shadow-lg space-y-3">
@@ -202,9 +212,13 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
               <button
                 onClick={() => setMinimizedBreakdown(!minimizedBreakdown)}
                 className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedBreakdown ? "Expand Breakdown" : "Minimize Breakdown"}
+                title={minimizedBreakdown ? 'Expand Breakdown' : 'Minimize Breakdown'}
               >
-                {minimizedBreakdown ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                {minimizedBreakdown ? (
+                  <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  <Minus className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
@@ -213,10 +227,17 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
                 {Object.entries(categoryMemory).map(([cat, ram]) => {
                   const percentOfUsed = Math.round((Number(ram) / vitals.usedRamMB) * 100);
                   return (
-                    <div key={cat} className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5">
+                    <div
+                      key={cat}
+                      className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 space-y-1.5"
+                    >
                       <div className="flex justify-between text-xs">
-                        <span className="font-bold text-slate-300 uppercase">{cat.replace('_', ' ')}</span>
-                        <span className="text-cyan-300 font-bold">{ram} MB ({percentOfUsed}%)</span>
+                        <span className="font-bold text-slate-300 uppercase">
+                          {cat.replace('_', ' ')}
+                        </span>
+                        <span className="text-cyan-300 font-bold">
+                          {ram} MB ({percentOfUsed}%)
+                        </span>
                       </div>
                       <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
                         <div
@@ -231,7 +252,9 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
             ) : (
               <div className="p-2 bg-slate-900/60 rounded text-xs text-slate-400 flex justify-between">
                 <span>Category Lattice Minimized</span>
-                <span className="text-cyan-300 font-bold">{Object.keys(categoryMemory).length} CATEGORIES</span>
+                <span className="text-cyan-300 font-bold">
+                  {Object.keys(categoryMemory).length} CATEGORIES
+                </span>
               </div>
             )}
           </div>
@@ -248,16 +271,23 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
               <button
                 onClick={() => setMinimizedServices(!minimizedServices)}
                 className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedServices ? "Expand Units" : "Minimize Units"}
+                title={minimizedServices ? 'Expand Units' : 'Minimize Units'}
               >
-                {minimizedServices ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                {minimizedServices ? (
+                  <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  <Minus className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
             {!minimizedServices ? (
               <div className="space-y-2 max-h-[450px] overflow-y-auto custom-scrollbar">
                 {services.map((s) => (
-                  <div key={s.id} className="p-2 bg-slate-950 rounded border border-slate-800/80 flex items-center justify-between text-xs">
+                  <div
+                    key={s.id}
+                    className="p-2 bg-slate-950 rounded border border-slate-800/80 flex items-center justify-between text-xs"
+                  >
                     <div>
                       <div className="font-bold text-slate-200">{s.name}</div>
                       <div className="text-[10px] text-slate-500 font-mono">{s.unitName}</div>
@@ -277,9 +307,7 @@ export const ScarcityProtocol: React.FC<ScarcityProtocolProps> = ({ vitals, serv
             )}
           </div>
         </div>
-
       </div>
-
     </div>
   );
 };

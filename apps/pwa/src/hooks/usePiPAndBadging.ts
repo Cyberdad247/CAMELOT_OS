@@ -27,7 +27,9 @@ export function usePiPAndBadging() {
     if (typeof navigator !== 'undefined' && 'setAppBadge' in navigator) {
       try {
         if (count !== undefined && count > 0) {
-          await (navigator as unknown as { setAppBadge: (c: number) => Promise<void> }).setAppBadge(count);
+          await (navigator as unknown as { setAppBadge: (c: number) => Promise<void> }).setAppBadge(
+            count,
+          );
         } else {
           await (navigator as unknown as { clearAppBadge: () => Promise<void> }).clearAppBadge();
         }

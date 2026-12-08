@@ -21,6 +21,14 @@
     "issuer_id": { "type": "string" },
     "revoked": { "type": "boolean", "default": false }
   },
-  "required": ["lease_id", "tenant_id", "actor_id", "capabilities", "issued_at", "expires_at", "issuer_id"],
+  "required": [
+    "lease_id",
+    "tenant_id",
+    "actor_id",
+    "capabilities",
+    "issued_at",
+    "expires_at",
+    "issuer_id"
+  ],
   "additionalProperties": false
 }

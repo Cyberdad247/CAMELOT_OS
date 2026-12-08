@@ -40,8 +40,7 @@ const MESH_TELEMETRY_TOKEN = process.env.BIFROST_MESH_TOKEN ?? '';
 // The Helios/Swarm AI path is opt-in: it needs a Gemini key and makes live
 // model calls. When disabled, the gateway runs purely on the deterministic NLP
 // parser so it stays bootable and testable without any secrets.
-const ENABLE_HELIOS =
-  process.env.ENABLE_HELIOS === '1' || Boolean(process.env.GEMINI_API_KEY);
+const ENABLE_HELIOS = process.env.ENABLE_HELIOS === '1' || Boolean(process.env.GEMINI_API_KEY);
 
 // Cap inbound frame size (16 KB) — commands are tiny; reject oversized payloads
 // at the protocol layer to avoid unbounded JSON.parse work.
@@ -104,14 +103,66 @@ app.use('/v1/muse', createFrontierMuseRouter());
 // and `kba-services` were listed here and are absent from the tailnet entirely;
 // the hub was missing. tests/test_mesh_topology_single_source.py guards this set.
 export const TAILSCALE_MESH_NODES = [
-  { id: 'cybertronia', name: 'cybertronia', ip: '100.118.224.52', role: 'Primary Windows Orchestrator & Local VFS Factory', status: 'ACTIVE' },
-  { id: 'vashawns-s26-ultra', name: 'vashawns-s26-ultra', ip: '100.106.246.126', role: 'Excalibur Command Center (Kinetic Mobile Sentinel)', status: 'ACTIVE' },
-  { id: 'fothers-camelot', name: 'fothers-camelot', ip: '100.121.48.50', role: 'Windows Sovereign Secondary Node', status: 'ACTIVE' },
-  { id: 'lakesha', name: 'lakesha', ip: '100.100.155.55', role: 'Lakisha Voice OS Host', status: 'ACTIVE' },
-  { id: 'vps-camelot-hub', name: 'vps-camelot-hub', aliases: ['camelot-host', 'camelot_host'], ip: '100.110.180.18', role: 'Camelot-OS Hub & Control Plane (KVM563)', status: 'ACTIVE', governingKnight: 'HERMES_PRIME' },
-  { id: 'macbook-pro-3', name: 'macbook-pro-3', ip: '100.113.101.43', role: 'macOS Workstation (exit node; role unconfirmed)', status: 'ACTIVE' },
-  { id: 'motorola-moto-g-power', name: 'motorola-moto-g-power-5g---2024', ip: '100.89.129.105', role: 'Auxiliary Mobile Sentinel & Backup Telemetry Relay', status: 'ACTIVE', governingKnight: 'SIR_HEIMDALL' },
-  { id: 'muse', name: 'muse', ip: '100.80.15.18', role: 'OpenMuse Autonomous Agent Computer & React Native Copilot Surface', status: 'ACTIVE', governingKnight: 'LUKAS_OMEGA' },
+  {
+    id: 'cybertronia',
+    name: 'cybertronia',
+    ip: '100.118.224.52',
+    role: 'Primary Windows Orchestrator & Local VFS Factory',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'vashawns-s26-ultra',
+    name: 'vashawns-s26-ultra',
+    ip: '100.106.246.126',
+    role: 'Excalibur Command Center (Kinetic Mobile Sentinel)',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'fothers-camelot',
+    name: 'fothers-camelot',
+    ip: '100.121.48.50',
+    role: 'Windows Sovereign Secondary Node',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'lakesha',
+    name: 'lakesha',
+    ip: '100.100.155.55',
+    role: 'Lakisha Voice OS Host',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'vps-camelot-hub',
+    name: 'vps-camelot-hub',
+    aliases: ['camelot-host', 'camelot_host'],
+    ip: '100.110.180.18',
+    role: 'Camelot-OS Hub & Control Plane (KVM563)',
+    status: 'ACTIVE',
+    governingKnight: 'HERMES_PRIME',
+  },
+  {
+    id: 'macbook-pro-3',
+    name: 'macbook-pro-3',
+    ip: '100.113.101.43',
+    role: 'macOS Workstation (exit node; role unconfirmed)',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'motorola-moto-g-power',
+    name: 'motorola-moto-g-power-5g---2024',
+    ip: '100.89.129.105',
+    role: 'Auxiliary Mobile Sentinel & Backup Telemetry Relay',
+    status: 'ACTIVE',
+    governingKnight: 'SIR_HEIMDALL',
+  },
+  {
+    id: 'muse',
+    name: 'muse',
+    ip: '100.80.15.18',
+    role: 'OpenMuse Autonomous Agent Computer & React Native Copilot Surface',
+    status: 'ACTIVE',
+    governingKnight: 'LUKAS_OMEGA',
+  },
 ];
 
 // ── Health check (graceful deploys / load balancers) ──
@@ -129,25 +180,31 @@ app.get(['/mesh', '/api/mesh', '/api/mesh/nodes'], requireMeshTelemetryAuth, (_r
   });
 });
 
-app.get(['/api/mesh/moto', '/api/moto', '/telemetry/moto'], requireMeshTelemetryAuth, (_req, res) => {
-  const motoNode = TAILSCALE_MESH_NODES.find((n) => n.id === 'motorola-moto-g-power');
-  res.status(200).json({
-    node: motoNode,
-    telemetry: {
-      status: 'ONLINE_STANDBY',
-      role: 'Auxiliary Mobile Sentinel & Backup Telemetry Relay',
-      tailscaleIp: '100.89.129.105',
-      primaryCockpit: '100.106.246.126',
-      governingKnight: 'SIR_HEIMDALL',
-      activePorts: { auxSentinelRelay: 8092, termuxSsh: 8023 },
-    },
-  });
-});
+app.get(
+  ['/api/mesh/moto', '/api/moto', '/telemetry/moto'],
+  requireMeshTelemetryAuth,
+  (_req, res) => {
+    const motoNode = TAILSCALE_MESH_NODES.find((n) => n.id === 'motorola-moto-g-power');
+    res.status(200).json({
+      node: motoNode,
+      telemetry: {
+        status: 'ONLINE_STANDBY',
+        role: 'Auxiliary Mobile Sentinel & Backup Telemetry Relay',
+        tailscaleIp: '100.89.129.105',
+        primaryCockpit: '100.106.246.126',
+        governingKnight: 'SIR_HEIMDALL',
+        activePorts: { auxSentinelRelay: 8092, termuxSsh: 8023 },
+      },
+    });
+  },
+);
 
 app.get(['/api/mesh/node/:id', '/api/mesh/nodes/:id'], requireMeshTelemetryAuth, (req, res) => {
   const queryId = req.params.id;
   const node = TAILSCALE_MESH_NODES.find(
-    (n) => n.id === queryId || (Array.isArray((n as any).aliases) && (n as any).aliases.includes(queryId)),
+    (n) =>
+      n.id === queryId ||
+      (Array.isArray((n as any).aliases) && (n as any).aliases.includes(queryId)),
   );
   if (!node) {
     res.status(404).json({ error: 'Node not found' });
@@ -157,7 +214,11 @@ app.get(['/api/mesh/node/:id', '/api/mesh/nodes/:id'], requireMeshTelemetryAuth,
 });
 
 // ── Broadcast helper: push unified state to every open client ──
-function requireMeshTelemetryAuth(req: Request, res: express.Response, next: express.NextFunction): void {
+function requireMeshTelemetryAuth(
+  req: Request,
+  res: express.Response,
+  next: express.NextFunction,
+): void {
   const provided = req.header('x-camelot-token')?.replace(/^Bearer\s+/i, '') ?? '';
   if (!MESH_TELEMETRY_TOKEN) {
     res.status(503).json({ error: 'mesh telemetry authentication is not configured' });
@@ -165,7 +226,10 @@ function requireMeshTelemetryAuth(req: Request, res: express.Response, next: exp
   }
   const expectedBuffer = Buffer.from(MESH_TELEMETRY_TOKEN);
   const providedBuffer = Buffer.from(provided);
-  if (expectedBuffer.length !== providedBuffer.length || !timingSafeEqual(expectedBuffer, providedBuffer)) {
+  if (
+    expectedBuffer.length !== providedBuffer.length ||
+    !timingSafeEqual(expectedBuffer, providedBuffer)
+  ) {
     res.status(401).json({ error: 'mesh telemetry authentication failed' });
     return;
   }
@@ -186,13 +250,33 @@ function broadcastState(): void {
 async function persistCommand(cmd: Command): Promise<void> {
   try {
     if (cmd.action === 'add_transaction') {
-      await SovereignDB.postTransaction('command', 'add_transaction', cmd.amount, 'default-account');
+      await SovereignDB.postTransaction(
+        'command',
+        'add_transaction',
+        cmd.amount,
+        'default-account',
+      );
     } else if (cmd.action === 'remind') {
-      await SovereignDB.logMessage('default-thread', 'SYSTEM', `Reminder set for ${cmd.who}`, 'LOGGED');
+      await SovereignDB.logMessage(
+        'default-thread',
+        'SYSTEM',
+        `Reminder set for ${cmd.who}`,
+        'LOGGED',
+      );
     } else if (cmd.action === 'order') {
-      await SovereignDB.logMessage('default-thread', 'SYSTEM', `Order placed: ${cmd.item}`, 'LOGGED');
+      await SovereignDB.logMessage(
+        'default-thread',
+        'SYSTEM',
+        `Order placed: ${cmd.item}`,
+        'LOGGED',
+      );
     } else {
-      await SovereignDB.logMessage('default-thread', 'SYSTEM', `Unrecognized command: ${cmd.raw ?? cmd.action}`, 'LOGGED');
+      await SovereignDB.logMessage(
+        'default-thread',
+        'SYSTEM',
+        `Unrecognized command: ${cmd.raw ?? cmd.action}`,
+        'LOGGED',
+      );
     }
   } catch (error) {
     console.error('persistCommand failed:', error);
@@ -228,7 +312,10 @@ async function runHeliosCommand(textCommand: string, ws: WebSocket): Promise<voi
   const { HeliosHarness } = await import('./ai/HeliosHarness');
 
   ws.send(
-    JSON.stringify({ type: 'VOICE_FEEDBACK', payload: { text: 'Ingesting command into Helios Core...' } }),
+    JSON.stringify({
+      type: 'VOICE_FEEDBACK',
+      payload: { text: 'Ingesting command into Helios Core...' },
+    }),
   );
 
   const lakishaResponse = await HeliosHarness.askLakisha(textCommand, state);
@@ -243,11 +330,13 @@ async function runHeliosCommand(textCommand: string, ws: WebSocket): Promise<voi
   const swarmTasks = lakishaResponse.swarm_tasks ?? [];
   if (swarmTasks.length > 0) {
     const swarmMatrix = await getSwarm();
-    const tasksToSpawn = swarmTasks.map((task: { type: string; payload: unknown }, index: number) => ({
-      id: `cube-${Date.now()}-${index}`,
-      type: task.type,
-      payload: task.payload,
-    }));
+    const tasksToSpawn = swarmTasks.map(
+      (task: { type: string; payload: unknown }, index: number) => ({
+        id: `cube-${Date.now()}-${index}`,
+        type: task.type,
+        payload: task.payload,
+      }),
+    );
 
     state.swarm.active = true;
     state.swarm.tasks = tasksToSpawn.length;
@@ -258,11 +347,15 @@ async function runHeliosCommand(textCommand: string, ws: WebSocket): Promise<voi
     ws.send(
       JSON.stringify({
         type: 'VOICE_FEEDBACK',
-        payload: { text: `${lakishaResponse.feedback} Spawning ${tasksToSpawn.length} Microcubes.` },
+        payload: {
+          text: `${lakishaResponse.feedback} Spawning ${tasksToSpawn.length} Microcubes.`,
+        },
       }),
     );
   } else {
-    ws.send(JSON.stringify({ type: 'VOICE_FEEDBACK', payload: { text: lakishaResponse.feedback } }));
+    ws.send(
+      JSON.stringify({ type: 'VOICE_FEEDBACK', payload: { text: lakishaResponse.feedback } }),
+    );
   }
 
   state.lastCommand = 'voice_command';
@@ -415,9 +508,12 @@ app.post('/webhook/sms', webhookLimiter, async (req: RawBodyRequest, res) => {
     return res.status(400).send('Message is required');
   }
 
-  await SovereignDB.logMessage('default-thread', 'SMS', `SMS webhook: ${message}`, 'RECEIVED').catch(
-    (error) => console.error('webhook persist failed:', error),
-  );
+  await SovereignDB.logMessage(
+    'default-thread',
+    'SMS',
+    `SMS webhook: ${message}`,
+    'RECEIVED',
+  ).catch((error) => console.error('webhook persist failed:', error));
 
   const outcome = await handleUtterance(message);
   res.status(200).json({
@@ -496,7 +592,9 @@ wss.on('connection', (ws: LiveSocket) => {
         await runHeliosCommand(payloadText, ws);
       } catch (error) {
         console.error('[Helios] command failed:', error);
-        ws.send(JSON.stringify({ type: 'VOICE_FEEDBACK', payload: { text: 'Helios command failed.' } }));
+        ws.send(
+          JSON.stringify({ type: 'VOICE_FEEDBACK', payload: { text: 'Helios command failed.' } }),
+        );
       }
       return;
     }
@@ -530,9 +628,7 @@ wss.on('close', () => clearInterval(interval));
 // refusing to boot.
 const DATABASE_URL = process.env.DATABASE_URL ?? '';
 if (!DATABASE_URL) {
-  throw new Error(
-    'DATABASE_URL is not set — refusing to boot with an unbound datastore.'
-  );
+  throw new Error('DATABASE_URL is not set — refusing to boot with an unbound datastore.');
 }
 
 server.listen(PORT, () => {

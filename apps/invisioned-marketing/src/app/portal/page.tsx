@@ -4,7 +4,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'VIP Client Lounge & Voice Oracle | Invisioned Marketing Inc.',
-  description: 'Real-time campaign telemetry, GraphRAG analytics, and conversational 2.5D AI Oracle.',
+  description:
+    'Real-time campaign telemetry, GraphRAG analytics, and conversational 2.5D AI Oracle.',
 };
 
 export const dynamic = 'force-dynamic';

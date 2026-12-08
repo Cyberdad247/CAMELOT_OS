@@ -3,7 +3,10 @@ const fs = require('fs');
 let content = fs.readFileSync('src/components/MasterWorldTreeDeck.tsx', 'utf-8');
 
 // Fix imports
-content = content.replace("import React, { useState, useEffect, useRef } from 'react';", "import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';");
+content = content.replace(
+  "import React, { useState, useEffect, useRef } from 'react';",
+  "import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';",
+);
 
 const originalImports = `import { MemcastleModal } from './MemcastleModal';
 import { TwinBrainsModal } from './TwinBrainsModal';
@@ -20,13 +23,13 @@ content = content.replace(originalImports, lazyImports);
 // Fix the useState for activeModal
 content = content.replace(
   "const [activeModal, setActiveModal] = useState<'memcastle' | 'twin_brains' | 'viking' | null>(null);",
-  "const [activeModal, setActiveModal] = useState<'memcastle' | 'twin_brains' | 'viking' | 'ouroboros' | null>(null);"
+  "const [activeModal, setActiveModal] = useState<'memcastle' | 'twin_brains' | 'viking' | 'ouroboros' | null>(null);",
 );
 
 // Fix the typo in onOpenOuroboros
 content = content.replace(
   "onOpenOuroboros={() => setActiveModal('twin_brains')}",
-  "onOpenOuroboros={() => setActiveModal('ouroboros')}"
+  "onOpenOuroboros={() => setActiveModal('ouroboros')}",
 );
 
 // Fix the rendering section
@@ -68,4 +71,3 @@ const modalSectionNew = `<Suspense fallback={
 content = content.replace(modalSectionOld, modalSectionNew);
 
 fs.writeFileSync('src/components/MasterWorldTreeDeck.tsx', content);
-

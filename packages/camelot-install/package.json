@@ -7,14 +7,7 @@
     "camelot-install": "./bin/index.js",
     "kba-install": "./bin/index.js"
   },
-  "keywords": [
-    "camelot-os",
-    "sovereign",
-    "bare-metal",
-    "kba",
-    "bootstrap",
-    "zero-trust"
-  ],
+  "keywords": ["camelot-os", "sovereign", "bare-metal", "kba", "bootstrap", "zero-trust"],
   "author": "Invisioned Marketing Inc. / King Arthur",
   "license": "MIT",
   "engines": {

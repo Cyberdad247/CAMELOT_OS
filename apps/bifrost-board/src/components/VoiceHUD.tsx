@@ -16,12 +16,12 @@ interface VoiceHUDProps {
   status?: 'ONLINE' | 'STANDBY' | 'CONNECTING';
 }
 
-export default function VoiceHUD({
-  gatewayPort = 7680,
-}: VoiceHUDProps) {
+export default function VoiceHUD({ gatewayPort = 7680 }: VoiceHUDProps) {
   const [isMicActive, setIsMicActive] = useState(false);
   const [wsConnected, setWsConnected] = useState(false);
-  const [vadState, setVadState] = useState<'SILENCE' | 'SPEECH_DETECTED' | 'AI_SPEAKING'>('SILENCE');
+  const [vadState, setVadState] = useState<'SILENCE' | 'SPEECH_DETECTED' | 'AI_SPEAKING'>(
+    'SILENCE',
+  );
   const [ttfaMs, setTtfaMs] = useState(85.4);
   const [wakeWordCount, setWakeWordCount] = useState(3);
   const [lastEvent, setLastEvent] = useState('Gateway initialized on :7680');
@@ -108,7 +108,10 @@ export default function VoiceHUD({
   const playPCMChunk = (buffer: ArrayBuffer) => {
     try {
       if (!audioCtxRef.current) {
-        audioCtxRef.current = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)({
+        audioCtxRef.current = new (
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+        )({
           sampleRate: 16000,
         });
       }
@@ -186,7 +189,10 @@ export default function VoiceHUD({
         micStreamRef.current = stream;
 
         if (!audioCtxRef.current) {
-          audioCtxRef.current = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)({
+          audioCtxRef.current = new (
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+          )({
             sampleRate: 16000,
           });
         }
@@ -289,10 +295,10 @@ export default function VoiceHUD({
               vadState === 'AI_SPEAKING'
                 ? 'bg-gradient-to-t from-camelot-violet via-camelot-gold to-yellow-300'
                 : vadState === 'SPEECH_DETECTED'
-                ? 'bg-gradient-to-t from-camelot-violet to-camelot-gold'
-                : isMicActive
-                ? 'bg-camelot-cyan/70'
-                : 'bg-gray-700'
+                  ? 'bg-gradient-to-t from-camelot-violet to-camelot-gold'
+                  : isMicActive
+                    ? 'bg-camelot-cyan/70'
+                    : 'bg-gray-700'
             }`}
             style={{ height: `${height}%` }}
           />
@@ -308,8 +314,8 @@ export default function VoiceHUD({
               vadState === 'AI_SPEAKING'
                 ? 'bg-purple-500/20 text-purple-300 border border-purple-500/50'
                 : vadState === 'SPEECH_DETECTED'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50'
-                : 'bg-gray-800 text-gray-400'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50'
+                  : 'bg-gray-800 text-gray-400'
             }`}
           >
             {vadState}

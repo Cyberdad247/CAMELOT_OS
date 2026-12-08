@@ -64,7 +64,10 @@ export const OnboardingFlow = ({ onComplete }: { onComplete: () => void }) => {
 
             <div className="p-3 bg-[#4B0082]/20 border border-[#4B0082]/40 rounded-lg text-xs font-['JetBrains_Mono'] text-[#F1EFF4]/70 flex items-start gap-2">
               <Shield className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-              <span>Zero-Docker Native Edge Architecture. Hardware Knox attestation binding initiated on submission.</span>
+              <span>
+                Zero-Docker Native Edge Architecture. Hardware Knox attestation binding initiated on
+                submission.
+              </span>
             </div>
           </GlassPanel>
 
@@ -106,7 +109,8 @@ export const OnboardingFlow = ({ onComplete }: { onComplete: () => void }) => {
               ECOSYSTEM UNLOCKED
             </h2>
             <p className="text-xs sm:text-sm font-['Spectral'] text-[#F1EFF4]/80">
-              Sovereign credentials bound to S26 Knox enclave. Alfred Ω Grand Chamberlain and the Round Table Knights are synchronized.
+              Sovereign credentials bound to S26 Knox enclave. Alfred Ω Grand Chamberlain and the
+              Round Table Knights are synchronized.
             </p>
           </div>
 

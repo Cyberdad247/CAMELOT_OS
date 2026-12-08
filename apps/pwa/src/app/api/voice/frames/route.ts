@@ -41,28 +41,26 @@ export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) {
     return NextResponse.json(
       { accepted: false, message: 'Operator pairing required.' },
-      { status: 401 }
+      { status: 401 },
     );
   }
   if (isCrossSiteRequest(request)) {
     return NextResponse.json(
       { accepted: false, message: 'Cross-site voice frames are blocked.' },
-      { status: 403 }
+      { status: 403 },
     );
   }
   const developmentBypass = process.env.NODE_ENV !== 'production' && isLocalRequest(request);
   if (!developmentBypass && !operatorCapabilities(request).includes('voice.use')) {
     return NextResponse.json(
       { accepted: false, message: 'The operator session lacks voice.use.' },
-      { status: 403 }
+      { status: 403 },
     );
   }
-  if (
-    !request.headers.get('content-type')?.toLowerCase().startsWith('application/octet-stream')
-  ) {
+  if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/octet-stream')) {
     return NextResponse.json(
       { accepted: false, message: 'Content-Type must be application/octet-stream.' },
-      { status: 415 }
+      { status: 415 },
     );
   }
 
@@ -77,21 +75,21 @@ export async function POST(request: NextRequest) {
   ) {
     return NextResponse.json(
       { accepted: false, message: 'Invalid voice frame metadata.' },
-      { status: 400 }
+      { status: 400 },
     );
   }
   const declaredLength = Number(request.headers.get('content-length') ?? 0);
   if (declaredLength > MAX_FRAME_BYTES) {
     return NextResponse.json(
       { accepted: false, message: 'Voice frame exceeds 3,200 bytes.' },
-      { status: 413 }
+      { status: 413 },
     );
   }
   const body = await request.arrayBuffer();
   if (body.byteLength < 2 || body.byteLength > MAX_FRAME_BYTES || body.byteLength % 2 !== 0) {
     return NextResponse.json(
       { accepted: false, message: 'Voice frame must contain bounded Int16 PCM.' },
-      { status: 413 }
+      { status: 413 },
     );
   }
 
@@ -99,7 +97,7 @@ export async function POST(request: NextRequest) {
   if (!endpoint) {
     return NextResponse.json(
       { accepted: false, message: 'OmniVoice loopback endpoint is invalid.' },
-      { status: 503 }
+      { status: 503 },
     );
   }
   try {
@@ -120,7 +118,7 @@ export async function POST(request: NextRequest) {
     if (!response.ok) throw new Error(`OmniVoice returned ${response.status}.`);
     return NextResponse.json(
       { accepted: true },
-      { status: 202, headers: { 'Cache-Control': 'no-store' } }
+      { status: 202, headers: { 'Cache-Control': 'no-store' } },
     );
   } catch (error) {
     return NextResponse.json(
@@ -128,7 +126,7 @@ export async function POST(request: NextRequest) {
         accepted: false,
         message: error instanceof Error ? error.message : 'OmniVoice unavailable.',
       },
-      { status: 503, headers: { 'Cache-Control': 'no-store' } }
+      { status: 503, headers: { 'Cache-Control': 'no-store' } },
     );
   }
 }

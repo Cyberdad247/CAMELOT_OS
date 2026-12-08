@@ -15,7 +15,10 @@
         "properties": {
           "task_id": { "type": "string", "format": "uuid" },
           "type": { "type": "string" },
-          "status": { "type": "string", "enum": ["pending", "running", "completed", "failed", "cancelled"] },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "running", "completed", "failed", "cancelled"]
+          },
           "assigned_cartridge": { "type": "string" }
         },
         "required": ["task_id", "type", "status"]

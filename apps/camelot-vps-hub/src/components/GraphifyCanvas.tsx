@@ -35,12 +35,21 @@ export const GraphifyCanvas: React.FC<GraphifyCanvasProps> = ({ onExpandModal })
       { x: 170, y: 25, color: '#c084fc', r: 3.5 },
       { x: 160, y: 70, color: '#818cf8', r: 3 },
       { x: 210, y: 40, color: '#f43f5e', r: 3 },
-      { x: 200, y: 80, color: '#fbbf24', r: 2.5 }
+      { x: 200, y: 80, color: '#fbbf24', r: 2.5 },
     ];
 
     const edges = [
-      [0, 1], [0, 2], [1, 2], [1, 3], [2, 3],
-      [3, 4], [3, 5], [4, 5], [4, 6], [5, 7], [6, 7]
+      [0, 1],
+      [0, 2],
+      [1, 2],
+      [1, 3],
+      [2, 3],
+      [3, 4],
+      [3, 5],
+      [4, 5],
+      [4, 6],
+      [5, 7],
+      [6, 7],
     ];
 
     let t = 0;
@@ -87,7 +96,7 @@ export const GraphifyCanvas: React.FC<GraphifyCanvasProps> = ({ onExpandModal })
   }, []);
 
   return (
-    <div 
+    <div
       className="hud-panel hud-glint hud-depth-3 rounded-xl p-3 flex flex-col justify-between h-full group font-mono text-[10px]"
       id="bento-graphify-canvas"
     >
@@ -97,11 +106,12 @@ export const GraphifyCanvas: React.FC<GraphifyCanvasProps> = ({ onExpandModal })
           <h3 className="text-xs font-bold text-cyan-300 uppercase tracking-wider">
             GRAPHIFY 3D&rarr;2D DEPTH SPATIAL NETWORK
           </h3>
-          <span className="text-[9px] text-slate-400 block">
-            REAL-TIME TOPOLOGY
-          </span>
+          <span className="text-[9px] text-slate-400 block">REAL-TIME TOPOLOGY</span>
         </div>
-        <div className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer" onClick={onExpandModal}>
+        <div
+          className="flex items-center gap-1 text-slate-500 hover:text-cyan-400 cursor-pointer"
+          onClick={onExpandModal}
+        >
           <Maximize2 className="w-3 h-3" />
         </div>
       </div>
@@ -136,13 +146,13 @@ export const GraphifyCanvas: React.FC<GraphifyCanvasProps> = ({ onExpandModal })
           <span>DEPTH LAYER</span>
           <span className="text-cyan-400 font-bold">L{depthLayer}</span>
         </div>
-        <input 
-          type="range" 
-          min="1" 
-          max="7" 
-          value={depthLayer} 
+        <input
+          type="range"
+          min="1"
+          max="7"
+          value={depthLayer}
           onChange={(e) => setDepthLayer(Number(e.target.value))}
-          className="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" 
+          className="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
         />
       </div>
 

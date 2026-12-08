@@ -45,11 +45,11 @@ export function QRScanner({ onScanned }: Props) {
             <div
               key={i}
               className={`w-4 h-4 ${
-                (i % 7 === 0 || i % 5 === 0 || i < 6 || i > 30 || i % 6 === 0)
+                i % 7 === 0 || i % 5 === 0 || i < 6 || i > 30 || i % 6 === 0
                   ? 'bg-black'
                   : i % 2 === 0
-                  ? 'bg-[#4B0082]'
-                  : 'bg-black/90'
+                    ? 'bg-[#4B0082]'
+                    : 'bg-black/90'
               } rounded-[1px]`}
             />
           ))}

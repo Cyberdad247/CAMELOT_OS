@@ -77,13 +77,16 @@ export function LakeishaVideoHUD() {
     };
   };
 
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (!dragging) return;
-    setPosition({
-      x: e.clientX - dragStartRef.current.x,
-      y: e.clientY - dragStartRef.current.y,
-    });
-  }, [dragging]);
+  const handleMouseMove = useCallback(
+    (e: MouseEvent) => {
+      if (!dragging) return;
+      setPosition({
+        x: e.clientX - dragStartRef.current.x,
+        y: e.clientY - dragStartRef.current.y,
+      });
+    },
+    [dragging],
+  );
 
   const handleMouseUp = useCallback(() => {
     setDragging(false);
@@ -99,14 +102,17 @@ export function LakeishaVideoHUD() {
     };
   };
 
-  const handleTouchMove = useCallback((e: TouchEvent) => {
-    if (!dragging) return;
-    const touch = e.touches[0];
-    setPosition({
-      x: touch.clientX - dragStartRef.current.x,
-      y: touch.clientY - dragStartRef.current.y,
-    });
-  }, [dragging]);
+  const handleTouchMove = useCallback(
+    (e: TouchEvent) => {
+      if (!dragging) return;
+      const touch = e.touches[0];
+      setPosition({
+        x: touch.clientX - dragStartRef.current.x,
+        y: touch.clientY - dragStartRef.current.y,
+      });
+    },
+    [dragging],
+  );
 
   useEffect(() => {
     if (dragging) {
@@ -170,7 +176,7 @@ export function LakeishaVideoHUD() {
         <div>
           <p className="font-display text-sm text-gold-light">Lakeisha</p>
           <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-white/45">
-            {connected ? 'persistent avatar online' : mediaError ?? 'muted visual anchor'}
+            {connected ? 'persistent avatar online' : (mediaError ?? 'muted visual anchor')}
           </p>
         </div>
 
@@ -202,9 +208,24 @@ export function LakeishaVideoHUD() {
             title="Pop into Picture-in-Picture window"
             className="border border-gold/30 bg-[#050505]/75 p-1.5 text-gold-light transition-colors hover:border-gold hover:text-white"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              className="h-3.5 w-3.5"
+            >
               <rect x="2" y="3" width="20" height="14" rx="2" />
-              <rect x="11" y="9" width="9" height="7" rx="1" fill="#D4AF37" fillOpacity="0.3" stroke="#D4AF37" />
+              <rect
+                x="11"
+                y="9"
+                width="9"
+                height="7"
+                rx="1"
+                fill="#D4AF37"
+                fillOpacity="0.3"
+                stroke="#D4AF37"
+              />
             </svg>
           </button>
 

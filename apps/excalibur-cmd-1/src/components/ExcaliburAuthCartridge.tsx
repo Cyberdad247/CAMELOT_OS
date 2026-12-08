@@ -1,5 +1,18 @@
 import { useState, useRef, useEffect } from 'react';
-import { Shield, Camera, Mic, QrCode, Lock, CheckCircle2, AlertTriangle, Key, Cpu, Zap, RefreshCw, Smartphone } from 'lucide-react';
+import {
+  Shield,
+  Camera,
+  Mic,
+  QrCode,
+  Lock,
+  CheckCircle2,
+  AlertTriangle,
+  Key,
+  Cpu,
+  Zap,
+  RefreshCw,
+  Smartphone,
+} from 'lucide-react';
 import { BioAuthState } from '../types';
 import { cn } from '../lib/utils';
 
@@ -12,13 +25,13 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
   const [cameraActive, setCameraActive] = useState(false);
   const [micActive, setMicActive] = useState(false);
   const [audioLevel, setAudioLevel] = useState<number[]>(new Array(16).fill(5));
-  
+
   const [bioState, setBioState] = useState<BioAuthState>({
     faceScanned: false,
     faceVector: [],
     voiceScanned: false,
     voicePhrase: "Dreams don't come true, visions do — Delta-71228",
-    challengeRotationCode: "DELTA-71228",
+    challengeRotationCode: 'DELTA-71228',
     qrBound: false,
     deviceSignature: '',
     fido2KnoxEnclaveBound: false,
@@ -42,33 +55,33 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
   const rotateChallengePhrase = () => {
     const prefixes = ['DELTA-71228', 'OMEGA-001', 'VIZION-S26', 'EXCALIBUR-TITAN', 'KNOX-OCTEM'];
     const selected = prefixes[Math.floor(Math.random() * prefixes.length)];
-    setBioState(prev => ({
+    setBioState((prev) => ({
       ...prev,
       challengeRotationCode: selected,
       voicePhrase: `Dreams don't come true, visions do — ${selected}`,
-      voiceScanned: false
+      voiceScanned: false,
     }));
   };
 
   // Fetch initial challenge
   useEffect(() => {
     fetch('/api/auth/challenge')
-      .then(res => res.json())
-      .then(data => {
-        setBioState(prev => ({
+      .then((res) => res.json())
+      .then((data) => {
+        setBioState((prev) => ({
           ...prev,
           challengeId: data.challengeId,
           challengeNonce: data.nonce,
-          deviceSignature: `ED25519_SIG_${data.nonce.substring(2, 18)}`
+          deviceSignature: `ED25519_SIG_${data.nonce.substring(2, 18)}`,
         }));
       })
       .catch(() => {
         // Fallback default challenge
-        setBioState(prev => ({
+        setBioState((prev) => ({
           ...prev,
           challengeId: 'chal_default71228',
           challengeNonce: '0x8f7d9a1e4b3c2a10495867123984570192837465',
-          deviceSignature: 'ED25519_SIG_8f7d9a1e4b3c2a10'
+          deviceSignature: 'ED25519_SIG_8f7d9a1e4b3c2a10',
         }));
       });
 
@@ -82,7 +95,7 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
   const startCamera = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }
+        video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
       });
       streamRef.current = stream;
       if (videoRef.current) {
@@ -98,7 +111,7 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
 
   const stopCamera = () => {
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach(t => t.stop());
+      streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
     }
     setCameraActive(false);
@@ -107,10 +120,10 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
   const captureFaceVector = () => {
     // Generate 512-dimensional WASM-normalized face vector
     const vector = Array.from({ length: 16 }, () => +(Math.random() * 0.99).toFixed(4));
-    setBioState(prev => ({
+    setBioState((prev) => ({
       ...prev,
       faceScanned: true,
-      faceVector: vector
+      faceVector: vector,
     }));
     if ('vibrate' in navigator) navigator.vibrate(40);
   };
@@ -119,7 +132,10 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
   const startMic = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+      const audioCtx = new (
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      )();
       const analyser = audioCtx.createAnalyser();
       analyser.fftSize = 32;
       const source = audioCtx.createMediaStreamSource(stream);
@@ -132,7 +148,9 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
       const dataArray = new Uint8Array(analyser.frequencyBinCount);
       const updateAudio = () => {
         analyser.getByteFrequencyData(dataArray);
-        const normalized = Array.from(dataArray.slice(0, 16)).map(v => Math.max(5, (v / 255) * 100));
+        const normalized = Array.from(dataArray.slice(0, 16)).map((v) =>
+          Math.max(5, (v / 255) * 100),
+        );
         setAudioLevel(normalized);
         animFrameRef.current = requestAnimationFrame(updateAudio);
       };
@@ -154,31 +172,32 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
   };
 
   const captureVoiceprint = () => {
-    setBioState(prev => ({
+    setBioState((prev) => ({
       ...prev,
-      voiceScanned: true
+      voiceScanned: true,
     }));
     if ('vibrate' in navigator) navigator.vibrate([40, 60, 40]);
   };
 
   const bindS26Device = () => {
-    setBioState(prev => ({
+    setBioState((prev) => ({
       ...prev,
-      qrBound: true
+      qrBound: true,
     }));
     if ('vibrate' in navigator) navigator.vibrate(80);
   };
 
   // Submit Tri-Modal Bio Verification
   const executeAuthPipeline = async () => {
-    setBioState(prev => ({ ...prev, isAuthenticating: true }));
+    setBioState((prev) => ({ ...prev, isAuthenticating: true }));
     setAuthError(null);
 
     // Auto-fill vectors if user triggers direct unlock
-    const faceVector = bioState.faceVector.length >= 8 
-      ? bioState.faceVector 
-      : Array.from({ length: 16 }, () => +(Math.random() * 0.99).toFixed(4));
-    
+    const faceVector =
+      bioState.faceVector.length >= 8
+        ? bioState.faceVector
+        : Array.from({ length: 16 }, () => +(Math.random() * 0.99).toFixed(4));
+
     const deviceSignature = bioState.deviceSignature || `ED25519_SIG_${Date.now().toString(16)}`;
 
     try {
@@ -190,8 +209,8 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
           faceVector,
           voiceSampleLength: 5,
           deviceSignature,
-          operator: bioState.operator
-        })
+          operator: bioState.operator,
+        }),
       });
 
       const data = await res.json();
@@ -199,12 +218,12 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
         throw new Error(data.error || 'Sentinel verification rejected');
       }
 
-      setBioState(prev => ({
+      setBioState((prev) => ({
         ...prev,
         isAuthenticating: false,
         authenticated: true,
         leaseId: data.leaseId,
-        vaultMatched: true
+        vaultMatched: true,
       }));
 
       // Haptic burst
@@ -214,11 +233,10 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
       setTimeout(() => {
         onAuthenticated(data.leaseId, data.operator);
       }, 700);
-
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : 'Tri-modal verification failed';
       setAuthError(errorMsg);
-      setBioState(prev => ({ ...prev, isAuthenticating: false }));
+      setBioState((prev) => ({ ...prev, isAuthenticating: false }));
     }
   };
 
@@ -268,8 +286,8 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
             className={cn(
               "p-3.5 sm:p-4 text-xs sm:text-sm font-['Cinzel'] tracking-wider flex items-center justify-center gap-2 border-r border-[#4B0082] transition-all min-h-[48px]",
               activePill === 'face'
-                ? "bg-[#D4AF37]/15 text-[#D4AF37] border-b-2 border-b-[#D4AF37] font-bold"
-                : "text-[#F1EFF4]/60 hover:text-[#F1EFF4] hover:bg-white/5"
+                ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-b-2 border-b-[#D4AF37] font-bold'
+                : 'text-[#F1EFF4]/60 hover:text-[#F1EFF4] hover:bg-white/5',
             )}
           >
             <Camera className="w-4 h-4" />
@@ -282,8 +300,8 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
             className={cn(
               "p-3.5 sm:p-4 text-xs sm:text-sm font-['Cinzel'] tracking-wider flex items-center justify-center gap-2 border-r border-[#4B0082] transition-all min-h-[48px]",
               activePill === 'voice'
-                ? "bg-[#D4AF37]/15 text-[#D4AF37] border-b-2 border-b-[#D4AF37] font-bold"
-                : "text-[#F1EFF4]/60 hover:text-[#F1EFF4] hover:bg-white/5"
+                ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-b-2 border-b-[#D4AF37] font-bold'
+                : 'text-[#F1EFF4]/60 hover:text-[#F1EFF4] hover:bg-white/5',
             )}
           >
             <Mic className="w-4 h-4" />
@@ -296,8 +314,8 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
             className={cn(
               "p-3.5 sm:p-4 text-xs sm:text-sm font-['Cinzel'] tracking-wider flex items-center justify-center gap-2 transition-all min-h-[48px]",
               activePill === 'qr'
-                ? "bg-[#D4AF37]/15 text-[#D4AF37] border-b-2 border-b-[#D4AF37] font-bold"
-                : "text-[#F1EFF4]/60 hover:text-[#F1EFF4] hover:bg-white/5"
+                ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-b-2 border-b-[#D4AF37] font-bold'
+                : 'text-[#F1EFF4]/60 hover:text-[#F1EFF4] hover:bg-white/5',
             )}
           >
             <QrCode className="w-4 h-4" />
@@ -308,7 +326,6 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
 
         {/* Tab Body */}
         <div className="p-4 sm:p-6 min-h-[320px] flex flex-col justify-between">
-          
           {/* PILL 01: Face Vector */}
           {activePill === 'face' && (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
@@ -349,15 +366,25 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
                     Face Vector Verification
                   </h3>
                   <p className="text-xs font-['Spectral'] text-[#F1EFF4]/80 mt-1">
-                    Captures 512-dimension spatial vectors via client-side Rust/WASM edge processing. Raw video frames are never stored or transmitted—only encrypted vector hashes.
+                    Captures 512-dimension spatial vectors via client-side Rust/WASM edge
+                    processing. Raw video frames are never stored or transmitted—only encrypted
+                    vector hashes.
                   </p>
                 </div>
 
                 <div className="bg-black/70 border border-[#4B0082] p-3 text-[10px] font-['JetBrains_Mono'] text-[#F1EFF4]/70 space-y-1">
-                  <div>TARGET OPERATOR: <span className="text-[#D4AF37] font-bold">VaShawn O. Head</span></div>
-                  <div>VECTOR STATUS: <span className={bioState.faceScanned ? "text-green-400" : "text-yellow-400"}>
-                    {bioState.faceScanned ? "512-DIM CAPTURED & ENCRYPTED" : "AWAITING FRAME CAPTURE"}
-                  </span></div>
+                  <div>
+                    TARGET OPERATOR:{' '}
+                    <span className="text-[#D4AF37] font-bold">VaShawn O. Head</span>
+                  </div>
+                  <div>
+                    VECTOR STATUS:{' '}
+                    <span className={bioState.faceScanned ? 'text-green-400' : 'text-yellow-400'}>
+                      {bioState.faceScanned
+                        ? '512-DIM CAPTURED & ENCRYPTED'
+                        : 'AWAITING FRAME CAPTURE'}
+                    </span>
+                  </div>
                   {bioState.faceScanned && (
                     <div className="truncate text-xs text-[#D4AF37]">
                       HASH: 0x{bioState.faceVector.slice(0, 4).join('')}...
@@ -401,7 +428,7 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
                     />
                   ))}
                 </div>
-                
+
                 <div className="mt-4 text-center">
                   <span className="text-[10px] font-['JetBrains_Mono'] text-[#D4AF37] tracking-widest uppercase">
                     {micActive ? 'AUDIO DSP ANALYZER LIVE' : 'MIC READY FOR LIVENESS PHRASE'}
@@ -424,7 +451,8 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
                     </button>
                   </div>
                   <p className="text-xs font-['Spectral'] text-[#F1EFF4]/80 mt-1">
-                    Speak the dynamic sovereign challenge phrase. Rotating anti-replay nonces defeat synthetic voice clones & audio replay attacks.
+                    Speak the dynamic sovereign challenge phrase. Rotating anti-replay nonces defeat
+                    synthetic voice clones & audio replay attacks.
                   </p>
                 </div>
 
@@ -485,7 +513,9 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
                   <div className="absolute inset-x-0 h-0.5 bg-[#D4AF37] animate-bounce shadow-[0_0_8px_#D4AF37]" />
                 </div>
                 <div className="mt-2 text-[9px] font-['JetBrains_Mono'] text-[#D4AF37]">
-                  S26 CHALLENGE: {bioState.challengeNonce ? bioState.challengeNonce.substring(0, 16) : 'PENDING'}...
+                  S26 CHALLENGE:{' '}
+                  {bioState.challengeNonce ? bioState.challengeNonce.substring(0, 16) : 'PENDING'}
+                  ...
                 </div>
               </div>
 
@@ -495,18 +525,36 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
                     S26 Sovereign Hardware Binding
                   </h3>
                   <p className="text-xs font-['Spectral'] text-[#F1EFF4]/80 mt-1">
-                    Cryptographically binds the physical hardware token (Samsung Galaxy S26 Ultra) to the Excalibur Sovereign Gate via WebAuthn PRF and Ed25519 challenge signing.
+                    Cryptographically binds the physical hardware token (Samsung Galaxy S26 Ultra)
+                    to the Excalibur Sovereign Gate via WebAuthn PRF and Ed25519 challenge signing.
                   </p>
                 </div>
 
                 <div className="bg-black/70 border border-[#4B0082] p-3 text-[10px] font-['JetBrains_Mono'] text-[#F1EFF4]/70 space-y-1">
-                  <div>TARGET HARDWARE: <span className="text-[#D4AF37] font-bold">S26 Ultra (Hardware Knox Enclave)</span></div>
-                  <div>NONCE: <span className="text-[#D4AF37]">{bioState.challengeNonce.substring(0, 24)}...</span></div>
-                  <div>DEVICE BINDING: <span className={bioState.qrBound ? "text-green-400 font-bold" : "text-yellow-400"}>
-                    {bioState.qrBound ? "CRYPTOGRAPHICALLY ATTESTED" : "AWAITING S26 SIGNATURE"}
-                  </span></div>
+                  <div>
+                    TARGET HARDWARE:{' '}
+                    <span className="text-[#D4AF37] font-bold">
+                      S26 Ultra (Hardware Knox Enclave)
+                    </span>
+                  </div>
+                  <div>
+                    NONCE:{' '}
+                    <span className="text-[#D4AF37]">
+                      {bioState.challengeNonce.substring(0, 24)}...
+                    </span>
+                  </div>
+                  <div>
+                    DEVICE BINDING:{' '}
+                    <span
+                      className={bioState.qrBound ? 'text-green-400 font-bold' : 'text-yellow-400'}
+                    >
+                      {bioState.qrBound ? 'CRYPTOGRAPHICALLY ATTESTED' : 'AWAITING S26 SIGNATURE'}
+                    </span>
+                  </div>
                   {bioState.fido2KnoxEnclaveBound && (
-                    <div className="text-emerald-400 font-bold">KNOX ENCLAVE: PRF SYMMETRIC DERIVATION ATTESTED</div>
+                    <div className="text-emerald-400 font-bold">
+                      KNOX ENCLAVE: PRF SYMMETRIC DERIVATION ATTESTED
+                    </div>
                   )}
                 </div>
 
@@ -520,10 +568,10 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
                   </button>
                   <button
                     onClick={() => {
-                      setBioState(prev => ({
+                      setBioState((prev) => ({
                         ...prev,
                         qrBound: true,
-                        fido2KnoxEnclaveBound: true
+                        fido2KnoxEnclaveBound: true,
                       }));
                       if ('vibrate' in navigator) navigator.vibrate([60, 40, 60]);
                     }}
@@ -540,16 +588,52 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
           {/* Tri-Modal Progress & Auth Execution Button */}
           <div className="mt-6 pt-4 border-t border-[#4B0082] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3 text-xs font-['JetBrains_Mono']">
-              <div className={cn("px-2 py-1 border flex items-center gap-1.5", bioState.faceScanned ? "border-green-500 bg-green-950/40 text-green-300" : "border-[#D4AF37]/40 text-[#F1EFF4]/60")}>
-                <div className={cn("w-2 h-2 rounded-full", bioState.faceScanned ? "bg-green-400" : "bg-yellow-500")} />
+              <div
+                className={cn(
+                  'px-2 py-1 border flex items-center gap-1.5',
+                  bioState.faceScanned
+                    ? 'border-green-500 bg-green-950/40 text-green-300'
+                    : 'border-[#D4AF37]/40 text-[#F1EFF4]/60',
+                )}
+              >
+                <div
+                  className={cn(
+                    'w-2 h-2 rounded-full',
+                    bioState.faceScanned ? 'bg-green-400' : 'bg-yellow-500',
+                  )}
+                />
                 FACE
               </div>
-              <div className={cn("px-2 py-1 border flex items-center gap-1.5", bioState.voiceScanned ? "border-green-500 bg-green-950/40 text-green-300" : "border-[#D4AF37]/40 text-[#F1EFF4]/60")}>
-                <div className={cn("w-2 h-2 rounded-full", bioState.voiceScanned ? "bg-green-400" : "bg-yellow-500")} />
+              <div
+                className={cn(
+                  'px-2 py-1 border flex items-center gap-1.5',
+                  bioState.voiceScanned
+                    ? 'border-green-500 bg-green-950/40 text-green-300'
+                    : 'border-[#D4AF37]/40 text-[#F1EFF4]/60',
+                )}
+              >
+                <div
+                  className={cn(
+                    'w-2 h-2 rounded-full',
+                    bioState.voiceScanned ? 'bg-green-400' : 'bg-yellow-500',
+                  )}
+                />
                 VOICE
               </div>
-              <div className={cn("px-2 py-1 border flex items-center gap-1.5", bioState.qrBound ? "border-green-500 bg-green-950/40 text-green-300" : "border-[#D4AF37]/40 text-[#F1EFF4]/60")}>
-                <div className={cn("w-2 h-2 rounded-full", bioState.qrBound ? "bg-green-400" : "bg-yellow-500")} />
+              <div
+                className={cn(
+                  'px-2 py-1 border flex items-center gap-1.5',
+                  bioState.qrBound
+                    ? 'border-green-500 bg-green-950/40 text-green-300'
+                    : 'border-[#D4AF37]/40 text-[#F1EFF4]/60',
+                )}
+              >
+                <div
+                  className={cn(
+                    'w-2 h-2 rounded-full',
+                    bioState.qrBound ? 'bg-green-400' : 'bg-yellow-500',
+                  )}
+                />
                 S26
               </div>
             </div>
@@ -579,7 +663,6 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
               )}
             </button>
           </div>
-
         </div>
 
         {/* Footer info */}
@@ -587,7 +670,6 @@ export function ExcaliburAuthCartridge({ onAuthenticated }: Props) {
           <div>CAMELOT-OS // IMMUTABLE VAULT GATE // 4GB RAM STRICT BOUNDARY // MADV_DONTNEED</div>
           <div>ATTESTATION: ARTHUR ED25519 ⨷ SENTINEL v1000</div>
         </div>
-
       </div>
     </div>
   );

@@ -70,7 +70,12 @@ function fakeHarness(): FakeHarness {
 /** Emits a perfectly-sized PCM frame so it is not flagged discontinuous. */
 function emitFrame(
   sampleCount: number,
-  options: { discontinuity?: boolean; speech?: boolean; timestampMs?: number; sequence?: number } = {}
+  options: {
+    discontinuity?: boolean;
+    speech?: boolean;
+    timestampMs?: number;
+    sequence?: number;
+  } = {},
 ) {
   const samples = new Int16Array(sampleCount);
   FakeWorkletNode.latest?.emit({
@@ -94,7 +99,7 @@ function makeRuntime(
     onFrame?: (frame: VoiceFrame) => void;
     onUtterance?: (utterance: VoiceUtterance) => void;
     onState?: (state: VoiceRuntimeState, detail?: string) => void;
-  } = {}
+  } = {},
 ) {
   const harness = overrides.harness ?? fakeHarness();
   const runtime = new VoiceFirstRuntime({

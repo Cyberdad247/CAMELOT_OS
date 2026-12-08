@@ -1,6 +1,6 @@
 /**
  * WorldTreeTransition.js
- * 
+ *
  * Orchestrates the 800ms dimensional morph animation between 2D and 3D states,
  * executing smooth Z-axis node elevation, edge curvature warping, and
  * orbital camera choreography.
@@ -15,9 +15,7 @@ export const DEFAULT_TRANSITION_DURATION = 800; // 800ms duration per specificat
  * @returns {number} eased value [0, 1]
  */
 export function easeInOutCubic(t) {
-  return t < 0.5 
-    ? 4 * t * t * t 
-    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 /**
@@ -46,10 +44,10 @@ export function easeInCubic(t) {
 export const CAMERA_ORBIT_CONFIG = {
   startDistance: 400,
   endDistance: 600,
-  startHeight: 380,   // Top-down elevation
-  endHeight: 140,     // Low orbital swoop angle
+  startHeight: 380, // Top-down elevation
+  endHeight: 140, // Low orbital swoop angle
   rotationArc: Math.PI / 2, // 90-degree azimuthal rotation during morph
-  lookAt: { x: 0, y: 0, z: 0 }
+  lookAt: { x: 0, y: 0, z: 0 },
 };
 
 /**
@@ -60,7 +58,7 @@ export const Z_LIFT_CONFIG = {
   baseLift: 3.0,
   tierMultiplier: 6.0,
   maxLift: 120.0,
-  edgeCurvature: 0.3
+  edgeCurvature: 0.3,
 };
 
 /**
@@ -72,7 +70,9 @@ export const Z_LIFT_CONFIG = {
  */
 export function calculateZLift(node, progress, config = Z_LIFT_CONFIG) {
   if (!node) return 0;
-  const val = node.val ?? (typeof node.trust_tier === 'number' ? node.trust_tier * config.tierMultiplier : 10);
+  const val =
+    node.val ??
+    (typeof node.trust_tier === 'number' ? node.trust_tier * config.tierMultiplier : 10);
   const targetZ = Math.min(val * config.baseLift, config.maxLift);
   return targetZ * progress;
 }
@@ -85,17 +85,18 @@ export function calculateZLift(node, progress, config = Z_LIFT_CONFIG) {
  * @returns {{ position: {x: number, y: number, z: number}, lookAt: {x: number, y: number, z: number}, distance: number, angle: number }}
  */
 export function calculateCameraOrbit(progress, config = CAMERA_ORBIT_CONFIG) {
-  const cameraDistance = config.startDistance + ((config.endDistance - config.startDistance) * progress);
+  const cameraDistance =
+    config.startDistance + (config.endDistance - config.startDistance) * progress;
   const cameraAngle = config.rotationArc * progress;
   const camX = Math.sin(cameraAngle) * cameraDistance;
-  const camY = config.startHeight * (1 - progress) + (config.endHeight * progress);
+  const camY = config.startHeight * (1 - progress) + config.endHeight * progress;
   const camZ = Math.cos(cameraAngle) * cameraDistance;
 
   return {
     position: { x: camX, y: camY, z: camZ },
     lookAt: config.lookAt || { x: 0, y: 0, z: 0 },
     distance: cameraDistance,
-    angle: cameraAngle
+    angle: cameraAngle,
   };
 }
 
@@ -176,16 +177,16 @@ export class WorldTreeTransition {
       this.graph3D.pauseAnimation?.();
 
       if (this.graphData?.nodes) {
-        const rawNodes = this.graphData.nodes.map(n => ({
+        const rawNodes = this.graphData.nodes.map((n) => ({
           ...n,
           x: n.x,
           y: n.y,
-          z: 0 // Start flat on the ground plane
+          z: 0, // Start flat on the ground plane
         }));
 
         this.graph3D.updateData?.({
           ...this.graphData,
-          nodes: rawNodes
+          nodes: rawNodes,
         });
       }
 
@@ -250,8 +251,8 @@ export class WorldTreeTransition {
     if (this.graph3D && this.graph2D) {
       const g3dData = this.graph3D.graphData;
       if (g3dData?.nodes && this.graphData?.nodes) {
-        g3dData.nodes.forEach(n3 => {
-          const n2 = this.graphData.nodes.find(n => n.id === n3.id);
+        g3dData.nodes.forEach((n3) => {
+          const n2 = this.graphData.nodes.find((n) => n.id === n3.id);
           if (n2) {
             n2.x = n3.x;
             n2.y = n3.y;
@@ -347,7 +348,7 @@ export class WorldTreeTransition {
     const startTime = performance.now();
     const duration = this.transitionDuration;
 
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       const step = (currentTime) => {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
@@ -387,7 +388,7 @@ export class WorldTreeTransition {
     const startTime = performance.now();
     const duration = this.transitionDuration;
 
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       const step = (currentTime) => {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
@@ -433,20 +434,22 @@ export class WorldTreeTransition {
 
     // 2. Direct ForceGraph3D / Three.js Scene Manipulation
     // Supports either graph3D as a wrapper with .graphInstance or directly as a ForceGraph3D instance
-    const g3d = this.graph3D?.graphInstance || (typeof this.graph3D?.cameraPosition === 'function' ? this.graph3D : null);
+    const g3d =
+      this.graph3D?.graphInstance ||
+      (typeof this.graph3D?.cameraPosition === 'function' ? this.graph3D : null);
     if (g3d) {
       const currentData = typeof g3d.graphData === 'function' ? g3d.graphData() : null;
 
       // 1. Lift nodes along Z: targetZ based on node properties and eased progress
       if (currentData?.nodes) {
-        currentData.nodes.forEach(node => {
+        currentData.nodes.forEach((node) => {
           node.z = calculateZLift(node, eased);
         });
       }
 
       // 2. Curve edges (increase curvature with Z-lift)
       if (currentData?.links) {
-        currentData.links.forEach(link => {
+        currentData.links.forEach((link) => {
           link.curvature = calculateEdgeCurvature(eased);
         });
       }
@@ -458,7 +461,7 @@ export class WorldTreeTransition {
         g3d.cameraPosition(
           orbit.position,
           orbit.lookAt,
-          0 // Instant update during animation step
+          0, // Instant update during animation step
         );
       }
     }

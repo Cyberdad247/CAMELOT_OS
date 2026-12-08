@@ -39,7 +39,7 @@ export const MicroTelemetryStrip: React.FC<MicroTelemetryStripProps> = ({
     <div
       className={cn(
         'flex items-center gap-2 sm:gap-4 p-2 rounded-lg border border-[#D4AF37]/30 bg-[#050510]/90 backdrop-blur-xl font-mono text-xs select-none shadow-[0_0_20px_rgba(75,0,130,0.25)] overflow-x-auto scrollbar-none',
-        className
+        className,
       )}
     >
       {/* 1. Micro Radial Gauge (RAM Scarcity) */}
@@ -82,7 +82,9 @@ export const MicroTelemetryStrip: React.FC<MicroTelemetryStripProps> = ({
         <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981]" />
         <div className="flex flex-col">
           <span className="text-[9px] uppercase text-[#9E9AA7]">EGRESS</span>
-          <span className="text-xs font-bold text-[#10B981]">{egress} <span className="text-[9px]">KB/s</span></span>
+          <span className="text-xs font-bold text-[#10B981]">
+            {egress} <span className="text-[9px]">KB/s</span>
+          </span>
         </div>
       </div>
 

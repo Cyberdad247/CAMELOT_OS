@@ -102,15 +102,12 @@ export const BadgeGlyph = ({
         config.border,
         config.color,
         size === 'sm' ? 'px-2 py-0.5 text-[10px] gap-1' : 'px-2.5 py-1 text-xs gap-1.5',
-        className
+        className,
       )}
       {...props}
     >
       <span
-        className={cn(
-          'inline-block shrink-0',
-          pulse && status === 'ONLINE' && 'animate-pulse'
-        )}
+        className={cn('inline-block shrink-0', pulse && status === 'ONLINE' && 'animate-pulse')}
       >
         {displayGlyph}
       </span>

@@ -69,7 +69,11 @@ export default function SensoryHeroGateway({
         setMatchResult(result);
         if (data.recommended_vessel) {
           const matchedVessel = data.recommended_vessel as VesselType;
-          if (['Matte Obsidian Ceramic', 'Brushed Titanium Alloy', 'Luxora Gold Relic'].includes(matchedVessel)) {
+          if (
+            ['Matte Obsidian Ceramic', 'Brushed Titanium Alloy', 'Luxora Gold Relic'].includes(
+              matchedVessel,
+            )
+          ) {
             handleVesselSelect(matchedVessel);
           }
         }
@@ -114,7 +118,9 @@ export default function SensoryHeroGateway({
           </h2>
 
           <p className="text-sm sm:text-base text-[#F9F8F6]/80 font-light max-w-xl leading-relaxed">
-            Hand-poured artisan soy candles, 6-week slow-cured cold-process soaps, and raw charcoal incense cones. Handcrafted in Greater Cleveland with zero synthetic phthalates, lead, or toxic extenders.
+            Hand-poured artisan soy candles, 6-week slow-cured cold-process soaps, and raw charcoal
+            incense cones. Handcrafted in Greater Cleveland with zero synthetic phthalates, lead, or
+            toxic extenders.
           </p>
 
           {/* Lady Aurelia Interactive Mood Consultation Box */}
@@ -155,8 +161,12 @@ export default function SensoryHeroGateway({
             {matchResult && (
               <div className="mt-3.5 p-3.5 bg-[#070709] border border-[#D4AF37]/40 text-xs font-mono space-y-1.5 animate-in fade-in duration-300">
                 <div className="flex justify-between items-center text-[#D4AF37]">
-                  <span className="font-bold tracking-wide">MATCH: {matchResult.profile.toUpperCase()}</span>
-                  <span className="text-[10px] text-[#10B981]">{matchResult.latency_us}µs SIMD</span>
+                  <span className="font-bold tracking-wide">
+                    MATCH: {matchResult.profile.toUpperCase()}
+                  </span>
+                  <span className="text-[10px] text-[#10B981]">
+                    {matchResult.latency_us}µs SIMD
+                  </span>
                 </div>
                 <p className="text-[#F9F8F6]/85 text-[11px] leading-snug">{matchResult.notes}</p>
                 <div className="flex items-center justify-between pt-1 border-t border-[#D4AF37]/20 text-[10px]">
@@ -211,7 +221,13 @@ export default function SensoryHeroGateway({
                 Select Artisan Alloy / Ceramic:
               </span>
               <div className="grid grid-cols-3 gap-2 text-[10px] font-mono uppercase tracking-wider text-center">
-                {(['Matte Obsidian Ceramic', 'Brushed Titanium Alloy', 'Luxora Gold Relic'] as VesselType[]).map((v) => (
+                {(
+                  [
+                    'Matte Obsidian Ceramic',
+                    'Brushed Titanium Alloy',
+                    'Luxora Gold Relic',
+                  ] as VesselType[]
+                ).map((v) => (
                   <button
                     key={v}
                     type="button"
@@ -231,24 +247,31 @@ export default function SensoryHeroGateway({
             {/* Central Sensory Artifact Plaque */}
             <div className="text-center space-y-3 my-6">
               <div className="w-20 h-20 mx-auto rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(212,175,55,0.35)] bg-black/60">
-                {currentVessel.includes('Titanium') ? '🏺' : currentVessel.includes('Gold') ? '👑' : '🕯️'}
+                {currentVessel.includes('Titanium')
+                  ? '🏺'
+                  : currentVessel.includes('Gold')
+                    ? '👑'
+                    : '🕯️'}
               </div>
               <h3 className="text-2xl font-serif text-[#F9F8F6]">
                 {currentVessel.includes('Titanium')
                   ? 'Royal Oud & Bergamot'
                   : currentVessel.includes('Gold')
-                  ? 'Midnight Incense'
-                  : 'Amber Cedarwood'}
+                    ? 'Midnight Incense'
+                    : 'Amber Cedarwood'}
               </h3>
               <p className="text-xs text-[#F9F8F6]/75 font-light max-w-xs mx-auto leading-relaxed">
                 {currentVessel.includes('Titanium')
                   ? 'Top: Bergamot, Pink Peppercorn · Heart: Wild Agarwood, Rose · Base: Dark Atlas Cedar'
                   : currentVessel.includes('Gold')
-                  ? 'Top: Frankincense, Black Tea · Heart: Myrrh, Smoked Vanilla · Base: Leather, Vetiver'
-                  : 'Top: Sweet Amber, Cardamom · Heart: Atlas Cedar, Iris · Base: Sandalwood, Cashmere'}
+                    ? 'Top: Frankincense, Black Tea · Heart: Myrrh, Smoked Vanilla · Base: Leather, Vetiver'
+                    : 'Top: Sweet Amber, Cardamom · Heart: Atlas Cedar, Iris · Base: Sandalwood, Cashmere'}
               </p>
               <div className="text-sm font-mono text-[#D4AF37] font-bold">
-                $38.00 <span className="text-[10px] text-[#F9F8F6]/40 font-normal">/ 8oz Single Vessel</span>
+                $38.00{' '}
+                <span className="text-[10px] text-[#F9F8F6]/40 font-normal">
+                  / 8oz Single Vessel
+                </span>
               </div>
             </div>
 

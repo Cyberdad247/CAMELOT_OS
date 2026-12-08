@@ -3,20 +3,69 @@
 import React, { useState } from 'react';
 
 // Glyph Knowledge Registry matching scripts/symbolect_transpiler.py
-export const GLYPH_MAP: Record<string, { category: string; description: string; knight: string }> = {
-  '🧠': { category: 'COGNITION', description: 'High-level strategic reasoning and intent distillation', knight: 'MERLIN_OMEGA' },
-  '⚡': { category: 'KINETIC', description: 'Direct deterministic execution and compiled native binaries', knight: 'SIR_FORGE' },
-  '💬': { category: 'DIALOGUE', description: 'Inter-agent voice resonance and multimodal dialog', knight: 'SIR_SONUS' },
-  '🧲': { category: 'FORAGE', description: 'VFS harvesting, web exploration, and document foraging', knight: 'LADY_APIS' },
-  '🧪': { category: 'TEST', description: 'Z3 formal verification and automated regression battery', knight: 'SIR_SENTINEL' },
-  '📈': { category: 'EVOLVE', description: 'Self-improving trajectory distillation and parameter refinement', knight: 'HERMES_PRIME' },
-  '🏆': { category: 'DEPLOY', description: 'Production endpoint release and mesh promotion', knight: 'SIR_KAY' },
-  '🛡️': { category: 'SHIELD', description: 'Zero-trust perimeter gating and Agent-Armor PDG protection', knight: 'SIR_HEIMDALL' },
-  '🏗️': { category: 'STRUCTURE', description: 'Monorepo architecture and AST structural scaffolding', knight: 'SIR_BORIS' },
-  '📜': { category: 'MEMORY', description: 'Tripartite episodic memory and living knowledge graph retrieval', knight: 'LADY_MNEMOSYNE' },
-  '🔮': { category: 'ORACLE', description: 'Deep Tree-of-Thought (ToT) search and mathematical proofing', knight: 'MERLIN_OMEGA' },
-  '⚜️': { category: 'SOVEREIGN', description: 'Supreme operator directive and HITL governance authorization', knight: 'ARTHUR_OMEGA' },
-};
+export const GLYPH_MAP: Record<string, { category: string; description: string; knight: string }> =
+  {
+    '🧠': {
+      category: 'COGNITION',
+      description: 'High-level strategic reasoning and intent distillation',
+      knight: 'MERLIN_OMEGA',
+    },
+    '⚡': {
+      category: 'KINETIC',
+      description: 'Direct deterministic execution and compiled native binaries',
+      knight: 'SIR_FORGE',
+    },
+    '💬': {
+      category: 'DIALOGUE',
+      description: 'Inter-agent voice resonance and multimodal dialog',
+      knight: 'SIR_SONUS',
+    },
+    '🧲': {
+      category: 'FORAGE',
+      description: 'VFS harvesting, web exploration, and document foraging',
+      knight: 'LADY_APIS',
+    },
+    '🧪': {
+      category: 'TEST',
+      description: 'Z3 formal verification and automated regression battery',
+      knight: 'SIR_SENTINEL',
+    },
+    '📈': {
+      category: 'EVOLVE',
+      description: 'Self-improving trajectory distillation and parameter refinement',
+      knight: 'HERMES_PRIME',
+    },
+    '🏆': {
+      category: 'DEPLOY',
+      description: 'Production endpoint release and mesh promotion',
+      knight: 'SIR_KAY',
+    },
+    '🛡️': {
+      category: 'SHIELD',
+      description: 'Zero-trust perimeter gating and Agent-Armor PDG protection',
+      knight: 'SIR_HEIMDALL',
+    },
+    '🏗️': {
+      category: 'STRUCTURE',
+      description: 'Monorepo architecture and AST structural scaffolding',
+      knight: 'SIR_BORIS',
+    },
+    '📜': {
+      category: 'MEMORY',
+      description: 'Tripartite episodic memory and living knowledge graph retrieval',
+      knight: 'LADY_MNEMOSYNE',
+    },
+    '🔮': {
+      category: 'ORACLE',
+      description: 'Deep Tree-of-Thought (ToT) search and mathematical proofing',
+      knight: 'MERLIN_OMEGA',
+    },
+    '⚜️': {
+      category: 'SOVEREIGN',
+      description: 'Supreme operator directive and HITL governance authorization',
+      knight: 'ARTHUR_OMEGA',
+    },
+  };
 
 export interface SymbolectDecompiled {
   expression: string;
@@ -28,7 +77,12 @@ export interface SymbolectDecompiled {
 }
 
 export function decompileSymbolect(expression: string): SymbolectDecompiled {
-  const foundGlyphs: Array<{ glyph: string; category: string; description: string; knight: string }> = [];
+  const foundGlyphs: Array<{
+    glyph: string;
+    category: string;
+    description: string;
+    knight: string;
+  }> = [];
 
   for (const [glyph, data] of Object.entries(GLYPH_MAP)) {
     if (expression.includes(glyph)) {
@@ -98,9 +152,7 @@ export const SymbolectVisualizer: React.FC<SymbolectVisualizerProps> = ({
 
       {/* Hovercard Tooltip (3 AM Incident Decompiler) */}
       {(isHovered || showDetails) && (
-        <div
-          className="absolute z-50 top-full mt-2 left-0 w-80 p-4 rounded-lg bg-[#070A12] border border-[#D4AF37]/60 shadow-[0_8px_32px_rgba(0,0,0,0.85)] text-slate-200 transition-opacity animate-in fade-in zoom-in-95 duration-150"
-        >
+        <div className="absolute z-50 top-full mt-2 left-0 w-80 p-4 rounded-lg bg-[#070A12] border border-[#D4AF37]/60 shadow-[0_8px_32px_rgba(0,0,0,0.85)] text-slate-200 transition-opacity animate-in fade-in zoom-in-95 duration-150">
           {/* Header */}
           <div className="flex items-center justify-between pb-2 border-b border-white/10">
             <div className="flex items-center gap-1.5">
@@ -122,9 +174,7 @@ export const SymbolectVisualizer: React.FC<SymbolectVisualizerProps> = ({
 
           {/* Plain English Translation */}
           <div className="mt-2.5 p-2 rounded bg-white/[0.03] border border-white/5">
-            <p className="text-[11px] text-slate-300 leading-relaxed">
-              {decompiled.plainEnglish}
-            </p>
+            <p className="text-[11px] text-slate-300 leading-relaxed">{decompiled.plainEnglish}</p>
           </div>
 
           {/* Glyph Breakdown */}
@@ -157,9 +207,7 @@ export const SymbolectVisualizer: React.FC<SymbolectVisualizerProps> = ({
                   style={{ width: `${decompiled.tokenSavingsPct}%` }}
                 />
               </div>
-              <span className="font-bold text-[#D4AF37]">
-                {decompiled.tokenSavingsPct}% saved
-              </span>
+              <span className="font-bold text-[#D4AF37]">{decompiled.tokenSavingsPct}% saved</span>
             </div>
           </div>
         </div>

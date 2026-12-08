@@ -18,19 +18,21 @@ export function LiveChat({ messages }: LiveChatProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className={cn(
-                "flex flex-col gap-1 max-w-[85%]",
-                msg.role === 'user' ? "self-end items-end" : "self-start items-start"
+                'flex flex-col gap-1 max-w-[85%]',
+                msg.role === 'user' ? 'self-end items-end' : 'self-start items-start',
               )}
             >
-              <Badge variant={msg.role === 'user' ? "outline" : "secondary"} className="w-fit">
-                {msg.role === 'user' ? "You" : "AI"}
+              <Badge variant={msg.role === 'user' ? 'outline' : 'secondary'} className="w-fit">
+                {msg.role === 'user' ? 'You' : 'AI'}
               </Badge>
-              <div className={cn(
-                "p-3 rounded-2xl text-sm shadow-sm",
-                msg.role === 'user' 
-                  ? "bg-primary text-primary-foreground rounded-tr-none" 
-                  : "bg-card border rounded-tl-none"
-              )}>
+              <div
+                className={cn(
+                  'p-3 rounded-2xl text-sm shadow-sm',
+                  msg.role === 'user'
+                    ? 'bg-primary text-primary-foreground rounded-tr-none'
+                    : 'bg-card border rounded-tl-none',
+                )}
+              >
                 {msg.text}
               </div>
             </motion.div>

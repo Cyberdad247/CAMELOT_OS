@@ -5,7 +5,7 @@
  * ==============================================================================
  * Assimilated from: AiPBX (Asterisk 22 AudioSocket C Module)
  * Protocol Spec: https://docs.asterisk.org/Configuration/Channel-Drivers/AudioSocket/
- * 
+ *
  * Frame Format:
  * - 1 byte: Message Type (0x00=Hangup, 0x01=UUID, 0x03=DTMF, 0x10=Audio slin, 0xFF=Error)
  * - 2 bytes: Payload length (Big Endian uint16)
@@ -20,7 +20,7 @@ export const AUDIOSOCKET_KIND = {
   ERROR: 0xff,
 } as const;
 
-export type AudioSocketKind = typeof AUDIOSOCKET_KIND[keyof typeof AUDIOSOCKET_KIND];
+export type AudioSocketKind = (typeof AUDIOSOCKET_KIND)[keyof typeof AUDIOSOCKET_KIND];
 
 export const PSTN_SAMPLE_RATE = 8000;
 export const HD_LIVE_SAMPLE_RATE = 24000;
@@ -143,7 +143,10 @@ export function downsample24kTo8k(pcm24k: Int16Array): Int16Array {
 /**
  * Encodes an AudioSocket frame (Type + Length BE uint16 + Payload).
  */
-export function encodeAudioSocketMessage(kind: AudioSocketKind, payload: Uint8Array = new Uint8Array(0)): Uint8Array {
+export function encodeAudioSocketMessage(
+  kind: AudioSocketKind,
+  payload: Uint8Array = new Uint8Array(0),
+): Uint8Array {
   const length = payload.byteLength;
   const buffer = new Uint8Array(3 + length);
   buffer[0] = kind;
@@ -198,7 +201,11 @@ export class AudioSocketSession {
 
     const sampleCount = Math.floor(rawFrameBytes.length / 2);
     const pcm8k = new Int16Array(sampleCount);
-    const view = new DataView(rawFrameBytes.buffer, rawFrameBytes.byteOffset, rawFrameBytes.byteLength);
+    const view = new DataView(
+      rawFrameBytes.buffer,
+      rawFrameBytes.byteOffset,
+      rawFrameBytes.byteLength,
+    );
 
     for (let i = 0; i < sampleCount; i++) {
       pcm8k[i] = view.getInt16(i * 2, true); // Little endian

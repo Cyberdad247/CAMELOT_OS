@@ -59,9 +59,7 @@ export class IdempotencyPayloadMismatchError extends Error {
 
 /** Compute deterministic SHA-256 compound key: SHA256(client_key || tenant_id || manifest_hash). */
 export function computeCompoundKey(key: string, tenantId: string, manifestHash: string): string {
-  return createHash('sha256')
-    .update(`${key}:${tenantId}:${manifestHash}`, 'utf8')
-    .digest('hex');
+  return createHash('sha256').update(`${key}:${tenantId}:${manifestHash}`, 'utf8').digest('hex');
 }
 
 /** FastMutex in-memory accelerator (tau <= 10s). */
@@ -183,7 +181,12 @@ export class IdempotencyGuardian {
       // Payload mismatch rule (HTTP 422)
       if (existing.manifestHash !== manifestHash) {
         if (existing.expiresAt > now && existing.status !== 'REJECTED') {
-          throw new IdempotencyPayloadMismatchError(key, tenantId, existing.manifestHash, manifestHash);
+          throw new IdempotencyPayloadMismatchError(
+            key,
+            tenantId,
+            existing.manifestHash,
+            manifestHash,
+          );
         } else {
           this.store.purgeExpired();
         }
@@ -251,7 +254,9 @@ export class IdempotencyGuardian {
     const updated = this.store.updateStatus(tenantId, key, 'COMPLETED', receiptRef, serialized);
     this.fastMutex.release(tenantId, key);
     if (!updated) {
-      throw new Error(`No idempotency record found to commit for key: ${key} under tenant ${tenantId}`);
+      throw new Error(
+        `No idempotency record found to commit for key: ${key} under tenant ${tenantId}`,
+      );
     }
     return updated;
   }
@@ -260,7 +265,9 @@ export class IdempotencyGuardian {
     const updated = this.store.updateStatus(tenantId, key, 'REJECTED', undefined, reason);
     this.fastMutex.release(tenantId, key);
     if (!updated) {
-      throw new Error(`No idempotency record found to reject for key: ${key} under tenant ${tenantId}`);
+      throw new Error(
+        `No idempotency record found to reject for key: ${key} under tenant ${tenantId}`,
+      );
     }
     return updated;
   }

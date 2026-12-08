@@ -66,7 +66,9 @@ export default function ExcaliburCockpit({
     };
 
     setTouchPoints((prev) => [...prev.slice(-3), newPoint]);
-    setTouchLog(`⚡ TAP: (${clickX.toFixed(0)}, ${clickY.toFixed(0)}) ➔ Native: (${nativeX}, ${nativeY}) [ADB ACK]`);
+    setTouchLog(
+      `⚡ TAP: (${clickX.toFixed(0)}, ${clickY.toFixed(0)}) ➔ Native: (${nativeX}, ${nativeY}) [ADB ACK]`,
+    );
 
     setTimeout(() => {
       setTouchPoints((prev) => prev.filter((p) => p.id !== newPoint.id));

@@ -47,17 +47,10 @@ export function TelemetryWidget() {
       </div>
 
       <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
-        <MetricStat
-          label="CPU LOAD"
-          value={cpuLoad}
-          unit="%"
-          ceiling={100}
-        />
+        <MetricStat label="CPU LOAD" value={cpuLoad} unit="%" ceiling={100} />
         <div className="flex flex-col justify-center p-2.5 rounded-lg border border-white/10 bg-[#050510]/60 backdrop-blur-md">
           <span className="text-[10px] text-[#9E9AA7] uppercase">ACTIVE NODES</span>
-          <span className="text-base font-bold text-[#9D4EDD] mt-0.5">
-            {nodesActive} MicroVMs
-          </span>
+          <span className="text-base font-bold text-[#9D4EDD] mt-0.5">{nodesActive} MicroVMs</span>
         </div>
       </div>
 

@@ -3,7 +3,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Inbound Intake Funnel | Invisioned Marketing Inc.',
-  description: 'AI-powered B2B client acquisition, high-converting lead funnel, and marketing ROI acceleration.',
+  description:
+    'AI-powered B2B client acquisition, high-converting lead funnel, and marketing ROI acceleration.',
 };
 
 export const dynamic = 'force-dynamic';

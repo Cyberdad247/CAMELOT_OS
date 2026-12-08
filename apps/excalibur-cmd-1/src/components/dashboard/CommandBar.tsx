@@ -8,7 +8,7 @@ import { CommandInput } from '../ui/CommandInput';
 export function CommandBar() {
   const [commandInput, setCommandInput] = useState('');
   const [lastOutput, setLastOutput] = useState<string | null>(
-    '//FORGE_ECOSYSTEM_UI active. S26 Edge Enclave initialized under 4GB RAM ceiling.'
+    '//FORGE_ECOSYSTEM_UI active. S26 Edge Enclave initialized under 4GB RAM ceiling.',
   );
   const [executing, setExecuting] = useState(false);
   const { setActiveView, setWakeWordActive, setLastVoiceTranscript } = useEcosystemStore();
@@ -21,16 +21,22 @@ export function CommandBar() {
 
     setTimeout(() => {
       if (cleanedCmd === '🔄 //sync' || cleanedCmd.toLowerCase() === '//sync') {
-        setLastOutput('[BRAINSYNC CRDT LEDGER] All nodes and MicroVMs synchronized to sovereign state.');
+        setLastOutput(
+          '[BRAINSYNC CRDT LEDGER] All nodes and MicroVMs synchronized to sovereign state.',
+        );
       } else if (cleanedCmd === '⚡ //evolve' || cleanedCmd.toLowerCase() === '//evolve') {
         setLastOutput('[DGM-H MUTATION LOOP] Triggered zero-copy neural layer optimization.');
       } else if (cleanedCmd === '🛠️ //forge' || cleanedCmd.toLowerCase() === '//forge') {
         setActiveView('guild');
-        setLastOutput('[TASK DAG ORCHESTRATION] Swarm rapid development loop routed to Guild Board.');
+        setLastOutput(
+          '[TASK DAG ORCHESTRATION] Swarm rapid development loop routed to Guild Board.',
+        );
       } else if (cleanedCmd.includes('Hey Alfred') || cleanedCmd.includes('alfred')) {
         setWakeWordActive(true);
         setLastVoiceTranscript(`Alfred: Executing order: "${cleanedCmd}"`);
-        setLastOutput(`[ALFRED AUDIO DSP] Wake word captured: "${cleanedCmd}". Dispatching response.`);
+        setLastOutput(
+          `[ALFRED AUDIO DSP] Wake word captured: "${cleanedCmd}". Dispatching response.`,
+        );
       } else if (cleanedCmd.toLowerCase().includes('vault')) {
         setActiveView('vault');
         setLastOutput('[HOTSWAP VAULT] Navigated to Sovereign Cartridge Vault.');
@@ -41,7 +47,9 @@ export function CommandBar() {
         setActiveView('knights');
         setLastOutput('[KNIGHTS] Opened Round Table Cognitive OCEAN Customizer.');
       } else {
-        setLastOutput(`[EXECUTED // ⚜️_SOVEREIGN_TRUTH]: Command "${cleanedCmd}" processed through Excalibur Zero-Trust Aegis.`);
+        setLastOutput(
+          `[EXECUTED // ⚜️_SOVEREIGN_TRUTH]: Command "${cleanedCmd}" processed through Excalibur Zero-Trust Aegis.`,
+        );
       }
       setExecuting(false);
       setCommandInput('');
@@ -102,7 +110,13 @@ export function CommandBar() {
           variant="gold"
           size="md"
           loading={executing}
-          icon={executing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+          icon={
+            executing ? (
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Send className="w-3.5 h-3.5" />
+            )
+          }
           className="shrink-0"
         >
           <span className="hidden sm:inline">DISPATCH</span>

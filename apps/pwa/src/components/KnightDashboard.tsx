@@ -6,7 +6,17 @@ import React, { useState } from 'react';
 // --- INLINE ICON VANGUARD (Zero External Runtime Bloat) ---
 function CpuIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <rect x="4" y="4" width="16" height="16" rx="2" />
       <rect x="9" y="9" width="6" height="6" />
       <path d="M15 2v2m-6-2v2m6 16v2m-6-2v2M2 15h2m-2-6h2m16 6h2m-2-6h2" />
@@ -16,7 +26,17 @@ function CpuIcon({ size = 18, className = '' }: { size?: number; className?: str
 
 function TerminalIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <polyline points="4 17 10 11 4 5" />
       <line x1="12" y1="19" x2="20" y2="19" />
     </svg>
@@ -25,7 +45,17 @@ function TerminalIcon({ size = 18, className = '' }: { size?: number; className?
 
 function ShieldIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
     </svg>
   );
@@ -33,7 +63,17 @@ function ShieldIcon({ size = 18, className = '' }: { size?: number; className?: 
 
 function ZapIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
     </svg>
   );
@@ -41,7 +81,17 @@ function ZapIcon({ size = 18, className = '' }: { size?: number; className?: str
 
 function DatabaseIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <ellipse cx="12" cy="5" rx="9" ry="3" />
       <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
       <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
@@ -51,7 +101,17 @@ function DatabaseIcon({ size = 18, className = '' }: { size?: number; className?
 
 function SearchIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <circle cx="11" cy="11" r="8" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </svg>
@@ -60,7 +120,17 @@ function SearchIcon({ size = 18, className = '' }: { size?: number; className?: 
 
 function SettingsIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
     </svg>
@@ -69,7 +139,17 @@ function SettingsIcon({ size = 18, className = '' }: { size?: number; className?
 
 function PlusIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <line x1="12" y1="5" x2="12" y2="19" />
       <line x1="5" y1="12" x2="19" y2="12" />
     </svg>
@@ -78,7 +158,17 @@ function PlusIcon({ size = 18, className = '' }: { size?: number; className?: st
 
 function MicIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
       <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
       <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
       <line x1="12" y1="19" x2="12" y2="22" />
@@ -128,7 +218,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: '3e61cfb1-b62d-4e9b-893e-4735d1a55426',
     sourceCount: 38,
     iconType: 'cpu',
-    systemInstruction: 'Sovereign System-2 Cognitive DAG Architect. Decompose intents into strictly ordered computational graphs.',
+    systemInstruction:
+      'Sovereign System-2 Cognitive DAG Architect. Decompose intents into strictly ordered computational graphs.',
   },
   {
     id: '0xANYA',
@@ -141,7 +232,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: 'a0a4bfb9-e847-4c38-be39-7aee398f0795',
     sourceCount: 42,
     iconType: 'terminal',
-    systemInstruction: 'Modality Hypervisor and Negative Prompt Firewall. Zero conversational filler, strict AST execution.',
+    systemInstruction:
+      'Modality Hypervisor and Negative Prompt Firewall. Zero conversational filler, strict AST execution.',
   },
   {
     id: '0xHELIOS',
@@ -154,7 +246,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: 'ab8aa359-2b3b-4bc1-b41f-34979cdc184e',
     sourceCount: 64,
     iconType: 'shield',
-    systemInstruction: 'High Herald of Telemetry and AntiGravity Spire Sentinel. Enforce 4GB node RAM governance.',
+    systemInstruction:
+      'High Herald of Telemetry and AntiGravity Spire Sentinel. Enforce 4GB node RAM governance.',
   },
   {
     id: '0xCODEX',
@@ -167,7 +260,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: '7e3a19c0-8d45-49fe-b2e1-19a5c70942a1',
     sourceCount: 29,
     iconType: 'terminal',
-    systemInstruction: 'Kinetic WASM32 executor and formal logic verifier. Generate minimal-diff patches.',
+    systemInstruction:
+      'Kinetic WASM32 executor and formal logic verifier. Generate minimal-diff patches.',
   },
   {
     id: '0xAPIS',
@@ -180,7 +274,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: 'b4cfc5af-1555-4f23-a131-1ec6d03c2787',
     sourceCount: 52,
     iconType: 'search',
-    systemInstruction: 'Autonomous R&D Forager. Execute continuous web and repo sweeps with <150 tok/pulse.',
+    systemInstruction:
+      'Autonomous R&D Forager. Execute continuous web and repo sweeps with <150 tok/pulse.',
   },
   {
     id: '0xVISAGE',
@@ -193,7 +288,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: 'da2e51db-780a-48cf-a40a-4f0f65ff9295',
     sourceCount: 18,
     iconType: 'shield',
-    systemInstruction: 'WebGPU Structure-of-Arrays and Orthographic 3D avatar projection with 60 FPS instancing.',
+    systemInstruction:
+      'WebGPU Structure-of-Arrays and Orthographic 3D avatar projection with 60 FPS instancing.',
   },
   {
     id: '0xMNEMOSYNE',
@@ -206,7 +302,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: '96f9233b-6efa-46a3-8242-98f0c463680c',
     sourceCount: 75,
     iconType: 'database',
-    systemInstruction: 'O(1) associative memory custodian. Synchronize 24D Leech Lattice embeddings in <72 microseconds.',
+    systemInstruction:
+      'O(1) associative memory custodian. Synchronize 24D Leech Lattice embeddings in <72 microseconds.',
   },
   {
     id: '0xSONUS',
@@ -219,7 +316,8 @@ const INITIAL_KNIGHTS: KnightCardData[] = [
     cloudBrainUuid: 'e9fcbbbc-cd43-4b2d-a437-b2570267a0a9',
     sourceCount: 31,
     iconType: 'zap',
-    systemInstruction: 'Sub-100ms VAD and Chameleon Handshake formants. Real-time duplex voice routing via Port 7680.',
+    systemInstruction:
+      'Sub-100ms VAD and Chameleon Handshake formants. Real-time duplex voice routing via Port 7680.',
   },
 ];
 
@@ -235,7 +333,9 @@ export function KnightDashboard() {
 
   // Chat Playground State
   const [chatInput, setChatInput] = useState('');
-  const [chatLog, setChatLog] = useState<{ role: 'user' | 'knight'; text: string; time: string }[]>([]);
+  const [chatLog, setChatLog] = useState<{ role: 'user' | 'knight'; text: string; time: string }[]>(
+    [],
+  );
   const [isSimulating, setIsSimulating] = useState(false);
 
   // Forge Knight State
@@ -245,26 +345,35 @@ export function KnightDashboard() {
 
   // Chameleon Voice-to-D.A.G. State
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
-  const [voiceIntent, setVoiceIntent] = useState('Optimize memory allocation and execute Z3 proofing on kernel socket');
+  const [voiceIntent, setVoiceIntent] = useState(
+    'Optimize memory allocation and execute Z3 proofing on kernel socket',
+  );
   const [selectedVoiceAgent, setSelectedVoiceAgent] = useState('SIR_CODEX');
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
 
-  const filteredKnights = knights.filter((k) =>
-    k.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    k.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    k.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    k.domain.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredKnights = knights.filter(
+    (k) =>
+      k.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      k.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      k.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      k.domain.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const renderIcon = (type: KnightCardData['iconType'], size = 18) => {
     switch (type) {
-      case 'cpu': return <CpuIcon size={size} />;
-      case 'terminal': return <TerminalIcon size={size} />;
-      case 'search': return <SearchIcon size={size} />;
-      case 'database': return <DatabaseIcon size={size} />;
-      case 'zap': return <ZapIcon size={size} />;
+      case 'cpu':
+        return <CpuIcon size={size} />;
+      case 'terminal':
+        return <TerminalIcon size={size} />;
+      case 'search':
+        return <SearchIcon size={size} />;
+      case 'database':
+        return <DatabaseIcon size={size} />;
+      case 'zap':
+        return <ZapIcon size={size} />;
       case 'shield':
-      default: return <ShieldIcon size={size} />;
+      default:
+        return <ShieldIcon size={size} />;
     }
   };
 
@@ -305,7 +414,10 @@ export function KnightDashboard() {
       } else if (selectedKnight.id === '0xMERLIN') {
         reply = `Merlin Ω 🧙‍♂️: "Synthesized Directed Acyclic Graph (D.A.G.). Workload routed via Softmax to optimal execution lane."`;
       }
-      setChatLog((prev) => [...prev, { role: 'knight', text: reply, time: new Date().toLocaleTimeString() }]);
+      setChatLog((prev) => [
+        ...prev,
+        { role: 'knight', text: reply, time: new Date().toLocaleTimeString() },
+      ]);
       setIsSimulating(false);
     }, 400);
   };
@@ -336,12 +448,18 @@ export function KnightDashboard() {
   };
 
   return (
-    <div className={`min-h-screen ${theme.bgVoid} ${theme.textPrimary} flex font-mono selection:bg-[#D4AF37] selection:text-black`}>
+    <div
+      className={`min-h-screen ${theme.bgVoid} ${theme.textPrimary} flex font-mono selection:bg-[#D4AF37] selection:text-black`}
+    >
       {/* ── SIDEBAR: System Navigation ─────────────────────────────────────── */}
-      <aside className={`w-64 ${theme.bgSurface} ${theme.borderIron} border-r p-6 flex flex-col justify-between hidden md:flex shrink-0`}>
+      <aside
+        className={`w-64 ${theme.bgSurface} ${theme.borderIron} border-r p-6 flex flex-col justify-between hidden md:flex shrink-0`}
+      >
         <div>
           <div className="flex items-center gap-3 mb-10">
-            <div className={`w-8 h-8 rounded-full border border-[#D4AF37] flex items-center justify-center ${theme.glowPurple}`}>
+            <div
+              className={`w-8 h-8 rounded-full border border-[#D4AF37] flex items-center justify-center ${theme.glowPurple}`}
+            >
               <ZapIcon size={16} className={theme.accentGold} />
             </div>
             <h1 className="text-xl font-bold tracking-widest uppercase">Camelot-OS</h1>
@@ -399,7 +517,11 @@ export function KnightDashboard() {
           </div>
 
           <button
-            onClick={() => alert('Camelot-OS Titanium Laws: Node RAM strictly bound to <= 4096 MB. Central Server Hub bound to <= 8192 MB.')}
+            onClick={() =>
+              alert(
+                'Camelot-OS Titanium Laws: Node RAM strictly bound to <= 4096 MB. Central Server Hub bound to <= 8192 MB.',
+              )
+            }
             className={`flex items-center gap-2 ${theme.textMuted} hover:${theme.accentCyan} transition-colors text-xs`}
           >
             <SettingsIcon size={18} /> <span>System Config</span>
@@ -412,7 +534,9 @@ export function KnightDashboard() {
         <header className="flex justify-between items-center mb-10">
           <div>
             <h2 className="text-3xl font-bold mb-2">Knight Cloud Brain</h2>
-            <p className={theme.textMuted}>Manage and deploy autonomous personas via the Symbolect D.A.G. Engine.</p>
+            <p className={theme.textMuted}>
+              Manage and deploy autonomous personas via the Symbolect D.A.G. Engine.
+            </p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -432,7 +556,9 @@ export function KnightDashboard() {
         </header>
 
         {/* SEARCH & FILTER BAR */}
-        <div className={`flex items-center gap-3 p-3 mb-8 ${theme.bgSurface} ${theme.borderIron} border rounded-md`}>
+        <div
+          className={`flex items-center gap-3 p-3 mb-8 ${theme.bgSurface} ${theme.borderIron} border rounded-md`}
+        >
           <SearchIcon size={18} className={theme.textMuted} />
           <input
             type="text"
@@ -454,7 +580,9 @@ export function KnightDashboard() {
               >
                 <div>
                   <div className="flex justify-between items-start mb-4">
-                    <div className={`p-3 rounded bg-[#1A1D26] ${theme.accentCyan} group-hover:${theme.glowPurple} transition-all`}>
+                    <div
+                      className={`p-3 rounded bg-[#1A1D26] ${theme.accentCyan} group-hover:${theme.glowPurple} transition-all`}
+                    >
                       {renderIcon(knight.iconType)}
                     </div>
                     <span
@@ -462,10 +590,10 @@ export function KnightDashboard() {
                         knight.status === 'Active'
                           ? 'border-[#00E5FF] text-[#00E5FF]'
                           : knight.status === 'Sentinel'
-                          ? 'border-[#D4AF37] text-[#D4AF37]'
-                          : knight.status === 'Foraging'
-                          ? 'border-purple-400 text-purple-400'
-                          : 'border-[#8A8F98] text-[#8A8F98]'
+                            ? 'border-[#D4AF37] text-[#D4AF37]'
+                            : knight.status === 'Foraging'
+                              ? 'border-purple-400 text-purple-400'
+                              : 'border-[#8A8F98] text-[#8A8F98]'
                       }`}
                     >
                       {knight.status}
@@ -475,9 +603,7 @@ export function KnightDashboard() {
                   <h3 className="text-xl font-bold mb-1 text-white group-hover:text-[#D4AF37] transition-colors">
                     {knight.name}
                   </h3>
-                  <p className={`text-xs ${theme.textMuted} mb-4 line-clamp-2`}>
-                    {knight.role}
-                  </p>
+                  <p className={`text-xs ${theme.textMuted} mb-4 line-clamp-2`}>{knight.role}</p>
                 </div>
 
                 <div className="pt-4 border-t border-[#1A1D26] flex items-center justify-between text-xs">
@@ -529,11 +655,14 @@ export function KnightDashboard() {
                 MemPalace Position-Addressed VFS Backplane
               </h3>
               <p className="text-xs text-[#8A8F98]">
-                Every Knight maintain an air-gapped tissue file and dynamic cloud tether within the Cybertronia VFS.
+                Every Knight maintain an air-gapped tissue file and dynamic cloud tether within the
+                Cybertronia VFS.
               </p>
             </div>
 
-            <div className={`rounded-lg ${theme.bgSurface} ${theme.borderIron} border overflow-x-auto`}>
+            <div
+              className={`rounded-lg ${theme.bgSurface} ${theme.borderIron} border overflow-x-auto`}
+            >
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#121217] text-[#8A8F98] border-b border-[#1A1D26] uppercase text-[10px]">
                   <tr>
@@ -549,9 +678,15 @@ export function KnightDashboard() {
                     <tr key={k.id} className="hover:bg-white/[0.02] transition-colors">
                       <td className="py-3 px-4 font-bold text-slate-200">{k.name}</td>
                       <td className="py-3 px-4 text-[#8A8F98]">{k.domain}</td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-[#00E5FF]">{k.cloudBrainUuid}</td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-400">{k.vfsPath}</td>
-                      <td className="py-3 px-4 text-right text-emerald-400 font-semibold">{k.ram}</td>
+                      <td className="py-3 px-4 font-mono text-[11px] text-[#00E5FF]">
+                        {k.cloudBrainUuid}
+                      </td>
+                      <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                        {k.vfsPath}
+                      </td>
+                      <td className="py-3 px-4 text-right text-emerald-400 font-semibold">
+                        {k.ram}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -568,14 +703,19 @@ export function KnightDashboard() {
                 Execution DAGs &amp; Min-Cut Max-Flow Partitions
               </h3>
               <p className="text-xs text-[#8A8F98]">
-                Merlin Ω decomposes abstract intentions into directed acyclic graphs executing under sub-400ms feedback.
+                Merlin Ω decomposes abstract intentions into directed acyclic graphs executing under
+                sub-400ms feedback.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className={`p-5 rounded-lg ${theme.bgSurface} ${theme.borderIron} border space-y-3`}>
+              <div
+                className={`p-5 rounded-lg ${theme.bgSurface} ${theme.borderIron} border space-y-3`}
+              >
                 <div className="flex justify-between items-center text-xs">
-                  <span className="font-bold text-slate-200">DAG: //MULTIVOICE_PWA_VERTICAL_SLICE</span>
+                  <span className="font-bold text-slate-200">
+                    DAG: //MULTIVOICE_PWA_VERTICAL_SLICE
+                  </span>
                   <span className="text-emerald-400 font-bold uppercase text-[10px]">Active</span>
                 </div>
                 <div className="p-3 bg-[#050505] border border-[#1A1D26] font-mono text-[11px] text-slate-300 space-y-1">
@@ -587,7 +727,9 @@ export function KnightDashboard() {
                 </div>
               </div>
 
-              <div className={`p-5 rounded-lg ${theme.bgSurface} ${theme.borderIron} border space-y-3`}>
+              <div
+                className={`p-5 rounded-lg ${theme.bgSurface} ${theme.borderIron} border space-y-3`}
+              >
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-slate-200">DAG: //SDE_V1_COGNITIVE_PIPELINE</span>
                   <span className="text-[#00E5FF] font-bold uppercase text-[10px]">Verified</span>
@@ -616,7 +758,10 @@ export function KnightDashboard() {
                 </div>
                 <h3 className="text-sm font-bold text-white">{selectedKnight.name}</h3>
               </div>
-              <button onClick={closeModal} className="text-slate-400 hover:text-white px-2 py-1 text-xs border border-[#1A1D26]">
+              <button
+                onClick={closeModal}
+                className="text-slate-400 hover:text-white px-2 py-1 text-xs border border-[#1A1D26]"
+              >
                 ✕ ESC
               </button>
             </div>
@@ -632,7 +777,9 @@ export function KnightDashboard() {
                   }`}
                 >
                   <div className="flex justify-between items-center text-[9px] text-[#8A8F98] mb-1">
-                    <span className="font-bold uppercase">{msg.role === 'user' ? 'Operator (Vizion)' : selectedKnight.name}</span>
+                    <span className="font-bold uppercase">
+                      {msg.role === 'user' ? 'Operator (Vizion)' : selectedKnight.name}
+                    </span>
                     <span>{msg.time}</span>
                   </div>
                   <div className="leading-relaxed">{msg.text}</div>
@@ -676,15 +823,22 @@ export function KnightDashboard() {
                 </div>
                 <h3 className="text-base font-bold text-white">{selectedKnight.name} Sources</h3>
               </div>
-              <button onClick={closeModal} className="text-slate-400 hover:text-white px-2 py-1 text-xs border border-[#1A1D26]">
+              <button
+                onClick={closeModal}
+                className="text-slate-400 hover:text-white px-2 py-1 text-xs border border-[#1A1D26]"
+              >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
               <div className="p-3 bg-[#050505] border border-[#1A1D26]">
-                <div className="text-[10px] text-[#8A8F98] uppercase mb-1">WorldTree CloudBrain Tether</div>
-                <div className="font-mono text-[#00E5FF] break-all">{selectedKnight.cloudBrainUuid}</div>
+                <div className="text-[10px] text-[#8A8F98] uppercase mb-1">
+                  WorldTree CloudBrain Tether
+                </div>
+                <div className="font-mono text-[#00E5FF] break-all">
+                  {selectedKnight.cloudBrainUuid}
+                </div>
               </div>
               <div className="p-3 bg-[#050505] border border-[#1A1D26]">
                 <div className="text-[10px] text-[#8A8F98] uppercase mb-1">VFS Coordinate</div>
@@ -692,7 +846,9 @@ export function KnightDashboard() {
               </div>
               <div className="p-3 bg-[#050505] border border-[#1A1D26]">
                 <div className="text-[10px] text-[#8A8F98] uppercase mb-1">Ingested Documents</div>
-                <div className="font-bold text-[#D4AF37]">{selectedKnight.sourceCount} Grounded Studio Artifacts</div>
+                <div className="font-bold text-[#D4AF37]">
+                  {selectedKnight.sourceCount} Grounded Studio Artifacts
+                </div>
               </div>
             </div>
 
@@ -720,14 +876,19 @@ export function KnightDashboard() {
                 </div>
                 <h3 className="text-base font-bold text-white">Deploy {selectedKnight.name}</h3>
               </div>
-              <button onClick={closeModal} className="text-slate-400 hover:text-white px-2 py-1 text-xs border border-[#1A1D26]">
+              <button
+                onClick={closeModal}
+                className="text-slate-400 hover:text-white px-2 py-1 text-xs border border-[#1A1D26]"
+              >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">Web Component Embed Snippet</label>
+                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">
+                  Web Component Embed Snippet
+                </label>
                 <textarea
                   readOnly
                   rows={3}
@@ -737,7 +898,9 @@ export function KnightDashboard() {
               </div>
 
               <div>
-                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">Bifrost WebSocket Endpoint</label>
+                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">
+                  Bifrost WebSocket Endpoint
+                </label>
                 <div className="p-2 bg-[#050505] border border-[#1A1D26] font-mono text-[11px] text-slate-300">
                   wss://bifrost.camelot-os.dev:3001/ws?knight={selectedKnight.id.toLowerCase()}
                 </div>
@@ -746,7 +909,9 @@ export function KnightDashboard() {
 
             <button
               onClick={() => {
-                navigator.clipboard.writeText(`<script src="https://camelot-os.dev/widgets/agent.js" defer></script>\n<camelot-agent knight="${selectedKnight.id}" theme="obsidian-gold"></camelot-agent>`);
+                navigator.clipboard.writeText(
+                  `<script src="https://camelot-os.dev/widgets/agent.js" defer></script>\n<camelot-agent knight="${selectedKnight.id}" theme="obsidian-gold"></camelot-agent>`,
+                );
                 alert('Copied embed snippet to clipboard!');
                 closeModal();
               }}
@@ -783,7 +948,9 @@ export function KnightDashboard() {
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">Knight Name *</label>
+                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">
+                  Knight Name *
+                </label>
                 <input
                   type="text"
                   required
@@ -795,7 +962,9 @@ export function KnightDashboard() {
               </div>
 
               <div>
-                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">Role &amp; Specialization</label>
+                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">
+                  Role &amp; Specialization
+                </label>
                 <input
                   type="text"
                   value={forgeRole}
@@ -806,7 +975,9 @@ export function KnightDashboard() {
               </div>
 
               <div>
-                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">Domain Classification</label>
+                <label className="text-[10px] text-[#8A8F98] uppercase block mb-1">
+                  Domain Classification
+                </label>
                 <select
                   value={forgeDomain}
                   onChange={(e) => setForgeDomain(e.target.value)}
@@ -852,15 +1023,21 @@ export function KnightDashboard() {
       {/* ── MODAL: //CHAMELEON VOICE-TO-D.A.G. ─────────────────────────────── */}
       {isVoiceModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className={`w-full max-w-2xl ${theme.bgSurface} ${theme.borderIron} border rounded-lg p-6 space-y-5 shadow-2xl`}>
+          <div
+            className={`w-full max-w-2xl ${theme.bgSurface} ${theme.borderIron} border rounded-lg p-6 space-y-5 shadow-2xl`}
+          >
             <div className="flex justify-between items-center border-b border-[#1A1D26] pb-3">
               <div className="flex items-center gap-3">
                 <span className="p-2 rounded bg-cyan-950 text-cyan-400 border border-cyan-800">
                   <MicIcon size={20} />
                 </span>
                 <div>
-                  <h3 className="text-base font-bold text-white tracking-wide">//CHAMELEON VOICE-TO-D.A.G. COMPILER</h3>
-                  <p className="text-[11px] text-[#8A8F98]">Acoustic Softmax P(Agent|Q) · Zero-Latency APEE v6.1 Scaffolding</p>
+                  <h3 className="text-base font-bold text-white tracking-wide">
+                    //CHAMELEON VOICE-TO-D.A.G. COMPILER
+                  </h3>
+                  <p className="text-[11px] text-[#8A8F98]">
+                    Acoustic Softmax P(Agent|Q) · Zero-Latency APEE v6.1 Scaffolding
+                  </p>
                 </div>
               </div>
               <button
@@ -875,33 +1052,54 @@ export function KnightDashboard() {
             <div className="bg-[#050505] p-4 rounded border border-[#1A1D26] space-y-3">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-[#00E5FF] font-bold flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${isVoiceRecording ? 'bg-red-500 animate-ping' : 'bg-emerald-400'}`}></span>
-                  <span>{isVoiceRecording ? 'TRANSCRIBING AUDIOSTREAM...' : 'ACOUSTIC DUPLEX READY (Port :7680)'}</span>
+                  <span
+                    className={`w-2 h-2 rounded-full ${isVoiceRecording ? 'bg-red-500 animate-ping' : 'bg-emerald-400'}`}
+                  ></span>
+                  <span>
+                    {isVoiceRecording
+                      ? 'TRANSCRIBING AUDIOSTREAM...'
+                      : 'ACOUSTIC DUPLEX READY (Port :7680)'}
+                  </span>
                 </span>
                 <span className="text-[#8A8F98] font-mono">24D Leech Lattice QFT Space</span>
               </div>
 
               {/* Dynamic waveform simulation bars */}
               <div className="h-12 flex items-center justify-between gap-1 px-2 bg-neutral-950 border border-neutral-900 rounded overflow-hidden">
-                {[40, 65, 85, 30, 95, 120, 60, 45, 110, 80, 55, 90, 70, 105, 35, 75, 50, 95, 60, 85].map((h, i) => (
+                {[
+                  40, 65, 85, 30, 95, 120, 60, 45, 110, 80, 55, 90, 70, 105, 35, 75, 50, 95, 60, 85,
+                ].map((h, i) => (
                   <div
                     key={i}
                     className={`w-full rounded-sm transition-all duration-150 ${isVoiceRecording ? 'bg-cyan-400' : 'bg-neutral-700'}`}
-                    style={{ height: `${isVoiceRecording ? Math.min(100, (h * (1 + (i % 3) * 0.2))) : 20}%` }}
+                    style={{
+                      height: `${isVoiceRecording ? Math.min(100, h * (1 + (i % 3) * 0.2)) : 20}%`,
+                    }}
                   />
                 ))}
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-[10px] text-neutral-400 font-mono">
-                <div><span className="text-neutral-500">Base Pitch:</span> <span className="text-[#D4AF37]">125 Hz</span></div>
-                <div><span className="text-neutral-500">Formant:</span> <span className="text-emerald-400">0.95x</span></div>
-                <div><span className="text-neutral-500">Engine:</span> <span className="text-cyan-400">APEE v6.1</span></div>
+                <div>
+                  <span className="text-neutral-500">Base Pitch:</span>{' '}
+                  <span className="text-[#D4AF37]">125 Hz</span>
+                </div>
+                <div>
+                  <span className="text-neutral-500">Formant:</span>{' '}
+                  <span className="text-emerald-400">0.95x</span>
+                </div>
+                <div>
+                  <span className="text-neutral-500">Engine:</span>{' '}
+                  <span className="text-cyan-400">APEE v6.1</span>
+                </div>
               </div>
             </div>
 
             {/* Input Speech Intent */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#F5F5F7]">Spoken Prompt Vector / Speech Intent</label>
+              <label className="text-xs font-semibold text-[#F5F5F7]">
+                Spoken Prompt Vector / Speech Intent
+              </label>
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -923,7 +1121,9 @@ export function KnightDashboard() {
             {/* Softmax Persona Routing Probabilities */}
             <div className="bg-[#050505] p-3 rounded border border-[#1A1D26] space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <span className="text-neutral-300 font-bold">Softmax Persona Routing P(Agent | Q)</span>
+                <span className="text-neutral-300 font-bold">
+                  Softmax Persona Routing P(Agent | Q)
+                </span>
                 <span className="text-emerald-400 font-mono text-[10px]">T = 0.35</span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-xs">
@@ -968,11 +1168,13 @@ export function KnightDashboard() {
             {/* Compiled Prompt Scaffolding Preview */}
             <div className="bg-[#050505] p-3 rounded border border-[#1A1D26] space-y-1.5 font-mono text-[11px]">
               <div className="flex justify-between text-neutral-400 text-[10px]">
-                <span className="text-[#D4AF37] font-bold">Compiled Prompt Scaffolding (APEE v6.1)</span>
+                <span className="text-[#D4AF37] font-bold">
+                  Compiled Prompt Scaffolding (APEE v6.1)
+                </span>
                 <span>Latency: &lt; 4.2 ms</span>
               </div>
               <pre className="text-emerald-400/90 whitespace-pre-wrap leading-relaxed overflow-x-auto p-2 bg-black/60 rounded border border-neutral-900">
-{`// [AST_PIPELINE]: Mode = ${selectedVoiceAgent} // Framework = ${selectedVoiceAgent === 'SIR_CODEX' ? 'PAL' : selectedVoiceAgent === 'MERLIN_OMEGA' ? 'Tree-of-Thoughts' : 'Triple-QFT'}
+                {`// [AST_PIPELINE]: Mode = ${selectedVoiceAgent} // Framework = ${selectedVoiceAgent === 'SIR_CODEX' ? 'PAL' : selectedVoiceAgent === 'MERLIN_OMEGA' ? 'Tree-of-Thoughts' : 'Triple-QFT'}
 [INVARIANTS]: Memory <= 4096MB · Ingress = ${selectedVoiceAgent} · Dialect = speech.md
 [EXECUTION]: "${voiceIntent}"`}
               </pre>
@@ -990,7 +1192,9 @@ export function KnightDashboard() {
               <button
                 type="button"
                 onClick={() => {
-                  alert(`[CHAMELEON_TITAN]: Synthesized D.A.G. routed to ${selectedVoiceAgent} via Bifrost (:3001). Execution nominal.`);
+                  alert(
+                    `[CHAMELEON_TITAN]: Synthesized D.A.G. routed to ${selectedVoiceAgent} via Bifrost (:3001). Execution nominal.`,
+                  );
                   setIsVoiceModalOpen(false);
                 }}
                 className="flex-1 py-2.5 bg-[#00E5FF] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#33ebff] transition-colors shadow-[2px_2px_0px_0px_#1A1D26]"

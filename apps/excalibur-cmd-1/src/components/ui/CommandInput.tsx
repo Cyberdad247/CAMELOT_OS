@@ -45,7 +45,7 @@ export const CommandInput = ({
   const currentValue = controlledValue !== undefined ? controlledValue : internalValue;
 
   const filteredSuggestions = suggestions.filter((s) =>
-    s.toLowerCase().includes(currentValue.trim().toLowerCase())
+    s.toLowerCase().includes(currentValue.trim().toLowerCase()),
   );
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,7 +68,9 @@ export const CommandInput = ({
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setSelectedIndex((prev) => (prev - 1 + filteredSuggestions.length) % filteredSuggestions.length);
+        setSelectedIndex(
+          (prev) => (prev - 1 + filteredSuggestions.length) % filteredSuggestions.length,
+        );
         triggerHaptic('tick');
         return;
       }
@@ -146,7 +148,7 @@ export const CommandInput = ({
             'w-full bg-[#050510]/85 border border-[#D4AF37]/40 rounded-lg pl-9 pr-10 py-2.5',
             'font-mono text-sm text-[#F1EFF4] placeholder:text-[#9E9AA7]/50',
             'focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]',
-            'shadow-[0_0_20px_rgba(212,175,55,0.1)] transition-all min-h-[44px]'
+            'shadow-[0_0_20px_rgba(212,175,55,0.1)] transition-all min-h-[44px]',
           )}
         />
         {currentValue && (
@@ -181,7 +183,7 @@ export const CommandInput = ({
                 'px-3 py-2 rounded cursor-pointer flex items-center justify-between transition-colors min-h-[36px]',
                 idx === selectedIndex
                   ? 'bg-[#D4AF37]/20 text-[#D4AF37] border-l-2 border-[#D4AF37]'
-                  : 'text-[#F1EFF4]/80 hover:bg-white/5'
+                  : 'text-[#F1EFF4]/80 hover:bg-white/5',
               )}
             >
               <span>{suggestion}</span>

@@ -22,7 +22,10 @@ export function InteractiveB2BProposal({
   const [volume, setVolume] = useState<number>(initialVolume);
   const [isSigned, setIsSigned] = useState<boolean>(false);
   const [isHovered, setIsHovered] = useState<boolean>(false);
-  const [tilt, setTilt] = useState<{ rotateX: number; rotateY: number }>({ rotateX: 0, rotateY: 0 });
+  const [tilt, setTilt] = useState<{ rotateX: number; rotateY: number }>({
+    rotateX: 0,
+    rotateY: 0,
+  });
   const [agreementReceipt, setAgreementReceipt] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -88,10 +91,7 @@ export function InteractiveB2BProposal({
   return (
     <div className="w-full bg-[#050508] flex items-center justify-center p-4 md:p-8 font-sans selection:bg-[#D4AF37] selection:text-black">
       {/* 2.5D Perspective Viewport */}
-      <div
-        className="w-full max-w-4xl"
-        style={{ perspective: '1200px' }}
-      >
+      <div className="w-full max-w-4xl" style={{ perspective: '1200px' }}>
         <div
           onMouseMove={handleMouseMove}
           onMouseEnter={handleMouseEnter}
@@ -165,11 +165,15 @@ export function InteractiveB2BProposal({
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#2A2A35] text-xs font-mono">
                 <div>
                   <span className="text-slate-400">Projected Efficiency Yield:</span>
-                  <div className="text-emerald-400 font-bold mt-0.5">+{efficiencyGain}% ROAS Lift</div>
+                  <div className="text-emerald-400 font-bold mt-0.5">
+                    +{efficiencyGain}% ROAS Lift
+                  </div>
                 </div>
                 <div>
                   <span className="text-slate-400">Monthly Net Ad Profit Lift:</span>
-                  <div className="text-white font-bold mt-0.5">${projectedSavings.toLocaleString()} / mo</div>
+                  <div className="text-white font-bold mt-0.5">
+                    ${projectedSavings.toLocaleString()} / mo
+                  </div>
                 </div>
               </div>
             </div>

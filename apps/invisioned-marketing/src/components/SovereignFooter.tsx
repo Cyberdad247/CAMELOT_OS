@@ -4,7 +4,10 @@ import React from 'react';
 
 export const SovereignFooter: React.FC = () => {
   return (
-    <footer className="w-full bg-[#070709] border-t border-white/10 pt-16 pb-10 px-6 text-[#8E8E93]" aria-label="Storefront Ledger Footer">
+    <footer
+      className="w-full bg-[#070709] border-t border-white/10 pt-16 pb-10 px-6 text-[#8E8E93]"
+      aria-label="Storefront Ledger Footer"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/5">
           {/* Col 1: Brand & Provenance (5 cols) */}
@@ -13,7 +16,9 @@ export const SovereignFooter: React.FC = () => {
               Head Artworks
             </h3>
             <p className="text-sm text-[#F5F5F7]/65 leading-relaxed max-w-sm">
-              Sensory architecture for sovereign sanctuaries. Slow-poured domestic soy candles, 6-week cold-process lipid bars, and botanical resin incense handcrafted in Northeast Ohio.
+              Sensory architecture for sovereign sanctuaries. Slow-poured domestic soy candles,
+              6-week cold-process lipid bars, and botanical resin incense handcrafted in Northeast
+              Ohio.
             </p>
             <div className="inline-block px-3 py-1 bg-[#D4AF37]/5 border border-[#D4AF37]/30 text-[#D4AF37] font-mono text-[10px] uppercase tracking-wider">
               PROVENANCE: GREATER CLEVELAND, OH (41.4993° N, 81.6944° W)
@@ -94,11 +99,15 @@ export const SovereignFooter: React.FC = () => {
               Studio Concierge
             </span>
             <div className="bg-[#0E0E12] border border-white/10 p-4 rounded-md">
-              <a href="tel:2165864607" className="block font-mono text-lg font-bold text-[#D4AF37] hover:underline mb-1">
+              <a
+                href="tel:2165864607"
+                className="block font-mono text-lg font-bold text-[#D4AF37] hover:underline mb-1"
+              >
                 216-586-4607
               </a>
               <p className="text-xs text-[#F5F5F7]/55 leading-relaxed">
-                Studio Inquiries & Bespoke Pour Reservations.<br />
+                Studio Inquiries & Bespoke Pour Reservations.
+                <br />
                 Greater Cleveland, OH · Direct Phone / SMS
               </p>
             </div>
@@ -121,10 +130,16 @@ export const SovereignFooter: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <a href="/llms.txt" className="px-2 py-0.5 border border-[#D4AF37]/30 text-[#D4AF37] rounded hover:bg-[#D4AF37] hover:text-[#070709] transition-colors">
+            <a
+              href="/llms.txt"
+              className="px-2 py-0.5 border border-[#D4AF37]/30 text-[#D4AF37] rounded hover:bg-[#D4AF37] hover:text-[#070709] transition-colors"
+            >
               /llms.txt
             </a>
-            <a href="/.well-known/ucp" className="px-2 py-0.5 border border-[#D4AF37]/30 text-[#D4AF37] rounded hover:bg-[#D4AF37] hover:text-[#070709] transition-colors">
+            <a
+              href="/.well-known/ucp"
+              className="px-2 py-0.5 border border-[#D4AF37]/30 text-[#D4AF37] rounded hover:bg-[#D4AF37] hover:text-[#070709] transition-colors"
+            >
               /.well-known/ucp
             </a>
             <span className="text-[#D4AF37]/70 text-[10px]">[Ω-TITAN-Σ:HEADARTWORKS_NEXUS]</span>

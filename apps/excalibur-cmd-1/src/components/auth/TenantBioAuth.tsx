@@ -10,9 +10,13 @@ interface Props {
 }
 
 export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
-  const [status, setStatus] = useState<'idle' | 'scanning' | 'processing' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'scanning' | 'processing' | 'success' | 'error'>(
+    'idle',
+  );
   const [currentTier, setCurrentTier] = useState<'face' | 'voice' | 'qr' | 'done'>('face');
-  const [statusLog, setStatusLog] = useState<string>('Awaiting biometrics initialization. 3-Tier Zero-Trust Gate armed.');
+  const [statusLog, setStatusLog] = useState<string>(
+    'Awaiting biometrics initialization. 3-Tier Zero-Trust Gate armed.',
+  );
   const { setAuthToken, setBiometricVerified } = useEcosystemStore();
 
   const handleBioAuth = async () => {
@@ -22,11 +26,15 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
       setCurrentTier('face');
 
       const face = await captureFace();
-      setStatusLog(`Tier 1 Passed (Liveness: ${(face.livenessScore * 100).toFixed(1)}%).\nTier 2/3: Sampling 432Hz fundamental voice frequency via camelot-audio-dsp...`);
+      setStatusLog(
+        `Tier 1 Passed (Liveness: ${(face.livenessScore * 100).toFixed(1)}%).\nTier 2/3: Sampling 432Hz fundamental voice frequency via camelot-audio-dsp...`,
+      );
       setCurrentTier('voice');
 
       const voice = await captureVoice();
-      setStatusLog(`Tier 2 Passed (VAD Wake Word: CONFIRMED).\nTier 3/3: Interrogating Knox Enclave / S26 PRF device challenge signature...`);
+      setStatusLog(
+        `Tier 2 Passed (VAD Wake Word: CONFIRMED).\nTier 3/3: Interrogating Knox Enclave / S26 PRF device challenge signature...`,
+      );
       setCurrentTier('qr');
 
       const qr = await scanQR();
@@ -43,8 +51,8 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
           faceVector: face.vectorPreview,
           voiceSampleLength: voice.sampleLengthMs,
           deviceSignature: qr.signature,
-          operator: 'VaShawn O. Head (Vizion)'
-        })
+          operator: 'VaShawn O. Head (Vizion)',
+        }),
       });
 
       if (response.ok) {
@@ -53,7 +61,9 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
         setBiometricVerified(true);
         setStatus('success');
         setCurrentTier('done');
-        setStatusLog(`[AUTHENTICATED] Sovereign Lease ID: ${data.leaseId}\nEd25519 Token Issued. Welcome back, Vizion.`);
+        setStatusLog(
+          `[AUTHENTICATED] Sovereign Lease ID: ${data.leaseId}\nEd25519 Token Issued. Welcome back, Vizion.`,
+        );
         setTimeout(() => {
           onSuccess();
         }, 1200);
@@ -84,7 +94,8 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
           Sovereign Biometric Gate
         </h2>
         <p className="font-['Spectral'] text-xs text-[#F1EFF4]/70">
-          Tri-modal hardware attestation combining Face WASM, 432Hz Voice VAD, and Samsung Knox device binding.
+          Tri-modal hardware attestation combining Face WASM, 432Hz Voice VAD, and Samsung Knox
+          device binding.
         </p>
       </div>
 
@@ -95,8 +106,8 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
             currentTier === 'face' && status === 'scanning'
               ? 'border-[#D4AF37] bg-[#D4AF37]/20 shadow-[0_0_20px_rgba(212,175,55,0.4)] animate-pulse'
               : currentTier !== 'face' && status !== 'idle'
-              ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
-              : 'border-[#4B0082] bg-black/60 text-[#F1EFF4]/60'
+                ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
+                : 'border-[#4B0082] bg-black/60 text-[#F1EFF4]/60'
           }`}
         >
           {currentTier !== 'face' && status !== 'idle' ? (
@@ -113,8 +124,8 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
             currentTier === 'voice' && status === 'scanning'
               ? 'border-[#D4AF37] bg-[#D4AF37]/20 shadow-[0_0_20px_rgba(212,175,55,0.4)] animate-pulse'
               : (currentTier === 'qr' || currentTier === 'done') && status !== 'idle'
-              ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
-              : 'border-[#4B0082] bg-black/60 text-[#F1EFF4]/60'
+                ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
+                : 'border-[#4B0082] bg-black/60 text-[#F1EFF4]/60'
           }`}
         >
           {(currentTier === 'qr' || currentTier === 'done') && status !== 'idle' ? (
@@ -131,8 +142,8 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
             currentTier === 'qr' && status === 'scanning'
               ? 'border-[#D4AF37] bg-[#D4AF37]/20 shadow-[0_0_20px_rgba(212,175,55,0.4)] animate-pulse'
               : currentTier === 'done'
-              ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
-              : 'border-[#4B0082] bg-black/60 text-[#F1EFF4]/60'
+                ? 'border-emerald-500 bg-emerald-950/40 text-emerald-400'
+                : 'border-[#4B0082] bg-black/60 text-[#F1EFF4]/60'
           }`}
         >
           {currentTier === 'done' ? (
@@ -145,7 +156,11 @@ export const TenantBioAuth = ({ onSuccess, onCancel }: Props) => {
       </div>
 
       {/* Real-Time Telemetry Log */}
-      <GlassPanel glow={status === 'error' ? 'none' : 'purple'} density="compact" className="space-y-2">
+      <GlassPanel
+        glow={status === 'error' ? 'none' : 'purple'}
+        density="compact"
+        className="space-y-2"
+      >
         <div className="flex items-center justify-between text-[10px] font-['JetBrains_Mono'] text-[#D4AF37]">
           <span className="flex items-center gap-1.5">
             <Cpu className="w-3.5 h-3.5" />

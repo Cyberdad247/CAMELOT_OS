@@ -39,7 +39,9 @@ export function WebGpuNeuralAccelerator() {
     }
 
     try {
-      const navGpu = (navigator as unknown as { gpu?: { requestAdapter: (opts?: unknown) => Promise<unknown> } }).gpu;
+      const navGpu = (
+        navigator as unknown as { gpu?: { requestAdapter: (opts?: unknown) => Promise<unknown> } }
+      ).gpu;
       if (!navGpu || typeof navGpu.requestAdapter !== 'function') {
         setDiagnostics({
           supported: false,
@@ -48,9 +50,9 @@ export function WebGpuNeuralAccelerator() {
         return;
       }
 
-      const adapter = await navGpu.requestAdapter({
+      const adapter = (await navGpu.requestAdapter({
         powerPreference: 'high-performance',
-      }) as {
+      })) as {
         limits?: { maxBufferSize?: number };
         info?: { architecture?: string; vendor?: string };
       } | null;
@@ -64,7 +66,9 @@ export function WebGpuNeuralAccelerator() {
       }
 
       // Query hardware limits
-      const maxBufferSizeMb = Math.round((adapter.limits?.maxBufferSize || 268435456) / (1024 * 1024));
+      const maxBufferSizeMb = Math.round(
+        (adapter.limits?.maxBufferSize || 268435456) / (1024 * 1024),
+      );
 
       setDiagnostics({
         supported: true,
@@ -131,7 +135,13 @@ export function WebGpuNeuralAccelerator() {
         </div>
         <div className="p-3 bg-[#0B0B0E] rounded border border-slate-800">
           <span className="text-slate-500 block">Hardware Status:</span>
-          <span className={diagnostics.engineStatus === 'ready' ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'}>
+          <span
+            className={
+              diagnostics.engineStatus === 'ready'
+                ? 'text-emerald-400 font-bold'
+                : 'text-amber-400 font-bold'
+            }
+          >
             {diagnostics.engineStatus.toUpperCase()}
           </span>
         </div>
@@ -145,7 +155,9 @@ export function WebGpuNeuralAccelerator() {
 
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
         <p className="text-[10px] text-slate-400 flex-1">
-          Runs real-time vector embeddings, cosine similarity scoring, and client-side neural attribution directly on your device GPU without sending sensitive ad tokens over the network.
+          Runs real-time vector embeddings, cosine similarity scoring, and client-side neural
+          attribution directly on your device GPU without sending sensitive ad tokens over the
+          network.
         </p>
         <button
           onClick={handleRunLocalInference}
@@ -158,7 +170,9 @@ export function WebGpuNeuralAccelerator() {
 
       {inferenceLatency !== null && (
         <div className="p-2.5 bg-emerald-950/30 border border-emerald-500/40 rounded text-emerald-300 text-[11px] flex items-center justify-between">
-          <span>&bull; Tensor Compute Benchmarked: <strong>{inferenceLatency}ms</strong></span>
+          <span>
+            &bull; Tensor Compute Benchmarked: <strong>{inferenceLatency}ms</strong>
+          </span>
           <span className="font-bold text-white">{localScore}</span>
         </div>
       )}

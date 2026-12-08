@@ -4,9 +4,7 @@ import React, { useState } from 'react';
 
 type IngredientTab = 'ingredients' | 'notes' | 'process';
 
-export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
-  className = '',
-}) => {
+export const PuritySaponificationBento: React.FC<{ className?: string }> = ({ className = '' }) => {
   const [activeTab, setActiveTab] = useState<IngredientTab>('ingredients');
 
   return (
@@ -79,7 +77,9 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="font-mono text-[10px] text-[#D4AF37]">GHANA FAIR-TRADE</span>
             </div>
             <p className="text-[11px] text-[#F8F7F4]/70 leading-relaxed">
-              Harvested by women’s co-operatives in West Africa. Cold-pressed to preserve unsaponifiables that deliver deep dermal lipid replenishment without synthetic emulsifiers.
+              Harvested by women’s co-operatives in West Africa. Cold-pressed to preserve
+              unsaponifiables that deliver deep dermal lipid replenishment without synthetic
+              emulsifiers.
             </p>
           </div>
 
@@ -89,7 +89,8 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="font-mono text-[10px] text-[#D4AF37]">SINGLE-ESTATE</span>
             </div>
             <p className="text-[11px] text-[#F8F7F4]/70 leading-relaxed">
-              Single-estate cold expeller pressed. Yields a rich, antimicrobial micro-lather with natural lauric acids that gently cleanse without stripping cutaneous sebum.
+              Single-estate cold expeller pressed. Yields a rich, antimicrobial micro-lather with
+              natural lauric acids that gently cleanse without stripping cutaneous sebum.
             </p>
           </div>
 
@@ -99,7 +100,9 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="font-mono text-[10px] text-[#D4AF37]">USA GROWN</span>
             </div>
             <p className="text-[11px] text-[#F8F7F4]/70 leading-relaxed">
-              Grown from non-GMO domestic soybean crops. Zero petroleum paraffin, zero chemical hardening agents, delivering an ultra-clean 65+ hour burn with natural crystalline frosting.
+              Grown from non-GMO domestic soybean crops. Zero petroleum paraffin, zero chemical
+              hardening agents, delivering an ultra-clean 65+ hour burn with natural crystalline
+              frosting.
             </p>
           </div>
 
@@ -109,7 +112,8 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="font-mono text-[10px] text-[#D4AF37]">STEAM-DISTILLED</span>
             </div>
             <p className="text-[11px] text-[#F8F7F4]/70 leading-relaxed">
-              Steam-distilled Italian bergamot peel, wild Moroccan Atlas cedarwood, and resinous Somalian frankincense tears. Zero synthetic phthalates or artificial fixatives.
+              Steam-distilled Italian bergamot peel, wild Moroccan Atlas cedarwood, and resinous
+              Somalian frankincense tears. Zero synthetic phthalates or artificial fixatives.
             </p>
           </div>
         </div>
@@ -123,8 +127,12 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="text-[#C86446] font-bold uppercase">Top: 0 - 15 Mins</span>
               <span className="text-[10px] text-[#F8F7F4]/50">Volatile Esters</span>
             </div>
-            <p className="text-[#F8F7F4] font-medium">Sweet Amber, Italian Bergamot Peel, Cardamom Seed</p>
-            <p className="text-[10px] text-[#F8F7F4]/60">Initial atmospheric release upon wick ignition or atomization.</p>
+            <p className="text-[#F8F7F4] font-medium">
+              Sweet Amber, Italian Bergamot Peel, Cardamom Seed
+            </p>
+            <p className="text-[10px] text-[#F8F7F4]/60">
+              Initial atmospheric release upon wick ignition or atomization.
+            </p>
           </div>
 
           <div className="p-4 bg-[#0B0B0E] border-t-2 border-[#D4AF37] space-y-2">
@@ -132,8 +140,12 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="text-[#D4AF37] font-bold uppercase">Heart: 15m - 3 Hrs</span>
               <span className="text-[10px] text-[#F8F7F4]/50">Somatic Core</span>
             </div>
-            <p className="text-[#F8F7F4] font-medium">Atlas Cedarwood, Royal Wild Agarwood, Florentine Iris</p>
-            <p className="text-[10px] text-[#F8F7F4]/60">Substantive body of the formulation that anchors room presence.</p>
+            <p className="text-[#F8F7F4] font-medium">
+              Atlas Cedarwood, Royal Wild Agarwood, Florentine Iris
+            </p>
+            <p className="text-[10px] text-[#F8F7F4]/60">
+              Substantive body of the formulation that anchors room presence.
+            </p>
           </div>
 
           <div className="p-4 bg-[#0B0B0E] border-t-2 border-[#F8F7F4]/60 space-y-2">
@@ -141,8 +153,12 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
               <span className="text-[#F8F7F4]/80 font-bold uppercase">Base: 3 - 12+ Hrs</span>
               <span className="text-[10px] text-[#F8F7F4]/50">Resinous Bed</span>
             </div>
-            <p className="text-[#F8F7F4] font-medium">New Caledonian Sandalwood, Warm Cashmere, Vetiver Root</p>
-            <p className="text-[10px] text-[#F8F7F4]/60">Long-tail grounding resin notes that linger across private sanctuaries.</p>
+            <p className="text-[#F8F7F4] font-medium">
+              New Caledonian Sandalwood, Warm Cashmere, Vetiver Root
+            </p>
+            <p className="text-[10px] text-[#F8F7F4]/60">
+              Long-tail grounding resin notes that linger across private sanctuaries.
+            </p>
           </div>
         </div>
       )}
@@ -151,12 +167,16 @@ export const PuritySaponificationBento: React.FC<{ className?: string }> = ({
       {activeTab === 'process' && (
         <div className="p-4 bg-[#0B0B0E] border border-white/10 space-y-3 text-xs">
           <p className="text-[#F8F7F4]/80 font-light leading-relaxed">
-            Industrial commercial soaps extract naturally occurring glycerin during boiling to sell as a separate high-margin commodity in lotions and moisturizers. Our traditional 6-week cold-process saponification retains 100% of the natural botanical glycerin inside every bar.
+            Industrial commercial soaps extract naturally occurring glycerin during boiling to sell
+            as a separate high-margin commodity in lotions and moisturizers. Our traditional 6-week
+            cold-process saponification retains 100% of the natural botanical glycerin inside every
+            bar.
           </p>
           <div className="p-3 bg-[#141419] border border-[#D4AF37]/30 font-mono text-[11px] text-[#D4AF37] space-y-1">
             <span className="font-bold block uppercase">[ZERO_STRIP_PLEDGE]:</span>
             <p className="text-[#F8F7F4]/80">
-              0% Parabens · 0% Sulfates (SLS / SLES) · 0% Phthalates · 0% Petrochemical Hardening Agents · 100% Biodegradable Cuyahoga Watershed Safe.
+              0% Parabens · 0% Sulfates (SLS / SLES) · 0% Phthalates · 0% Petrochemical Hardening
+              Agents · 100% Biodegradable Cuyahoga Watershed Safe.
             </p>
           </div>
         </div>

@@ -184,7 +184,9 @@ const JOURNEY_MATRIX: Record<string, Record<string, ScentResolution>> = {
 };
 
 export const ScentJourneyFinder: React.FC = () => {
-  const [selectedMood, setSelectedMood] = useState<'UNWIND' | 'ENERGIZE' | 'GROUND' | 'GATHER'>('UNWIND');
+  const [selectedMood, setSelectedMood] = useState<'UNWIND' | 'ENERGIZE' | 'GROUND' | 'GATHER'>(
+    'UNWIND',
+  );
   const [selectedSpace, setSelectedSpace] = useState<'DAWN' | 'FOCUS' | 'TWILIGHT'>('TWILIGHT');
   const [isAdding, setIsAdding] = useState(false);
   const [addFeedback, setAddFeedback] = useState<string | null>(null);
@@ -214,7 +216,10 @@ export const ScentJourneyFinder: React.FC = () => {
   };
 
   return (
-    <section className="w-full max-w-6xl mx-auto my-16 px-4" aria-label="Scent Journey Intent Finder">
+    <section
+      className="w-full max-w-6xl mx-auto my-16 px-4"
+      aria-label="Scent Journey Intent Finder"
+    >
       <div className="text-center mb-10">
         <div className="text-xs uppercase tracking-widest text-[#D4AF37] font-mono mb-2">
           DETERMINISTIC SCENT FINDER // CLIENT-SIDE INTENT GRAPH
@@ -223,7 +228,9 @@ export const ScentJourneyFinder: React.FC = () => {
           Find Your Sanctuary Scent
         </h2>
         <p className="text-sm text-[#F8F7F4]/60 max-w-xl mx-auto leading-relaxed">
-          Fragrance cannot be felt through a screen. Select your current energetic intent and spatial threshold—our studio formulation engine instantly resolves your ideal sensory ritual.
+          Fragrance cannot be felt through a screen. Select your current energetic intent and
+          spatial threshold—our studio formulation engine instantly resolves your ideal sensory
+          ritual.
         </p>
       </div>
 
@@ -233,13 +240,29 @@ export const ScentJourneyFinder: React.FC = () => {
           <span className="block font-mono text-xs uppercase tracking-wider text-[#D4AF37] mb-4">
             01 // Select Affective State
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="radiogroup" aria-label="Affective Mood">
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            role="radiogroup"
+            aria-label="Affective Mood"
+          >
             {(['UNWIND', 'ENERGIZE', 'GROUND', 'GATHER'] as const).map((mood) => {
               const meta = {
-                UNWIND: { tag: 'RELAX', desc: 'Decompress cognitive load & dissolve spatial tension.' },
-                ENERGIZE: { tag: 'VITALITY', desc: 'Awaken the senses, stimulate focus & alpha waves.' },
-                GROUND: { tag: 'STABILITY', desc: 'Center erratic energy with deep wood resins & earth.' },
-                GATHER: { tag: 'SANCTUARY', desc: 'Warm hospitality, communal hearth & shared serenity.' },
+                UNWIND: {
+                  tag: 'RELAX',
+                  desc: 'Decompress cognitive load & dissolve spatial tension.',
+                },
+                ENERGIZE: {
+                  tag: 'VITALITY',
+                  desc: 'Awaken the senses, stimulate focus & alpha waves.',
+                },
+                GROUND: {
+                  tag: 'STABILITY',
+                  desc: 'Center erratic energy with deep wood resins & earth.',
+                },
+                GATHER: {
+                  tag: 'SANCTUARY',
+                  desc: 'Warm hospitality, communal hearth & shared serenity.',
+                },
               }[mood];
               const isActive = selectedMood === mood;
 
@@ -259,12 +282,8 @@ export const ScentJourneyFinder: React.FC = () => {
                   <span className="block text-[10px] font-mono tracking-widest text-[#D4AF37] mb-1">
                     {meta.tag}
                   </span>
-                  <strong className="block text-lg font-serif text-[#F8F7F4] mb-1">
-                    {mood}
-                  </strong>
-                  <span className="block text-xs text-[#F8F7F4]/60 leading-snug">
-                    {meta.desc}
-                  </span>
+                  <strong className="block text-lg font-serif text-[#F8F7F4] mb-1">{mood}</strong>
+                  <span className="block text-xs text-[#F8F7F4]/60 leading-snug">{meta.desc}</span>
                 </button>
               );
             })}
@@ -276,11 +295,30 @@ export const ScentJourneyFinder: React.FC = () => {
           <span className="block font-mono text-xs uppercase tracking-wider text-[#D4AF37] mb-4">
             02 // Select Spatial Threshold
           </span>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4" role="radiogroup" aria-label="Spatial Context">
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-4"
+            role="radiogroup"
+            aria-label="Spatial Context"
+          >
             {[
-              { id: 'DAWN' as const, name: 'Morning Dawn', icon: '☼', sub: 'Clean awakening, high natural light, fresh air' },
-              { id: 'FOCUS' as const, name: 'Creative Focus', icon: '⎔', sub: 'Studio desk, workspace, deep cognitive immersion' },
-              { id: 'TWILIGHT' as const, name: 'Evening Twilight', icon: '☽', sub: 'Quiet sanctuary, low lamplight, night reflection' },
+              {
+                id: 'DAWN' as const,
+                name: 'Morning Dawn',
+                icon: '☼',
+                sub: 'Clean awakening, high natural light, fresh air',
+              },
+              {
+                id: 'FOCUS' as const,
+                name: 'Creative Focus',
+                icon: '⎔',
+                sub: 'Studio desk, workspace, deep cognitive immersion',
+              },
+              {
+                id: 'TWILIGHT' as const,
+                name: 'Evening Twilight',
+                icon: '☽',
+                sub: 'Quiet sanctuary, low lamplight, night reflection',
+              },
             ].map((space) => {
               const isActive = selectedSpace === space.id;
               return (
@@ -356,7 +394,9 @@ export const ScentJourneyFinder: React.FC = () => {
                   <span className="text-2xl font-bold font-mono text-[#D4AF37] block">
                     {resolution.price}
                   </span>
-                  <span className="text-[11px] font-mono text-[#F8F7F4]/50">Small-Batch Cleveland Pour</span>
+                  <span className="text-[11px] font-mono text-[#F8F7F4]/50">
+                    Small-Batch Cleveland Pour
+                  </span>
                 </div>
 
                 <button

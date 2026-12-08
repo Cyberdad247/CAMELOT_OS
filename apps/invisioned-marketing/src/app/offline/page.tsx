@@ -20,7 +20,8 @@ export default function InvisionedOfflinePage() {
             Autonomous Engine Cached
           </h1>
           <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-            Internet connection temporarily unavailable. Your client oracle sessions, proposal calculations, and digital agency assets remain available in offline storage.
+            Internet connection temporarily unavailable. Your client oracle sessions, proposal
+            calculations, and digital agency assets remain available in offline storage.
           </p>
         </div>
 

@@ -25,7 +25,7 @@ export class BifrostReconnectManager {
   private pingTimer: any = null;
   private pongTimer: any = null;
   private messageQueue: string[] = [];
-  
+
   private baseDelayMs: number;
   private maxDelayMs: number;
   private maxRetries: number;

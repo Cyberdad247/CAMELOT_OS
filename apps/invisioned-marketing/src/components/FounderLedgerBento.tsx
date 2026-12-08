@@ -56,9 +56,7 @@ export default function FounderLedgerBento() {
           <span className="text-[#10B981] animate-pulse">●</span>
           <span>CUYAHOGA COUNTY STUDIO LEDGER // BATCH #048</span>
         </div>
-        <div className="text-[#C86446]">
-          41.4993° N, 81.6944° W · GREATER CLEVELAND, OH
-        </div>
+        <div className="text-[#C86446]">41.4993° N, 81.6944° W · GREATER CLEVELAND, OH</div>
       </div>
 
       {/* Heading Block */}
@@ -66,11 +64,16 @@ export default function FounderLedgerBento() {
         <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C86446] block">
           Stage 3 // The Trust & Founder Ledger
         </span>
-        <h2 id="founder-ledger-heading" className="text-3xl sm:text-5xl font-serif text-[#F8F7F4] font-medium leading-tight">
+        <h2
+          id="founder-ledger-heading"
+          className="text-3xl sm:text-5xl font-serif text-[#F8F7F4] font-medium leading-tight"
+        >
           The Craft Ledger & Saponification Bento
         </h2>
         <p className="text-sm sm:text-base text-[#F8F7F4]/75 font-light leading-relaxed">
-          We replace generic marketing claims with open material documentation. Every candle pour, soap cure, and incense press is cataloged by small-batch run in our Greater Cleveland studio.
+          We replace generic marketing claims with open material documentation. Every candle pour,
+          soap cure, and incense press is cataloged by small-batch run in our Greater Cleveland
+          studio.
         </p>
       </div>
 
@@ -88,7 +91,9 @@ export default function FounderLedgerBento() {
                 The Hand-Poured Batch
               </h3>
               <p className="text-xs text-[#F8F7F4]/75 font-light leading-relaxed mt-1.5">
-                100% Midwestern domestic soy wax melted at 185°F, infused with small-batch botanicals, and hand-poured at precisely 120°F into obsidian ceramic and brushed titanium vessels.
+                100% Midwestern domestic soy wax melted at 185°F, infused with small-batch
+                botanicals, and hand-poured at precisely 120°F into obsidian ceramic and brushed
+                titanium vessels.
               </p>
             </div>
 
@@ -131,7 +136,9 @@ export default function FounderLedgerBento() {
                 Cold-Process Lipid Cure
               </h3>
               <p className="text-xs text-[#F8F7F4]/75 font-light leading-relaxed mt-1.5">
-                True saponification without heat accelerators or chemical detergents. Organic unrefined Ghana shea butter and virgin coconut oil slowly cure over 42 days on cedar racks, naturally retaining 100% plant glycerin.
+                True saponification without heat accelerators or chemical detergents. Organic
+                unrefined Ghana shea butter and virgin coconut oil slowly cure over 42 days on cedar
+                racks, naturally retaining 100% plant glycerin.
               </p>
             </div>
 
@@ -174,7 +181,8 @@ export default function FounderLedgerBento() {
                 Sacred Resins & Mists
               </h3>
               <p className="text-xs text-[#F8F7F4]/75 font-light leading-relaxed mt-1.5">
-                Raw hardwood charcoal bound with natural Japanese makko wood and saturated with Somalian frankincense tears, sweet myrrh, and steam-distilled botanical hydrosols.
+                Raw hardwood charcoal bound with natural Japanese makko wood and saturated with
+                Somalian frankincense tears, sweet myrrh, and steam-distilled botanical hydrosols.
               </p>
             </div>
 
@@ -253,7 +261,9 @@ export default function FounderLedgerBento() {
             The Founder&apos;s Craft Oath · Cuyahoga County Atelier
           </span>
           <p className="text-sm font-serif italic text-[#F8F7F4]/90 leading-relaxed">
-            &ldquo;We do not mass-manufacture in offshore factories, we do not dilute our fragrances with petroleum extenders, and we never strip natural botanical glycerin from our soap. Every pour and cure is an architectural commitment to purity.&rdquo;
+            &ldquo;We do not mass-manufacture in offshore factories, we do not dilute our fragrances
+            with petroleum extenders, and we never strip natural botanical glycerin from our soap.
+            Every pour and cure is an architectural commitment to purity.&rdquo;
           </p>
         </div>
         <div className="text-left md:text-right font-mono text-[11px] text-[#F8F7F4]/60 shrink-0">

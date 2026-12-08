@@ -30,10 +30,14 @@ export function WorldTreeWebGpuCanvas({
   const [fps, setFps] = useState<number>(60.0);
   const [physicsActive, setPhysicsActive] = useState<boolean>(true);
   const [gravity, setGravity] = useState<boolean>(enableGravity);
-  const [engineMode, setEngineMode] = useState<'WebGPU Hardware' | 'Canvas2D Accelerated'>('Canvas2D Accelerated');
+  const [engineMode, setEngineMode] = useState<'WebGPU Hardware' | 'Canvas2D Accelerated'>(
+    'Canvas2D Accelerated',
+  );
   const [vramUsageMb, setVramUsageMb] = useState<string>('0.45 MB');
   const [isLttbActive, setIsLttbActive] = useState<boolean>(false);
-  const [hoveredNode, setHoveredNode] = useState<{ did: string; type: string; z3: string } | null>(null);
+  const [hoveredNode, setHoveredNode] = useState<{ did: string; type: string; z3: string } | null>(
+    null,
+  );
 
   // References for live animation loop
   const animFrameRef = useRef<number | null>(null);
@@ -142,9 +146,12 @@ export function WorldTreeWebGpuCanvas({
           ctx.beginPath();
           ctx.arc(px, py, 2.5, 0, Math.PI * 2);
 
-          if (pType === 0) ctx.fillStyle = '#D4AF37'; // Luxora Gold
-          else if (pType === 1) ctx.fillStyle = '#38bdf8'; // Cyan
-          else if (pType === 2) ctx.fillStyle = '#10b981'; // Emerald
+          if (pType === 0)
+            ctx.fillStyle = '#D4AF37'; // Luxora Gold
+          else if (pType === 1)
+            ctx.fillStyle = '#38bdf8'; // Cyan
+          else if (pType === 2)
+            ctx.fillStyle = '#10b981'; // Emerald
           else ctx.fillStyle = '#ffffff';
 
           ctx.fill();
@@ -164,7 +171,9 @@ export function WorldTreeWebGpuCanvas({
     const initEngine = async () => {
       if (typeof window === 'undefined') return;
 
-      const navWithGpu = navigator as unknown as { gpu?: { requestAdapter?: () => Promise<unknown> } };
+      const navWithGpu = navigator as unknown as {
+        gpu?: { requestAdapter?: () => Promise<unknown> };
+      };
       if (navWithGpu.gpu && typeof navWithGpu.gpu.requestAdapter === 'function') {
         try {
           const adapter = await navWithGpu.gpu.requestAdapter();
@@ -236,7 +245,12 @@ export function WorldTreeWebGpuCanvas({
 
     if (closestIdx !== -1) {
       const pType = closestIdx % 4;
-      const dids = ['did:camelot:sovereign:root', 'did:camelot:knight:helios', 'did:camelot:crystal:z3', 'did:camelot:squire:node'];
+      const dids = [
+        'did:camelot:sovereign:root',
+        'did:camelot:knight:helios',
+        'did:camelot:crystal:z3',
+        'did:camelot:squire:node',
+      ];
       const types = ['SOVEREIGN_APEX', 'KNIGHT_TISSUE', 'VKG_CRYSTAL', 'SQUIRE_RUNNER'];
       setHoveredNode({
         did: `${dids[pType]}#${closestIdx}`,
@@ -249,7 +263,9 @@ export function WorldTreeWebGpuCanvas({
   };
 
   return (
-    <div className={`relative flex flex-col rounded-lg border border-gold/20 bg-black/95 p-4 font-mono ${className}`}>
+    <div
+      className={`relative flex flex-col rounded-lg border border-gold/20 bg-black/95 p-4 font-mono ${className}`}
+    >
       {/* Telemetry Header */}
       <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-3 text-xs">
         <div>
@@ -328,7 +344,8 @@ export function WorldTreeWebGpuCanvas({
             <span className="font-bold text-gold">NODE TELEMETRY: </span>
             <span className="text-cyan">{hoveredNode.did}</span>
             <div className="text-[10px] text-white/60">
-              TYPE: <span className="text-emerald">{hoveredNode.type}</span> | Z3: <span className="text-gold">{hoveredNode.z3}</span>
+              TYPE: <span className="text-emerald">{hoveredNode.type}</span> | Z3:{' '}
+              <span className="text-gold">{hoveredNode.z3}</span>
             </div>
           </div>
         )}

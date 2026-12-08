@@ -61,12 +61,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUSPENDED",
-        "REVOKED",
-        "SUPERSEDED"
-      ]
+      "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "SUPERSEDED"]
     },
     "derived_from": {
       "type": "array",
@@ -151,10 +146,7 @@
     "communication_profile": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "voice",
-        "interaction_style"
-      ],
+      "required": ["voice", "interaction_style"],
       "properties": {
         "voice": {
           "type": "string",

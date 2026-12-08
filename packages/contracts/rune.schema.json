@@ -60,12 +60,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUSPENDED",
-        "REVOKED",
-        "SUPERSEDED"
-      ]
+      "enum": ["ACTIVE", "SUSPENDED", "REVOKED", "SUPERSEDED"]
     },
     "derived_from": {
       "type": "array",
@@ -132,10 +127,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "operation"
-        ],
+        "required": ["id", "operation"],
         "properties": {
           "id": {
             "type": "string",
@@ -165,12 +157,7 @@
     },
     "failure_policy": {
       "type": "string",
-      "enum": [
-        "HALT",
-        "REPLAN",
-        "ESCALATE",
-        "QUARANTINE"
-      ]
+      "enum": ["HALT", "REPLAN", "ESCALATE", "QUARANTINE"]
     },
     "grants_capabilities": {
       "type": "boolean",

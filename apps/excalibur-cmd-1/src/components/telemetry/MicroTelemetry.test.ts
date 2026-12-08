@@ -27,7 +27,7 @@ describe('Micro Telemetry Component Suite', () => {
     it('renders SVG sparkline path with data points', () => {
       const data = [10, 25, 40, 30, 60, 50];
       const { container } = render(
-        React.createElement(MicroSparkline, { data, color: 'cyan', height: 28, width: 80 })
+        React.createElement(MicroSparkline, { data, color: 'cyan', height: 28, width: 80 }),
       );
 
       const svg = container.querySelector('svg');
@@ -53,7 +53,7 @@ describe('Micro Telemetry Component Suite', () => {
           label: 'RAM SCARCITY',
           unit: '%',
           size: 'md',
-        })
+        }),
       );
 
       const progressbar = screen.getByRole('progressbar');
@@ -70,7 +70,7 @@ describe('Micro Telemetry Component Suite', () => {
           value: 3800,
           ceiling: 4096,
           criticalThreshold: 90,
-        })
+        }),
       );
 
       const circles = container.querySelectorAll('circle');
@@ -86,7 +86,7 @@ describe('Micro Telemetry Component Suite', () => {
           nodeName: 'CYBERTRONIA',
           latencyMs: 14,
           status: 'nominal',
-        })
+        }),
       );
 
       expect(screen.getByText('CYBERTRONIA')).toBeInTheDocument();
@@ -99,7 +99,7 @@ describe('Micro Telemetry Component Suite', () => {
           nodeName: 'DRONE-04',
           latencyMs: -1,
           status: 'offline',
-        })
+        }),
       );
 
       expect(screen.getByText('DRONE-04')).toBeInTheDocument();

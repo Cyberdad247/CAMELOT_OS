@@ -53,22 +53,59 @@ export interface SoftmaxRoutingDecision {
   symbolectGlyph: string;
 }
 
-export const KNIGHT_PROMPT_FRAMEWORKS: Record<string, { framework: string; grade: number; description: string }> = {
-  SIR_CODEX: { framework: 'PAL', grade: 0.95, description: 'Program-Aided Language & Z3 Logic Proving' },
+export const KNIGHT_PROMPT_FRAMEWORKS: Record<
+  string,
+  { framework: string; grade: number; description: string }
+> = {
+  SIR_CODEX: {
+    framework: 'PAL',
+    grade: 0.95,
+    description: 'Program-Aided Language & Z3 Logic Proving',
+  },
   PALADIN_OCTEM: { framework: 'PAL', grade: 0.95, description: 'Formal SMT Theorem Proving' },
-  MERLIN_OMEGA: { framework: 'ToT', grade: 0.90, description: 'Tree of Thoughts & System-2 DAGs' },
-  SIR_BORIS: { framework: 'COSTAR', grade: 0.90, description: 'Luxury Minimalist Brutalism & Layout Architecture' },
-  SIR_VISAGE: { framework: 'COSTAR', grade: 0.90, description: 'Visual Resonance & WebGPU Canvas Styling' },
-  SIR_SENTINEL: { framework: 'ReAct', grade: 0.88, description: 'Iron Gate Security Audit & Defense' },
+  MERLIN_OMEGA: { framework: 'ToT', grade: 0.9, description: 'Tree of Thoughts & System-2 DAGs' },
+  SIR_BORIS: {
+    framework: 'COSTAR',
+    grade: 0.9,
+    description: 'Luxury Minimalist Brutalism & Layout Architecture',
+  },
+  SIR_VISAGE: {
+    framework: 'COSTAR',
+    grade: 0.9,
+    description: 'Visual Resonance & WebGPU Canvas Styling',
+  },
+  SIR_SENTINEL: {
+    framework: 'ReAct',
+    grade: 0.88,
+    description: 'Iron Gate Security Audit & Defense',
+  },
   SIR_GHOST: { framework: 'ReAct', grade: 0.88, description: 'Air-Gapped Privacy & Secret Scythe' },
   LADY_APIS: { framework: 'ReAct', grade: 0.88, description: 'Bio-Kinetic Swarm & BASHR Foraging' },
   HERMES_PRIME: { framework: 'ReAct', grade: 0.88, description: 'VPS Bare-Metal Autonomous Loop' },
-  ANYA_OMEGA: { framework: 'Scaffolding', grade: 0.95, description: 'Modality Hypervisor & Entropy Scythe' },
-  SIR_HELIOS: { framework: 'COSTAR', grade: 0.90, description: 'Sovereign Spire Sentinel & CloudBrain Telemetry' },
+  ANYA_OMEGA: {
+    framework: 'Scaffolding',
+    grade: 0.95,
+    description: 'Modality Hypervisor & Entropy Scythe',
+  },
+  SIR_HELIOS: {
+    framework: 'COSTAR',
+    grade: 0.9,
+    description: 'Sovereign Spire Sentinel & CloudBrain Telemetry',
+  },
 };
 
-export function getPromptFrameworkForKnight(knightId: string): { framework: string; grade: number; description: string } {
-  return KNIGHT_PROMPT_FRAMEWORKS[knightId] || { framework: 'CoT', grade: 0.85, description: 'Chain-of-Thought Fallback' };
+export function getPromptFrameworkForKnight(knightId: string): {
+  framework: string;
+  grade: number;
+  description: string;
+} {
+  return (
+    KNIGHT_PROMPT_FRAMEWORKS[knightId] || {
+      framework: 'CoT',
+      grade: 0.85,
+      description: 'Chain-of-Thought Fallback',
+    }
+  );
 }
 
 /**
@@ -116,8 +153,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 140,
     vfsPath: 'vfs://worldtree/knights/merlin_omega/',
     specializationVector24d: [
-      1.0, 0.2, 0.2, 0.3, 0.1, 0.1, 0.2, 0.1, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      1.0, 0.2, 0.2, 0.3, 0.1, 0.1, 0.2, 0.1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   ANYA_OMEGA: {
@@ -130,8 +167,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 175,
     vfsPath: 'vfs://worldtree/knights/anya_omega/',
     specializationVector24d: [
-      0.2, 1.0, 0.3, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.2, 1.0, 0.3, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   SIR_HELIOS: {
@@ -144,8 +181,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 160,
     vfsPath: 'vfs://worldtree/knights/sir_helios/',
     specializationVector24d: [
-      0.2, 0.3, 1.0, 0.2, 0.1, 0.1, 0.3, 0.1, 0.2,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.2, 0.3, 1.0, 0.2, 0.1, 0.1, 0.3, 0.1, 0.2, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   SIR_CODEX: {
@@ -158,8 +195,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 165,
     vfsPath: 'vfs://worldtree/knights/sir_codex/',
     specializationVector24d: [
-      0.3, 0.2, 0.2, 1.0, 0.1, 0.1, 0.1, 0.1, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.3, 0.2, 0.2, 1.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   SIR_BORIS: {
@@ -172,8 +209,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 155,
     vfsPath: 'vfs://worldtree/knights/sir_boris/',
     specializationVector24d: [
-      0.1, 0.1, 0.1, 0.1, 1.0, 0.1, 0.1, 0.4, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.1, 0.1, 0.1, 0.1, 1.0, 0.1, 0.1, 0.4, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   LADY_APIS: {
@@ -186,8 +223,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 180,
     vfsPath: 'vfs://worldtree/knights/lady_apis/',
     specializationVector24d: [
-      0.1, 0.1, 0.2, 0.1, 0.1, 1.0, 0.2, 0.1, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.1, 0.1, 0.2, 0.1, 0.1, 1.0, 0.2, 0.1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   LADY_MNEMOSYNE: {
@@ -200,8 +237,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 150,
     vfsPath: 'vfs://worldtree/knights/lady_mnemosyne/',
     specializationVector24d: [
-      0.2, 0.1, 0.3, 0.1, 0.1, 0.2, 1.0, 0.1, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.2, 0.1, 0.3, 0.1, 0.1, 0.2, 1.0, 0.1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   SIR_VISAGE: {
@@ -214,8 +251,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 150,
     vfsPath: 'vfs://worldtree/knights/sir_visage/',
     specializationVector24d: [
-      0.1, 0.1, 0.1, 0.2, 0.4, 0.1, 0.1, 1.0, 0.1,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.1, 0.1, 0.1, 0.2, 0.4, 0.1, 0.1, 1.0, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
   SIR_SONUS: {
@@ -228,8 +265,8 @@ export const KNIGHT_ACOUSTIC_PROFILES: Record<string, PersonaAcousticProfile> = 
     speechCadenceWpm: 160,
     vfsPath: 'vfs://worldtree/knights/sir_sonus/',
     specializationVector24d: [
-      0.1, 0.1, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 1.0,
-      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05
+      0.1, 0.1, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 1.0, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
+      0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05,
     ],
   },
 };
@@ -261,7 +298,7 @@ export function dotProduct(a: number[], b: number[]): number {
  */
 export function routePersonaByIntent(
   intentVector24d: number[],
-  temperature = 0.35
+  temperature = 0.35,
 ): SoftmaxRoutingDecision {
   const vHat = normalizeVector(intentVector24d);
   const profiles = Object.values(KNIGHT_ACOUSTIC_PROFILES);

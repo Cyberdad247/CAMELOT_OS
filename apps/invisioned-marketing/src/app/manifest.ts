@@ -6,7 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     id: 'invisioned-marketing-agency',
     name: 'Invisioned Marketing Inc. — Sovereign Digital Factory',
     short_name: 'Invisioned',
-    description: 'Autonomous multi-agent digital marketing agency, paid media attribution, and real-time client oracle.',
+    description:
+      'Autonomous multi-agent digital marketing agency, paid media attribution, and real-time client oracle.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

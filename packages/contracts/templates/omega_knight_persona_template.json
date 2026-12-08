@@ -26,17 +26,11 @@
       "O": 0.98,
       "C": 0.99,
       "E": 0.45,
-      "A": 0.80,
+      "A": 0.8,
       "N": 0.05
     }
   },
-  "languages": [
-    "Rust",
-    "Python",
-    "Go",
-    "WASM",
-    "Zig"
-  ],
+  "languages": ["Rust", "Python", "Go", "WASM", "Zig"],
   "primary_language": "Rust",
   "competence_map": {
     "primary": [
@@ -62,15 +56,8 @@
       "epoch_increment"
     ]
   },
-  "input_contract": [
-    "sovereign_intent",
-    "omega_summoning_rune"
-  ],
-  "output_contract": [
-    "cryptographic_receipt",
-    "formal_proof_dag",
-    "vkg_crystal"
-  ],
+  "input_contract": ["sovereign_intent", "omega_summoning_rune"],
+  "output_contract": ["cryptographic_receipt", "formal_proof_dag", "vkg_crystal"],
   "budget": {
     "identity_tokens_max": 1024,
     "skills_tokens_max": 2048,

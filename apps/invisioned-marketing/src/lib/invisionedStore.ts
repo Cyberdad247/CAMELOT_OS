@@ -82,7 +82,9 @@ export async function persistHybridRecord(
   }
 }
 
-export async function readLedgerRecords<T = Record<string, unknown>>(filename: string): Promise<T[]> {
+export async function readLedgerRecords<T = Record<string, unknown>>(
+  filename: string,
+): Promise<T[]> {
   const ledgerPath = resolveLedgerPath(filename);
   try {
     const data = await fs.readFile(ledgerPath, 'utf-8');

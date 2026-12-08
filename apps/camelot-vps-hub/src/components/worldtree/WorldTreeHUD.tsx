@@ -1,33 +1,38 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { 
-  TreeDeciduous, 
-  Move3d, 
-  Layers, 
-  Search, 
-  Filter, 
-  RotateCcw, 
-  Play, 
-  Pause, 
-  Sparkles, 
-  ShieldCheck, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Zap, 
-  Flame, 
-  Lock, 
-  Cpu, 
-  Activity, 
-  Maximize2, 
-  Radio, 
-  Eye, 
-  Sliders, 
+import {
+  TreeDeciduous,
+  Move3d,
+  Layers,
+  Search,
+  Filter,
+  RotateCcw,
+  Play,
+  Pause,
+  Sparkles,
+  ShieldCheck,
+  AlertTriangle,
+  CheckCircle2,
+  Zap,
+  Flame,
+  Lock,
+  Cpu,
+  Activity,
+  Maximize2,
+  Radio,
+  Eye,
+  Sliders,
   X,
   Compass,
   ArrowUpRight,
   ExternalLink,
-  ChevronRight
+  ChevronRight,
 } from 'lucide-react';
-import { WorldTreeGraphData, GraphNode, NodeState, TransitionMode } from '../../types/worldTreeGraph';
+import {
+  WorldTreeGraphData,
+  GraphNode,
+  NodeState,
+  TransitionMode,
+} from '../../types/worldTreeGraph';
 import { fetchWorldTreeTimeline, STATE_COLORS, LINK_COLORS } from '../../data/worldTreeGraphData';
 import { WorldTree2D } from './WorldTree2D';
 import { WorldTree3D } from './WorldTree3D';
@@ -43,10 +48,7 @@ interface WorldTreeHUDProps {
   className?: string;
 }
 
-export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
-  onOpenModal,
-  className = ''
-}) => {
+export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({ onOpenModal, className = '' }) => {
   // DOM References
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const container2DRef = useRef<HTMLDivElement | null>(null);
@@ -68,8 +70,12 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
   const [isAutoMorphing, setIsAutoMorphing] = useState(false);
   const [sseActive, setSseActive] = useState(true);
   const [showAccessibleMirror, setShowAccessibleMirror] = useState(false);
-  const [contextMenu, setContextMenu] = useState<{ x: number; y: number; node: GraphNode } | null>(null);
-  const [telemetryMessage, setTelemetryMessage] = useState<string>('PARITY LOCK // AXIS MUNDI CONVERGED');
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number; node: GraphNode } | null>(
+    null,
+  );
+  const [telemetryMessage, setTelemetryMessage] = useState<string>(
+    'PARITY LOCK // AXIS MUNDI CONVERGED',
+  );
   const [webGpuSupported, setWebGpuSupported] = useState(false);
 
   // Test WebGPU support
@@ -85,7 +91,9 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
       setTelemetryMessage(`FETCHING /v1/graph/timeline?scope=current [N=${count}]...`);
       const data = await fetchWorldTreeTimeline('current', count);
       setGraphData(data);
-      setTelemetryMessage(`LOADED REV ${data.revision} // ${data.nodes.length} NODES // ${data.links.length} EDGES`);
+      setTelemetryMessage(
+        `LOADED REV ${data.revision} // ${data.nodes.length} NODES // ${data.links.length} EDGES`,
+      );
     } catch (err) {
       console.error('Failed to load World Tree graph:', err);
     }
@@ -117,7 +125,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
         setContextMenu({ x: coords.x, y: coords.y, node });
       },
       searchQuery,
-      activeFilter
+      activeFilter,
     });
     graph2DRef.current = g2d;
 
@@ -132,7 +140,8 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
       },
       searchQuery,
       activeFilter,
-      lodMode: nodeCountSetting === 500 ? 'points' : nodeCountSetting === 200 ? 'simplified' : 'full'
+      lodMode:
+        nodeCountSetting === 500 ? 'points' : nodeCountSetting === 200 ? 'simplified' : 'full',
     });
     graph3DRef.current = g3d;
 
@@ -141,7 +150,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
       duration: 800,
       onModeChange: (newMode) => setMode(newMode),
       onProgress: (prog) => setMorphProgress(prog),
-      onNodeSelect: (node) => setSelectedNode(node)
+      onNodeSelect: (node) => setSelectedNode(node),
     });
     transition.setRenderers(g2d, g3d);
     transitionRef.current = transition;
@@ -217,12 +226,12 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
 
       const states: NodeState[] = ['verified', 'running', 'approval_required', 'verified'];
       const nextState = states[Math.floor(Math.random() * states.length)];
-      
+
       const patch = {
         type: 'graph.patch',
         nodeId: targetNode.id,
         state: nextState,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       };
 
       // Apply patch to local state
@@ -249,7 +258,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
         toggleMode();
       } else if (e.key === 'm' || e.key === 'M') {
         e.preventDefault();
-        setIsAutoMorphing(prev => !prev);
+        setIsAutoMorphing((prev) => !prev);
       } else if (e.key === 'Escape') {
         setSelectedNode(null);
         setContextMenu(null);
@@ -270,14 +279,14 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
   const stateCounts = React.useMemo(() => {
     if (!graphData) return {};
     const counts: Record<string, number> = {};
-    graphData.nodes.forEach(n => {
+    graphData.nodes.forEach((n) => {
       counts[n.state] = (counts[n.state] || 0) + 1;
     });
     return counts;
   }, [graphData]);
 
   return (
-    <article 
+    <article
       ref={wrapperRef}
       className={`hud-card hud-card--wide relative w-full rounded-3xl border border-[#D4AF37]/40 bg-[#050505] shadow-[0_0_80px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col ${className}`}
     >
@@ -308,17 +317,19 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/60 border border-slate-700/60 text-[10px] font-mono">
             <Cpu className="w-3 h-3 text-cyan-400" />
             <span className="text-slate-400">GPU:</span>
-            <span className={webGpuSupported ? 'text-emerald-400 font-bold' : 'text-cyan-400 font-bold'}>
+            <span
+              className={webGpuSupported ? 'text-emerald-400 font-bold' : 'text-cyan-400 font-bold'}
+            >
               {webGpuSupported ? 'WebGPU' : 'WebGL 2.0'}
             </span>
           </div>
 
           {/* SSE Stream Status */}
           <button
-            onClick={() => setSseActive(prev => !prev)}
+            onClick={() => setSseActive((prev) => !prev)}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-mono transition-all ${
-              sseActive 
-                ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300' 
+              sseActive
+                ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300'
                 : 'bg-slate-900/40 border-slate-700 text-slate-400'
             }`}
             title="Toggle Live Server-Sent Events (/v1/stream/hud)"
@@ -328,8 +339,8 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
           </button>
 
           {/* Graph Integrity Badge */}
-          <span 
-            id="graph-integrity" 
+          <span
+            id="graph-integrity"
             className="integrity integrity--verified px-3 py-1 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/60 text-[#D4AF37] font-mono text-[11px] font-bold flex items-center gap-1.5 shadow-md"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -351,7 +362,11 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
                 : 'bg-cyan-600 hover:bg-cyan-500 text-black border-cyan-400'
             }`}
           >
-            {mode === '3D' ? <Layers className="w-3.5 h-3.5" /> : <Move3d className="w-3.5 h-3.5" />}
+            {mode === '3D' ? (
+              <Layers className="w-3.5 h-3.5" />
+            ) : (
+              <Move3d className="w-3.5 h-3.5" />
+            )}
             <span>{mode === '3D' ? 'Return to 2D' : 'Enter 3D'}</span>
             <span className="text-[9px] px-1.5 py-0.2 rounded bg-black/25 text-inherit opacity-80">
               [Key '3']
@@ -363,7 +378,9 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
             <button
               onClick={() => handleScrub(0)}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all ${
-                morphProgress < 0.1 ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/50' : 'text-slate-400 hover:text-white'
+                morphProgress < 0.1
+                  ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/50'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               2.0D Flat
@@ -371,7 +388,9 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
             <button
               onClick={() => handleScrub(0.5)}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all ${
-                morphProgress >= 0.1 && morphProgress <= 0.9 ? 'bg-purple-950 text-purple-300 border border-purple-500/50' : 'text-slate-400 hover:text-white'
+                morphProgress >= 0.1 && morphProgress <= 0.9
+                  ? 'bg-purple-950 text-purple-300 border border-purple-500/50'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               2.5D Morph
@@ -379,7 +398,9 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
             <button
               onClick={() => handleScrub(1.0)}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all ${
-                morphProgress > 0.9 ? 'bg-amber-950 text-amber-300 border border-amber-500/50' : 'text-slate-400 hover:text-white'
+                morphProgress > 0.9
+                  ? 'bg-amber-950 text-amber-300 border border-amber-500/50'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               3.0D Spatial
@@ -388,7 +409,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
 
           {/* Auto-Morph Sinusoidal Scrubber */}
           <button
-            onClick={() => setIsAutoMorphing(prev => !prev)}
+            onClick={() => setIsAutoMorphing((prev) => !prev)}
             className={`px-2.5 py-1 rounded-xl text-[10px] font-mono border flex items-center gap-1.5 transition-all ${
               isAutoMorphing
                 ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37] animate-pulse'
@@ -429,8 +450,8 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
                 key={count}
                 onClick={() => setNodeCountSetting(count as 50 | 200 | 500)}
                 className={`px-2 py-0.5 rounded-lg transition-all ${
-                  nodeCountSetting === count 
-                    ? 'bg-cyan-500 text-black font-bold' 
+                  nodeCountSetting === count
+                    ? 'bg-cyan-500 text-black font-bold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -441,9 +462,11 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
 
           {/* Accessible Fallback Toggle (Section 6) */}
           <button
-            onClick={() => setShowAccessibleMirror(prev => !prev)}
+            onClick={() => setShowAccessibleMirror((prev) => !prev)}
             className={`p-1.5 rounded-xl border text-[10px] font-mono transition-all ${
-              showAccessibleMirror ? 'bg-cyan-950 border-cyan-500 text-cyan-300' : 'bg-black/50 border-slate-700 text-slate-400'
+              showAccessibleMirror
+                ? 'bg-cyan-950 border-cyan-500 text-cyan-300'
+                : 'bg-black/50 border-slate-700 text-slate-400'
             }`}
             title="Toggle Accessibility DOM Mirror"
           >
@@ -469,8 +492,17 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
           >
             ALL ({graphData?.nodes.length || 0})
           </button>
-          
-          {(['verified', 'running', 'approval_required', 'failed', 'quarantined', 'stale'] as NodeState[]).map(st => {
+
+          {(
+            [
+              'verified',
+              'running',
+              'approval_required',
+              'failed',
+              'quarantined',
+              'stale',
+            ] as NodeState[]
+          ).map((st) => {
             const count = stateCounts[st] || 0;
             const color = STATE_COLORS[st];
             const isActive = activeFilter === st;
@@ -486,7 +518,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
                 style={{
                   borderColor: isActive ? color : undefined,
                   backgroundColor: isActive ? `${color}20` : undefined,
-                  color: isActive ? color : undefined
+                  color: isActive ? color : undefined,
                 }}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
@@ -519,8 +551,8 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
       </div>
 
       {/* ================= MAIN DUAL-VIEWPORT STAGE (2D & 3D) ================= */}
-      <div 
-        id="world-tree-container" 
+      <div
+        id="world-tree-container"
         className="relative w-full h-[620px] sm:h-[680px] bg-[#050505] overflow-hidden"
       >
         {/* SUB-CONTAINER 2D CANVAS (per Section 2.5) */}
@@ -542,13 +574,35 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
           <div className="hud-panel p-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-cyan-900/50 shadow-xl text-[10px] font-mono space-y-1">
             <div className="flex items-center gap-2 text-cyan-300 font-bold">
               <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>COORDINATE PLANE: {mode === '2D' ? 'ORTHOGRAPHIC (X, Y, Z=0)' : mode === '3D' ? 'ORBITAL 3D (X, Y, Z)' : 'INTERPOLATING MORPH'}</span>
+              <span>
+                COORDINATE PLANE:{' '}
+                {mode === '2D'
+                  ? 'ORTHOGRAPHIC (X, Y, Z=0)'
+                  : mode === '3D'
+                    ? 'ORBITAL 3D (X, Y, Z)'
+                    : 'INTERPOLATING MORPH'}
+              </span>
             </div>
             <div className="text-slate-400 flex items-center gap-3">
-              <span>ACTIVE MODE: <strong className="text-[#D4AF37]">{mode}</strong></span>
-              <span>DIMENSION: <strong className="text-cyan-400">{(2.0 + morphProgress).toFixed(2)}D</strong></span>
-              <span>LIFT RATIO: <strong className="text-emerald-400">{Math.round(morphProgress * 100)}%</strong></span>
-              <span>ENGINE: <strong className={graph3DRef.current?.hasWebGL ? "text-emerald-400" : "text-amber-400"}>{graph3DRef.current?.hasWebGL ? "WEBGL 3D" : "2.5D SPATIAL"}</strong></span>
+              <span>
+                ACTIVE MODE: <strong className="text-[#D4AF37]">{mode}</strong>
+              </span>
+              <span>
+                DIMENSION:{' '}
+                <strong className="text-cyan-400">{(2.0 + morphProgress).toFixed(2)}D</strong>
+              </span>
+              <span>
+                LIFT RATIO:{' '}
+                <strong className="text-emerald-400">{Math.round(morphProgress * 100)}%</strong>
+              </span>
+              <span>
+                ENGINE:{' '}
+                <strong
+                  className={graph3DRef.current?.hasWebGL ? 'text-emerald-400' : 'text-amber-400'}
+                >
+                  {graph3DRef.current?.hasWebGL ? 'WEBGL 3D' : '2.5D SPATIAL'}
+                </strong>
+              </span>
             </div>
           </div>
         </div>
@@ -578,13 +632,13 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
               <div className="flex items-start justify-between gap-2 border-b border-cyan-900/60 pb-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span 
+                    <span
                       className="w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: selectedNode.color || STATE_COLORS[selectedNode.state] }}
+                      style={{
+                        backgroundColor: selectedNode.color || STATE_COLORS[selectedNode.state],
+                      }}
                     />
-                    <h3 className="font-bold text-white text-sm">
-                      {selectedNode.label}
-                    </h3>
+                    <h3 className="font-bold text-white text-sm">{selectedNode.label}</h3>
                   </div>
                   <span className="text-[10px] text-cyan-400 uppercase tracking-wider">
                     ID: {selectedNode.id} • {selectedNode.kind}
@@ -605,7 +659,10 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
               <div className="grid grid-cols-2 gap-2 text-[10px]">
                 <div className="p-1.5 rounded bg-slate-900/80 border border-slate-800">
                   <span className="text-slate-400 block">STATE</span>
-                  <span className="font-bold uppercase" style={{ color: selectedNode.color || STATE_COLORS[selectedNode.state] }}>
+                  <span
+                    className="font-bold uppercase"
+                    style={{ color: selectedNode.color || STATE_COLORS[selectedNode.state] }}
+                  >
                     {selectedNode.state.replace('_', ' ')}
                   </span>
                 </div>
@@ -618,7 +675,8 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
                 <div className="p-1.5 rounded bg-slate-900/80 border border-slate-800">
                   <span className="text-slate-400 block">IMPORTANCE (VAL)</span>
                   <span className="font-bold text-emerald-400">
-                    {selectedNode.val} (Z-Lift: +{(selectedNode.val * 2 * morphProgress).toFixed(1)}px)
+                    {selectedNode.val} (Z-Lift: +{(selectedNode.val * 2 * morphProgress).toFixed(1)}
+                    px)
                   </span>
                 </div>
                 <div className="p-1.5 rounded bg-slate-900/80 border border-slate-800">
@@ -716,7 +774,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
       </div>
 
       {/* ================= ACCESSIBILITY FALLBACK (Section 6) ================= */}
-      <div 
+      <div
         className="world-tree-accessible bg-[#030712] border-t border-slate-800 p-4 max-h-56 overflow-y-auto"
         hidden={!showAccessibleMirror}
         aria-live="polite"
@@ -732,11 +790,11 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
         </div>
         <ul className="space-y-1.5 text-xs font-mono">
           {graphData?.nodes.map((node) => (
-            <li 
-              key={node.id} 
+            <li
+              key={node.id}
               className={`p-1.5 rounded flex items-center justify-between gap-2 border transition-all ${
-                selectedNode?.id === node.id 
-                  ? 'bg-amber-950/40 border-[#D4AF37] text-white' 
+                selectedNode?.id === node.id
+                  ? 'bg-amber-950/40 border-[#D4AF37] text-white'
                   : 'bg-black/40 border-slate-800/80 text-slate-300 hover:border-slate-700'
               }`}
               tabIndex={0}
@@ -752,17 +810,23 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
               }}
             >
               <div className="flex items-center gap-2">
-                <span 
-                  className="w-2 h-2 rounded-full" 
-                  style={{ backgroundColor: node.color || STATE_COLORS[node.state] }} 
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ backgroundColor: node.color || STATE_COLORS[node.state] }}
                 />
                 <strong className="text-slate-100">{node.label}</strong>
                 <span className="text-[10px] text-slate-500">({node.kind})</span>
               </div>
               <div className="flex items-center gap-3 text-[10px]">
-                <span className="text-slate-400">State: <span className="text-cyan-300">{node.state}</span></span>
-                <span className="text-slate-400">Risk: <span className="text-amber-300">{node.risk_tier}</span></span>
-                <span className="text-slate-400">Trust: <span className="text-emerald-300">T{node.trust_tier}</span></span>
+                <span className="text-slate-400">
+                  State: <span className="text-cyan-300">{node.state}</span>
+                </span>
+                <span className="text-slate-400">
+                  Risk: <span className="text-amber-300">{node.risk_tier}</span>
+                </span>
+                <span className="text-slate-400">
+                  Trust: <span className="text-emerald-300">T{node.trust_tier}</span>
+                </span>
               </div>
             </li>
           ))}
@@ -778,9 +842,22 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({
         </div>
 
         <div className="flex items-center gap-3 text-[10px]">
-          <span className="text-slate-500">KEYS: <strong className="text-cyan-300">[3] 2D/3D</strong> • <strong className="text-[#D4AF37]">[M] Auto-Morph</strong> • <strong className="text-slate-300">[Esc] Clear</strong></span>
+          <span className="text-slate-500">
+            KEYS: <strong className="text-cyan-300">[3] 2D/3D</strong> •{' '}
+            <strong className="text-[#D4AF37]">[M] Auto-Morph</strong> •{' '}
+            <strong className="text-slate-300">[Esc] Clear</strong>
+          </span>
           <span className="text-slate-600">|</span>
-          <span className="text-slate-400">LOD: <strong className="text-cyan-400">{nodeCountSetting < 100 ? 'Full' : nodeCountSetting < 300 ? 'Simplified' : 'Point Sprites'}</strong></span>
+          <span className="text-slate-400">
+            LOD:{' '}
+            <strong className="text-cyan-400">
+              {nodeCountSetting < 100
+                ? 'Full'
+                : nodeCountSetting < 300
+                  ? 'Simplified'
+                  : 'Point Sprites'}
+            </strong>
+          </span>
         </div>
       </footer>
     </article>

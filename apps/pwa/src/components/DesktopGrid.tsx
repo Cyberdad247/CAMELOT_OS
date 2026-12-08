@@ -86,13 +86,9 @@ export function DesktopGrid() {
       prev.map((c) => {
         if (c.id !== id) return c;
         const nextStatus =
-          c.status === 'RUNNING'
-            ? 'OFFLINE'
-            : c.status === 'OFFLINE'
-            ? 'RUNNING'
-            : 'RUNNING';
+          c.status === 'RUNNING' ? 'OFFLINE' : c.status === 'OFFLINE' ? 'RUNNING' : 'RUNNING';
         return { ...c, status: nextStatus };
-      })
+      }),
     );
   };
 
@@ -131,8 +127,8 @@ export function DesktopGrid() {
                 isRunning
                   ? 'border-gold/60 shadow-gold/10'
                   : isPending
-                  ? 'border-purple-500/60 shadow-purple-500/10'
-                  : 'border-white/10 opacity-70'
+                    ? 'border-purple-500/60 shadow-purple-500/10'
+                    : 'border-white/10 opacity-70'
               }`}
             >
               <div className="flex items-start justify-between">
@@ -150,8 +146,8 @@ export function DesktopGrid() {
                     isRunning
                       ? 'bg-emerald-950/80 text-emerald-400 border-emerald-500/40'
                       : isPending
-                      ? 'bg-purple-950/80 text-purple-300 border-purple-500/40'
-                      : 'bg-smoke-800 text-white/40 border-white/10'
+                        ? 'bg-purple-950/80 text-purple-300 border-purple-500/40'
+                        : 'bg-smoke-800 text-white/40 border-white/10'
                   }`}
                 >
                   {cartridge.status}
@@ -196,10 +192,18 @@ export function DesktopGrid() {
               </button>
             </div>
             <div className="py-4 space-y-2 text-sm text-white/70">
-              <p><strong>Category:</strong> {selectedCartridge.category.toUpperCase()}</p>
-              <p><strong>Version:</strong> {selectedCartridge.version}</p>
-              <p><strong>Status:</strong> {selectedCartridge.status}</p>
-              <p><strong>Author:</strong> {selectedCartridge.author}</p>
+              <p>
+                <strong>Category:</strong> {selectedCartridge.category.toUpperCase()}
+              </p>
+              <p>
+                <strong>Version:</strong> {selectedCartridge.version}
+              </p>
+              <p>
+                <strong>Status:</strong> {selectedCartridge.status}
+              </p>
+              <p>
+                <strong>Author:</strong> {selectedCartridge.author}
+              </p>
               <p className="text-xs text-white/40 font-mono mt-2">
                 WASI 0.2 Sandbox · cgroups v2 Memory Cap 512M · Gideon Verified
               </p>

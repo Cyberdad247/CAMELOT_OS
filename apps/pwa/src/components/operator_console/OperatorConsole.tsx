@@ -26,7 +26,12 @@ export function OperatorConsole({ taskId }: { taskId: string }) {
   useEffect(() => {
     let mounted = true;
     fetchSnapshot(taskId)
-      .then((s) => { if (mounted) { setSnapshot(s); setLastVerifiedAt(s.generatedAt); } })
+      .then((s) => {
+        if (mounted) {
+          setSnapshot(s);
+          setLastVerifiedAt(s.generatedAt);
+        }
+      })
       .catch((err) => {
         if (mounted && err instanceof OperatorApiError && err.status === 401) {
           // Session required — leave panel in UNAVAILABLE state.
@@ -36,7 +41,11 @@ export function OperatorConsole({ taskId }: { taskId: string }) {
     const unsubscribe = subscribe(
       taskId,
       (s) => {
-        if (mounted) { setSnapshot(s); setLastVerifiedAt(s.generatedAt); setBifrostDown(false); }
+        if (mounted) {
+          setSnapshot(s);
+          setLastVerifiedAt(s.generatedAt);
+          setBifrostDown(false);
+        }
       },
       (envelope) => {
         if (!mounted) return;
@@ -68,9 +77,12 @@ export function OperatorConsole({ taskId }: { taskId: string }) {
           };
         });
         setLastVerifiedAt(envelope.timestamp);
-      }
+      },
     );
-    return () => { mounted = false; unsubscribe(); };
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
   }, [taskId]);
 
   const integrity = snapshot?.integrity ?? 'unavailable';
@@ -79,21 +91,28 @@ export function OperatorConsole({ taskId }: { taskId: string }) {
   return (
     <main className="min-h-screen bg-obsidian px-6 py-8 font-mono">
       <OperatorConsoleHeader taskId={taskId} integrity={integrity} />
-      {bifrostDown && <StaleEvidenceNotice ageLabel={lastVerifiedAt ? ageLabel(lastVerifiedAt) : 'never'} />}
+      {bifrostDown && (
+        <StaleEvidenceNotice ageLabel={lastVerifiedAt ? ageLabel(lastVerifiedAt) : 'never'} />
+      )}
       {integrityFailed && (
         <div role="alert" className="mt-4 border border-red-400/60 bg-red-400/5 p-3">
           <p className="font-mono text-[11px] uppercase tracking-widest text-red-300">
             INTEGRITY FAILED — evidence cannot satisfy any promotion gate.
           </p>
           <p className="mt-1 text-[11px] text-white/50">
-            The affected record is preserved for investigation. Approval and promotion paths are disabled.
+            The affected record is preserved for investigation. Approval and promotion paths are
+            disabled.
           </p>
         </div>
       )}
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <section className="rounded-sm border border-white/10 p-4" aria-label="Intent">
           <h2 className="mb-3 text-xs uppercase tracking-widest text-gold-light">Intent</h2>
-          {snapshot ? <IntentPanel intent={snapshot.intent} /> : <EmptyEvidenceState panel="Intent" />}
+          {snapshot ? (
+            <IntentPanel intent={snapshot.intent} />
+          ) : (
+            <EmptyEvidenceState panel="Intent" />
+          )}
         </section>
         <section className="rounded-sm border border-white/10 p-4" aria-label="Approval">
           <h2 className="mb-3 text-xs uppercase tracking-widest text-gold-light">Approval</h2>
@@ -109,11 +128,19 @@ export function OperatorConsole({ taskId }: { taskId: string }) {
         </section>
         <section className="rounded-sm border border-white/10 p-4" aria-label="Task Graph">
           <h2 className="mb-3 text-xs uppercase tracking-widest text-gold-light">Task Graph</h2>
-          {snapshot ? <TaskGraphPanel nodes={snapshot.taskGraph} /> : <EmptyEvidenceState panel="Task Graph" />}
+          {snapshot ? (
+            <TaskGraphPanel nodes={snapshot.taskGraph} />
+          ) : (
+            <EmptyEvidenceState panel="Task Graph" />
+          )}
         </section>
         <section className="rounded-sm border border-white/10 p-4" aria-label="Diffs">
           <h2 className="mb-3 text-xs uppercase tracking-widest text-gold-light">Diffs</h2>
-          {snapshot ? <DiffStreamPanel diffs={snapshot.diffs} /> : <EmptyEvidenceState panel="Diffs" />}
+          {snapshot ? (
+            <DiffStreamPanel diffs={snapshot.diffs} />
+          ) : (
+            <EmptyEvidenceState panel="Diffs" />
+          )}
         </section>
         <section className="rounded-sm border border-white/10 p-4" aria-label="Tests">
           <h2 className="mb-3 text-xs uppercase tracking-widest text-gold-light">Tests</h2>
@@ -121,7 +148,11 @@ export function OperatorConsole({ taskId }: { taskId: string }) {
         </section>
         <section className="rounded-sm border border-white/10 p-4" aria-label="Receipts">
           <h2 className="mb-3 text-xs uppercase tracking-widest text-gold-light">Receipts</h2>
-          {snapshot ? <ReceiptsPanel receipts={snapshot.receipts} taskId={taskId} /> : <EmptyEvidenceState panel="Receipts" />}
+          {snapshot ? (
+            <ReceiptsPanel receipts={snapshot.receipts} taskId={taskId} />
+          ) : (
+            <EmptyEvidenceState panel="Receipts" />
+          )}
         </section>
       </div>
     </main>

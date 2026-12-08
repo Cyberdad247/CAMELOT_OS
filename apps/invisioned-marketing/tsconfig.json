@@ -22,10 +22,7 @@
       "react/*": ["../pwa/node_modules/@types/react/*"],
       "react-dom": ["../pwa/node_modules/@types/react-dom"]
     },
-    "typeRoots": [
-      "../pwa/node_modules/@types",
-      "../../node_modules/@types"
-    ],
+    "typeRoots": ["../pwa/node_modules/@types", "../../node_modules/@types"],
     "plugins": [
       {
         "name": "next"

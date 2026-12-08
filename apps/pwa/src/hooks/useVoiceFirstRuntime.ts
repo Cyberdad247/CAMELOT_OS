@@ -163,7 +163,7 @@ export function useVoiceFirstRuntime(options: UseVoiceFirstRuntimeOptions = {}) 
     () => () => {
       void stop();
     },
-    [stop]
+    [stop],
   );
 
   return { state, metrics, error, active, start, stop, interrupt };

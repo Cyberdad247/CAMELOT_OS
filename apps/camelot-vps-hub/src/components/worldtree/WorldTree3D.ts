@@ -31,7 +31,7 @@ export class WorldTree3D {
   container: HTMLElement;
   graphData: WorldTreeGraphData;
   options: WorldTree3DOptions;
-  
+
   hasWebGL = false;
   graphInstance: any = null;
 
@@ -47,7 +47,7 @@ export class WorldTree3D {
   private canvas25D: HTMLCanvasElement | null = null;
   private ctx25D: CanvasRenderingContext2D | null = null;
   private pitch = 0.52; // ~30 deg orbital tilt
-  private yaw = -0.22;  // ~-12 deg orbital azimuth
+  private yaw = -0.22; // ~-12 deg orbital azimuth
   private zoom = 1.0;
   private panX = 0;
   private panY = 0;
@@ -59,7 +59,11 @@ export class WorldTree3D {
   private isPaused = false;
   private resizeObserver: ResizeObserver | null = null;
 
-  constructor(container: HTMLElement, graphData: WorldTreeGraphData, options: WorldTree3DOptions = {}) {
+  constructor(
+    container: HTMLElement,
+    graphData: WorldTreeGraphData,
+    options: WorldTree3DOptions = {},
+  ) {
     this.container = container;
     this.graphData = graphData;
     this.options = options;
@@ -96,11 +100,12 @@ export class WorldTree3D {
 
       const factory: any = ForceGraph3D;
       let graph: ForceGraph3DInstance;
-      
+
       try {
-        graph = typeof factory === 'function' && factory.prototype?.constructor
-          ? new factory(this.container)
-          : factory()(this.container);
+        graph =
+          typeof factory === 'function' && factory.prototype?.constructor
+            ? new factory(this.container)
+            : factory()(this.container);
       } catch {
         graph = factory()(this.container);
       }
@@ -119,11 +124,7 @@ export class WorldTree3D {
       graph.showNavInfo(false);
 
       // Initial camera position
-      graph.cameraPosition(
-        { x: 0, y: 400, z: 0 },
-        { x: 0, y: 0, z: 0 },
-        0
-      );
+      graph.cameraPosition({ x: 0, y: 400, z: 0 }, { x: 0, y: 0, z: 0 }, 0);
 
       // Add lights
       const scene = graph.scene();
@@ -144,7 +145,7 @@ export class WorldTree3D {
         const isSearchMatch = hasSearch && this.isNodeSearchMatched(node);
 
         const group = new THREE.Group();
-        const nodeRadius = Math.max(3.5, Math.min(10, 2 + (node.trust_tier * 1.5)));
+        const nodeRadius = Math.max(3.5, Math.min(10, 2 + node.trust_tier * 1.5));
         const baseColor = new THREE.Color(node.color || STATE_COLORS[node.state] || '#888888');
 
         // Base Core Sphere
@@ -156,7 +157,7 @@ export class WorldTree3D {
           roughness: 0.25,
           metalness: 0.7,
           transparent: isFiltered,
-          opacity: isFiltered ? 0.15 : (hasSearch && !isSearchMatch ? 0.3 : 1.0)
+          opacity: isFiltered ? 0.15 : hasSearch && !isSearchMatch ? 0.3 : 1.0,
         });
         const coreSphere = new THREE.Mesh(sphereGeom, sphereMat);
         group.add(coreSphere);
@@ -164,33 +165,60 @@ export class WorldTree3D {
         // State Halos
         if (node.state === 'verified') {
           const ringGeom = new THREE.TorusGeometry(nodeRadius * 1.6, 0.45, 8, 24);
-          const ringMat = new THREE.MeshBasicMaterial({ color: 0xf5c542, transparent: true, opacity: 0.85 });
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: 0xf5c542,
+            transparent: true,
+            opacity: 0.85,
+          });
           const ring = new THREE.Mesh(ringGeom, ringMat);
           ring.rotation.x = Math.PI / 2;
           group.add(ring);
           this.haloMeshes.set(node.id, ring);
         } else if (node.state === 'running') {
           const glowGeom = new THREE.SphereGeometry(nodeRadius * 1.45, 12, 12);
-          const glowMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.45 });
+          const glowMat = new THREE.MeshBasicMaterial({
+            color: 0x00e5ff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.45,
+          });
           const glow = new THREE.Mesh(glowGeom, glowMat);
           group.add(glow);
           this.haloMeshes.set(node.id, glow);
         } else if (node.state === 'approval_required') {
           const ringGeom = new THREE.TorusGeometry(nodeRadius * 1.5, 0.4, 6, 16);
-          const ringMat = new THREE.MeshBasicMaterial({ color: 0xffbf00, transparent: true, opacity: 0.8 });
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: 0xffbf00,
+            transparent: true,
+            opacity: 0.8,
+          });
           const ring = new THREE.Mesh(ringGeom, ringMat);
           ring.rotation.y = Math.PI / 4;
           group.add(ring);
           this.haloMeshes.set(node.id, ring);
         } else if (node.state === 'failed') {
           const octGeom = new THREE.OctahedronGeometry(nodeRadius * 1.4, 0);
-          const octMat = new THREE.MeshBasicMaterial({ color: 0xff4444, wireframe: true, transparent: true, opacity: 0.85 });
+          const octMat = new THREE.MeshBasicMaterial({
+            color: 0xff4444,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.85,
+          });
           const oct = new THREE.Mesh(octGeom, octMat);
           group.add(oct);
           this.haloMeshes.set(node.id, oct);
         } else if (node.state === 'quarantined') {
-          const octGeom = new THREE.BoxGeometry(nodeRadius * 1.8, nodeRadius * 1.8, nodeRadius * 1.8);
-          const octMat = new THREE.MeshBasicMaterial({ color: 0x9d4edd, wireframe: true, transparent: true, opacity: 0.7 });
+          const octGeom = new THREE.BoxGeometry(
+            nodeRadius * 1.8,
+            nodeRadius * 1.8,
+            nodeRadius * 1.8,
+          );
+          const octMat = new THREE.MeshBasicMaterial({
+            color: 0x9d4edd,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.7,
+          });
           const oct = new THREE.Mesh(octGeom, octMat);
           group.add(oct);
           this.haloMeshes.set(node.id, oct);
@@ -206,7 +234,8 @@ export class WorldTree3D {
         }
 
         // Sprite Label for nodes
-        const isLODLabel = this.options.lodMode !== 'points' && 
+        const isLODLabel =
+          this.options.lodMode !== 'points' &&
           (this.graphData.nodes.length <= 100 || isSelected || isHovered || isSearchMatch);
 
         if (isLODLabel) {
@@ -248,8 +277,8 @@ export class WorldTree3D {
       graph.linkCurvature('curvature');
       graph.linkDirectionalArrowLength(4);
       graph.linkDirectionalArrowRelPos(1);
-      graph.linkDirectionalParticles((link: any) => link.active ? 3 : 1);
-      graph.linkDirectionalParticleSpeed((link: any) => link.active ? 0.007 : 0.003);
+      graph.linkDirectionalParticles((link: any) => (link.active ? 3 : 1));
+      graph.linkDirectionalParticleSpeed((link: any) => (link.active ? 0.007 : 0.003));
       graph.linkDirectionalParticleWidth(2.0);
 
       // Interactions
@@ -357,12 +386,16 @@ export class WorldTree3D {
       }
     });
 
-    canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const zoomFactor = e.deltaY < 0 ? 1.08 : 0.92;
-      this.zoom = Math.max(0.35, Math.min(3.5, this.zoom * zoomFactor));
-      this.requestDrawFallback();
-    }, { passive: false });
+    canvas.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const zoomFactor = e.deltaY < 0 ? 1.08 : 0.92;
+        this.zoom = Math.max(0.35, Math.min(3.5, this.zoom * zoomFactor));
+        this.requestDrawFallback();
+      },
+      { passive: false },
+    );
 
     canvas.addEventListener('click', (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -438,7 +471,7 @@ export class WorldTree3D {
     // Check in reverse depth order (front to back)
     Array.from(this.projectedNodes.values())
       .sort((a, b) => b.projZ - a.projZ)
-      .forEach(pn => {
+      .forEach((pn) => {
         const dx = screenX - pn.projX;
         const dy = screenY - pn.projY;
         const dist = Math.hypot(dx, dy);
@@ -461,7 +494,14 @@ export class WorldTree3D {
     ctx.clearRect(0, 0, width, height);
 
     // Cosmic Obsidian Background
-    const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 40, width / 2, height / 2, width * 0.7);
+    const bgGrad = ctx.createRadialGradient(
+      width / 2,
+      height / 2,
+      40,
+      width / 2,
+      height / 2,
+      width * 0.7,
+    );
     bgGrad.addColorStop(0, '#0a0a14');
     bgGrad.addColorStop(0.6, '#050508');
     bgGrad.addColorStop(1, '#020204');
@@ -482,11 +522,11 @@ export class WorldTree3D {
     const cosP = Math.cos(this.pitch);
     const sinP = Math.sin(this.pitch);
 
-    this.graphData.nodes.forEach(node => {
+    this.graphData.nodes.forEach((node) => {
       const rawX = (node.x || 0) * 0.9;
       const rawY = (node.y || 0) * 0.9;
       // Z lift based on trust tier, altitude and current morph factor
-      const rawZ = ((node.val || 6) * 4 + (node.trust_tier * 8)) * this.morphFactor;
+      const rawZ = ((node.val || 6) * 4 + node.trust_tier * 8) * this.morphFactor;
 
       // Rotate Yaw around Y
       const x1 = rawX * cosY + rawZ * sinY;
@@ -510,7 +550,7 @@ export class WorldTree3D {
       const floorProjX = centerX + floorX1 * floorScale;
       const floorProjY = centerY + floorY2 * floorScale;
 
-      const baseRadius = Math.max(4, Math.min(12, 3 + (node.trust_tier * 1.5)));
+      const baseRadius = Math.max(4, Math.min(12, 3 + node.trust_tier * 1.5));
       const radius = baseRadius * pScale;
 
       this.projectedNodes.set(node.id, {
@@ -524,16 +564,24 @@ export class WorldTree3D {
         scale: pScale,
         radius,
         floorProjX,
-        floorProjY
+        floorProjY,
       });
     });
 
     // 3. Draw Z-Elevation Drop Stems & Floor Shadows
-    this.projectedNodes.forEach(pn => {
+    this.projectedNodes.forEach((pn) => {
       if (this.morphFactor > 0.05) {
         // Floor shadow spot
         ctx.beginPath();
-        ctx.ellipse(pn.floorProjX, pn.floorProjY, pn.radius * 1.3, pn.radius * 0.6, 0, 0, Math.PI * 2);
+        ctx.ellipse(
+          pn.floorProjX,
+          pn.floorProjY,
+          pn.radius * 1.3,
+          pn.radius * 0.6,
+          0,
+          0,
+          Math.PI * 2,
+        );
         ctx.fillStyle = 'rgba(212, 175, 55, 0.12)';
         ctx.fill();
 
@@ -550,7 +598,7 @@ export class WorldTree3D {
     });
 
     // 4. Draw Links with 3D Arcs and Flow Particles
-    this.graphData.links.forEach(link => {
+    this.graphData.links.forEach((link) => {
       const sourceId = typeof link.source === 'object' ? (link.source as any).id : link.source;
       const targetId = typeof link.target === 'object' ? (link.target as any).id : link.target;
       const pSource = this.projectedNodes.get(sourceId);
@@ -563,23 +611,29 @@ export class WorldTree3D {
 
       // Arc apex lifting upwards in 3D
       const midX = (pSource.projX + pTarget.projX) / 2;
-      const midY = (pSource.projY + pTarget.projY) / 2 - (35 * this.morphFactor * this.zoom);
+      const midY = (pSource.projY + pTarget.projY) / 2 - 35 * this.morphFactor * this.zoom;
 
       // Quadratic Bezier Arc
       ctx.beginPath();
       ctx.moveTo(pSource.projX, pSource.projY);
       ctx.quadraticCurveTo(midX, midY, pTarget.projX, pTarget.projY);
-      ctx.strokeStyle = isLinkActive ? '#d4af37' : (link.color || 'rgba(107, 76, 154, 0.55)');
+      ctx.strokeStyle = isLinkActive ? '#d4af37' : link.color || 'rgba(107, 76, 154, 0.55)';
       ctx.lineWidth = isLinkActive ? 2.5 : 1.2;
       ctx.stroke();
 
       // Flow particle along curve
       if (link.active || isLinkActive) {
-        const particleT = ((this.flowTime * 0.6 + (link.flow_rate || 1)) % 1);
+        const particleT = (this.flowTime * 0.6 + (link.flow_rate || 1)) % 1;
         const invT = 1 - particleT;
         // Bezier formula B(t) = (1-t)^2 * P0 + 2(1-t)t * P1 + t^2 * P2
-        const pX = invT * invT * pSource.projX + 2 * invT * particleT * midX + particleT * particleT * pTarget.projX;
-        const pY = invT * invT * pSource.projY + 2 * invT * particleT * midY + particleT * particleT * pTarget.projY;
+        const pX =
+          invT * invT * pSource.projX +
+          2 * invT * particleT * midX +
+          particleT * particleT * pTarget.projX;
+        const pY =
+          invT * invT * pSource.projY +
+          2 * invT * particleT * midY +
+          particleT * particleT * pTarget.projY;
 
         ctx.beginPath();
         ctx.arc(pX, pY, 2.5 * this.zoom, 0, Math.PI * 2);
@@ -594,7 +648,7 @@ export class WorldTree3D {
     // 5. Draw Depth-Sorted Nodes (Back to Front)
     const sortedNodes = Array.from(this.projectedNodes.values()).sort((a, b) => b.projZ - a.projZ);
 
-    sortedNodes.forEach(pn => {
+    sortedNodes.forEach((pn) => {
       const node = pn.node;
       const isSelected = this.selectedNode?.id === node.id;
       const isHovered = this.hoveredNode?.id === node.id;
@@ -603,7 +657,7 @@ export class WorldTree3D {
       const isSearchMatch = hasSearch && this.isNodeSearchMatched(node);
 
       ctx.save();
-      ctx.globalAlpha = isFiltered ? 0.2 : (hasSearch && !isSearchMatch ? 0.35 : 1.0);
+      ctx.globalAlpha = isFiltered ? 0.2 : hasSearch && !isSearchMatch ? 0.35 : 1.0;
 
       // State Halos
       this.drawNodeHalos(ctx, pn, isSelected, isHovered);
@@ -615,7 +669,7 @@ export class WorldTree3D {
         pn.radius * 0.1,
         pn.projX,
         pn.projY,
-        pn.radius
+        pn.radius,
       );
       const baseColor = node.color || STATE_COLORS[node.state] || '#38bdf8';
       sphereGrad.addColorStop(0, '#ffffff');
@@ -633,14 +687,23 @@ export class WorldTree3D {
       // Selection Marker
       if (isSelected) {
         ctx.beginPath();
-        ctx.ellipse(pn.projX, pn.projY, pn.radius * 1.9, pn.radius * 0.9, Math.PI / 4, 0, Math.PI * 2);
+        ctx.ellipse(
+          pn.projX,
+          pn.projY,
+          pn.radius * 1.9,
+          pn.radius * 0.9,
+          Math.PI / 4,
+          0,
+          Math.PI * 2,
+        );
         ctx.strokeStyle = '#d4af37';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
 
       // Labels (LOD controlled)
-      const shouldDrawLabel = this.options.lodMode !== 'points' && 
+      const shouldDrawLabel =
+        this.options.lodMode !== 'points' &&
         (this.graphData.nodes.length <= 100 || isSelected || isHovered || isSearchMatch);
 
       if (shouldDrawLabel) {
@@ -669,10 +732,19 @@ export class WorldTree3D {
     // 6. Watermark / Fallback Badge
     ctx.font = '9px monospace';
     ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
-    ctx.fillText('SPATIAL PROJECTION: 2.5D HARDWARE COMPATIBILITY MATRIX [VIRTUAL VRAM]', 14, height - 14);
+    ctx.fillText(
+      'SPATIAL PROJECTION: 2.5D HARDWARE COMPATIBILITY MATRIX [VIRTUAL VRAM]',
+      14,
+      height - 14,
+    );
   }
 
-  private drawIsometricFloorGrid(ctx: CanvasRenderingContext2D, centerX: number, centerY: number, focalLength: number) {
+  private drawIsometricFloorGrid(
+    ctx: CanvasRenderingContext2D,
+    centerX: number,
+    centerY: number,
+    focalLength: number,
+  ) {
     ctx.save();
     ctx.strokeStyle = 'rgba(147, 51, 234, 0.12)';
     ctx.lineWidth = 1;
@@ -711,14 +783,27 @@ export class WorldTree3D {
     ctx.restore();
   }
 
-  private drawNodeHalos(ctx: CanvasRenderingContext2D, pn: ProjectedNode, isSelected: boolean, isHovered: boolean) {
+  private drawNodeHalos(
+    ctx: CanvasRenderingContext2D,
+    pn: ProjectedNode,
+    isSelected: boolean,
+    isHovered: boolean,
+  ) {
     const node = pn.node;
     const elapsed = this.pulseClock.getElapsedTime();
 
     if (node.state === 'verified') {
       const pulse = 1 + 0.15 * Math.sin(elapsed * 4);
       ctx.beginPath();
-      ctx.ellipse(pn.projX, pn.projY, pn.radius * 1.6 * pulse, pn.radius * 0.7 * pulse, 0, 0, Math.PI * 2);
+      ctx.ellipse(
+        pn.projX,
+        pn.projY,
+        pn.radius * 1.6 * pulse,
+        pn.radius * 0.7 * pulse,
+        0,
+        0,
+        Math.PI * 2,
+      );
       ctx.strokeStyle = '#f5c542';
       ctx.lineWidth = 1.5;
       ctx.stroke();
@@ -732,14 +817,27 @@ export class WorldTree3D {
     } else if (node.state === 'approval_required') {
       const pulse = 1 + 0.18 * Math.cos(elapsed * 4);
       ctx.beginPath();
-      ctx.ellipse(pn.projX, pn.projY, pn.radius * 1.5 * pulse, pn.radius * 0.6 * pulse, Math.PI / 4, 0, Math.PI * 2);
+      ctx.ellipse(
+        pn.projX,
+        pn.projY,
+        pn.radius * 1.5 * pulse,
+        pn.radius * 0.6 * pulse,
+        Math.PI / 4,
+        0,
+        Math.PI * 2,
+      );
       ctx.strokeStyle = '#ffbf00';
       ctx.lineWidth = 1.4;
       ctx.stroke();
     } else if (node.state === 'failed') {
       const pulse = 1 + 0.25 * Math.sin(elapsed * 8);
       ctx.beginPath();
-      ctx.rect(pn.projX - pn.radius * 1.3 * pulse, pn.projY - pn.radius * 1.3 * pulse, pn.radius * 2.6 * pulse, pn.radius * 2.6 * pulse);
+      ctx.rect(
+        pn.projX - pn.radius * 1.3 * pulse,
+        pn.projY - pn.radius * 1.3 * pulse,
+        pn.radius * 2.6 * pulse,
+        pn.radius * 2.6 * pulse,
+      );
       ctx.strokeStyle = '#ef4444';
       ctx.lineWidth = 1.2;
       ctx.stroke();
@@ -780,17 +878,13 @@ export class WorldTree3D {
           link.curvature = 0.3 * progress;
         });
       }
-      const cameraDistance = 400 + (200 * progress);
+      const cameraDistance = 400 + 200 * progress;
       const cameraAngle = (Math.PI / 2) * progress;
       const camX = Math.sin(cameraAngle) * cameraDistance;
-      const camY = 380 * (1 - progress) + (140 * progress);
+      const camY = 380 * (1 - progress) + 140 * progress;
       const camZ = Math.cos(cameraAngle) * cameraDistance;
 
-      g3d.cameraPosition(
-        { x: camX, y: camY, z: camZ },
-        { x: 0, y: 0, z: 0 },
-        0
-      );
+      g3d.cameraPosition({ x: camX, y: camY, z: camZ }, { x: 0, y: 0, z: 0 }, 0);
     } else {
       // 2.5D Fallback: Interpolate pitch from top-down (0) to orbital (0.52)
       this.pitch = 0.52 * progress;
@@ -803,8 +897,8 @@ export class WorldTree3D {
     if (this.hasWebGL && this.graphInstance) {
       this.haloMeshes.clear();
       this.graphInstance.graphData({
-        nodes: graphData.nodes.map(n => ({ ...n })),
-        links: graphData.links.map(l => ({ ...l }))
+        nodes: graphData.nodes.map((n) => ({ ...n })),
+        links: graphData.links.map((l) => ({ ...l })),
       });
     } else {
       this.requestDrawFallback();
@@ -836,7 +930,7 @@ export class WorldTree3D {
     this.options.searchQuery = query;
     this.refreshGraph();
     if (query) {
-      const match = this.graphData.nodes.find(n => this.isNodeSearchMatched(n));
+      const match = this.graphData.nodes.find((n) => this.isNodeSearchMatched(n));
       if (match) {
         this.flyToNode(match);
       }
@@ -852,10 +946,10 @@ export class WorldTree3D {
         {
           x: (node.x || 0) * distRatio,
           y: (node.y || 0) * distRatio + 30,
-          z: (node.z || 0) * distRatio + distance
+          z: (node.z || 0) * distRatio + distance,
         },
         { x: node.x || 0, y: node.y || 0, z: node.z || 0 },
-        1000
+        1000,
       );
     } else {
       // 2.5D Fallback: Smooth pan to node
@@ -868,11 +962,7 @@ export class WorldTree3D {
 
   resetCamera() {
     if (this.hasWebGL && this.graphInstance) {
-      this.graphInstance.cameraPosition(
-        { x: 0, y: 180, z: 420 },
-        { x: 0, y: 0, z: 0 },
-        900
-      );
+      this.graphInstance.cameraPosition({ x: 0, y: 180, z: 420 }, { x: 0, y: 0, z: 0 }, 900);
     } else {
       this.pitch = 0.52;
       this.yaw = -0.22;
@@ -891,7 +981,7 @@ export class WorldTree3D {
 
       if (this.hasWebGL) {
         // Animate ThreeJS halos
-        this.haloMeshes.forEach(mesh => {
+        this.haloMeshes.forEach((mesh) => {
           mesh.rotation.z += 0.02;
           mesh.rotation.y += 0.015;
           const scalePulse = 1 + 0.12 * Math.sin(elapsed * 4);

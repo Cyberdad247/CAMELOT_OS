@@ -59,7 +59,10 @@
     "runtime": {
       "type": "object",
       "properties": {
-        "engine": { "type": "string", "enum": ["native_binary", "node", "bun", "wasmtime", "python", "docker"] },
+        "engine": {
+          "type": "string",
+          "enum": ["native_binary", "node", "bun", "wasmtime", "python", "docker"]
+        },
         "env": {
           "type": "object",
           "additionalProperties": { "type": "string" }
@@ -71,7 +74,10 @@
       "type": "object",
       "properties": {
         "guardian": { "type": "string" },
-        "anya_gate": { "type": "string", "enum": ["FIRST_GATE_PASSED", "VERIFIED_SEALED", "PENDING"] },
+        "anya_gate": {
+          "type": "string",
+          "enum": ["FIRST_GATE_PASSED", "VERIFIED_SEALED", "PENDING"]
+        },
         "merlin_crucible": { "type": "string", "enum": ["CERTIFIED", "PROVEN", "PENDING"] },
         "zero_trust": { "type": "boolean", "default": true }
       },

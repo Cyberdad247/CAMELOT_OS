@@ -1,33 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Server, 
-  Terminal, 
-  ShieldCheck, 
-  ShieldAlert, 
-  Lock, 
-  Unlock, 
-  Cpu, 
-  Database, 
-  HardDrive, 
-  CheckCircle2, 
-  Play, 
-  Copy, 
-  Check, 
-  RefreshCw, 
-  ExternalLink, 
-  Activity, 
-  Layers, 
-  Code2, 
-  Sparkles, 
-  Radio, 
-  Key, 
-  FileText, 
+import {
+  Server,
+  Terminal,
+  ShieldCheck,
+  ShieldAlert,
+  Lock,
+  Unlock,
+  Cpu,
+  Database,
+  HardDrive,
+  CheckCircle2,
+  Play,
+  Copy,
+  Check,
+  RefreshCw,
+  ExternalLink,
+  Activity,
+  Layers,
+  Code2,
+  Sparkles,
+  Radio,
+  Key,
+  FileText,
   ArrowRight,
   Monitor,
   Network,
   Zap,
   Bot,
-  BookOpen
+  BookOpen,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -54,14 +54,15 @@ const INITIATION_PHASES_DATA: VpsInitiationPhase[] = [
     subtitle: 'Harden InterServer KVM VPS with XFCE4, TightVNC, and UFW IPv6 restriction',
     category: 'SECURITY',
     status: 'completed',
-    description: 'Installs XFCE desktop and TightVNC on display :1 (port 5901). Restricts TCP 5901 exclusively to client egress IPv6 via UFW.',
+    description:
+      'Installs XFCE desktop and TightVNC on display :1 (port 5901). Restricts TCP 5901 exclusively to client egress IPv6 via UFW.',
     details: [
       { label: 'VPS Host Identifier', value: 'vps3573819' },
       { label: 'Public IPv4 Address', value: '162.35.107.134' },
       { label: 'InterServer HTML5 VNC', value: '206.72.206.126:6058' },
       { label: 'Client Egress IPv6', value: '2603:6010:fb00:2e52:8831:f263:3cd7:1bfb' },
       { label: 'VNC Display Port', value: ':1 (TCP 5901)' },
-      { label: 'UFW Firewall State', value: 'Active (Port 22 + 5901 scoped to IPv6)' }
+      { label: 'UFW Firewall State', value: 'Active (Port 22 + 5901 scoped to IPv6)' },
     ],
     commandSnippet: `# Update & Install Desktop + VNC
 sudo apt update && sudo apt upgrade -y
@@ -87,7 +88,7 @@ sudo ufw allow ssh
 sudo ufw allow from 2603:6010:fb00:2e52:8831:f263:3cd7:1bfb to any port 5901 proto tcp
 sudo ufw enable`,
     verificationQuery: 'sudo ufw status verbose | grep 5901',
-    evidenceRef: 'receipt://vnc_ufw_hardened_2603_6010'
+    evidenceRef: 'receipt://vnc_ufw_hardened_2603_6010',
   },
   {
     id: 2,
@@ -95,13 +96,14 @@ sudo ufw enable`,
     subtitle: 'System toolchains, PostgreSQL, Neo4j, MinIO, and Ollama',
     category: 'PLATFORM',
     status: 'completed',
-    description: 'Installs core build dependencies (Go, Rust, CMake, GTK3, Vulkan), PostgreSQL with uuid-ossp, MinIO object store, and Ollama local engine.',
+    description:
+      'Installs core build dependencies (Go, Rust, CMake, GTK3, Vulkan), PostgreSQL with uuid-ossp, MinIO object store, and Ollama local engine.',
     details: [
       { label: 'PostgreSQL DB', value: 'camelot_vps (owner: camelot)' },
       { label: 'MinIO Console', value: 'localhost:9001 (data: /var/lib/minio)' },
       { label: 'Ollama Engine', value: 'localhost:11434 (Local LLM plane)' },
       { label: 'Go & Rust Toolchain', value: 'go 1.22+ ⊕ rustc 1.80+ cargo' },
-      { label: 'Native UI Deps', value: 'libgtk-3-dev, libvte-2.91-dev, libxcb' }
+      { label: 'Native UI Deps', value: 'libgtk-3-dev, libvte-2.91-dev, libxcb' },
     ],
     commandSnippet: `sudo apt install -y \\
   git curl wget build-essential pkg-config libssl-dev \\
@@ -120,7 +122,7 @@ CREATE DATABASE camelot_vps OWNER camelot;
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 EOF`,
     verificationQuery: 'systemctl is-active postgresql neo4j minio ollama',
-    evidenceRef: 'receipt://platform_services_active'
+    evidenceRef: 'receipt://platform_services_active',
   },
   {
     id: 3,
@@ -128,12 +130,19 @@ EOF`,
     subtitle: 'Build NCNN Vulkan, Multivoice, Graphiti, and Go/Rust binaries',
     category: 'BUILD',
     status: 'completed',
-    description: 'Clones sovereign repositories, compiles Vulkan-accelerated NCNN, builds Go edge binaries, and compiles Rust privileged crates in release mode.',
+    description:
+      'Clones sovereign repositories, compiles Vulkan-accelerated NCNN, builds Go edge binaries, and compiles Rust privileged crates in release mode.',
     details: [
       { label: 'Repos Cloned', value: 'Camelot-VPS, Multivoice-router, omarchy, graphiti, ncnn' },
       { label: 'NCNN Acceleration', value: 'CMAKE_VULKAN=ON (Vulkan compute)' },
-      { label: 'Go Backend Targets', value: './cmd/bifrost-hub, ./cmd/operator-console, ./cmd/world-tree' },
-      { label: 'Rust Workspace', value: 'cargo build --release (vfs-guardian, lease-authority, gideon)' }
+      {
+        label: 'Go Backend Targets',
+        value: './cmd/bifrost-hub, ./cmd/operator-console, ./cmd/world-tree',
+      },
+      {
+        label: 'Rust Workspace',
+        value: 'cargo build --release (vfs-guardian, lease-authority, gideon)',
+      },
     ],
     commandSnippet: `cd ~
 git clone https://github.com/Cyberdad247/Camelot-VPS.git
@@ -154,8 +163,9 @@ cd ~/graphiti && pip install -e .
 # Build Camelot-VPS Backend (Go & Rust)
 cd ~/Camelot-VPS/backend && go build ./cmd/...
 cd ../crates && cargo build --release`,
-    verificationQuery: 'ls -lh ~/Camelot-VPS/backend/bifrost-hub ~/Camelot-VPS/crates/target/release/vfs-guardian',
-    evidenceRef: 'receipt://build_go_rust_release'
+    verificationQuery:
+      'ls -lh ~/Camelot-VPS/backend/bifrost-hub ~/Camelot-VPS/crates/target/release/vfs-guardian',
+    evidenceRef: 'receipt://build_go_rust_release',
   },
   {
     id: 4,
@@ -163,13 +173,20 @@ cd ../crates && cargo build --release`,
     subtitle: 'Temporal graph schema constraints and 1024-dim context collection',
     category: 'DATA',
     status: 'completed',
-    description: 'Executes bi-temporal constraints & indexes in Neo4j, boots Qdrant with on-disk payload, and provisions tenant/workspace payload indices.',
+    description:
+      'Executes bi-temporal constraints & indexes in Neo4j, boots Qdrant with on-disk payload, and provisions tenant/workspace payload indices.',
     details: [
       { label: 'Neo4j Endpoint', value: 'bolt://localhost:7687' },
-      { label: 'Schema Constraints', value: 'Organization, Tenant, Workspace, Mission, Task, Receipt, Manifest' },
-      { label: 'Temporal Indexes', value: 'tenant_scope_idx, fact_scope_idx, fact_validity_idx, entity_search' },
+      {
+        label: 'Schema Constraints',
+        value: 'Organization, Tenant, Workspace, Mission, Task, Receipt, Manifest',
+      },
+      {
+        label: 'Temporal Indexes',
+        value: 'tenant_scope_idx, fact_scope_idx, fact_validity_idx, entity_search',
+      },
       { label: 'Qdrant Collection', value: 'camelot_context_v1 (1024-dim Cosine, On-Disk)' },
-      { label: 'Payload Indexes', value: 'tenant_id, workspace_id (Mandatory Filter)' }
+      { label: 'Payload Indexes', value: 'tenant_id, workspace_id (Mandatory Filter)' },
     ],
     commandSnippet: `// Neo4j Constraints Migration
 CREATE CONSTRAINT organization_id_unique IF NOT EXISTS FOR (n:Organization) REQUIRE n.id IS UNIQUE;
@@ -201,7 +218,7 @@ curl -X POST 'http://localhost:6333/collections/camelot_context_v1/index' \\
 curl -X POST 'http://localhost:6333/collections/camelot_context_v1/index' \\
   -H 'Content-Type: application/json' -d '{"field_name": "workspace_id", "field_schema": "keyword"}'`,
     verificationQuery: 'curl -s http://localhost:6333/collections/camelot_context_v1 | jq .status',
-    evidenceRef: 'receipt://neo4j_qdrant_context_v1'
+    evidenceRef: 'receipt://neo4j_qdrant_context_v1',
   },
   {
     id: 5,
@@ -209,12 +226,16 @@ curl -X POST 'http://localhost:6333/collections/camelot_context_v1/index' \\
     subtitle: 'Deploy Hermes as bounded proposal cartridge under Camelot authority',
     category: 'HERMES',
     status: 'completed',
-    description: 'Installs Hermes Agent with local Ollama provider. Wraps Hermes in a Go adapter with constrained prompt: proposes plans, zero direct effects.',
+    description:
+      'Installs Hermes Agent with local Ollama provider. Wraps Hermes in a Go adapter with constrained prompt: proposes plans, zero direct effects.',
     details: [
       { label: 'Role Boundary', value: 'Bounded Planner / Draft Proposer (NOT an Authority)' },
       { label: 'Local Provider', value: 'Ollama on localhost:11434' },
       { label: 'Go Adapter', value: 'camelot-hermes-adapter (emits HermesProposal receipt)' },
-      { label: 'Direct Effects', value: 'FORBIDDEN (Sentinel leases & Gideon verification required)' }
+      {
+        label: 'Direct Effects',
+        value: 'FORBIDDEN (Sentinel leases & Gideon verification required)',
+      },
     ],
     commandSnippet: `# Install Hermes Agent
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
@@ -242,7 +263,7 @@ func (h *HermesAdapter) Propose(ctx context.Context, req ProposalRequest) (*Prop
 }
 EOF`,
     verificationQuery: 'curl -s http://localhost:8080/health | jq .status',
-    evidenceRef: 'receipt://hermes_bounded_cartridge'
+    evidenceRef: 'receipt://hermes_bounded_cartridge',
   },
   {
     id: 6,
@@ -250,12 +271,16 @@ EOF`,
     subtitle: 'System environment configuration and systemd service orchestration',
     category: 'SERVICES',
     status: 'completed',
-    description: 'Configures ~/.camelot-vps.env with immutable tenant context. Boots Bifrost Hub, Operator Console, World Tree, Multivoice, and Hermes Adapter.',
+    description:
+      'Configures ~/.camelot-vps.env with immutable tenant context. Boots Bifrost Hub, Operator Console, World Tree, Multivoice, and Hermes Adapter.',
     details: [
       { label: 'Environment File', value: '~/.camelot-vps.env' },
       { label: 'Default Tenant / WS', value: 'tenant_id=ten_initial, workspace_id=ws_hub' },
-      { label: 'Active Services', value: 'bifrost-hub, operator-console, world-tree, multivoice, hermes-adapter' },
-      { label: 'Port Binding', value: 'Hub: 8443, MinIO: 9000/9001, Qdrant: 6333, Neo4j: 7687' }
+      {
+        label: 'Active Services',
+        value: 'bifrost-hub, operator-console, world-tree, multivoice, hermes-adapter',
+      },
+      { label: 'Port Binding', value: 'Hub: 8443, MinIO: 9000/9001, Qdrant: 6333, Neo4j: 7687' },
     ],
     commandSnippet: `cat > ~/.camelot-vps.env << 'EOF'
 CAMELOT_ENV=production
@@ -282,7 +307,7 @@ cd ~/Camelot-VPS/backend
 cd ~/Multivoice-router && go run ./cmd/multivoice &
 cd ~/Camelot-VPS/backend && go run ./cmd/hermes-adapter &`,
     verificationQuery: 'pgrep -a -f "bifrost-hub|operator-console|world-tree"',
-    evidenceRef: 'receipt://camelot_services_deployed'
+    evidenceRef: 'receipt://camelot_services_deployed',
   },
   {
     id: 7,
@@ -290,12 +315,25 @@ cd ~/Camelot-VPS/backend && go run ./cmd/hermes-adapter &`,
     subtitle: 'Access HTMX evidence console & WebGPU HUD over secured endpoint',
     category: 'HUD',
     status: 'completed',
-    description: 'Exposes server-rendered HTMX fragments for missions, approvals, and receipts. Progressively enhances context graph with WebGPU canvas.',
+    description:
+      'Exposes server-rendered HTMX fragments for missions, approvals, and receipts. Progressively enhances context graph with WebGPU canvas.',
     details: [
-      { label: 'Console Endpoint', value: 'http://162.35.107.134:8443/console (or via VNC localhost)' },
-      { label: 'HUD Rendering Stack', value: 'HTMX Server Fragments + WebGPU WGSL Instanced Billboards' },
-      { label: 'Core Views', value: 'Vitals, World Tree Canvas, Mission Details, Approval Drawer, Receipts' },
-      { label: 'Authority Guard', value: 'Client JS cannot forge leases; submits only exact manifest decisions' }
+      {
+        label: 'Console Endpoint',
+        value: 'http://162.35.107.134:8443/console (or via VNC localhost)',
+      },
+      {
+        label: 'HUD Rendering Stack',
+        value: 'HTMX Server Fragments + WebGPU WGSL Instanced Billboards',
+      },
+      {
+        label: 'Core Views',
+        value: 'Vitals, World Tree Canvas, Mission Details, Approval Drawer, Receipts',
+      },
+      {
+        label: 'Authority Guard',
+        value: 'Client JS cannot forge leases; submits only exact manifest decisions',
+      },
     ],
     commandSnippet: `# Open Operator Console in Browser
 # Over SSH Tunnel: ssh -L 8443:localhost:8443 root@162.35.107.134
@@ -307,7 +345,7 @@ curl -I http://localhost:8443/console
 # Content-Type: text/html; charset=utf-8
 # X-Camelot-Authority-Epoch: 104`,
     verificationQuery: 'curl -s -o /dev/null -w "%{http_code}" http://localhost:8443/console',
-    evidenceRef: 'receipt://operator_hud_accessible'
+    evidenceRef: 'receipt://operator_hud_accessible',
   },
   {
     id: 8,
@@ -315,12 +353,25 @@ curl -I http://localhost:8443/console
     subtitle: 'Adversarial verification gauntlet & UFW firewall validation',
     category: 'VERIFY',
     status: 'completed',
-    description: 'Verifies strict UFW restrictions (only 22, 5901 for client IPv6, 8443), validates Neo4j/Qdrant localhost isolation, and passes 8 adversarial tests.',
+    description:
+      'Verifies strict UFW restrictions (only 22, 5901 for client IPv6, 8443), validates Neo4j/Qdrant localhost isolation, and passes 8 adversarial tests.',
     details: [
-      { label: 'Port Auditing', value: 'UFW allows ONLY 22, 5901 (from 2603:6010:fb00:2e52:8831:f263:3cd7:1bfb), 8443' },
-      { label: 'Database Confinement', value: 'Neo4j (7687) & Qdrant (6333) bind strictly to 127.0.0.1' },
-      { label: 'Tenant Isolation', value: 'TenantContext derived from session; client tenant_id disregarded' },
-      { label: 'Adversarial Tests', value: '8/8 Passed (Cross-tenant, forged lease, stale epoch, VFS escape)' }
+      {
+        label: 'Port Auditing',
+        value: 'UFW allows ONLY 22, 5901 (from 2603:6010:fb00:2e52:8831:f263:3cd7:1bfb), 8443',
+      },
+      {
+        label: 'Database Confinement',
+        value: 'Neo4j (7687) & Qdrant (6333) bind strictly to 127.0.0.1',
+      },
+      {
+        label: 'Tenant Isolation',
+        value: 'TenantContext derived from session; client tenant_id disregarded',
+      },
+      {
+        label: 'Adversarial Tests',
+        value: '8/8 Passed (Cross-tenant, forged lease, stale epoch, VFS escape)',
+      },
     ],
     commandSnippet: `# 1. Audit Firewall
 sudo ufw status numbered
@@ -331,8 +382,8 @@ ss -tulpn | grep -E '7687|6333|5432|9000'
 # 3. Run Camelot Adversarial Suite
 cd ~/Camelot-VPS && cargo test --package harness-adversarial --release`,
     verificationQuery: 'sudo ufw status verbose | grep 2603:6010:fb00:2e52:8831:f263:3cd7:1bfb',
-    evidenceRef: 'receipt://sovereign_gauntlet_verified'
-  }
+    evidenceRef: 'receipt://sovereign_gauntlet_verified',
+  },
 ];
 
 export const VpsHubInitiationConsole: React.FC<{
@@ -348,13 +399,15 @@ export const VpsHubInitiationConsole: React.FC<{
     `[00:00:01] 🛡️ TARGET HOST: InterServer KVM VPS (vps3573819 • 162.35.107.134)`,
     `[00:00:02] 🔒 VNC ACCESS PORT: 206.72.206.126:6058 ➔ Display :1 (TCP 5901)`,
     `[00:00:02] 🌐 RESTRICTED CLIENT IPV6: 2603:6010:fb00:2e52:8831:f263:3cd7:1bfb`,
-    `[00:00:03] ⚜️ SOVEREIGN AUTHORITY: All 8 Initiation Phases verified and locked in WAL2 ledger.`
+    `[00:00:03] ⚜️ SOVEREIGN AUTHORITY: All 8 Initiation Phases verified and locked in WAL2 ledger.`,
   ]);
-  const [activeSubTab, setActiveSubTab] = useState<'plan' | 'vnc' | 'databases' | 'hermes' | 'env'>('plan');
+  const [activeSubTab, setActiveSubTab] = useState<'plan' | 'vnc' | 'databases' | 'hermes' | 'env'>(
+    'plan',
+  );
 
   const logContainerRef = useRef<HTMLDivElement | null>(null);
 
-  const selectedPhase = phases.find(p => p.id === selectedPhaseId) || phases[0];
+  const selectedPhase = phases.find((p) => p.id === selectedPhaseId) || phases[0];
 
   useEffect(() => {
     if (logContainerRef.current) {
@@ -364,7 +417,7 @@ export const VpsHubInitiationConsole: React.FC<{
 
   const addLog = (msg: string) => {
     const time = new Date().toLocaleTimeString();
-    setConsoleLogs(prev => [...prev, `[${time}] ${msg}`]);
+    setConsoleLogs((prev) => [...prev, `[${time}] ${msg}`]);
   };
 
   const copyToClipboard = (text: string, id: number) => {
@@ -376,19 +429,21 @@ export const VpsHubInitiationConsole: React.FC<{
 
   // Run single phase execution simulation
   const executePhase = (phaseId: number) => {
-    const target = phases.find(p => p.id === phaseId);
+    const target = phases.find((p) => p.id === phaseId);
     if (!target) return;
 
     addLog(`▶️ RUNNING INITIATION PHASE ${phaseId}: "${target.title}" on vps3573819...`);
-    setPhases(prev => prev.map(p => p.id === phaseId ? { ...p, status: 'running' } : p));
+    setPhases((prev) => prev.map((p) => (p.id === phaseId ? { ...p, status: 'running' } : p)));
 
     if (onExecuteCommand) {
       onExecuteCommand(`camelot-init --phase ${phaseId} --target 162.35.107.134`);
     }
 
     setTimeout(() => {
-      addLog(`✅ PHASE ${phaseId} SUCCESS: Completed and sealed in ledger (${target.evidenceRef}).`);
-      setPhases(prev => prev.map(p => p.id === phaseId ? { ...p, status: 'completed' } : p));
+      addLog(
+        `✅ PHASE ${phaseId} SUCCESS: Completed and sealed in ledger (${target.evidenceRef}).`,
+      );
+      setPhases((prev) => prev.map((p) => (p.id === phaseId ? { ...p, status: 'completed' } : p)));
       confetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
     }, 850);
   };
@@ -400,10 +455,10 @@ export const VpsHubInitiationConsole: React.FC<{
 
     for (let i = 1; i <= 8; i++) {
       setSelectedPhaseId(i);
-      setPhases(prev => prev.map(p => p.id === i ? { ...p, status: 'running' } : p));
-      addLog(`[PHASE ${i}/8]: Executing ${INITIATION_PHASES_DATA[i-1].title}...`);
-      await new Promise(r => setTimeout(r, 600));
-      setPhases(prev => prev.map(p => p.id === i ? { ...p, status: 'completed' } : p));
+      setPhases((prev) => prev.map((p) => (p.id === i ? { ...p, status: 'running' } : p)));
+      addLog(`[PHASE ${i}/8]: Executing ${INITIATION_PHASES_DATA[i - 1].title}...`);
+      await new Promise((r) => setTimeout(r, 600));
+      setPhases((prev) => prev.map((p) => (p.id === i ? { ...p, status: 'completed' } : p)));
       addLog(`[PHASE ${i}/8]: Verified OK. Checkpoint emitted.`);
     }
 
@@ -414,7 +469,6 @@ export const VpsHubInitiationConsole: React.FC<{
 
   return (
     <div className="w-full min-h-[calc(100vh-80px)] bg-[#050505] text-slate-200 font-mono flex flex-col">
-      
       {/* Top Full-Bleed VPS Target Bar */}
       <div className="w-full bg-[#080c16] border-b border-[#D4AF37]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xl">
         <div className="flex items-center gap-3">
@@ -432,7 +486,11 @@ export const VpsHubInitiationConsole: React.FC<{
               </span>
             </div>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              Full-Page Sovereign Deployment: TightVNC (Display :1 / TCP 5901) locked to IPv6 <code className="text-cyan-300 font-bold">2603:6010:fb00:2e52:8831:f263:3cd7:1bfb</code> ⊕ Go Ingress ⊕ Rust Privilege ⊕ Hermes Cartridge.
+              Full-Page Sovereign Deployment: TightVNC (Display :1 / TCP 5901) locked to IPv6{' '}
+              <code className="text-cyan-300 font-bold">
+                2603:6010:fb00:2e52:8831:f263:3cd7:1bfb
+              </code>{' '}
+              ⊕ Go Ingress ⊕ Rust Privilege ⊕ Hermes Cartridge.
             </p>
           </div>
         </div>
@@ -445,7 +503,9 @@ export const VpsHubInitiationConsole: React.FC<{
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-500 text-black font-extrabold text-xs shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:brightness-110 active:scale-98 transition-all cursor-pointer disabled:opacity-50"
           >
             <Zap className="w-4 h-4 text-black fill-black" />
-            <span>{isDeployingAll ? 'INITIATING STACK...' : 'INITIATE FULL VPS STACK (ALL 8 PHASES)'}</span>
+            <span>
+              {isDeployingAll ? 'INITIATING STACK...' : 'INITIATE FULL VPS STACK (ALL 8 PHASES)'}
+            </span>
           </button>
 
           {onNavigateTab && (
@@ -531,15 +591,21 @@ export const VpsHubInitiationConsole: React.FC<{
         </div>
 
         <div className="flex items-center gap-3 text-xs text-slate-400 shrink-0">
-          <span>PROGRESS: <strong className="text-emerald-400">{phases.filter(p => p.status === 'completed').length}/8 VERIFIED</strong></span>
+          <span>
+            PROGRESS:{' '}
+            <strong className="text-emerald-400">
+              {phases.filter((p) => p.status === 'completed').length}/8 VERIFIED
+            </strong>
+          </span>
           <span className="text-slate-600">|</span>
-          <span>EPOCH: <strong className="text-[#D4AF37]">104</strong></span>
+          <span>
+            EPOCH: <strong className="text-[#D4AF37]">104</strong>
+          </span>
         </div>
       </div>
 
       {/* Main Full-Page Workstation Grid */}
       <div className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-0">
-        
         {/* Left Phase Sequencer Rail (3 cols) */}
         <div className="lg:col-span-4 xl:col-span-3 border-r border-slate-800/80 bg-[#060810] p-3 space-y-2 overflow-y-auto max-h-[calc(100vh-180px)]">
           <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 py-1 flex items-center justify-between">
@@ -564,11 +630,15 @@ export const VpsHubInitiationConsole: React.FC<{
                     <span className="text-[10px] font-extrabold text-[#D4AF37]">
                       PHASE 0{phase.id}
                     </span>
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                      phase.status === 'completed' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' :
-                      phase.status === 'running' ? 'bg-amber-950 text-amber-300 border border-amber-500/40 animate-pulse' :
-                      'bg-slate-900 text-slate-500'
-                    }`}>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                        phase.status === 'completed'
+                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40'
+                          : phase.status === 'running'
+                            ? 'bg-amber-950 text-amber-300 border border-amber-500/40 animate-pulse'
+                            : 'bg-slate-900 text-slate-500'
+                      }`}
+                    >
                       {phase.status.toUpperCase()}
                     </span>
                   </div>
@@ -577,9 +647,7 @@ export const VpsHubInitiationConsole: React.FC<{
                     {phase.title}
                   </div>
 
-                  <p className="text-[10px] text-slate-400 mt-1 line-clamp-2">
-                    {phase.subtitle}
-                  </p>
+                  <p className="text-[10px] text-slate-400 mt-1 line-clamp-2">{phase.subtitle}</p>
 
                   <div className="mt-2 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-500">
                     <span className="text-cyan-400">{phase.category}</span>
@@ -593,7 +661,6 @@ export const VpsHubInitiationConsole: React.FC<{
 
         {/* Center Main Stage / Code & Direct Execution Surface (6 cols) */}
         <div className="lg:col-span-5 xl:col-span-6 p-4 bg-[#050505] space-y-4 overflow-y-auto max-h-[calc(100vh-180px)]">
-          
           {/* Phase Hero Header */}
           <div className="p-4 rounded-xl bg-[#090d18] border border-cyan-800/50 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
@@ -604,9 +671,7 @@ export const VpsHubInitiationConsole: React.FC<{
                 <h2 className="text-base sm:text-lg font-bold text-white mt-1">
                   {selectedPhase.title}
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  {selectedPhase.description}
-                </p>
+                <p className="text-xs text-slate-400 mt-0.5">{selectedPhase.description}</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -623,7 +688,11 @@ export const VpsHubInitiationConsole: React.FC<{
                   onClick={() => copyToClipboard(selectedPhase.commandSnippet, selectedPhase.id)}
                   className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
                 >
-                  {copiedPhaseId === selectedPhase.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedPhaseId === selectedPhase.id ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                   <span>{copiedPhaseId === selectedPhase.id ? 'COPIED' : 'COPY'}</span>
                 </button>
               </div>
@@ -633,8 +702,12 @@ export const VpsHubInitiationConsole: React.FC<{
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {selectedPhase.details.map((detail, idx) => (
                 <div key={idx} className="p-2.5 rounded bg-black/60 border border-slate-800">
-                  <span className="text-[10px] text-slate-500 block uppercase font-bold">{detail.label}</span>
-                  <span className="text-slate-200 font-mono text-[11px] break-all">{detail.value}</span>
+                  <span className="text-[10px] text-slate-500 block uppercase font-bold">
+                    {detail.label}
+                  </span>
+                  <span className="text-slate-200 font-mono text-[11px] break-all">
+                    {detail.value}
+                  </span>
                 </div>
               ))}
             </div>
@@ -676,18 +749,27 @@ export const VpsHubInitiationConsole: React.FC<{
 
         {/* Right Inspector & VNC Diagnostic Drawer (3 cols) */}
         <div className="lg:col-span-3 xl:col-span-3 border-l border-slate-800/80 bg-[#060810] p-4 space-y-4 overflow-y-auto max-h-[calc(100vh-180px)]">
-          
           {/* Target Host Identity Badge */}
           <div className="p-3 rounded-xl bg-[#090d18] border border-[#D4AF37]/50 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#D4AF37] uppercase">VPS INSTANCE</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold">ONLINE</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold">
+                ONLINE
+              </span>
             </div>
             <div className="text-xs font-mono space-y-1">
-              <div>Hostname: <span className="text-white font-bold">vps3573819</span></div>
-              <div>Public IPv4: <span className="text-cyan-300">162.35.107.134</span></div>
-              <div>HTML5 VNC: <span className="text-purple-300">206.72.206.126:6058</span></div>
-              <div>Display Port: <span className="text-amber-400">:1 (TCP 5901)</span></div>
+              <div>
+                Hostname: <span className="text-white font-bold">vps3573819</span>
+              </div>
+              <div>
+                Public IPv4: <span className="text-cyan-300">162.35.107.134</span>
+              </div>
+              <div>
+                HTML5 VNC: <span className="text-purple-300">206.72.206.126:6058</span>
+              </div>
+              <div>
+                Display Port: <span className="text-amber-400">:1 (TCP 5901)</span>
+              </div>
             </div>
           </div>
 
@@ -697,9 +779,7 @@ export const VpsHubInitiationConsole: React.FC<{
               <Lock className="w-4 h-4 text-cyan-400" />
               <span>IPV6 ACCESS FIREWALL</span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              VNC is locked down via UFW rule:
-            </p>
+            <p className="text-[11px] text-slate-400">VNC is locked down via UFW rule:</p>
             <div className="p-2 rounded bg-slate-950 border border-slate-800 text-[10px] text-emerald-300 break-all font-mono">
               2603:6010:fb00:2e52:8831:f263:3cd7:1bfb
             </div>
@@ -725,7 +805,10 @@ export const VpsHubInitiationConsole: React.FC<{
                 { name: 'Hermes Scoped Adapter', port: '8080', status: 'ACTIVE' },
                 { name: 'Bifrost Hub Ingress', port: '8443', status: 'ACTIVE' },
               ].map((svc, idx) => (
-                <div key={idx} className="p-2 rounded bg-black/60 border border-slate-800/80 flex items-center justify-between">
+                <div
+                  key={idx}
+                  className="p-2 rounded bg-black/60 border border-slate-800/80 flex items-center justify-between"
+                >
                   <div>
                     <span className="font-bold text-slate-200 block text-[11px]">{svc.name}</span>
                     <span className="text-[9px] text-slate-500 font-mono">Port: {svc.port}</span>
@@ -742,7 +825,9 @@ export const VpsHubInitiationConsole: React.FC<{
           <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-500/40 space-y-2 text-xs">
             <span className="font-bold text-purple-200 block">Operator Console</span>
             <p className="text-[11px] text-slate-400">
-              Access the live HTMX HUD at <code className="text-[#D4AF37]">http://162.35.107.134:8443/console</code> or inside the operator tab.
+              Access the live HTMX HUD at{' '}
+              <code className="text-[#D4AF37]">http://162.35.107.134:8443/console</code> or inside
+              the operator tab.
             </p>
             {onNavigateTab && (
               <button
@@ -754,7 +839,6 @@ export const VpsHubInitiationConsole: React.FC<{
             )}
           </div>
         </div>
-
       </div>
 
       {/* Bottom Full-Width Live Shell Terminal Stream */}
@@ -762,10 +846,14 @@ export const VpsHubInitiationConsole: React.FC<{
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <Terminal className="w-4 h-4 text-[#D4AF37]" />
-            <span className="font-bold text-slate-300">LIVE VPS INITIATION STREAM (root@162.35.107.134)</span>
+            <span className="font-bold text-slate-300">
+              LIVE VPS INITIATION STREAM (root@162.35.107.134)
+            </span>
           </div>
           <button
-            onClick={() => setConsoleLogs([`[${new Date().toLocaleTimeString()}] Terminal cleared.`])}
+            onClick={() =>
+              setConsoleLogs([`[${new Date().toLocaleTimeString()}] Terminal cleared.`])
+            }
             className="text-[10px] text-slate-500 hover:text-slate-300 px-2 py-0.5 rounded bg-slate-900"
           >
             CLEAR LOGS
@@ -791,7 +879,6 @@ export const VpsHubInitiationConsole: React.FC<{
           ))}
         </div>
       </div>
-
     </div>
   );
 };

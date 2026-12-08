@@ -5,16 +5,16 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { ScrollArea } from './ui/scroll-area';
-import { 
-  FileText, 
-  Link as LinkIcon, 
-  Plus, 
-  Trash2, 
-  FileUp, 
-  Globe, 
-  Cloud, 
+import {
+  FileText,
+  Link as LinkIcon,
+  Plus,
+  Trash2,
+  FileUp,
+  Globe,
+  Cloud,
   LogOut,
-  Loader2
+  Loader2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -25,7 +25,12 @@ interface SourceManagerProps {
   disabled?: boolean;
 }
 
-export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }: SourceManagerProps) {
+export function SourceManager({
+  sources,
+  onAddSource,
+  onRemoveSource,
+  disabled,
+}: SourceManagerProps) {
   const [url, setUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [isGoogleConnected, setIsGoogleConnected] = useState(false);
@@ -35,7 +40,7 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
 
   useEffect(() => {
     checkAuthStatus();
-    
+
     const handleMessage = (event: MessageEvent) => {
       if (event.data?.type === 'OAUTH_AUTH_SUCCESS' && event.data?.provider === 'google') {
         setIsGoogleConnected(true);
@@ -105,7 +110,7 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
           id: crypto.randomUUID(),
           type: 'file',
           name: `[Drive] ${name}`,
-          content: content
+          content: content,
         });
         toast.success(`Imported ${name} from Drive`);
       }
@@ -124,7 +129,7 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
         id: crypto.randomUUID(),
         type: 'url',
         name: url.replace(/^https?:\/\//, '').split('/')[0],
-        url: url
+        url: url,
       });
       setUrl('');
       toast.success('URL source added');
@@ -144,7 +149,7 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
         id: crypto.randomUUID(),
         type: 'file',
         name: file.name,
-        content: text
+        content: text,
       });
       toast.success(`${file.name} uploaded successfully`);
     } catch (err) {
@@ -164,11 +169,21 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
             Knowledge Sources
           </CardTitle>
           {isGoogleConnected ? (
-            <Button variant="ghost" size="sm" className="h-7 text-[10px] gap-1 text-muted-foreground" onClick={handleGoogleLogout}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 text-[10px] gap-1 text-muted-foreground"
+              onClick={handleGoogleLogout}
+            >
               <LogOut className="w-3 h-3" /> Disconnect
             </Button>
           ) : (
-            <Button variant="outline" size="sm" className="h-7 text-[10px] gap-1" onClick={handleGoogleConnect}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-7 text-[10px] gap-1"
+              onClick={handleGoogleConnect}
+            >
               <Cloud className="w-3 h-3" /> Connect Google
             </Button>
           )}
@@ -181,8 +196,8 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
         {/* URL Input */}
         <div className="flex gap-2">
           <div className="flex-1">
-            <Input 
-              placeholder="https://example.com/article" 
+            <Input
+              placeholder="https://example.com/article"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               className="h-8 text-xs"
@@ -190,10 +205,10 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
               onKeyDown={(e) => e.key === 'Enter' && handleAddUrl()}
             />
           </div>
-          <Button 
-            size="sm" 
-            variant="secondary" 
-            className="h-8 px-3" 
+          <Button
+            size="sm"
+            variant="secondary"
+            className="h-8 px-3"
             onClick={handleAddUrl}
             disabled={disabled || !url}
           >
@@ -212,7 +227,7 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
               onChange={handleFileUpload}
               disabled={disabled || isUploading}
             />
-            <Label 
+            <Label
               htmlFor="file-upload"
               className={`flex flex-col items-center justify-center gap-1 p-3 border-2 border-dashed rounded-lg cursor-pointer transition-colors hover:bg-primary/5 ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
@@ -226,10 +241,14 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
           <Button
             variant="outline"
             className="h-auto flex-col gap-1 p-3 border-2 border-dashed hover:bg-primary/5"
-            onClick={() => isGoogleConnected ? setShowDrivePicker(!showDrivePicker) : handleGoogleConnect()}
+            onClick={() =>
+              isGoogleConnected ? setShowDrivePicker(!showDrivePicker) : handleGoogleConnect()
+            }
             disabled={disabled}
           >
-            <Cloud className={`w-4 h-4 ${isGoogleConnected ? 'text-blue-500' : 'text-muted-foreground'}`} />
+            <Cloud
+              className={`w-4 h-4 ${isGoogleConnected ? 'text-blue-500' : 'text-muted-foreground'}`}
+            />
             <span className="text-[10px] font-medium text-muted-foreground">
               {isGoogleConnected ? 'Google Drive' : 'Connect Drive'}
             </span>
@@ -240,8 +259,15 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
         {showDrivePicker && isGoogleConnected && (
           <div className="p-2 border rounded-lg bg-background space-y-2">
             <div className="flex items-center justify-between px-1">
-              <span className="text-[10px] font-bold uppercase text-muted-foreground">Recent Drive Docs</span>
-              <Button variant="ghost" size="icon" className="h-4 w-4" onClick={() => fetchDriveFiles()}>
+              <span className="text-[10px] font-bold uppercase text-muted-foreground">
+                Recent Drive Docs
+              </span>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-4 w-4"
+                onClick={() => fetchDriveFiles()}
+              >
                 <Plus className={`w-3 h-3 ${isLoadingDrive ? 'animate-spin' : ''}`} />
               </Button>
             </div>
@@ -252,7 +278,7 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
                 </div>
               ) : driveFiles.length > 0 ? (
                 <div className="space-y-1">
-                  {driveFiles.map(file => (
+                  {driveFiles.map((file) => (
                     <button
                       key={file.id}
                       className="w-full text-left p-1.5 rounded hover:bg-muted text-[10px] truncate flex items-center gap-2"
@@ -264,7 +290,9 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
                   ))}
                 </div>
               ) : (
-                <p className="text-[10px] text-center text-muted-foreground py-4">No compatible files found</p>
+                <p className="text-[10px] text-center text-muted-foreground py-4">
+                  No compatible files found
+                </p>
               )}
             </ScrollArea>
           </div>
@@ -273,12 +301,14 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
         {/* Active Sources List */}
         {sources.length > 0 && (
           <div className="space-y-2">
-            <Label className="text-[10px] uppercase font-bold text-muted-foreground">Active Knowledge</Label>
+            <Label className="text-[10px] uppercase font-bold text-muted-foreground">
+              Active Knowledge
+            </Label>
             <ScrollArea className="h-[120px] pr-4">
               <div className="space-y-2">
                 {sources.map((source) => (
-                  <div 
-                    key={source.id} 
+                  <div
+                    key={source.id}
                     className="flex items-center justify-between p-2 rounded-md bg-background border text-xs group"
                   >
                     <div className="flex items-center gap-2 overflow-hidden">
@@ -289,9 +319,9 @@ export function SourceManager({ sources, onAddSource, onRemoveSource, disabled }
                       )}
                       <span className="truncate font-medium">{source.name}</span>
                     </div>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
+                    <Button
+                      variant="ghost"
+                      size="icon"
                       className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity text-destructive"
                       onClick={() => onRemoveSource(source.id)}
                       disabled={disabled}

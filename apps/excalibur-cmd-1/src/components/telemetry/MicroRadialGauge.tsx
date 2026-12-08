@@ -50,14 +50,20 @@ export const MicroRadialGauge: React.FC<MicroRadialGaugeProps> = ({
 
   return (
     <div
-      className={cn('inline-flex flex-col items-center justify-center shrink-0 select-none', className)}
+      className={cn(
+        'inline-flex flex-col items-center justify-center shrink-0 select-none',
+        className,
+      )}
       role="progressbar"
       aria-valuenow={Math.round(value)}
       aria-valuemin={0}
       aria-valuemax={ceiling}
       aria-label={`${label ? `${label}: ` : ''}${Math.round(percentage)}%`}
     >
-      <div className="relative flex items-center justify-center" style={{ width: dimension, height: dimension }}>
+      <div
+        className="relative flex items-center justify-center"
+        style={{ width: dimension, height: dimension }}
+      >
         <svg width={dimension} height={dimension} className="rotate-[-90deg]">
           {/* Background Track */}
           <circle
@@ -89,7 +95,10 @@ export const MicroRadialGauge: React.FC<MicroRadialGaugeProps> = ({
 
         {/* Center Readout */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className={cn('font-mono font-bold tracking-tight', fontSize)} style={{ color: strokeColor }}>
+          <span
+            className={cn('font-mono font-bold tracking-tight', fontSize)}
+            style={{ color: strokeColor }}
+          >
             {centerVal}
             <span className="text-[8px] opacity-70 font-normal">{unit === '%' ? '%' : ''}</span>
           </span>

@@ -19,13 +19,15 @@ export function ClientOraclePortal() {
   const [isListening, setIsListening] = useState<boolean>(false);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [transcript, setTranscript] = useState<string>('Awaiting voice input or query...');
-  const [waveformBars, setWaveformBars] = useState<number[]>([15, 30, 60, 45, 80, 50, 95, 40, 70, 25, 45, 20]);
+  const [waveformBars, setWaveformBars] = useState<number[]>([
+    15, 30, 60, 45, 80, 50, 95, 40, 70, 25, 45, 20,
+  ]);
   const [queryInput, setQueryInput] = useState<string>('');
 
   // Simulated Live Client Metrics
   const [metrics, setMetrics] = useState<ClientMetrics>({
     conversions: 142,
-    cpa: 42.50,
+    cpa: 42.5,
     roi: 315,
     pipelineARR: 142500,
   });
@@ -48,24 +50,30 @@ export function ClientOraclePortal() {
   const toggleMic = () => {
     if (!isListening) {
       setIsListening(true);
-      setTranscript('Listening... (Ask: "What is our current marketing ROI and conversion count?")');
+      setTranscript(
+        'Listening... (Ask: "What is our current marketing ROI and conversion count?")',
+      );
 
       // Simulate WebRTC / VAD processing cycle
       setTimeout(() => {
         setIsListening(false);
         setIsSpeaking(true);
-        setTranscript('Lady Apis: "Campaign ROI is currently tracking at +342% with CPA down to $38.20. Rendering visual telemetry."');
+        setTranscript(
+          'Lady Apis: "Campaign ROI is currently tracking at +342% with CPA down to $38.20. Rendering visual telemetry."',
+        );
 
         // Simulate A2UI GraphRAG Data Binding Update
         setTimeout(() => {
           setMetrics({
             conversions: 156,
-            cpa: 38.20,
+            cpa: 38.2,
             roi: 342,
             pipelineARR: 158200,
           });
           setIsSpeaking(false);
-          setTranscript('Telemetry successfully updated via Viking WAL2 ledger. Ready for next query.');
+          setTranscript(
+            'Telemetry successfully updated via Viking WAL2 ledger. Ready for next query.',
+          );
         }, 2500);
       }, 2000);
     } else {
@@ -84,15 +92,23 @@ export function ClientOraclePortal() {
     setTranscript(`Query received: "${query}". Lady Apis querying WorldTree memory...`);
 
     setTimeout(() => {
-      if (query.toLowerCase().includes('roas') || query.toLowerCase().includes('ad') || query.toLowerCase().includes('paid')) {
-        setTranscript('Lady Apis: "Multi-channel paid media attribution models show a 4.12x blended ROAS across Meta and Google. Budget scaling unlocked."');
+      if (
+        query.toLowerCase().includes('roas') ||
+        query.toLowerCase().includes('ad') ||
+        query.toLowerCase().includes('paid')
+      ) {
+        setTranscript(
+          'Lady Apis: "Multi-channel paid media attribution models show a 4.12x blended ROAS across Meta and Google. Budget scaling unlocked."',
+        );
       } else {
         setMetrics((prev) => ({
           ...prev,
           conversions: prev.conversions + 4,
           roi: prev.roi + 12,
         }));
-        setTranscript(`Lady Apis: "Query answered. Added +4 conversions. ROI elevated to ${metrics.roi + 12}%. Telemetry live."`);
+        setTranscript(
+          `Lady Apis: "Query answered. Added +4 conversions. ROI elevated to ${metrics.roi + 12}%. Telemetry live."`,
+        );
       }
       setIsSpeaking(false);
     }, 1400);
@@ -156,15 +172,15 @@ export function ClientOraclePortal() {
                 isSpeaking
                   ? 'scale-110 shadow-[0_0_60px_rgba(255,215,0,0.8)]'
                   : isListening
-                  ? 'scale-105 shadow-[0_0_60px_rgba(0,229,255,0.8)]'
-                  : 'hover:scale-105'
+                    ? 'scale-105 shadow-[0_0_60px_rgba(0,229,255,0.8)]'
+                    : 'hover:scale-105'
               }`}
               style={{
                 background: isSpeaking
                   ? 'radial-gradient(circle at 35% 30%, #FFD700, #D4AF37 55%, #050508 85%)'
                   : isListening
-                  ? 'radial-gradient(circle at 35% 30%, #00E5FF, #0088AA 55%, #050508 85%)'
-                  : 'radial-gradient(circle at 35% 30%, #D4AF37, #8A6D1C 55%, #050508 85%)',
+                    ? 'radial-gradient(circle at 35% 30%, #00E5FF, #0088AA 55%, #050508 85%)'
+                    : 'radial-gradient(circle at 35% 30%, #D4AF37, #8A6D1C 55%, #050508 85%)',
               }}
             >
               <span className="text-4xl select-none filter drop-shadow-md">🐝</span>
@@ -181,11 +197,7 @@ export function ClientOraclePortal() {
                   className="w-1.5 rounded-full transition-all duration-75"
                   style={{
                     height: `${h}%`,
-                    backgroundColor: isSpeaking
-                      ? '#FFD700'
-                      : isListening
-                      ? '#00E5FF'
-                      : '#D4AF37',
+                    backgroundColor: isSpeaking ? '#FFD700' : isListening ? '#00E5FF' : '#D4AF37',
                     opacity: isSpeaking || isListening ? 0.9 : 0.4,
                   }}
                 />
@@ -224,11 +236,15 @@ export function ClientOraclePortal() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Conversions Card */}
             <div className="bg-[#121217] border border-[#2A2A35] rounded-xl p-5 hover:border-gold/50 transition-colors">
-              <span className="text-xs font-mono uppercase text-slate-400 block">Total Conversions</span>
+              <span className="text-xs font-mono uppercase text-slate-400 block">
+                Total Conversions
+              </span>
               <div className="mt-2 text-3xl font-black font-mono text-white tracking-tight">
                 {metrics.conversions}
               </div>
-              <span className="text-[10px] font-mono text-emerald-400 mt-1 block">+18 this cycle</span>
+              <span className="text-[10px] font-mono text-emerald-400 mt-1 block">
+                +18 this cycle
+              </span>
             </div>
 
             {/* CPA Card */}
@@ -237,7 +253,9 @@ export function ClientOraclePortal() {
               <div className="mt-2 text-3xl font-black font-mono text-emerald-400 tracking-tight">
                 ${metrics.cpa.toFixed(2)}
               </div>
-              <span className="text-[10px] font-mono text-emerald-400 mt-1 block">-14.2% vs target</span>
+              <span className="text-[10px] font-mono text-emerald-400 mt-1 block">
+                -14.2% vs target
+              </span>
             </div>
 
             {/* ROI Card */}
@@ -246,7 +264,9 @@ export function ClientOraclePortal() {
               <div className="mt-2 text-3xl font-black font-mono text-gold-royal tracking-tight">
                 +{metrics.roi}%
               </div>
-              <span className="text-[10px] font-mono text-gold-light mt-1 block">ROAS Verified</span>
+              <span className="text-[10px] font-mono text-gold-light mt-1 block">
+                ROAS Verified
+              </span>
             </div>
           </div>
 
@@ -255,14 +275,22 @@ export function ClientOraclePortal() {
             <div>
               <div className="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                  <svg className="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  <svg
+                    className="w-3.5 h-3.5 text-gold"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    />
                   </svg>
                   ORACLE DIALOGUE &bull; A2UI PROJECTION
                 </span>
-                <span className="text-[10px] font-mono text-slate-500">
-                  SUB-100MS VAD ENGINE
-                </span>
+                <span className="text-[10px] font-mono text-slate-500">SUB-100MS VAD ENGINE</span>
               </div>
 
               {/* Live Transcript Display Box */}
@@ -275,7 +303,10 @@ export function ClientOraclePortal() {
             </div>
 
             {/* Text Query Input Form */}
-            <form onSubmit={handleTextQuery} className="mt-4 pt-4 border-t border-slate-800 flex gap-2">
+            <form
+              onSubmit={handleTextQuery}
+              className="mt-4 pt-4 border-t border-slate-800 flex gap-2"
+            >
               <input
                 type="text"
                 value={queryInput}

@@ -16,7 +16,7 @@ export const SystemCommandsPanel: React.FC<SystemCommandsPanelProps> = ({
   onSyncAllEngines,
   onFlushContext,
   onOptimizeMemory,
-  onRunDiagnostics
+  onRunDiagnostics,
 }) => {
   const commands = [
     { label: 'INIT_WORLD_TREE', action: onInitWorldTree },
@@ -24,11 +24,14 @@ export const SystemCommandsPanel: React.FC<SystemCommandsPanelProps> = ({
     { label: 'FLUSH_CONTEXT', action: onFlushContext },
     { label: 'OPTIMIZE_MEMORY', action: onOptimizeMemory },
     { label: 'RUN_DIAGNOSTICS', action: onRunDiagnostics },
-    { label: 'SHUTDOWN_GRACEFULLY', action: () => alert('Sovereign graceful shutdown sequence armed.') }
+    {
+      label: 'SHUTDOWN_GRACEFULLY',
+      action: () => alert('Sovereign graceful shutdown sequence armed.'),
+    },
   ];
 
   return (
-    <div 
+    <div
       className="hud-panel hud-glint hud-depth-2 rounded-xl p-3 flex flex-col justify-between h-full group font-mono text-[10px]"
       id="bento-system-commands"
     >
@@ -54,9 +57,7 @@ export const SystemCommandsPanel: React.FC<SystemCommandsPanelProps> = ({
             <span className="text-cyan-400 font-bold group-hover/btn:translate-x-0.5 transition-transform">
               &gt;
             </span>
-            <span className="text-[10px] font-mono tracking-wide font-medium">
-              {cmd.label}
-            </span>
+            <span className="text-[10px] font-mono tracking-wide font-medium">{cmd.label}</span>
           </button>
         ))}
       </div>

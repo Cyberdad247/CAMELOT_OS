@@ -28,7 +28,7 @@ const newLaws = `  {
 
 let newContent = content.replace(
   "    axiom: 'If a dependency exceeds memory quota, it is terminated.'\n  }",
-  "    axiom: 'If a dependency exceeds memory quota, it is terminated.'\n  },\n" + newLaws
+  "    axiom: 'If a dependency exceeds memory quota, it is terminated.'\n  },\n" + newLaws,
 );
 
 fs.writeFileSync('src/data/bootstrapData.ts', newContent);

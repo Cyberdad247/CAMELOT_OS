@@ -159,7 +159,8 @@ vpsVoiceBridgeRouter.get('/voice/personas', (_req, res) => {
 // 4. Voice Intent Dispatch & Synthesis Simulation
 vpsVoiceBridgeRouter.post('/voice/dispatch', (req, res) => {
   const { personaId, text } = req.body;
-  const persona = SOVEREIGN_VOICE_PERSONAS.find(p => p.id === personaId) || SOVEREIGN_VOICE_PERSONAS[0];
+  const persona =
+    SOVEREIGN_VOICE_PERSONAS.find((p) => p.id === personaId) || SOVEREIGN_VOICE_PERSONAS[0];
 
   res.json({
     dispatchId: `v_disp_${Date.now()}`,

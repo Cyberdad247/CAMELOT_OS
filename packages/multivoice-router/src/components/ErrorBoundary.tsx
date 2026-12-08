@@ -14,7 +14,7 @@ interface State {
 export class ErrorBoundary extends Component<Props, State> {
   public state: State = {
     hasError: false,
-    error: null
+    error: null,
   };
 
   public static getDerivedStateFromError(error: Error): State {
@@ -35,9 +35,10 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
             <h1 className="text-2xl font-bold tracking-tight">Something went wrong</h1>
             <p className="text-muted-foreground text-sm">
-              The application encountered an unexpected runtime error. We've logged the incident and are working on a fix.
+              The application encountered an unexpected runtime error. We've logged the incident and
+              are working on a fix.
             </p>
-            
+
             <div className="p-4 bg-muted rounded-lg text-left overflow-auto max-h-32 mb-6">
               <code className="text-[10px] font-mono whitespace-pre">
                 {this.state.error?.message || 'Unknown Error'}
@@ -45,19 +46,16 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button 
-                className="flex-1 gap-2" 
-                onClick={() => window.location.reload()}
-              >
+              <Button className="flex-1 gap-2" onClick={() => window.location.reload()}>
                 <RefreshCw className="w-4 h-4" />
                 Reload Application
               </Button>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="flex-1 gap-2"
                 onClick={() => {
-                   this.setState({ hasError: false, error: null });
-                   window.location.href = '/';
+                  this.setState({ hasError: false, error: null });
+                  window.location.href = '/';
                 }}
               >
                 <Home className="w-4 h-4" />

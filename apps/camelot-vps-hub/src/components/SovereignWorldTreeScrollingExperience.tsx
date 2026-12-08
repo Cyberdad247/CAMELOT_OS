@@ -1,28 +1,28 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  TreeDeciduous, 
-  HardDrive, 
-  BookOpen, 
-  Crown, 
-  ShieldCheck, 
-  Sparkles, 
-  Terminal, 
-  Layers, 
-  Sliders, 
-  Cpu, 
-  Database, 
-  Network, 
-  Lock, 
-  Unlock, 
-  Eye, 
-  Folder, 
-  FileText, 
-  ChevronRight, 
-  ChevronDown, 
-  Play, 
-  RefreshCw, 
-  ArrowDown, 
-  ArrowUp, 
+import {
+  TreeDeciduous,
+  HardDrive,
+  BookOpen,
+  Crown,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Layers,
+  Sliders,
+  Cpu,
+  Database,
+  Network,
+  Lock,
+  Unlock,
+  Eye,
+  Folder,
+  FileText,
+  ChevronRight,
+  ChevronDown,
+  Play,
+  RefreshCw,
+  ArrowDown,
+  ArrowUp,
   ExternalLink,
   CheckCircle2,
   AlertTriangle,
@@ -33,7 +33,7 @@ import {
   Compass,
   Zap,
   Volume2,
-  VolumeX
+  VolumeX,
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 
@@ -67,7 +67,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'All things remembered. All things connected. Memory is a bridge, not a vault.',
     directives: ['Recall', 'Synthesize', 'Contextualize', 'Protect'],
     color: '#38BDF8',
-    icon: '💎'
+    icon: '💎',
   },
   {
     id: 'sir_codex',
@@ -79,7 +79,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Deterministic logic without allocation is the purest form of digital prayer.',
     directives: ['Compile', 'Optimize', 'Verify Bytecode', 'Enforce Bounds'],
     color: '#D4AF37',
-    icon: '⚡'
+    icon: '⚡',
   },
   {
     id: 'sir_loren',
@@ -91,7 +91,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Truth hides in the high-dimensional manifolds of cross-repository synthesis.',
     directives: ['Index', 'Correlate', 'Synthesize', 'Filter'],
     color: '#A855F7',
-    icon: '📜'
+    icon: '📜',
   },
   {
     id: 'sir_prompt',
@@ -103,7 +103,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Intention declared becomes topological order materialized.',
     directives: ['Sequence', 'Dispatch', 'Observe', 'Converge'],
     color: '#F59E0B',
-    icon: '🎼'
+    icon: '🎼',
   },
   {
     id: 'sir_aegis',
@@ -115,7 +115,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'None shall compromise the sovereign boundaries of the kingdom.',
     directives: ['Shield', 'Attest', 'Isolate', 'Neutralize'],
     color: '#10B981',
-    icon: '🛡️'
+    icon: '🛡️',
   },
   {
     id: 'sir_calculus',
@@ -127,7 +127,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'If an invariant cannot be proved mathematically, it does not exist.',
     directives: ['Prove', 'Constrain', 'Formulate', 'Certify'],
     color: '#EC4899',
-    icon: '📐'
+    icon: '📐',
   },
   {
     id: 'sir_lumen',
@@ -139,7 +139,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Form and light are the visual syntax of Sovereign Intelligence.',
     directives: ['Illuminate', 'Project', 'Refract', 'Harmonize'],
     color: '#06B6D4',
-    icon: '✨'
+    icon: '✨',
   },
   {
     id: 'sir_pragmata',
@@ -151,7 +151,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Abstract models without bare-metal execution are mere ghosts.',
     directives: ['Actuate', 'Bind', 'Deploy', 'Monitor'],
     color: '#84CC16',
-    icon: '⚙️'
+    icon: '⚙️',
   },
   {
     id: 'sir_harmonia',
@@ -163,7 +163,7 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Safety and power are not rivals, but twin pillars of the realm.',
     directives: ['Align', 'Balance', 'Sanitize', 'Validate'],
     color: '#6366F1',
-    icon: '⚖️'
+    icon: '⚖️',
   },
   {
     id: 'sir_nexus',
@@ -175,52 +175,86 @@ const COUNCIL_MAGES: MageKnight[] = [
     quote: 'Latency is friction; zero-copy slabs are frictionless eternity.',
     directives: ['Bridge', 'Route', 'Buffer', 'Synchronize'],
     color: '#14B8A6',
-    icon: '🌐'
-  }
+    icon: '🌐',
+  },
 ];
 
 // Architecture Layers L0-L7
 const ARCH_LAYERS = [
-  { id: 'L7', name: 'APPLICATION LAYER', desc: 'Agent Interfaces • IDE • Chat • Canvas', color: '#F59E0B' },
-  { id: 'L6', name: 'AGENT ORCHESTRATION', desc: 'Multi-Agent Runtime • Tool Use • Planning', color: '#EC4899' },
-  { id: 'L5', name: 'MEMORY & KNOWLEDGE', desc: 'Redis • Vector DB • Mem Castle', color: '#A855F7' },
+  {
+    id: 'L7',
+    name: 'APPLICATION LAYER',
+    desc: 'Agent Interfaces • IDE • Chat • Canvas',
+    color: '#F59E0B',
+  },
+  {
+    id: 'L6',
+    name: 'AGENT ORCHESTRATION',
+    desc: 'Multi-Agent Runtime • Tool Use • Planning',
+    color: '#EC4899',
+  },
+  {
+    id: 'L5',
+    name: 'MEMORY & KNOWLEDGE',
+    desc: 'Redis • Vector DB • Mem Castle',
+    color: '#A855F7',
+  },
   { id: 'L4', name: 'REASONING LAYER', desc: 'LLM Core • Inference • RAG', color: '#EF4444' },
   { id: 'L3', name: 'TOOL EXECUTION', desc: 'Sandbox • MCP • System Tools', color: '#EAB308' },
-  { id: 'L2', name: 'SECURITY & ISOLATION', desc: 'AgentArmor • Policy • Heimdall', color: '#3B82F6' },
+  {
+    id: 'L2',
+    name: 'SECURITY & ISOLATION',
+    desc: 'AgentArmor • Policy • Heimdall',
+    color: '#3B82F6',
+  },
   { id: 'L1', name: 'SYSTEM KERNEL', desc: 'OS • Containers • Hypervisor', color: '#F43F5E' },
-  { id: 'L0', name: 'PHYSICAL HARDWARE', desc: 'CPU • GPU • Storage • Network', color: '#64748B' }
+  { id: 'L0', name: 'PHYSICAL HARDWARE', desc: 'CPU • GPU • Storage • Network', color: '#64748B' },
 ];
 
 export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingProps> = ({
   onNavigateTab,
-  onExecuteCommand
+  onExecuteCommand,
 }) => {
   // Navigation & Scroll Tracking
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [activeSection, setActiveSection] = useState<'full_tree' | 'vfs_roots' | 'twin_brains' | 'throne_room'>('full_tree');
+  const [activeSection, setActiveSection] = useState<
+    'full_tree' | 'vfs_roots' | 'twin_brains' | 'throne_room'
+  >('full_tree');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   // Section 1 State: Full Tree (Pictures 1 & 2)
-  const [activeTreePicture, setActiveTreePicture] = useState<'pic1_hud' | 'pic2_camelot'>('pic2_camelot');
+  const [activeTreePicture, setActiveTreePicture] = useState<'pic1_hud' | 'pic2_camelot'>(
+    'pic2_camelot',
+  );
   const [morphBlend, setMorphBlend] = useState<number>(0.85);
 
   // Section 2 State: VFS Roots & VPS File Explorer (Pictures 3, 4, 5)
-  const [activeVfsPicture, setActiveVfsPicture] = useState<'pic3_reflective' | 'pic4_hud_roots' | 'pic5_zoomed_roots'>('pic4_hud_roots');
-  const [selectedVfsPath, setSelectedVfsPath] = useState<string>('/vfs/mempalace/embeddings_768d.bin');
+  const [activeVfsPicture, setActiveVfsPicture] = useState<
+    'pic3_reflective' | 'pic4_hud_roots' | 'pic5_zoomed_roots'
+  >('pic4_hud_roots');
+  const [selectedVfsPath, setSelectedVfsPath] = useState<string>(
+    '/vfs/mempalace/embeddings_768d.bin',
+  );
   const [expandedFolders, setExpandedFolders] = useState<Record<string, boolean>>({
     '/vfs': true,
     '/vfs/mempalace': true,
     '/vfs/refractions': false,
-    '/.agent': false
+    '/.agent': false,
   });
-  const [vfsLog, setVfsLog] = useState<string>('VFS ROOT MOUNT READY: NVMe0n1 7.1 GB/s READ, NVMe1n1 6.8 GB/s WRITE');
+  const [vfsLog, setVfsLog] = useState<string>(
+    'VFS ROOT MOUNT READY: NVMe0n1 7.1 GB/s READ, NVMe1n1 6.8 GB/s WRITE',
+  );
 
   // Section 3 State: Open Notebook & Twin Brains (Picture 6)
   const [privateVsCloudBalance, setPrivateVsCloudBalance] = useState<number>(35); // 0 = 100% private, 100 = 100% cloud
-  const [redisEvictionPolicy, setRedisEvictionPolicy] = useState<'LRU' | 'LFU' | 'SOVEREIGN_PINNED'>('SOVEREIGN_PINNED');
+  const [redisEvictionPolicy, setRedisEvictionPolicy] = useState<
+    'LRU' | 'LFU' | 'SOVEREIGN_PINNED'
+  >('SOVEREIGN_PINNED');
   const [redisSlabTtl, setRedisSlabTtl] = useState<number>(3600);
-  const [notebookPrompt, setNotebookPrompt] = useState<string>('Synthesize zero-copy invariant between Sir Codex WASM filter and Lady Mnemosyne vector slabs.');
+  const [notebookPrompt, setNotebookPrompt] = useState<string>(
+    'Synthesize zero-copy invariant between Sir Codex WASM filter and Lady Mnemosyne vector slabs.',
+  );
   const [notebookOutput, setNotebookOutput] = useState<string | null>(null);
   const [isSynthesizing, setIsSynthesizing] = useState<boolean>(false);
 
@@ -233,7 +267,7 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
     integrity: true,
     intent: true,
     payload: true,
-    access: true
+    access: true,
   });
 
   // Track scroll position inside container
@@ -264,13 +298,15 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
   };
 
   const toggleFolder = (folder: string) => {
-    setExpandedFolders(prev => ({ ...prev, [folder]: !prev[folder] }));
+    setExpandedFolders((prev) => ({ ...prev, [folder]: !prev[folder] }));
     if (soundEnabled) audioEngine.playClick();
   };
 
   const handleSelectFile = (path: string) => {
     setSelectedVfsPath(path);
-    setVfsLog(`Hex slab address mapped: 0x7F${(Math.random() * 0xFFFFFF << 0).toString(16).toUpperCase()} • Latency 0.82ms`);
+    setVfsLog(
+      `Hex slab address mapped: 0x7F${((Math.random() * 0xffffff) << 0).toString(16).toUpperCase()} • Latency 0.82ms`,
+    );
     if (soundEnabled) audioEngine.playClick();
   };
 
@@ -282,10 +318,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
       const cloudPct = privateVsCloudBalance;
       setNotebookOutput(
         `[TWIN-BRAIN SYNTHESIS COMPLETED]\n` +
-        `• Local Open Core (${privatePct}%): Pinned 48KB zero-copy memory slab via WASI syscall.\n` +
-        `• Cloud LM Wrapper (${cloudPct}%): High-order invariant verified with Gemini 3.8 Pro.\n` +
-        `• MemCastle Slab: Slot 0x3F2 committed to Redis cache with TTL ${redisSlabTtl}s under ${redisEvictionPolicy}.\n` +
-        `• Status: 100% Truthful, Proof Hash: 0x9AF012BC78D24E`
+          `• Local Open Core (${privatePct}%): Pinned 48KB zero-copy memory slab via WASI syscall.\n` +
+          `• Cloud LM Wrapper (${cloudPct}%): High-order invariant verified with Gemini 3.8 Pro.\n` +
+          `• MemCastle Slab: Slot 0x3F2 committed to Redis cache with TTL ${redisSlabTtl}s under ${redisEvictionPolicy}.\n` +
+          `• Status: 100% Truthful, Proof Hash: 0x9AF012BC78D24E`,
       );
       setIsSynthesizing(false);
       if (soundEnabled) audioEngine.playCommandExecute();
@@ -299,10 +335,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
     if (soundEnabled) audioEngine.playCommandExecute();
     setDecreeResponse(
       `⚜️ HEIMDALL: ROYAL DECREE ACCEPTED & VALIDATED BY AGENTARMOR.\n` +
-      `"Decree: '${decree}' has been relayed through Bifrost."\n` +
-      `• Sir Prompt has scheduled task across kingdom dag.\n` +
-      `• ${selectedMage.name} attests: "${selectedMage.quote}"\n` +
-      `• All 10 Knights of the Council are aligned.`
+        `"Decree: '${decree}' has been relayed through Bifrost."\n` +
+        `• Sir Prompt has scheduled task across kingdom dag.\n` +
+        `• ${selectedMage.name} attests: "${selectedMage.quote}"\n` +
+        `• All 10 Knights of the Council are aligned.`,
     );
     setThroneDecree('');
     if (onExecuteCommand) {
@@ -311,8 +347,8 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
   };
 
   return (
-    <div 
-      id="sovereign-worldtree-scroller" 
+    <div
+      id="sovereign-worldtree-scroller"
       ref={containerRef}
       onScroll={handleScroll}
       className="relative w-full h-[calc(100vh-4rem)] overflow-y-auto bg-[#050505] text-slate-100 font-sans selection:bg-[#D4AF37]/30 selection:text-[#D4AF37]"
@@ -327,7 +363,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-xs tracking-widest text-[#D4AF37] uppercase">Ω_EXCALIBUR_V1000</span>
+              <span className="font-bold text-xs tracking-widest text-[#D4AF37] uppercase">
+                Ω_EXCALIBUR_V1000
+              </span>
               <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-[#2E0854] text-purple-200 border border-purple-500/40">
                 GCMN_vMAX
               </span>
@@ -413,13 +451,17 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             className="p-1.5 rounded-lg border border-white/10 hover:border-[#D4AF37]/50 text-slate-400 hover:text-[#D4AF37] transition-all"
             title={soundEnabled ? 'Mute Royal Audio Engine' : 'Unmute Royal Audio Engine'}
           >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-[#D4AF37]" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
+            {soundEnabled ? (
+              <Volume2 className="w-4 h-4 text-[#D4AF37]" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-slate-500" />
+            )}
           </button>
         </div>
 
         {/* Continuous Scroll Progress Strip */}
         <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-1">
-          <div 
+          <div
             className="h-full bg-gradient-to-r from-emerald-400 via-purple-500 to-[#D4AF37] transition-all duration-100"
             style={{ width: `${Math.round(scrollProgress * 100)}%` }}
           />
@@ -429,7 +471,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
       {/* =========================================================================
           SECTION 1: PICTURES 1 & 2 - THE FULL WORLD TREE (APEX TO ROOTS OVERVIEW)
          ========================================================================= */}
-      <section id="stratum-full-tree" className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-8 pb-16">
+      <section
+        id="stratum-full-tree"
+        className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-8 pb-16"
+      >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -442,7 +487,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                 The Sovereign World Tree Control Center
               </h1>
               <p className="text-sm text-slate-400 max-w-2xl mt-1">
-                Where Mythic Architecture Meets Engineered Intelligence. Full tree telemetry with Redis MemCastle crown, Ouroboros SSM ternary trunk, and Viking drakkar root channels.
+                Where Mythic Architecture Meets Engineered Intelligence. Full tree telemetry with
+                Redis MemCastle crown, Ouroboros SSM ternary trunk, and Viking drakkar root
+                channels.
               </p>
             </div>
 
@@ -450,7 +497,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             <div className="flex items-center gap-2 bg-black/80 border border-[#D4AF37]/40 p-1.5 rounded-xl shadow-lg">
               <button
                 id="select-pic1-btn"
-                onClick={() => { setActiveTreePicture('pic1_hud'); if (soundEnabled) audioEngine.playClick(); }}
+                onClick={() => {
+                  setActiveTreePicture('pic1_hud');
+                  if (soundEnabled) audioEngine.playClick();
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
                   activeTreePicture === 'pic1_hud'
                     ? 'bg-[#2E0854] text-[#D4AF37] border border-[#D4AF37]/50 shadow-md'
@@ -461,7 +511,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
               </button>
               <button
                 id="select-pic2-btn"
-                onClick={() => { setActiveTreePicture('pic2_camelot'); if (soundEnabled) audioEngine.playClick(); }}
+                onClick={() => {
+                  setActiveTreePicture('pic2_camelot');
+                  if (soundEnabled) audioEngine.playClick();
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
                   activeTreePicture === 'pic2_camelot'
                     ? 'bg-[#2E0854] text-[#D4AF37] border border-[#D4AF37]/50 shadow-md'
@@ -481,18 +534,20 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
 
             {/* Main Visual: Render uploaded Picture 2 or Path-traced Picture 1 */}
             <div className="relative w-full h-[540px] flex items-center justify-center overflow-hidden">
-              <img 
+              <img
                 src="/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png"
                 alt="Camelot-OS World Tree - The Sovereign Context Engine"
                 className="w-full h-full object-contain object-center transition-all duration-700"
                 style={{
-                  filter: activeTreePicture === 'pic1_hud' 
-                    ? 'hue-rotate(25deg) contrast(1.15) saturate(1.2)' 
-                    : 'none'
+                  filter:
+                    activeTreePicture === 'pic1_hud'
+                      ? 'hue-rotate(25deg) contrast(1.15) saturate(1.2)'
+                      : 'none',
                 }}
                 onError={(e) => {
                   // Fallback to high-res CDN if local public cache delays
-                  (e.currentTarget as HTMLImageElement).src = 'https://i.postimg.cc/Lssx07X3/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png';
+                  (e.currentTarget as HTMLImageElement).src =
+                    'https://i.postimg.cc/Lssx07X3/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png';
                 }}
               />
 
@@ -564,21 +619,29 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             <div className="p-4 bg-black/80 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <span className="text-xs font-mono text-slate-400">2D/3D Morph Blend:</span>
-                <input 
-                  type="range" 
-                  min="0" 
-                  max="100" 
-                  value={Math.round(morphBlend * 100)} 
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={Math.round(morphBlend * 100)}
                   onChange={(e) => setMorphBlend(Number(e.target.value) / 100)}
                   className="w-36 accent-[#D4AF37] cursor-pointer"
                 />
-                <span className="text-xs font-mono text-[#D4AF37] font-bold">{(morphBlend * 100).toFixed(0)}% 3D</span>
+                <span className="text-xs font-mono text-[#D4AF37] font-bold">
+                  {(morphBlend * 100).toFixed(0)}% 3D
+                </span>
               </div>
 
               <div className="flex items-center gap-6 font-mono text-xs">
-                <span className="text-slate-400">Total Nodes: <strong className="text-white">10,428</strong></span>
-                <span className="text-slate-400">Active Paths: <strong className="text-emerald-400">1,284</strong></span>
-                <span className="text-slate-400">Avg Degree: <strong className="text-purple-300">2.91</strong></span>
+                <span className="text-slate-400">
+                  Total Nodes: <strong className="text-white">10,428</strong>
+                </span>
+                <span className="text-slate-400">
+                  Active Paths: <strong className="text-emerald-400">1,284</strong>
+                </span>
+                <span className="text-slate-400">
+                  Avg Degree: <strong className="text-purple-300">2.91</strong>
+                </span>
                 <button
                   id="descend-to-roots-btn"
                   onClick={() => scrollToSection('stratum-vfs-roots')}
@@ -596,7 +659,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
       {/* =========================================================================
           SECTION 2: PICTURES 3, 4, 5 - BOTTOM HOUSING THE VFS SYSTEM & VPS FILE EXPLORER
          ========================================================================= */}
-      <section id="stratum-vfs-roots" className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-12 pb-16 border-t border-emerald-500/20">
+      <section
+        id="stratum-vfs-roots"
+        className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-12 pb-16 border-t border-emerald-500/20"
+      >
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -609,7 +675,8 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                 Open Viking VFS Roots & VPS File Explorer
               </h2>
               <p className="text-sm text-slate-400 max-w-2xl mt-1">
-                Physical Media ⟷ Symbolic Memory ⟷ Sovereign Intelligence. Fiber-optic root conduits routing zero-copy data slabs across Lady Mnemosyne and Lady Alexandria mounts.
+                Physical Media ⟷ Symbolic Memory ⟷ Sovereign Intelligence. Fiber-optic root conduits
+                routing zero-copy data slabs across Lady Mnemosyne and Lady Alexandria mounts.
               </p>
             </div>
 
@@ -617,7 +684,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             <div className="flex items-center gap-1 bg-black/80 border border-emerald-500/30 p-1.5 rounded-xl text-xs font-mono">
               <button
                 id="select-pic3-btn"
-                onClick={() => { setActiveVfsPicture('pic3_reflective'); if (soundEnabled) audioEngine.playClick(); }}
+                onClick={() => {
+                  setActiveVfsPicture('pic3_reflective');
+                  if (soundEnabled) audioEngine.playClick();
+                }}
                 className={`px-2.5 py-1.5 rounded-lg transition-all ${
                   activeVfsPicture === 'pic3_reflective'
                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-400/50'
@@ -628,7 +698,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
               </button>
               <button
                 id="select-pic4-btn"
-                onClick={() => { setActiveVfsPicture('pic4_hud_roots'); if (soundEnabled) audioEngine.playClick(); }}
+                onClick={() => {
+                  setActiveVfsPicture('pic4_hud_roots');
+                  if (soundEnabled) audioEngine.playClick();
+                }}
                 className={`px-2.5 py-1.5 rounded-lg transition-all ${
                   activeVfsPicture === 'pic4_hud_roots'
                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-400/50'
@@ -639,7 +712,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
               </button>
               <button
                 id="select-pic5-btn"
-                onClick={() => { setActiveVfsPicture('pic5_zoomed_roots'); if (soundEnabled) audioEngine.playClick(); }}
+                onClick={() => {
+                  setActiveVfsPicture('pic5_zoomed_roots');
+                  if (soundEnabled) audioEngine.playClick();
+                }}
                 className={`px-2.5 py-1.5 rounded-lg transition-all ${
                   activeVfsPicture === 'pic5_zoomed_roots'
                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-400/50'
@@ -673,9 +749,13 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-xs text-cyan-300">LADY MNEMOSYNE</span>
-                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 rounded">ONLINE</span>
+                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 rounded">
+                          ONLINE
+                        </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 font-mono">/vfs/mempalace/ • 1,024,768 Vector Nodes (12.4 GB)</p>
+                      <p className="text-[11px] text-slate-400 font-mono">
+                        /vfs/mempalace/ • 1,024,768 Vector Nodes (12.4 GB)
+                      </p>
                       <div className="w-full bg-slate-800 h-1 rounded-full mt-1.5 overflow-hidden">
                         <div className="bg-cyan-400 h-full w-[88%]" />
                       </div>
@@ -689,9 +769,13 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-xs text-amber-300">LADY ALEXANDRIA</span>
-                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 rounded">ONLINE</span>
+                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 rounded">
+                          ONLINE
+                        </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 font-mono">/vfs/refractions/ • 512,944 Persona Templates (8.7 GB)</p>
+                      <p className="text-[11px] text-slate-400 font-mono">
+                        /vfs/refractions/ • 512,944 Persona Templates (8.7 GB)
+                      </p>
                       <div className="w-full bg-slate-800 h-1 rounded-full mt-1.5 overflow-hidden">
                         <div className="bg-amber-400 h-full w-[65%]" />
                       </div>
@@ -731,12 +815,16 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <Folder className="w-4 h-4 text-emerald-400" />
-                    <span className="font-mono text-xs font-bold text-white tracking-wider">VPS VFS FILE EXPLORER</span>
+                    <span className="font-mono text-xs font-bold text-white tracking-wider">
+                      VPS VFS FILE EXPLORER
+                    </span>
                     <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950 text-emerald-400 border border-emerald-500/30">
                       MOUNT: /vfs
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-slate-400">Host: vps3573819 (104.234.50.84)</span>
+                  <span className="text-xs font-mono text-slate-400">
+                    Host: vps3573819 (104.234.50.84)
+                  </span>
                 </div>
 
                 {/* Directory Navigation Tree */}
@@ -748,11 +836,15 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
 
                   {/* /vfs folder */}
                   <div className="pl-3 space-y-1">
-                    <div 
+                    <div
                       onClick={() => toggleFolder('/vfs')}
                       className="flex items-center gap-1.5 text-emerald-400 cursor-pointer hover:bg-white/5 py-0.5 px-1 rounded"
                     >
-                      {expandedFolders['/vfs'] ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                      {expandedFolders['/vfs'] ? (
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      )}
                       <Folder className="w-3.5 h-3.5 text-emerald-400" />
                       <span className="font-bold">/vfs</span>
                     </div>
@@ -760,18 +852,22 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                     {expandedFolders['/vfs'] && (
                       <div className="pl-4 space-y-1 border-l border-emerald-500/20 ml-1">
                         {/* /vfs/mempalace */}
-                        <div 
+                        <div
                           onClick={() => toggleFolder('/vfs/mempalace')}
                           className="flex items-center gap-1.5 text-cyan-300 cursor-pointer hover:bg-white/5 py-0.5 px-1 rounded"
                         >
-                          {expandedFolders['/vfs/mempalace'] ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                          {expandedFolders['/vfs/mempalace'] ? (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          )}
                           <Folder className="w-3.5 h-3.5 text-cyan-400" />
                           <span>mempalace/ (Lady Mnemosyne)</span>
                         </div>
 
                         {expandedFolders['/vfs/mempalace'] && (
                           <div className="pl-5 space-y-0.5 border-l border-cyan-500/20 ml-1">
-                            <div 
+                            <div
                               onClick={() => handleSelectFile('/vfs/mempalace/embeddings_768d.bin')}
                               className={`flex items-center gap-2 px-2 py-1 rounded cursor-pointer transition-all ${
                                 selectedVfsPath === '/vfs/mempalace/embeddings_768d.bin'
@@ -784,7 +880,7 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                               <span className="ml-auto text-[10px] text-slate-500">8.4 GB</span>
                             </div>
 
-                            <div 
+                            <div
                               onClick={() => handleSelectFile('/vfs/mempalace/episodic_slabs.wal')}
                               className={`flex items-center gap-2 px-2 py-1 rounded cursor-pointer transition-all ${
                                 selectedVfsPath === '/vfs/mempalace/episodic_slabs.wal'
@@ -797,8 +893,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                               <span className="ml-auto text-[10px] text-slate-500">2.1 GB</span>
                             </div>
 
-                            <div 
-                              onClick={() => handleSelectFile('/vfs/mempalace/mnemosyne_kg.parquet')}
+                            <div
+                              onClick={() =>
+                                handleSelectFile('/vfs/mempalace/mnemosyne_kg.parquet')
+                              }
                               className={`flex items-center gap-2 px-2 py-1 rounded cursor-pointer transition-all ${
                                 selectedVfsPath === '/vfs/mempalace/mnemosyne_kg.parquet'
                                   ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40'
@@ -813,19 +911,25 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                         )}
 
                         {/* /vfs/refractions */}
-                        <div 
+                        <div
                           onClick={() => toggleFolder('/vfs/refractions')}
                           className="flex items-center gap-1.5 text-amber-300 cursor-pointer hover:bg-white/5 py-0.5 px-1 rounded"
                         >
-                          {expandedFolders['/vfs/refractions'] ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                          {expandedFolders['/vfs/refractions'] ? (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          )}
                           <Folder className="w-3.5 h-3.5 text-amber-400" />
                           <span>refractions/ (Lady Alexandria)</span>
                         </div>
 
                         {expandedFolders['/vfs/refractions'] && (
                           <div className="pl-5 space-y-0.5 border-l border-amber-500/20 ml-1">
-                            <div 
-                              onClick={() => handleSelectFile('/vfs/refractions/sir_codex_profile.json')}
+                            <div
+                              onClick={() =>
+                                handleSelectFile('/vfs/refractions/sir_codex_profile.json')
+                              }
                               className={`flex items-center gap-2 px-2 py-1 rounded cursor-pointer transition-all ${
                                 selectedVfsPath === '/vfs/refractions/sir_codex_profile.json'
                                   ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
@@ -837,8 +941,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                               <span className="ml-auto text-[10px] text-slate-500">24 KB</span>
                             </div>
 
-                            <div 
-                              onClick={() => handleSelectFile('/vfs/refractions/heimdall_sentry.wasm')}
+                            <div
+                              onClick={() =>
+                                handleSelectFile('/vfs/refractions/heimdall_sentry.wasm')
+                              }
                               className={`flex items-center gap-2 px-2 py-1 rounded cursor-pointer transition-all ${
                                 selectedVfsPath === '/vfs/refractions/heimdall_sentry.wasm'
                                   ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
@@ -883,7 +989,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                     <button
                       id="vfs-dma-sync-btn"
                       onClick={() => {
-                        setVfsLog(`Initiated zero-copy DMA sync for ${selectedVfsPath}... Complete (0.19ms)`);
+                        setVfsLog(
+                          `Initiated zero-copy DMA sync for ${selectedVfsPath}... Complete (0.19ms)`,
+                        );
                         if (soundEnabled) audioEngine.playCommandExecute();
                       }}
                       className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-black font-bold font-mono text-xs transition-all flex items-center gap-1.5"
@@ -894,7 +1002,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                     <button
                       id="vfs-verify-z3-btn"
                       onClick={() => {
-                        setVfsLog(`Z3 Invariant Check: Memory bounds for ${selectedVfsPath} strictly within 8GB ceiling.`);
+                        setVfsLog(
+                          `Z3 Invariant Check: Memory bounds for ${selectedVfsPath} strictly within 8GB ceiling.`,
+                        );
                         if (soundEnabled) audioEngine.playBrainSync();
                       }}
                       className="px-3 py-1.5 rounded-lg bg-purple-900/50 hover:bg-purple-800 text-purple-200 border border-purple-500/40 font-mono text-xs transition-all"
@@ -924,7 +1034,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
       {/* =========================================================================
           SECTION 3: PICTURE 6 - TRANSITIONING TO THE OPEN NOTEBOOK INTERFACE
          ========================================================================= */}
-      <section id="stratum-twin-brains" className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-12 pb-16 border-t border-purple-500/20">
+      <section
+        id="stratum-twin-brains"
+        className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-12 pb-16 border-t border-purple-500/20"
+      >
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -937,7 +1050,8 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                 Dynamic Twin Brains & Open Notebook Interface
               </h2>
               <p className="text-sm text-slate-400 max-w-2xl mt-1">
-                Local Open Core (100% Sovereign Private, Golden Mechanical Gears) ⟷ Cloud LM Wrapper (100% Cloud Scale, Cyan Fiber Synapses). Connected to Memcastle Redis Configurator.
+                Local Open Core (100% Sovereign Private, Golden Mechanical Gears) ⟷ Cloud LM Wrapper
+                (100% Cloud Scale, Cyan Fiber Synapses). Connected to Memcastle Redis Configurator.
               </p>
             </div>
 
@@ -951,7 +1065,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             {/* Top/Left Col: Twin Brains Slider & Dials */}
             <div className="lg:col-span-7 rounded-2xl border border-purple-500/30 bg-black/80 p-5 shadow-2xl space-y-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="font-mono text-xs font-bold text-white tracking-wider">DYNAMIC TWIN BRAINS ENGINE</span>
+                <span className="font-mono text-xs font-bold text-white tracking-wider">
+                  DYNAMIC TWIN BRAINS ENGINE
+                </span>
                 <span className="text-xs font-mono text-purple-300">BALANCE CONTROLLER</span>
               </div>
 
@@ -961,8 +1077,12 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                   <div className="w-12 h-12 rounded-xl bg-amber-900/40 border border-amber-400/50 mx-auto flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20">
                     ⚙️
                   </div>
-                  <h3 className="font-bold text-xs text-amber-300 font-mono uppercase">LOCAL_OPEN_CORE</h3>
-                  <p className="text-[11px] text-slate-400">100% Sovereign Private • WASI Offline Runtime • Zero Telemetry Leak</p>
+                  <h3 className="font-bold text-xs text-amber-300 font-mono uppercase">
+                    LOCAL_OPEN_CORE
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
+                    100% Sovereign Private • WASI Offline Runtime • Zero Telemetry Leak
+                  </p>
                   <span className="inline-block px-2 py-0.5 rounded font-mono text-[10px] bg-amber-900/60 text-amber-200">
                     {100 - privateVsCloudBalance}% Sovereign Weight
                   </span>
@@ -972,8 +1092,12 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                   <div className="w-12 h-12 rounded-xl bg-cyan-900/40 border border-cyan-400/50 mx-auto flex items-center justify-center text-2xl shadow-lg shadow-cyan-500/20">
                     🧠
                   </div>
-                  <h3 className="font-bold text-xs text-cyan-300 font-mono uppercase">CLOUD_LM_WRAPPER</h3>
-                  <p className="text-[11px] text-slate-400">100% Cloud Scale • Gemini 3.8 Pro Reasoning • 1M Token Manifold</p>
+                  <h3 className="font-bold text-xs text-cyan-300 font-mono uppercase">
+                    CLOUD_LM_WRAPPER
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
+                    100% Cloud Scale • Gemini 3.8 Pro Reasoning • 1M Token Manifold
+                  </p>
                   <span className="inline-block px-2 py-0.5 rounded font-mono text-[10px] bg-cyan-900/60 text-cyan-200">
                     {privateVsCloudBalance}% Cloud Scale
                   </span>
@@ -986,7 +1110,7 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                   <span className="text-amber-400 font-bold">100% Sovereign Private</span>
                   <span className="text-cyan-400 font-bold">100% Cloud Scale</span>
                 </div>
-                <input 
+                <input
                   type="range"
                   min="0"
                   max="100"
@@ -1003,7 +1127,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
 
               {/* Interactive Open Notebook Prompt & Synthesis Workspace */}
               <div className="space-y-3 pt-2">
-                <span className="font-mono text-xs text-slate-300 font-bold block">OPEN NOTEBOOK SCRATCHPAD:</span>
+                <span className="font-mono text-xs text-slate-300 font-bold block">
+                  OPEN NOTEBOOK SCRATCHPAD:
+                </span>
                 <textarea
                   id="notebook-prompt-input"
                   value={notebookPrompt}
@@ -1019,7 +1145,11 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                   className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-mono text-xs font-bold transition-all flex items-center gap-2 shadow-lg"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isSynthesizing ? 'Synthesizing with Twin Brains...' : 'Execute Twin-Brain Synthesis'}</span>
+                  <span>
+                    {isSynthesizing
+                      ? 'Synthesizing with Twin Brains...'
+                      : 'Execute Twin-Brain Synthesis'}
+                  </span>
                 </button>
 
                 {notebookOutput && (
@@ -1034,7 +1164,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             <div className="lg:col-span-5 rounded-2xl border border-cyan-500/30 bg-black/80 p-5 shadow-2xl space-y-6 flex flex-col justify-between">
               <div className="space-y-5">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span className="font-mono text-xs font-bold text-white tracking-wider">MEMCASTLE REDIS CONFIGURATOR</span>
+                  <span className="font-mono text-xs font-bold text-white tracking-wider">
+                    MEMCASTLE REDIS CONFIGURATOR
+                  </span>
                   <span className="text-xs font-mono text-cyan-400">REDIS_MEM_CASTLE v1</span>
                 </div>
 
@@ -1047,22 +1179,31 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                   <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
                     <div className="bg-gradient-to-r from-cyan-400 to-purple-500 h-full w-[87%]" />
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono block">Enforces 8GB Scarcity Protocol. Zero heap spills.</span>
+                  <span className="text-[10px] text-slate-400 font-mono block">
+                    Enforces 8GB Scarcity Protocol. Zero heap spills.
+                  </span>
                 </div>
 
                 {/* Memory Slab Visual Cylinders */}
                 <div>
-                  <span className="text-xs font-mono text-slate-300 block mb-2">ACTIVE REDIS MEMORY CYLINDERS:</span>
+                  <span className="text-xs font-mono text-slate-300 block mb-2">
+                    ACTIVE REDIS MEMORY CYLINDERS:
+                  </span>
                   <div className="grid grid-cols-4 gap-2">
                     {[1, 2, 3, 4, 5, 6, 7, 8].map((cyl) => (
-                      <div key={cyl} className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-center">
+                      <div
+                        key={cyl}
+                        className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-center"
+                      >
                         <div className="h-10 bg-cyan-900/30 rounded border border-cyan-400/40 flex items-end overflow-hidden p-0.5">
-                          <div 
+                          <div
                             className="w-full bg-cyan-400 rounded-sm"
-                            style={{ height: `${60 + (cyl * 4)}%` }}
+                            style={{ height: `${60 + cyl * 4}%` }}
                           />
                         </div>
-                        <span className="text-[9px] font-mono text-cyan-300 mt-1 block">Slab #{cyl}</span>
+                        <span className="text-[9px] font-mono text-cyan-300 mt-1 block">
+                          Slab #{cyl}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -1076,7 +1217,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                       {(['SOVEREIGN_PINNED', 'LRU', 'LFU'] as const).map((pol) => (
                         <button
                           key={pol}
-                          onClick={() => { setRedisEvictionPolicy(pol); if (soundEnabled) audioEngine.playClick(); }}
+                          onClick={() => {
+                            setRedisEvictionPolicy(pol);
+                            if (soundEnabled) audioEngine.playClick();
+                          }}
                           className={`py-1.5 px-2 rounded-lg text-[10px] font-bold transition-all ${
                             redisEvictionPolicy === pol
                               ? 'bg-cyan-500 text-black shadow-md'
@@ -1094,7 +1238,7 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                       <span>SLAB TTL (SECONDS):</span>
                       <span className="text-cyan-300 font-bold">{redisSlabTtl}s</span>
                     </div>
-                    <input 
+                    <input
                       type="range"
                       min="60"
                       max="86400"
@@ -1126,7 +1270,10 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
       {/* =========================================================================
           SECTION 4: PICTURE 7 - TRANSITION TO THE THRONE ROOM & COUNCIL OF MAGES
          ========================================================================= */}
-      <section id="stratum-throne-room" className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-12 pb-20 border-t border-[#D4AF37]/30">
+      <section
+        id="stratum-throne-room"
+        className="relative min-h-screen p-6 max-w-7xl mx-auto flex flex-col justify-between pt-12 pb-20 border-t border-[#D4AF37]/30"
+      >
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -1139,7 +1286,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                 The Throne Room & Council of Mages
               </h2>
               <p className="text-sm text-slate-400 max-w-2xl mt-1">
-                Memcastle Control Console. All 10 Knights of the Kingdom assembled around the Yggdrasil table with Heimdall the Gatekeeper and the Bifrost 3D ➔ 2D Translation Engine.
+                Memcastle Control Console. All 10 Knights of the Kingdom assembled around the
+                Yggdrasil table with Heimdall the Gatekeeper and the Bifrost 3D ➔ 2D Translation
+                Engine.
               </p>
             </div>
 
@@ -1161,12 +1310,14 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
 
               <div className="space-y-1.5">
                 {ARCH_LAYERS.map((layer) => (
-                  <div 
+                  <div
                     key={layer.id}
                     className="p-2 rounded-lg bg-white/5 border border-white/5 hover:border-[#D4AF37]/40 transition-all font-mono"
                   >
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold" style={{ color: layer.color }}>{layer.id} {layer.name}</span>
+                      <span className="font-bold" style={{ color: layer.color }}>
+                        {layer.id} {layer.name}
+                      </span>
                     </div>
                     <span className="text-[9px] text-slate-400 block truncate">{layer.desc}</span>
                   </div>
@@ -1175,7 +1326,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
 
               {/* Gate Checklist */}
               <div className="pt-2 border-t border-white/10 space-y-1 font-mono text-[10px]">
-                <span className="text-emerald-400 font-bold block mb-1">HEIMDALL GATE ENCLAVE:</span>
+                <span className="text-emerald-400 font-bold block mb-1">
+                  HEIMDALL GATE ENCLAVE:
+                </span>
                 {Object.entries(gateStatus).map(([k, ok]) => (
                   <div key={k} className="flex justify-between items-center text-slate-300">
                     <span className="capitalize">{k}:</span>
@@ -1276,7 +1429,7 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
                     'Summon All Knights for Security Audit',
                     'Order Sir Codex to Compile WASI Filters',
                     'Command Heimdall to Seal Bifrost',
-                    'Order Lady Mnemosyne to Re-index Vector Nodes'
+                    'Order Lady Mnemosyne to Re-index Vector Nodes',
                   ].map((preset) => (
                     <button
                       key={preset}
@@ -1299,7 +1452,9 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
             {/* Right Col: Active Summon Card (Lady Mnemosyne / Active Mage) */}
             <div className="lg:col-span-3 rounded-2xl border border-cyan-500/40 bg-black/90 p-5 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-mono text-cyan-400 uppercase font-bold tracking-wider">SUMMON ACTIVE</span>
+                <span className="text-xs font-mono text-cyan-400 uppercase font-bold tracking-wider">
+                  SUMMON ACTIVE
+                </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40">
                   ONLINE
                 </span>
@@ -1346,11 +1501,13 @@ export const SovereignWorldTreeScrollingExperience: React.FC<SovereignScrollingP
 
               {/* Core Directives */}
               <div className="pt-2 border-t border-white/10 space-y-1">
-                <span className="text-[10px] font-mono text-slate-400 block font-bold">CORE DIRECTIVES:</span>
+                <span className="text-[10px] font-mono text-slate-400 block font-bold">
+                  CORE DIRECTIVES:
+                </span>
                 <div className="flex flex-wrap gap-1">
                   {selectedMage.directives.map((dir) => (
-                    <span 
-                      key={dir} 
+                    <span
+                      key={dir}
                       className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 border border-white/10 text-slate-300"
                     >
                       {dir}

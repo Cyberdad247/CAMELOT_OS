@@ -135,7 +135,9 @@ router.get('/knights/:name/inspect', (req, res) => {
   const name = req.params.name.toUpperCase();
   const knight = KNIGHTS[name];
   if (!knight) {
-    return res.status(404).send(`<div class="text-red-400 text-xs">Knight '${name}' not found.</div>`);
+    return res
+      .status(404)
+      .send(`<div class="text-red-400 text-xs">Knight '${name}' not found.</div>`);
   }
 
   res.send(`
@@ -233,11 +235,11 @@ function highlightAsmLine(text: string): string {
   let formatted = escapeHtml(text);
   formatted = formatted.replace(
     /\b(movq|movl|imull|pushq|popq|retq|ret|sub|str|ldr|mul|add|local\.get|i32\.mul|func|module|export)\b/g,
-    '<span class="text-[#D4AF37] font-semibold">$1</span>'
+    '<span class="text-[#D4AF37] font-semibold">$1</span>',
   );
   formatted = formatted.replace(
     /(%rbp|%rsp|%edi|%eax|w0|sp|\$p0|\$square)/g,
-    '<span class="text-cyan-400">$1</span>'
+    '<span class="text-cyan-400">$1</span>',
   );
   return formatted;
 }
@@ -254,33 +256,46 @@ function generateDisassembly(
   code: string,
   language: string,
   target: string,
-  options: DisassemblyOptions = {}
+  options: DisassemblyOptions = {},
 ): { lines: DisassemblyLine[]; elapsedMs: number; outputBytes: number } {
   const start = Date.now();
-  const rawLines: { text: string; sourceLine?: number; isDirective?: boolean; isLabel?: boolean }[] = [];
+  const rawLines: {
+    text: string;
+    sourceLine?: number;
+    isDirective?: boolean;
+    isLabel?: boolean;
+  }[] = [];
 
   if (target === 'aarch64') {
     rawLines.push(
       { text: '// Target: aarch64-unknown-linux-gnu (Raspberry Pi 5 / ARM64)', isDirective: true },
       { text: '.arch armv8-a', isDirective: true },
-      { text: options.demangle ? 'solution::square:' : '_ZN8solution6square17h4f2aE:', isLabel: true, sourceLine: 1 },
+      {
+        text: options.demangle ? 'solution::square:' : '_ZN8solution6square17h4f2aE:',
+        isLabel: true,
+        sourceLine: 1,
+      },
       { text: '    sub     sp, sp, #16', sourceLine: 1 },
       { text: '    str     w0, [sp, 12]', sourceLine: 2 },
       { text: '    ldr     w0, [sp, 12]', sourceLine: 2 },
       { text: '    mul     w0, w0, w0', sourceLine: 2 },
       { text: '    add     sp, sp, 16', sourceLine: 3 },
-      { text: '    ret', sourceLine: 3 }
+      { text: '    ret', sourceLine: 3 },
     );
   } else if (target === 'wasm') {
     rawLines.push(
       { text: ';; Target: wasm32-wasi / WebAssembly Text (WAT)', isDirective: true },
       { text: '(module', isDirective: true },
       { text: '  (type $t0 (func (param i32) (result i32)))', isDirective: true },
-      { text: '  (func $square (type $t0) (param $p0 i32) (result i32)', isLabel: true, sourceLine: 1 },
+      {
+        text: '  (func $square (type $t0) (param $p0 i32) (result i32)',
+        isLabel: true,
+        sourceLine: 1,
+      },
       { text: '    local.get $p0', sourceLine: 2 },
       { text: '    local.get $p0', sourceLine: 2 },
       { text: '    i32.mul)', sourceLine: 2 },
-      { text: '  (export "square" (func $square)))', isDirective: true, sourceLine: 3 }
+      { text: '  (export "square" (func $square)))', isDirective: true, sourceLine: 3 },
     );
   } else if (target === 'symbolect') {
     rawLines.push(
@@ -289,15 +304,22 @@ function generateDisassembly(
       { text: `⟨Source: ${language} | Length: ${code.length} bytes⟩`, isDirective: true },
       { text: '⟨State: |Ψ⟩ = α|Source⟩ + β|Assembly⟩ + γ|Symbol⟩⟩', sourceLine: 1 },
       { text: '⟨Proof: Z3_FORMAL_SAT | Entropy: 0.012 nat⟩', sourceLine: 2 },
-      { text: '|Output: ⟨RetVal: Deterministic ⊗ O(1) Memory⟩⟩', sourceLine: 3 }
+      { text: '|Output: ⟨RetVal: Deterministic ⊗ O(1) Memory⟩⟩', sourceLine: 3 },
     );
   } else {
     // Default: x86_64
     rawLines.push(
       { text: '.file "solution.rs"', isDirective: true },
       { text: '.text', isDirective: true },
-      { text: '.globl ' + (options.demangle ? 'solution::square' : '_ZN8solution6square17h4f2aE'), isDirective: true },
-      { text: options.demangle ? 'solution::square:' : '_ZN8solution6square17h4f2aE:', isLabel: true, sourceLine: 1 },
+      {
+        text: '.globl ' + (options.demangle ? 'solution::square' : '_ZN8solution6square17h4f2aE'),
+        isDirective: true,
+      },
+      {
+        text: options.demangle ? 'solution::square:' : '_ZN8solution6square17h4f2aE:',
+        isLabel: true,
+        sourceLine: 1,
+      },
       { text: '.cfi_startproc', isDirective: true },
       { text: '    pushq   %rbp', sourceLine: 1 },
       { text: '    movq    %rsp, %rbp', sourceLine: 1 },
@@ -306,16 +328,18 @@ function generateDisassembly(
       { text: '    imull   -4(%rbp), %eax', sourceLine: 2 },
       { text: '    popq    %rbp', sourceLine: 3 },
       { text: '    retq', sourceLine: 3 },
-      { text: '.cfi_endproc', isDirective: true }
+      { text: '.cfi_endproc', isDirective: true },
     );
   }
 
   let filtered = rawLines;
   if (options.filterDirectives) {
-    filtered = filtered.filter(l => !l.isDirective || l.text.startsWith('//') || l.text.startsWith(';;'));
+    filtered = filtered.filter(
+      (l) => !l.isDirective || l.text.startsWith('//') || l.text.startsWith(';;'),
+    );
   }
   if (options.filterLabels) {
-    filtered = filtered.filter(l => !l.isLabel || l.text.includes(':'));
+    filtered = filtered.filter((l) => !l.isLabel || l.text.includes(':'));
   }
 
   const lines: DisassemblyLine[] = filtered.map((l, idx) => ({
@@ -327,7 +351,7 @@ function generateDisassembly(
   }));
 
   const elapsedMs = Math.max(1, Date.now() - start);
-  const totalText = lines.map(l => l.text).join('\n');
+  const totalText = lines.map((l) => l.text).join('\n');
   const outputBytes = Buffer.byteLength(totalText, 'utf8');
 
   return { lines, elapsedMs, outputBytes };
@@ -335,16 +359,16 @@ function generateDisassembly(
 
 function renderDisassemblyCard(
   target: string,
-  result: { lines: DisassemblyLine[]; elapsedMs: number; outputBytes: number }
+  result: { lines: DisassemblyLine[]; elapsedMs: number; outputBytes: number },
 ): string {
   const renderedLines = result.lines
     .map(
-      line =>
+      (line) =>
         `<div class="flex hover:bg-neutral-800/40 px-2 py-0.5 rounded transition">
           <span class="w-8 text-neutral-600 select-none text-right pr-3">${line.lineNum}</span>
           <span class="flex-1 font-mono">${highlightAsmLine(line.text)}</span>
           ${line.sourceLine ? `<span class="text-[10px] text-neutral-600 select-none px-1 rounded bg-neutral-900 border border-neutral-800">L${line.sourceLine}</span>` : ''}
-        </div>`
+        </div>`,
     )
     .join('\n');
 
@@ -376,7 +400,7 @@ router.get('/explorer', (_req, res) => {
     'pub fn square(num: i32) -> i32 {\n    num * num\n}',
     'rust',
     'x86_64',
-    { demangle: true, filterDirectives: true }
+    { demangle: true, filterDirectives: true },
   );
 
   res.send(`
@@ -512,7 +536,9 @@ function parseAndConcretizeSpec(rawSpec: string): ConcretizedCartridgeResult {
   const strictlyDenied = ['auto_deploy', 'direct_main_branch_write', 'secret.export'];
   for (const v of activeVariants) {
     if (strictlyDenied.includes(v)) {
-      throw new Error(`Security conflict: variant '+${v}' is strictly denied for cartridge '${name}'`);
+      throw new Error(
+        `Security conflict: variant '+${v}' is strictly denied for cartridge '${name}'`,
+      );
     }
   }
 
@@ -555,7 +581,7 @@ router.post('/cartridges/concretize', (req, res) => {
         <div class="grid grid-cols-2 gap-2 text-neutral-400">
           <p><span class="text-neutral-500">Target Arch:</span> <code class="text-neutral-200">${r.arch}</code></p>
           <p><span class="text-neutral-500">RAM Allocation:</span> <span class="text-emerald-400">${r.allocatedRamMb} MB</span> / 4096 MB Max</p>
-          <p><span class="text-neutral-500">Active Variants:</span> ${r.activeVariants.map(v => `<span class="text-cyan-400">+${v}</span>`).join(' ') || 'none'}</p>
+          <p><span class="text-neutral-500">Active Variants:</span> ${r.activeVariants.map((v) => `<span class="text-cyan-400">+${v}</span>`).join(' ') || 'none'}</p>
           <p><span class="text-neutral-500">Bound Spawner:</span> <code class="text-neutral-300">${r.boundProviders.microvm_spawner}</code></p>
         </div>
         <div class="pt-2 border-t border-neutral-800 space-y-1 text-[11px]">
@@ -606,7 +632,6 @@ router.get('/worldtree', (_req, res) => {
   `);
 });
 
-
 interface RiskGuardAction {
   actionId: string;
   actionType: string;
@@ -633,26 +658,26 @@ const excaliburState: {
   activeIntent: string;
   pendingRiskGuardAction: RiskGuardAction | null;
 } = {
-    deviceId: 'vashawns-s26-ultra',
-    tailscaleIp: '100.106.246.126',
-    soc: 'Snapdragon 8 Elite (SM8750)',
-    gpu: 'Qualcomm Adreno 840',
-    refreshHz: 120,
-    ramUsedMb: 1420,
-    ramLimitMb: 3584,
-    batteryPct: 88,
-    temperatureC: 32.4,
-    pingMs: 14,
-    agentMode: 'IDLE',
-    dynamicIslandState: 'COMPACT',
-    torchActive: false,
-    activeIntent: 'NONE',
-    pendingRiskGuardAction: null,
+  deviceId: 'vashawns-s26-ultra',
+  tailscaleIp: '100.106.246.126',
+  soc: 'Snapdragon 8 Elite (SM8750)',
+  gpu: 'Qualcomm Adreno 840',
+  refreshHz: 120,
+  ramUsedMb: 1420,
+  ramLimitMb: 3584,
+  batteryPct: 88,
+  temperatureC: 32.4,
+  pingMs: 14,
+  agentMode: 'IDLE',
+  dynamicIslandState: 'COMPACT',
+  torchActive: false,
+  activeIntent: 'NONE',
+  pendingRiskGuardAction: null,
 };
 function renderDynamicIslandFragment() {
-    const isExpanded = excaliburState.dynamicIslandState === 'EXPANDED';
-    if (!isExpanded) {
-        return `
+  const isExpanded = excaliburState.dynamicIslandState === 'EXPANDED';
+  if (!isExpanded) {
+    return `
       <div id="dynamic-island-pill" class="flex items-center justify-between bg-black/90 border border-neutral-700/80 rounded-full px-4 py-2 shadow-lg backdrop-blur-md transition-all duration-300">
         <div class="flex items-center space-x-2">
           <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
@@ -667,8 +692,8 @@ function renderDynamicIslandFragment() {
         </div>
       </div>
     `;
-    }
-    return `
+  }
+  return `
     <div id="dynamic-island-pill" class="bg-black/95 border border-cyan-500/40 rounded-2xl p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 space-y-3">
       <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
         <div class="flex items-center space-x-2">
@@ -704,7 +729,7 @@ function renderDynamicIslandFragment() {
   `;
 }
 function renderTelemetryStrip() {
-    return `
+  return `
     <div id="excalibur-telemetry-strip" class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono">
       <div class="bg-neutral-900/60 border border-neutral-800 p-3 rounded-lg">
         <span class="text-neutral-500 block text-[10px] uppercase">Display / Refresh</span>
@@ -730,9 +755,9 @@ function renderTelemetryStrip() {
   `;
 }
 function renderRiskGuardPanel() {
-    if (excaliburState.pendingRiskGuardAction) {
-        const act = excaliburState.pendingRiskGuardAction;
-        return `
+  if (excaliburState.pendingRiskGuardAction) {
+    const act = excaliburState.pendingRiskGuardAction;
+    return `
       <div id="riskguard-panel" class="border-2 border-red-500/80 bg-red-950/40 p-4 rounded-xl space-y-3 font-mono">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-red-400 flex items-center space-x-2">
@@ -756,8 +781,8 @@ function renderRiskGuardPanel() {
         </div>
       </div>
     `;
-    }
-    return `
+  }
+  return `
     <div id="riskguard-panel" class="border border-neutral-800 bg-neutral-900/50 p-4 rounded-xl font-mono text-xs text-neutral-400 space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-neutral-300 font-semibold flex items-center space-x-2">
@@ -773,7 +798,7 @@ function renderRiskGuardPanel() {
   `;
 }
 router.get('/excalibur', (_req, res) => {
-    res.send(`
+  res.send(`
     <div id="excalibur-cockpit-container" class="p-6 bg-neutral-950 text-neutral-200 font-mono min-h-screen">
       <!-- Top Bar -->
       <div class="border-b border-neutral-800 pb-4 mb-6 flex flex-wrap justify-between items-center gap-4">
@@ -905,134 +930,130 @@ router.get('/excalibur', (_req, res) => {
   `);
 });
 router.get('/excalibur/telemetry', (_req, res) => {
-    res.send(renderTelemetryStrip());
+  res.send(renderTelemetryStrip());
 });
 router.post('/excalibur/island/toggle', (_req, res) => {
-    excaliburState.dynamicIslandState =
-        excaliburState.dynamicIslandState === 'COMPACT' ? 'EXPANDED' : 'COMPACT';
-    res.send(renderDynamicIslandFragment());
+  excaliburState.dynamicIslandState =
+    excaliburState.dynamicIslandState === 'COMPACT' ? 'EXPANDED' : 'COMPACT';
+  res.send(renderDynamicIslandFragment());
 });
 router.post('/excalibur/intent/:type', (req, res) => {
-    const type = req.params.type;
-    if (type === 'torch') {
-        excaliburState.torchActive = !excaliburState.torchActive;
-        excaliburState.activeIntent = `TORCH_${excaliburState.torchActive ? 'ON' : 'OFF'}`;
-        res.send(`
+  const type = req.params.type;
+  if (type === 'torch') {
+    excaliburState.torchActive = !excaliburState.torchActive;
+    excaliburState.activeIntent = `TORCH_${excaliburState.torchActive ? 'ON' : 'OFF'}`;
+    res.send(`
       <div class="text-emerald-400 bg-emerald-950/40 p-2 rounded border border-emerald-800">
         ✓ Flashlight ${excaliburState.torchActive ? 'activated' : 'deactivated'} via CameraManager.setTorchMode()
       </div>
     `);
-    }
-    else if (type === 'alarm') {
-        excaliburState.activeIntent = 'ALARM_DISPATCHED';
-        res.send(`
+  } else if (type === 'alarm') {
+    excaliburState.activeIntent = 'ALARM_DISPATCHED';
+    res.send(`
       <div class="text-cyan-400 bg-cyan-950/40 p-2 rounded border border-cyan-800">
         ✓ Alarm dispatch: AlarmClock.ACTION_SET_ALARM (Skip UI) triggered on S26 Ultra.
       </div>
     `);
-    }
-    else if (type === 'media') {
-        excaliburState.activeIntent = 'MEDIA_PLAY_DISPATCHED';
-        res.send(`
+  } else if (type === 'media') {
+    excaliburState.activeIntent = 'MEDIA_PLAY_DISPATCHED';
+    res.send(`
       <div class="text-emerald-400 bg-emerald-950/40 p-2 rounded border border-emerald-800">
         ✓ MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH broadcast to audio player.
       </div>
     `);
-    }
-    else if (type === 'navigate') {
-        excaliburState.activeIntent = 'NAVIGATION_DISPATCHED';
-        res.send(`
+  } else if (type === 'navigate') {
+    excaliburState.activeIntent = 'NAVIGATION_DISPATCHED';
+    res.send(`
       <div class="text-purple-400 bg-purple-950/40 p-2 rounded border border-purple-800">
         ✓ Direct Navigation URI (google.navigation:q=) dispatched to S26 Ultra.
       </div>
     `);
-    }
-    else {
-        res.status(400).send(`<div class="text-red-400">Unknown intent type: ${type}</div>`);
-    }
+  } else {
+    res.status(400).send(`<div class="text-red-400">Unknown intent type: ${type}</div>`);
+  }
 });
 router.post('/excalibur/action', (req, res) => {
-    const action = req.body.action || 'click';
-    const target = req.body.target || '540, 1200';
-    excaliburState.agentMode = 'ACTING';
-    // Check if this triggers RiskGuard
-    if (target.toLowerCase().includes('pay') ||
-        target.toLowerCase().includes('delete') ||
-        target.toLowerCase().includes('checkout')) {
-        excaliburState.pendingRiskGuardAction = {
-            actionId: `act_${Date.now()}`,
-            actionType: action,
-            target,
-            evidenceText: `Detected '${target}' on screen element`,
-            riskLevel: 'HIGH',
-            timestamp: new Date().toISOString(),
-        };
-        excaliburState.agentMode = 'WAITING_APPROVAL';
-        res.send(`
+  const action = req.body.action || 'click';
+  const target = req.body.target || '540, 1200';
+  excaliburState.agentMode = 'ACTING';
+  // Check if this triggers RiskGuard
+  if (
+    target.toLowerCase().includes('pay') ||
+    target.toLowerCase().includes('delete') ||
+    target.toLowerCase().includes('checkout')
+  ) {
+    excaliburState.pendingRiskGuardAction = {
+      actionId: `act_${Date.now()}`,
+      actionType: action,
+      target,
+      evidenceText: `Detected '${target}' on screen element`,
+      riskLevel: 'HIGH',
+      timestamp: new Date().toISOString(),
+    };
+    excaliburState.agentMode = 'WAITING_APPROVAL';
+    res.send(`
       <div class="text-amber-400 bg-amber-950/40 p-2 rounded border border-amber-800">
         ⚠️ Action requires Iron Gate / RiskGuard authorization! Review the pending approval panel on the right.
       </div>
     `);
-        return;
-    }
-    res.send(`
+    return;
+  }
+  res.send(`
     <div class="text-emerald-400 bg-emerald-950/40 p-2 rounded border border-emerald-800">
       ✓ Dispatched <strong>${action}</strong> to <code>${target}</code> via ConeAccessibilityService.
     </div>
   `);
 });
 router.get('/excalibur/riskguard', (_req, res) => {
-    res.send(renderRiskGuardPanel());
+  res.send(renderRiskGuardPanel());
 });
 router.post('/excalibur/riskguard/resolve', (req, res) => {
-    const decision = req.query.decision === 'approve' ? 'approved' : 'rejected';
-    const act = excaliburState.pendingRiskGuardAction;
-    excaliburState.pendingRiskGuardAction = null;
-    excaliburState.agentMode = 'IDLE';
-    if (decision === 'approved' && act) {
-        res.send(`
+  const decision = req.query.decision === 'approve' ? 'approved' : 'rejected';
+  const act = excaliburState.pendingRiskGuardAction;
+  excaliburState.pendingRiskGuardAction = null;
+  excaliburState.agentMode = 'IDLE';
+  if (decision === 'approved' && act) {
+    res.send(`
       <div id="riskguard-panel" class="border border-emerald-800 bg-emerald-950/40 p-3 rounded-xl font-mono text-xs text-emerald-300">
         ✓ Operator Approved action <strong>${act.actionType}</strong> on <code>${act.target}</code>. Provenance receipt signed.
       </div>
     `);
-    }
-    else {
-        res.send(`
+  } else {
+    res.send(`
       <div id="riskguard-panel" class="border border-neutral-800 bg-neutral-900/40 p-3 rounded-xl font-mono text-xs text-neutral-400">
         ✕ Action aborted by Operator. Screen returned to safe baseline.
       </div>
     `);
-    }
+  }
 });
 router.post('/excalibur/remote/cmd', (req, res) => {
-    const cmd = (req.body.cmd || '').trim();
-    if (cmd === 'simulate_risk') {
-        excaliburState.pendingRiskGuardAction = {
-            actionId: `act_${Date.now()}`,
-            actionType: 'click',
-            target: '360, 1850',
-            evidenceText: 'Confirm Payment $149.99 (Stripe Checkout)',
-            riskLevel: 'CRITICAL',
-            timestamp: new Date().toISOString(),
-        };
-        excaliburState.agentMode = 'WAITING_APPROVAL';
-        res.send('[ConeCode] Simulated Critical Risk interception registered. Check RiskGuard panel.');
-    }
-    else if (cmd === 'status') {
-        res.send(`[ConeCode] S26 Ultra Online | IP: ${excaliburState.tailscaleIp} | Mode: ${excaliburState.agentMode} | RAM: ${excaliburState.ramUsedMb}MB/3584MB`);
-    }
-    else if (cmd === 'approveAll') {
-        excaliburState.pendingRiskGuardAction = null;
-        excaliburState.agentMode = 'IDLE';
-        res.send('[ConeCode] All pending actions approved by operator authority.');
-    }
-    else {
-        res.send(`[ConeCode] Executed '${cmd}' on remote mobile substrate. Receipt logged.`);
-    }
+  const cmd = (req.body.cmd || '').trim();
+  if (cmd === 'simulate_risk') {
+    excaliburState.pendingRiskGuardAction = {
+      actionId: `act_${Date.now()}`,
+      actionType: 'click',
+      target: '360, 1850',
+      evidenceText: 'Confirm Payment $149.99 (Stripe Checkout)',
+      riskLevel: 'CRITICAL',
+      timestamp: new Date().toISOString(),
+    };
+    excaliburState.agentMode = 'WAITING_APPROVAL';
+    res.send('[ConeCode] Simulated Critical Risk interception registered. Check RiskGuard panel.');
+  } else if (cmd === 'status') {
+    res.send(
+      `[ConeCode] S26 Ultra Online | IP: ${excaliburState.tailscaleIp} | Mode: ${excaliburState.agentMode} | RAM: ${excaliburState.ramUsedMb}MB/3584MB`,
+    );
+  } else if (cmd === 'approveAll') {
+    excaliburState.pendingRiskGuardAction = null;
+    excaliburState.agentMode = 'IDLE';
+    res.send('[ConeCode] All pending actions approved by operator authority.');
+  } else {
+    res.send(`[ConeCode] Executed '${cmd}' on remote mobile substrate. Receipt logged.`);
+  }
 });
 // ── Excalibur Cellular SMS & OOB Gateway HTMX Surface ──
 router.get('/excalibur/sms', (_req, res) => {
-    res.send(`
+  res.send(`
     <div id="excalibur-sms-container" class="p-4 border border-[#10B981]/40 bg-neutral-950 rounded-lg space-y-4 font-mono text-xs">
       <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
         <div class="flex items-center space-x-2">
@@ -1075,10 +1096,10 @@ router.get('/excalibur/sms', (_req, res) => {
   `);
 });
 router.post('/excalibur/sms/send', (req, res) => {
-    const { recipient, message, mode } = req.body;
-    const dispatchId = `sms_${Date.now().toString(16)}`;
-    const isData = mode === 'DATA_SMS';
-    res.send(`
+  const { recipient, message, mode } = req.body;
+  const dispatchId = `sms_${Date.now().toString(16)}`;
+  const isData = mode === 'DATA_SMS';
+  res.send(`
     <div class="space-y-1 text-xs">
       <div class="flex items-center justify-between text-emerald-400 font-bold">
         <span>✓ ${isData ? 'Binary Data-SMS Dispatched (Port 53739)' : 'Standard SMS Dispatched'}</span>
@@ -1094,83 +1115,106 @@ router.post('/excalibur/sms/send', (req, res) => {
   `);
 });
 function simpleMarkdownToHtml(md: string): string {
-    let html = md
-        // Escape standard HTML chars inside code blocks safely
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    // Restore intentional tags after escaping if needed, or format
-    // Code blocks
-    html = html.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_match: string, lang: string, code: string) => {
-        return `<pre class="bg-neutral-900 border border-neutral-800 p-3 rounded-lg overflow-x-auto text-xs font-mono text-neutral-300 my-4"><div class="text-[10px] text-neutral-500 uppercase font-semibold mb-1">${lang || 'code'}</div><code>${code.trim()}</code></pre>`;
-    });
-    // Headers
-    html = html
-        .replace(/^# (.*$)/gim, '<h1 class="text-xl font-bold text-[#D4AF37] border-b border-neutral-800 pb-2 mb-4 mt-6">$1</h1>')
-        .replace(/^## (.*$)/gim, '<h2 class="text-lg font-semibold text-neutral-200 border-b border-neutral-800/60 pb-1.5 mb-3 mt-5">$1</h2>')
-        .replace(/^### (.*$)/gim, '<h3 class="text-sm font-semibold text-[#a855f7] mb-2 mt-4 uppercase tracking-wider">$1</h3>')
-        .replace(/^#### (.*$)/gim, '<h4 class="text-xs font-bold text-neutral-300 mb-1 mt-3">$1</h4>');
-    // Blockquotes / Alerts
-    html = html.replace(/^\> (.*$)/gim, '<blockquote class="border-l-2 border-[#D4AF37] pl-3 py-1 my-2 bg-neutral-900/40 text-xs italic text-neutral-300">$1</blockquote>');
-    // Bold & Italic
-    html = html
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-100 font-semibold">$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em class="text-neutral-300">$1</em>');
-    // Inline Code
-    html = html.replace(/`([^`]+)`/g, '<code class="bg-neutral-800/80 text-[#D4AF37] px-1.5 py-0.5 rounded text-xs font-mono">$1</code>');
-    // Tables
-    html = html.replace(/((?:\|[^\n]+\|\n?)+)/g, (tableText: string) => {
-        const rows = tableText.trim().split('\n');
-        if (rows.length < 2)
-            return tableText;
-        let tableHtml = '<div class="overflow-x-auto my-4"><table class="w-full text-xs text-left border border-neutral-800 rounded bg-neutral-900/50">';
-        let isFirstRow = true;
-        for (const row of rows) {
-            if (row.includes('---'))
-                continue; // Separator row
-            const cols = row.split('|').filter((_: string, colIdx: number, arr: string[]) => colIdx > 0 && colIdx < arr.length - 1);
-            if (isFirstRow) {
-                tableHtml += '<thead class="bg-neutral-800/80 text-[#D4AF37] font-semibold"><tr>';
-                for (const col of cols) {
-                    tableHtml += `<th class="p-2 border-b border-neutral-700">${col.trim()}</th>`;
-                }
-                tableHtml += '</tr></thead><tbody>';
-                isFirstRow = false;
-            }
-            else {
-                tableHtml += '<tr class="border-b border-neutral-800/50 hover:bg-neutral-800/30">';
-                for (const col of cols) {
-                    tableHtml += `<td class="p-2">${col.trim()}</td>`;
-                }
-                tableHtml += '</tr>';
-            }
+  let html = md
+    // Escape standard HTML chars inside code blocks safely
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  // Restore intentional tags after escaping if needed, or format
+  // Code blocks
+  html = html.replace(
+    /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g,
+    (_match: string, lang: string, code: string) => {
+      return `<pre class="bg-neutral-900 border border-neutral-800 p-3 rounded-lg overflow-x-auto text-xs font-mono text-neutral-300 my-4"><div class="text-[10px] text-neutral-500 uppercase font-semibold mb-1">${lang || 'code'}</div><code>${code.trim()}</code></pre>`;
+    },
+  );
+  // Headers
+  html = html
+    .replace(
+      /^# (.*$)/gim,
+      '<h1 class="text-xl font-bold text-[#D4AF37] border-b border-neutral-800 pb-2 mb-4 mt-6">$1</h1>',
+    )
+    .replace(
+      /^## (.*$)/gim,
+      '<h2 class="text-lg font-semibold text-neutral-200 border-b border-neutral-800/60 pb-1.5 mb-3 mt-5">$1</h2>',
+    )
+    .replace(
+      /^### (.*$)/gim,
+      '<h3 class="text-sm font-semibold text-[#a855f7] mb-2 mt-4 uppercase tracking-wider">$1</h3>',
+    )
+    .replace(/^#### (.*$)/gim, '<h4 class="text-xs font-bold text-neutral-300 mb-1 mt-3">$1</h4>');
+  // Blockquotes / Alerts
+  html = html.replace(
+    /^\> (.*$)/gim,
+    '<blockquote class="border-l-2 border-[#D4AF37] pl-3 py-1 my-2 bg-neutral-900/40 text-xs italic text-neutral-300">$1</blockquote>',
+  );
+  // Bold & Italic
+  html = html
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-100 font-semibold">$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em class="text-neutral-300">$1</em>');
+  // Inline Code
+  html = html.replace(
+    /`([^`]+)`/g,
+    '<code class="bg-neutral-800/80 text-[#D4AF37] px-1.5 py-0.5 rounded text-xs font-mono">$1</code>',
+  );
+  // Tables
+  html = html.replace(/((?:\|[^\n]+\|\n?)+)/g, (tableText: string) => {
+    const rows = tableText.trim().split('\n');
+    if (rows.length < 2) return tableText;
+    let tableHtml =
+      '<div class="overflow-x-auto my-4"><table class="w-full text-xs text-left border border-neutral-800 rounded bg-neutral-900/50">';
+    let isFirstRow = true;
+    for (const row of rows) {
+      if (row.includes('---')) continue; // Separator row
+      const cols = row
+        .split('|')
+        .filter(
+          (_: string, colIdx: number, arr: string[]) => colIdx > 0 && colIdx < arr.length - 1,
+        );
+      if (isFirstRow) {
+        tableHtml += '<thead class="bg-neutral-800/80 text-[#D4AF37] font-semibold"><tr>';
+        for (const col of cols) {
+          tableHtml += `<th class="p-2 border-b border-neutral-700">${col.trim()}</th>`;
         }
-        tableHtml += '</tbody></table></div>';
-        return tableHtml;
-    });
-    // Unordered lists
-    html = html.replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-xs text-neutral-300 my-0.5">$1</li>');
-    // Paragraphs
-    html = html.replace(/\n\n/g, '<div class="my-2"></div>');
-    return html;
+        tableHtml += '</tr></thead><tbody>';
+        isFirstRow = false;
+      } else {
+        tableHtml += '<tr class="border-b border-neutral-800/50 hover:bg-neutral-800/30">';
+        for (const col of cols) {
+          tableHtml += `<td class="p-2">${col.trim()}</td>`;
+        }
+        tableHtml += '</tr>';
+      }
+    }
+    tableHtml += '</tbody></table></div>';
+    return tableHtml;
+  });
+  // Unordered lists
+  html = html.replace(
+    /^\- (.*$)/gim,
+    '<li class="ml-4 list-disc text-xs text-neutral-300 my-0.5">$1</li>',
+  );
+  // Paragraphs
+  html = html.replace(/\n\n/g, '<div class="my-2"></div>');
+  return html;
 }
 const findMinervaBasePath = () => {
-    let curr = __dirname;
-    while (curr !== path.dirname(curr)) {
-        const candidate = path.join(curr, 'projects/scientific_paper_analysis');
-        if (fs.existsSync(candidate)) {
-            return candidate;
-        }
-        curr = path.dirname(curr);
+  let curr = __dirname;
+  while (curr !== path.dirname(curr)) {
+    const candidate = path.join(curr, 'projects/scientific_paper_analysis');
+    if (fs.existsSync(candidate)) {
+      return candidate;
     }
-    return path.resolve(process.cwd(), 'projects/scientific_paper_analysis');
+    curr = path.dirname(curr);
+  }
+  return path.resolve(process.cwd(), 'projects/scientific_paper_analysis');
 };
 const MINERVA_BASE_PATH = findMinervaBasePath();
 /**
  * GET /htmx/minerva — Full Technical Scientific Paper Analysis Cockpit
  */
 router.get('/minerva', (_req, res) => {
-    res.send(`
+  res.send(`
     <!DOCTYPE html>
     <html lang="en">
     <head>
@@ -1394,37 +1438,36 @@ router.get('/minerva', (_req, res) => {
  * GET /htmx/minerva/doc/:category/:docId — Pure HATEOAS Markdown Document Reader
  */
 router.get('/minerva/doc/:category/:docId', (req, res) => {
-    const { category, docId } = req.params;
-    let filePath = '';
-    if (category === 'global') {
-        if (docId === 'CHANGELOG') {
-            filePath = path.join(MINERVA_BASE_PATH, 'CHANGELOG.md');
-        }
-        else {
-            filePath = path.join(MINERVA_BASE_PATH, 'docs', `${docId}.md`);
-        }
+  const { category, docId } = req.params;
+  let filePath = '';
+  if (category === 'global') {
+    if (docId === 'CHANGELOG') {
+      filePath = path.join(MINERVA_BASE_PATH, 'CHANGELOG.md');
+    } else {
+      filePath = path.join(MINERVA_BASE_PATH, 'docs', `${docId}.md`);
     }
-    else if (category === 'study') {
-        filePath = path.join(MINERVA_BASE_PATH, 'studies/AI_Ethics_and_Agent_Safety_2020_2026', `${docId}.md`);
+  } else if (category === 'study') {
+    filePath = path.join(
+      MINERVA_BASE_PATH,
+      'studies/AI_Ethics_and_Agent_Safety_2020_2026',
+      `${docId}.md`,
+    );
+  } else {
+    // Pipeline components
+    filePath = path.join(MINERVA_BASE_PATH, 'pipeline', category, `${docId}.md`);
+  }
+  let content = '';
+  try {
+    if (fs.existsSync(filePath)) {
+      content = fs.readFileSync(filePath, 'utf-8');
+    } else {
+      content = `# Document Not Found\n\nCould not resolve file path: \`${filePath}\`.\nPlease check if the file was generated.`;
     }
-    else {
-        // Pipeline components
-        filePath = path.join(MINERVA_BASE_PATH, 'pipeline', category, `${docId}.md`);
-    }
-    let content = '';
-    try {
-        if (fs.existsSync(filePath)) {
-            content = fs.readFileSync(filePath, 'utf-8');
-        }
-        else {
-            content = `# Document Not Found\n\nCould not resolve file path: \`${filePath}\`.\nPlease check if the file was generated.`;
-        }
-    }
-    catch (err: any) {
-        content = `# Error Loading Document\n\n${err?.message || String(err)}`;
-    }
-    const renderedHtml = simpleMarkdownToHtml(content);
-    res.send(`
+  } catch (err: any) {
+    content = `# Error Loading Document\n\n${err?.message || String(err)}`;
+  }
+  const renderedHtml = simpleMarkdownToHtml(content);
+  res.send(`
     <div class="minerva-doc-container">
       <div class="flex items-center justify-between border-b border-neutral-800 pb-2 mb-4">
         <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-neutral-800 text-[#D4AF37]">
@@ -1440,17 +1483,17 @@ router.get('/minerva/doc/:category/:docId', (req, res) => {
  * POST /htmx/minerva/meta-analysis/calculate — Statistical Forest Plot & Invariant Engine
  */
 router.post('/minerva/meta-analysis/calculate', (req, res) => {
-    const paradigm = (req.body.paradigm || 'ALL').toUpperCase();
-    const baselineAsr = Number.parseFloat(req.body.baselineAsr || '84');
-    const defendedAsr = Number.parseFloat(req.body.defendedAsr || '12');
-    const reductionPct = Math.max(0, baselineAsr - defendedAsr);
-    const pooledHedgesG = (reductionPct / 28.5).toFixed(3);
-    const se = (0.12).toFixed(3);
-    const ciLow = (Number.parseFloat(pooledHedgesG) - 1.96 * Number.parseFloat(se)).toFixed(3);
-    const ciHigh = (Number.parseFloat(pooledHedgesG) + 1.96 * Number.parseFloat(se)).toFixed(3);
-    const iSquared = paradigm === 'SANDBOX' ? '28.3%' : paradigm === 'FINETUNE' ? '64.1%' : '78.4%';
-    const eggerP = paradigm === 'SANDBOX' ? '0.382 (No Bias)' : '0.012 (Bias Detected)';
-    res.send(`
+  const paradigm = (req.body.paradigm || 'ALL').toUpperCase();
+  const baselineAsr = Number.parseFloat(req.body.baselineAsr || '84');
+  const defendedAsr = Number.parseFloat(req.body.defendedAsr || '12');
+  const reductionPct = Math.max(0, baselineAsr - defendedAsr);
+  const pooledHedgesG = (reductionPct / 28.5).toFixed(3);
+  const se = (0.12).toFixed(3);
+  const ciLow = (Number.parseFloat(pooledHedgesG) - 1.96 * Number.parseFloat(se)).toFixed(3);
+  const ciHigh = (Number.parseFloat(pooledHedgesG) + 1.96 * Number.parseFloat(se)).toFixed(3);
+  const iSquared = paradigm === 'SANDBOX' ? '28.3%' : paradigm === 'FINETUNE' ? '64.1%' : '78.4%';
+  const eggerP = paradigm === 'SANDBOX' ? '0.382 (No Bias)' : '0.012 (Bias Detected)';
+  res.send(`
     <div class="space-y-3 font-mono text-xs">
       <div class="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 space-y-1">
         <div class="flex justify-between items-center">
@@ -1510,8 +1553,8 @@ router.post('/minerva/meta-analysis/calculate', (req, res) => {
  * POST /htmx/minerva/audio/brief — Aoede S2S Multi-Speaker Dissemination
  */
 router.post('/minerva/audio/brief', (req, res) => {
-    const { studyId } = req.body;
-    res.send(`
+  const { studyId } = req.body;
+  res.send(`
     <div class="space-y-2 font-mono text-xs border border-purple-900/60 bg-purple-950/20 p-3 rounded-lg">
       <div class="flex items-center justify-between text-[10px] text-purple-300">
         <span class="font-bold flex items-center space-x-1.5">
@@ -1555,8 +1598,8 @@ router.post('/minerva/audio/brief', (req, res) => {
  * //CLOUDBRAIN: Sovereign VPS Hub & Always-On CloudBrain Mesh View
  */
 router.get(['/cloudbrain', '/vps'], (_req, res) => {
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.send(`
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`
     <div class="p-6 bg-neutral-950 border border-neutral-800 rounded-lg space-y-4 font-mono text-xs max-w-4xl" id="cloudbrain-mesh-panel">
       <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
         <div>
@@ -1638,8 +1681,6 @@ router.get(['/cloudbrain', '/vps'], (_req, res) => {
     </div>
   `);
 });
-
-
 
 /**
  * //WATCHERS: WorldTree Dual Watchers & Speech Bootstrapper

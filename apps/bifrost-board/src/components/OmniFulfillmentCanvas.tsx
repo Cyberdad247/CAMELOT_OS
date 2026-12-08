@@ -3,7 +3,17 @@
 // Compatible with lucide-react
 
 import React, { useState } from 'react';
-import { GitCommit, Play, Plus, Settings2, Code, Megaphone, Workflow, RefreshCw, CheckCircle2 } from 'lucide-react';
+import {
+  GitCommit,
+  Play,
+  Plus,
+  Settings2,
+  Code,
+  Megaphone,
+  Workflow,
+  RefreshCw,
+  CheckCircle2,
+} from 'lucide-react';
 
 export interface NodeData {
   id: string;
@@ -72,7 +82,7 @@ export function OmniFulfillmentCanvas() {
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string>('2');
   const [activeStepLog, setActiveStepLog] = useState<string>(
-    'DAG pipeline initialized. Node 2 (Lady Apis) currently processing market intelligence.'
+    'DAG pipeline initialized. Node 2 (Lady Apis) currently processing market intelligence.',
   );
 
   const executePipeline = () => {
@@ -80,36 +90,32 @@ export function OmniFulfillmentCanvas() {
     setActiveStepLog('Executing DAG Pipeline: Lady Apis scraping market data...');
 
     setTimeout(() => {
-      setNodes((prev) =>
-        prev.map((n) => (n.id === '2' ? { ...n, status: 'COMPLETE' } : n))
-      );
+      setNodes((prev) => prev.map((n) => (n.id === '2' ? { ...n, status: 'COMPLETE' } : n)));
       setActiveStepLog('Lady Apis finished. Sir Visage starting Design Token synthesis...');
 
       setTimeout(() => {
-        setNodes((prev) =>
-          prev.map((n) => (n.id === '3' ? { ...n, status: 'PROCESSING' } : n))
-        );
+        setNodes((prev) => prev.map((n) => (n.id === '3' ? { ...n, status: 'PROCESSING' } : n)));
         setSelectedNodeId('3');
 
         setTimeout(() => {
-          setNodes((prev) =>
-            prev.map((n) => (n.id === '3' ? { ...n, status: 'COMPLETE' } : n))
+          setNodes((prev) => prev.map((n) => (n.id === '3' ? { ...n, status: 'COMPLETE' } : n)));
+          setActiveStepLog(
+            'Sir Visage generated tokens. Sir Hydron compiling conversion lander...',
           );
-          setActiveStepLog('Sir Visage generated tokens. Sir Hydron compiling conversion lander...');
 
           setTimeout(() => {
             setNodes((prev) =>
-              prev.map((n) => (n.id === '4' ? { ...n, status: 'PROCESSING' } : n))
+              prev.map((n) => (n.id === '4' ? { ...n, status: 'PROCESSING' } : n)),
             );
             setSelectedNodeId('4');
 
             setTimeout(() => {
               setNodes((prev) =>
-                prev.map((n) => (n.id === '4' ? { ...n, status: 'COMPLETE' } : n))
+                prev.map((n) => (n.id === '4' ? { ...n, status: 'COMPLETE' } : n)),
               );
               setIsRunning(false);
               setActiveStepLog(
-                'Pipeline Complete: Lander generated and verified. All 4 nodes in COMPLETE state.'
+                'Pipeline Complete: Lander generated and verified. All 4 nodes in COMPLETE state.',
               );
             }, 1800);
           }, 600);
@@ -194,8 +200,7 @@ export function OmniFulfillmentCanvas() {
         <div
           className="absolute inset-0 opacity-15 pointer-events-none"
           style={{
-            backgroundImage:
-              'radial-gradient(circle at 1px 1px, #D4AF37 1px, transparent 0)',
+            backgroundImage: 'radial-gradient(circle at 1px 1px, #D4AF37 1px, transparent 0)',
             backgroundSize: '24px 24px',
           }}
         />
@@ -252,9 +257,9 @@ export function OmniFulfillmentCanvas() {
                 left: `${node.position.x}px`,
                 top: `${node.position.y}px`,
               }}
-              className={`absolute w-[210px] bg-[#121217] p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
-                getStatusBorder(node.status)
-              } ${
+              className={`absolute w-[210px] bg-[#121217] p-3.5 rounded-xl border-2 cursor-pointer transition-all ${getStatusBorder(
+                node.status,
+              )} ${
                 isSelected
                   ? 'ring-2 ring-camelot-gold shadow-[0_0_20px_rgba(212,175,55,0.4)]'
                   : 'hover:scale-[1.02]'
@@ -266,16 +271,14 @@ export function OmniFulfillmentCanvas() {
                 </span>
                 <span
                   className={`text-[8px] font-mono font-bold px-1.5 py-0.5 rounded border uppercase ${getStatusBadge(
-                    node.status
+                    node.status,
                   )}`}
                 >
                   {node.status}
                 </span>
               </div>
 
-              <h4 className="text-xs font-black text-white leading-tight truncate">
-                {node.title}
-              </h4>
+              <h4 className="text-xs font-black text-white leading-tight truncate">{node.title}</h4>
               <div className="text-[10px] font-mono text-camelot-gold font-bold mt-1">
                 KNIGHT: {node.agent}
               </div>
@@ -312,8 +315,8 @@ export function OmniFulfillmentCanvas() {
                   selectedNode.status === 'COMPLETE'
                     ? 'text-emerald-400'
                     : selectedNode.status === 'PROCESSING'
-                    ? 'text-camelot-gold'
-                    : 'text-slate-400'
+                      ? 'text-camelot-gold'
+                      : 'text-slate-400'
                 }`}
               >
                 {selectedNode.status}
@@ -336,9 +339,7 @@ export function OmniFulfillmentCanvas() {
               </span>
               <span className="text-[10px] font-mono text-emerald-400">120 FPS</span>
             </div>
-            <p className="text-xs font-mono text-slate-400 leading-relaxed">
-              {activeStepLog}
-            </p>
+            <p className="text-xs font-mono text-slate-400 leading-relaxed">{activeStepLog}</p>
           </div>
 
           <div className="mt-4 pt-3 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex justify-between">

@@ -14,7 +14,14 @@ export default function robots(): MetadataRoute.Robots {
       // Explicitly allow leading AI search engines (Perplexity, GPTBot, ClaudeBot, Google-Extended)
       // for Generative Engine Optimization (GEO)
       {
-        userAgent: ['GPTBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Amazonbot'],
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'ClaudeBot',
+          'PerplexityBot',
+          'Google-Extended',
+          'Amazonbot',
+        ],
         allow: ['/', '/#audit', '/#oracle', '/#proposal'],
       },
     ],

@@ -21,7 +21,14 @@ export interface TelemetryData {
   alerts: string[];
 }
 
-export type CartridgeId = 'excalibur-ecc' | 'ecosystem-pwa' | 'kba-executive' | 'digital-factory' | '1vizion-rcrds' | 'vps-bifrost-hub' | 'sms-gateway';
+export type CartridgeId =
+  | 'excalibur-ecc'
+  | 'ecosystem-pwa'
+  | 'kba-executive'
+  | 'digital-factory'
+  | '1vizion-rcrds'
+  | 'vps-bifrost-hub'
+  | 'sms-gateway';
 
 export interface VoicePersona {
   id: string;
@@ -37,7 +44,6 @@ export interface VoicePersona {
   estimatedLatencyMs: number;
   sparkId: string;
 }
-
 
 export interface CartridgeMetadata {
   id: CartridgeId;

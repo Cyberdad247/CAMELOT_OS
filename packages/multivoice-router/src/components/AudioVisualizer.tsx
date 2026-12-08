@@ -20,7 +20,7 @@ export function AudioVisualizer({ level, isActive, color = '#3b82f6' }: AudioVis
 
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       const barWidth = canvas.width / barsRef.current.length;
       const centerY = canvas.height / 2;
 
@@ -50,10 +50,10 @@ export function AudioVisualizer({ level, isActive, color = '#3b82f6' }: AudioVis
   }, [level, isActive, color]);
 
   return (
-    <canvas 
-      ref={canvasRef} 
-      width={400} 
-      height={100} 
+    <canvas
+      ref={canvasRef}
+      width={400}
+      height={100}
       className="w-full h-24 rounded-lg bg-secondary/20"
     />
   );

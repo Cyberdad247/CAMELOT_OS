@@ -4,7 +4,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Invisioned Marketing Inc. — Sovereign Digital Factory',
-  description: 'Autonomous multi-agent marketing agency, lead generation, and dynamic client fulfillment engine.',
+  description:
+    'Autonomous multi-agent marketing agency, lead generation, and dynamic client fulfillment engine.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -29,7 +30,8 @@ const JSON_LD_SCHEMA = {
   name: 'Invisioned Marketing Inc.',
   url: 'https://www.invisionedmarketing.agency',
   logo: 'https://www.invisionedmarketing.agency/icon.svg',
-  description: 'Autonomous AI digital marketing agency specializing in Paid Media ROAS optimization, Conversion Rate Optimization, and multi-agent creative swarms.',
+  description:
+    'Autonomous AI digital marketing agency specializing in Paid Media ROAS optimization, Conversion Rate Optimization, and multi-agent creative swarms.',
   sameAs: [
     'https://twitter.com/invisioned_mktg',
     'https://www.linkedin.com/company/invisioned-marketing',
@@ -51,7 +53,8 @@ const JSON_LD_SCHEMA = {
     name: 'Autonomous AI Agency Retainer',
     priceCurrency: 'USD',
     price: '7500.00',
-    description: 'Autonomous 24/7 creative swarm execution and multi-channel paid acquisition management.',
+    description:
+      'Autonomous 24/7 creative swarm execution and multi-channel paid acquisition management.',
   },
 };
 

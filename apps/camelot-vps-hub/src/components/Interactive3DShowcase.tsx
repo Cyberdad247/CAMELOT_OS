@@ -1,34 +1,34 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { isWebGLAvailable } from '../utils/webglHelper';
-import { 
-  Sparkles, 
-  Layers, 
-  Orbit, 
-  Maximize2, 
-  Minimize2, 
-  Volume2, 
-  VolumeX, 
-  Activity, 
-  Zap, 
-  Cpu, 
-  Database, 
-  ShieldCheck, 
-  Eye, 
-  Sliders, 
-  RefreshCw, 
-  ExternalLink, 
-  TreeDeciduous, 
-  Compass, 
-  Terminal, 
-  Lock, 
-  ArrowUpRight, 
-  CheckCircle2, 
-  Play, 
+import {
+  Sparkles,
+  Layers,
+  Orbit,
+  Maximize2,
+  Minimize2,
+  Volume2,
+  VolumeX,
+  Activity,
+  Zap,
+  Cpu,
+  Database,
+  ShieldCheck,
+  Eye,
+  Sliders,
+  RefreshCw,
+  ExternalLink,
+  TreeDeciduous,
+  Compass,
+  Terminal,
+  Lock,
+  ArrowUpRight,
+  CheckCircle2,
+  Play,
   Pause,
   Box,
   Flame,
-  Binary
+  Binary,
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 import { FixedThreeUiOverlay } from './FixedThreeUiOverlay';
@@ -52,32 +52,160 @@ interface TechItem {
 }
 
 const CAROUSEL_ROW_1: TechItem[] = [
-  { id: 'gemini', name: 'Gemini 3.8 Flash', category: 'Reasoning Kernel', badge: '1M Context', desc: 'Multimodal Spatial Synthesis Engine', icon: '⚡', glow: 'rgba(212, 175, 55, 0.5)' },
-  { id: 'nextjs', name: 'Next.js 16 + React 19', category: 'App Framework', badge: 'v16.0 Canary', desc: 'Isomorphic Server Actions & Fluid DOM', icon: '⚛️', glow: 'rgba(0, 229, 255, 0.5)' },
-  { id: 'three', name: 'Three.js WebGL/WebGPU', category: 'Spatial Canvas', badge: '60 FPS', desc: 'Transparent Buffer & Dynamic Mesh Shaders', icon: '🔮', glow: 'rgba(192, 132, 252, 0.5)' },
-  { id: 'tailwind', name: 'Tailwind CSS v4', category: 'Kinetic Styling', badge: 'Zero Runtime', desc: 'Engineered Obsidian & Gold Theme System', icon: '🎨', glow: 'rgba(56, 189, 248, 0.5)' },
-  { id: 'redis', name: 'Redis MemCastle', category: 'Memory Architecture', badge: 'Port 6379', desc: '/vfs/mempalace/* Zero-Trust Key-Value Cache', icon: '💎', glow: 'rgba(239, 68, 68, 0.5)' },
-  { id: 'z3', name: 'Z3 SMT Prover', category: 'Formal Verification', badge: '44 Theorems', desc: 'Neurosymbolic Proof Checker for Zero Faults', icon: '🛡️', glow: 'rgba(34, 197, 94, 0.5)' },
-  { id: 'bitnet', name: 'BitNet 1.58b', category: 'Ternary Network', badge: '{-1,0,1}', desc: 'Zero-Multiplication Energy Efficient Core', icon: '🦾', glow: 'rgba(245, 158, 11, 0.5)' },
-  { id: 'wasm', name: 'WASM32 Zero-Copy', category: 'Bytecode Engine', badge: '<50MB VRAM', desc: 'Edge Confinement & DMA Memory Slabs', icon: '⚙️', glow: 'rgba(168, 85, 247, 0.5)' }
+  {
+    id: 'gemini',
+    name: 'Gemini 3.8 Flash',
+    category: 'Reasoning Kernel',
+    badge: '1M Context',
+    desc: 'Multimodal Spatial Synthesis Engine',
+    icon: '⚡',
+    glow: 'rgba(212, 175, 55, 0.5)',
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js 16 + React 19',
+    category: 'App Framework',
+    badge: 'v16.0 Canary',
+    desc: 'Isomorphic Server Actions & Fluid DOM',
+    icon: '⚛️',
+    glow: 'rgba(0, 229, 255, 0.5)',
+  },
+  {
+    id: 'three',
+    name: 'Three.js WebGL/WebGPU',
+    category: 'Spatial Canvas',
+    badge: '60 FPS',
+    desc: 'Transparent Buffer & Dynamic Mesh Shaders',
+    icon: '🔮',
+    glow: 'rgba(192, 132, 252, 0.5)',
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS v4',
+    category: 'Kinetic Styling',
+    badge: 'Zero Runtime',
+    desc: 'Engineered Obsidian & Gold Theme System',
+    icon: '🎨',
+    glow: 'rgba(56, 189, 248, 0.5)',
+  },
+  {
+    id: 'redis',
+    name: 'Redis MemCastle',
+    category: 'Memory Architecture',
+    badge: 'Port 6379',
+    desc: '/vfs/mempalace/* Zero-Trust Key-Value Cache',
+    icon: '💎',
+    glow: 'rgba(239, 68, 68, 0.5)',
+  },
+  {
+    id: 'z3',
+    name: 'Z3 SMT Prover',
+    category: 'Formal Verification',
+    badge: '44 Theorems',
+    desc: 'Neurosymbolic Proof Checker for Zero Faults',
+    icon: '🛡️',
+    glow: 'rgba(34, 197, 94, 0.5)',
+  },
+  {
+    id: 'bitnet',
+    name: 'BitNet 1.58b',
+    category: 'Ternary Network',
+    badge: '{-1,0,1}',
+    desc: 'Zero-Multiplication Energy Efficient Core',
+    icon: '🦾',
+    glow: 'rgba(245, 158, 11, 0.5)',
+  },
+  {
+    id: 'wasm',
+    name: 'WASM32 Zero-Copy',
+    category: 'Bytecode Engine',
+    badge: '<50MB VRAM',
+    desc: 'Edge Confinement & DMA Memory Slabs',
+    icon: '⚙️',
+    glow: 'rgba(168, 85, 247, 0.5)',
+  },
 ];
 
 const CAROUSEL_ROW_2: TechItem[] = [
-  { id: 'neo4j', name: 'Neo4j UKG Lattice', category: 'Graph Database', badge: 'L1-L7 Topology', desc: 'Unified Knowledge Graph Spatial Vectors', icon: '🌿', glow: 'rgba(52, 211, 153, 0.5)' },
-  { id: 'viking', name: 'Viking Drakkar Refractions', category: 'DMA Channels', badge: '12μs Latency', desc: 'Lock-Free Shared Memory Ring Buffers', icon: '⚓', glow: 'rgba(14, 165, 233, 0.5)' },
-  { id: 'solfeggio', name: 'Solfeggio 528Hz', category: 'Acoustic Harmonics', badge: 'Axis Mundi', desc: 'Cellular Coherence Audio Synthesizer', icon: '🎼', glow: 'rgba(234, 179, 8, 0.5)' },
-  { id: 'stitch', name: 'Sir Stitch', category: 'Knight of Motion', badge: 'effects_menu', desc: 'Kinetic Frame-Scroll Matrix Physics', icon: '🧵', glow: 'rgba(217, 70, 239, 0.5)' },
-  { id: 'visage', name: 'Sir Visage', category: 'Knight of Vision', badge: 'immersive_web', desc: 'WebGPU Spatial Isolation & Baked Lighting', icon: '👁️', glow: 'rgba(99, 102, 241, 0.5)' },
-  { id: 'hydron', name: 'Sir Hydron', category: 'Knight of Depth', badge: 'editorial_web', desc: 'CSS Z-Index Sandwiches & 0.00 CLS Protocol', icon: '🌊', glow: 'rgba(6, 182, 212, 0.5)' },
-  { id: 'merlin', name: 'Merlin Ω', category: 'DAG Orchestrator', badge: 'Topological Sort', desc: 'Triple-QFT Symbolic Task Decomposer', icon: '🧙‍♂️', glow: 'rgba(244, 63, 94, 0.5)' },
-  { id: 'anya', name: 'Anya Ω Aegis', category: 'Security Hypervisor', badge: 'Zero-Trust', desc: 'Immutable Edge Boundary Sentinel', icon: '⚜️', glow: 'rgba(212, 175, 55, 0.5)' }
+  {
+    id: 'neo4j',
+    name: 'Neo4j UKG Lattice',
+    category: 'Graph Database',
+    badge: 'L1-L7 Topology',
+    desc: 'Unified Knowledge Graph Spatial Vectors',
+    icon: '🌿',
+    glow: 'rgba(52, 211, 153, 0.5)',
+  },
+  {
+    id: 'viking',
+    name: 'Viking Drakkar Refractions',
+    category: 'DMA Channels',
+    badge: '12μs Latency',
+    desc: 'Lock-Free Shared Memory Ring Buffers',
+    icon: '⚓',
+    glow: 'rgba(14, 165, 233, 0.5)',
+  },
+  {
+    id: 'solfeggio',
+    name: 'Solfeggio 528Hz',
+    category: 'Acoustic Harmonics',
+    badge: 'Axis Mundi',
+    desc: 'Cellular Coherence Audio Synthesizer',
+    icon: '🎼',
+    glow: 'rgba(234, 179, 8, 0.5)',
+  },
+  {
+    id: 'stitch',
+    name: 'Sir Stitch',
+    category: 'Knight of Motion',
+    badge: 'effects_menu',
+    desc: 'Kinetic Frame-Scroll Matrix Physics',
+    icon: '🧵',
+    glow: 'rgba(217, 70, 239, 0.5)',
+  },
+  {
+    id: 'visage',
+    name: 'Sir Visage',
+    category: 'Knight of Vision',
+    badge: 'immersive_web',
+    desc: 'WebGPU Spatial Isolation & Baked Lighting',
+    icon: '👁️',
+    glow: 'rgba(99, 102, 241, 0.5)',
+  },
+  {
+    id: 'hydron',
+    name: 'Sir Hydron',
+    category: 'Knight of Depth',
+    badge: 'editorial_web',
+    desc: 'CSS Z-Index Sandwiches & 0.00 CLS Protocol',
+    icon: '🌊',
+    glow: 'rgba(6, 182, 212, 0.5)',
+  },
+  {
+    id: 'merlin',
+    name: 'Merlin Ω',
+    category: 'DAG Orchestrator',
+    badge: 'Topological Sort',
+    desc: 'Triple-QFT Symbolic Task Decomposer',
+    icon: '🧙‍♂️',
+    glow: 'rgba(244, 63, 94, 0.5)',
+  },
+  {
+    id: 'anya',
+    name: 'Anya Ω Aegis',
+    category: 'Security Hypervisor',
+    badge: 'Zero-Trust',
+    desc: 'Immutable Edge Boundary Sentinel',
+    icon: '⚜️',
+    glow: 'rgba(212, 175, 55, 0.5)',
+  },
 ];
 
 export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
   vitals,
   onNavigateTab,
   onExecuteCommand,
-  onSwitchContinuityView
+  onSwitchContinuityView,
 }) => {
   // 3D Canvas Mounting Ref
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -87,12 +215,18 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
   const [rotationSpeed, setRotationSpeed] = useState<number>(0.008);
   const [wireframeMode, setWireframeMode] = useState<boolean>(false);
   const [explodeValue, setExplodeValue] = useState<number>(20);
-  const [activeLighting, setActiveLighting] = useState<'luxora' | 'cyber' | 'purple' | 'studio'>('luxora');
-  const [activeStrataPreset, setActiveStrataPreset] = useState<'apex' | 'canopy' | 'trunk' | 'roots'>('apex');
+  const [activeLighting, setActiveLighting] = useState<'luxora' | 'cyber' | 'purple' | 'studio'>(
+    'luxora',
+  );
+  const [activeStrataPreset, setActiveStrataPreset] = useState<
+    'apex' | 'canopy' | 'trunk' | 'roots'
+  >('apex');
   const [soundActive, setSoundActive] = useState<boolean>(true);
   const [selectedNodeTelemetry, setSelectedNodeTelemetry] = useState<any>(null);
   const [solfeggioFreq, setSolfeggioFreq] = useState<number>(528);
-  const [activeTabFeature, setActiveTabFeature] = useState<'3d_model' | 'kinetic_scroll' | 'bento_mesh' | 'solfeggio'>('3d_model');
+  const [activeTabFeature, setActiveTabFeature] = useState<
+    '3d_model' | 'kinetic_scroll' | 'bento_mesh' | 'solfeggio'
+  >('3d_model');
 
   // Engine Status
   const [hasWebGL, setHasWebGL] = useState<boolean>(true);
@@ -148,7 +282,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         renderer = new THREE.WebGLRenderer({
           antialias: true,
           alpha: true,
-          powerPreference: 'high-performance'
+          powerPreference: 'high-performance',
         });
       } catch {
         renderer = null;
@@ -204,7 +338,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
           new THREE.Vector3(0, 0, 0),
           new THREE.Vector3(Math.cos(angle) * 10, -5, Math.sin(angle) * 10),
           new THREE.Vector3(Math.cos(angle) * 22, -15, Math.sin(angle) * 22),
-          new THREE.Vector3(Math.cos(angle) * 32, -22, Math.sin(angle) * 32)
+          new THREE.Vector3(Math.cos(angle) * 32, -22, Math.sin(angle) * 32),
         );
         const rootGeom = new THREE.TubeGeometry(rootCurve, 20, 0.8, 8, false);
         const rootMat = new THREE.MeshStandardMaterial({
@@ -212,7 +346,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
           emissive: 0x064e3b,
           roughness: 0.3,
           metalness: 0.8,
-          wireframe: wireframeMode
+          wireframe: wireframeMode,
         });
         const rootMesh = new THREE.Mesh(rootGeom, rootMat);
         rootsGroup.add(rootMesh);
@@ -229,7 +363,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         emissive: 0x78350f,
         roughness: 0.4,
         metalness: 0.6,
-        wireframe: wireframeMode
+        wireframe: wireframeMode,
       });
       const trunkMesh = new THREE.Mesh(trunkGeom, trunkMat);
       trunkGroup.add(trunkMesh);
@@ -240,7 +374,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         emissive: 0xd4af37,
         emissiveIntensity: 0.4,
         metalness: 0.9,
-        roughness: 0.1
+        roughness: 0.1,
       });
       const ringMesh = new THREE.Mesh(ringGeom, ringMat);
       ringMesh.rotation.x = Math.PI / 2.3;
@@ -258,21 +392,21 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         emissive: 0x581c87,
         wireframe: true,
         roughness: 0.2,
-        metalness: 0.7
+        metalness: 0.7,
       });
       const canopyMesh = new THREE.Mesh(canopyGeom, canopyMat);
       canopyGroup.add(canopyMesh);
 
       const brain1 = new THREE.Mesh(
         new THREE.SphereGeometry(3.2, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, metalness: 0.8 })
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, metalness: 0.8 }),
       );
       brain1.position.set(-14, 3, 0);
       canopyGroup.add(brain1);
 
       const brain2 = new THREE.Mesh(
         new THREE.SphereGeometry(3.2, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7e22ce, metalness: 0.8 })
+        new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7e22ce, metalness: 0.8 }),
       );
       brain2.position.set(14, 3, 0);
       canopyGroup.add(brain2);
@@ -290,7 +424,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         emissiveIntensity: 0.5,
         metalness: 0.95,
         roughness: 0.1,
-        wireframe: wireframeMode
+        wireframe: wireframeMode,
       });
       const spireMesh = new THREE.Mesh(spireGeom, spireMat);
       apexGroup.add(spireMesh);
@@ -322,7 +456,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         color: 0xd4af37,
         size: 1.2,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.75,
       });
       const particleSystem = new THREE.Points(particleGeom, particleMat);
       rootGroup.add(particleSystem);
@@ -418,7 +552,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
           y: (Math.random() - 0.5) * 160,
           z: Math.sin(angle) * rad,
           speed: 0.005 + Math.random() * 0.01,
-          radius: 1 + Math.random() * 2
+          radius: 1 + Math.random() * 2,
         });
       }
 
@@ -489,7 +623,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
             x: cx + x1 * scale * (cw / 700),
             y: cy - y2 * scale * (ch / 500),
             scale: scale * (cw / 700),
-            depth: z2
+            depth: z2,
           };
         };
 
@@ -708,7 +842,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         altitude: '+4500m',
         protocol: 'Port 6379 // Zero-Trust Redis Gateway',
         activeNodes: 64,
-        status: 'SECURE_SAT'
+        status: 'SECURE_SAT',
       });
     } else if (preset === 'canopy') {
       targetStrataYRef.current = 25;
@@ -721,7 +855,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         altitude: '+2800m',
         protocol: 'Open-Notebook (8502) ⟷ NotebookLM Sink',
         activeNodes: 128,
-        status: 'SYNCED_DMA'
+        status: 'SYNCED_DMA',
       });
     } else if (preset === 'trunk') {
       targetStrataYRef.current = -5;
@@ -734,7 +868,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         altitude: '+1200m',
         protocol: '1.58-Bit Ternary Recurrent Loop W_ij',
         activeNodes: 86,
-        status: 'TERNARY_LOCKED'
+        status: 'TERNARY_LOCKED',
       });
     } else {
       targetStrataYRef.current = -45;
@@ -747,7 +881,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         altitude: '+0000m',
         protocol: '/vfs/refractions/* DMA Ring Buffers',
         activeNodes: 70,
-        status: 'DMA_ACTIVE'
+        status: 'DMA_ACTIVE',
       });
     }
   };
@@ -811,7 +945,11 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
             className="p-1 rounded bg-slate-900 border border-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer"
             title={soundActive ? 'Mute Audio' : 'Enable Audio'}
           >
-            {soundActive ? <Volume2 className="w-3.5 h-3.5 text-[#D4AF37]" /> : <VolumeX className="w-3.5 h-3.5 text-slate-500" />}
+            {soundActive ? (
+              <Volume2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5 text-slate-500" />
+            )}
           </button>
         </div>
       </div>
@@ -835,8 +973,8 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
         </div>
 
         {/* Layer 1: Interactive 3D Model Stage Canvas (Transparent WebGL Viewport) */}
-        <div 
-          ref={mountRef} 
+        <div
+          ref={mountRef}
           className="absolute inset-0 z-10 w-full h-full cursor-grab active:cursor-grabbing"
           title="Click and drag to rotate the 3D Axis Mundi Model"
         />
@@ -846,20 +984,39 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
           {/* Top Title & Mission Badge */}
           <div className="flex flex-col items-center text-center space-y-3 pointer-events-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/80 border border-[#D4AF37]/60 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
-              <span className={`w-2 h-2 rounded-full ${hasWebGL ? 'bg-emerald-400 animate-ping' : 'bg-cyan-400 animate-pulse'}`} />
+              <span
+                className={`w-2 h-2 rounded-full ${hasWebGL ? 'bg-emerald-400 animate-ping' : 'bg-cyan-400 animate-pulse'}`}
+              />
               <span className="text-[11px] font-mono font-bold text-[#D4AF37] tracking-widest uppercase">
-                {hasWebGL ? 'Interactive 3D Web Engine • Gemini 3.8 Flash' : 'Kinetic 2.5D Spatial Engine • Zero-WebGL Edge Mode'}
+                {hasWebGL
+                  ? 'Interactive 3D Web Engine • Gemini 3.8 Flash'
+                  : 'Kinetic 2.5D Spatial Engine • Zero-WebGL Edge Mode'}
               </span>
             </div>
 
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black font-heraldic tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-              Hyper-Spatial <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-amber-200 to-[#D4AF37]">World Tree</span>
+              Hyper-Spatial{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-amber-200 to-[#D4AF37]">
+                World Tree
+              </span>
             </h2>
 
             <p className="max-w-2xl text-xs sm:text-sm text-slate-300 font-sans leading-relaxed drop-shadow-md">
-              A sovereign, cinematic spatial interface demonstrating <span className="text-[#D4AF37] font-semibold">interactive 3D model manipulation</span>, 
-              <span className="text-cyan-400 font-semibold"> dual-direction infinite marquee carousels</span>, and 
-              <span className="text-purple-400 font-semibold"> responsive bento grid telemetry</span> confined strictly within 8GB RAM & &lt;50MB VRAM limits.
+              A sovereign, cinematic spatial interface demonstrating{' '}
+              <span className="text-[#D4AF37] font-semibold">
+                interactive 3D model manipulation
+              </span>
+              ,
+              <span className="text-cyan-400 font-semibold">
+                {' '}
+                dual-direction infinite marquee carousels
+              </span>
+              , and
+              <span className="text-purple-400 font-semibold">
+                {' '}
+                responsive bento grid telemetry
+              </span>{' '}
+              confined strictly within 8GB RAM & &lt;50MB VRAM limits.
             </p>
           </div>
 
@@ -894,13 +1051,17 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                   audioEngine.playClick();
                 }}
                 className={`px-3 py-1.5 rounded-xl text-[10px] font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  isRotating 
-                    ? 'bg-cyan-950 border border-cyan-500/60 text-cyan-300' 
+                  isRotating
+                    ? 'bg-cyan-950 border border-cyan-500/60 text-cyan-300'
                     : 'bg-slate-900 border border-slate-700 text-slate-400'
                 }`}
                 title="Toggle Automated 3D Rotation"
               >
-                {isRotating ? <Pause className="w-3 h-3 text-cyan-400" /> : <Play className="w-3 h-3 text-slate-400" />}
+                {isRotating ? (
+                  <Pause className="w-3 h-3 text-cyan-400" />
+                ) : (
+                  <Play className="w-3 h-3 text-slate-400" />
+                )}
                 <span>{isRotating ? 'ROTATE: ON' : 'PAUSED'}</span>
               </button>
 
@@ -911,8 +1072,8 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                   audioEngine.playClick();
                 }}
                 className={`px-3 py-1.5 rounded-xl text-[10px] font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  wireframeMode 
-                    ? 'bg-amber-950 border border-amber-500 text-amber-300 shadow-[0_0_10px_rgba(245,158,11,0.4)]' 
+                  wireframeMode
+                    ? 'bg-amber-950 border border-amber-500 text-amber-300 shadow-[0_0_10px_rgba(245,158,11,0.4)]'
                     : 'bg-slate-900 border border-slate-700 text-slate-400 hover:text-white'
                 }`}
                 title="Toggle Wireframe Mesh Rendering"
@@ -969,14 +1130,24 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                 ⚜️
               </div>
               <div>
-                <h4 className="text-xs font-bold text-white font-heraldic">{selectedNodeTelemetry.strata}</h4>
-                <p className="text-[10px] font-mono text-slate-400">{selectedNodeTelemetry.protocol}</p>
+                <h4 className="text-xs font-bold text-white font-heraldic">
+                  {selectedNodeTelemetry.strata}
+                </h4>
+                <p className="text-[10px] font-mono text-slate-400">
+                  {selectedNodeTelemetry.protocol}
+                </p>
               </div>
             </div>
 
             <div className="flex items-center gap-4 text-[10px] font-mono">
-              <span className="text-slate-400">ALTITUDE: <strong className="text-[#D4AF37]">{selectedNodeTelemetry.altitude}</strong></span>
-              <span className="text-slate-400">NODES: <strong className="text-cyan-400">{selectedNodeTelemetry.activeNodes}</strong></span>
+              <span className="text-slate-400">
+                ALTITUDE:{' '}
+                <strong className="text-[#D4AF37]">{selectedNodeTelemetry.altitude}</strong>
+              </span>
+              <span className="text-slate-400">
+                NODES:{' '}
+                <strong className="text-cyan-400">{selectedNodeTelemetry.activeNodes}</strong>
+              </span>
               <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-bold">
                 {selectedNodeTelemetry.status}
               </span>
@@ -1023,7 +1194,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                 }}
                 className="min-w-[260px] max-w-[280px] bg-[#0c0d16]/90 hover:bg-[#151624] border border-slate-800 hover:border-[#D4AF37]/60 rounded-xl p-3 flex items-center gap-3 transition-all cursor-pointer group shadow-lg"
                 style={{
-                  boxShadow: `0 0 15px ${tech.glow}`
+                  boxShadow: `0 0 15px ${tech.glow}`,
                 }}
               >
                 <div className="w-10 h-10 rounded-xl bg-black/60 border border-slate-700 group-hover:border-[#D4AF37] flex items-center justify-center text-xl shrink-0 transition-transform group-hover:scale-110">
@@ -1059,7 +1230,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                 }}
                 className="min-w-[260px] max-w-[280px] bg-[#0c0d16]/90 hover:bg-[#151624] border border-slate-800 hover:border-cyan-400/60 rounded-xl p-3 flex items-center gap-3 transition-all cursor-pointer group shadow-lg"
                 style={{
-                  boxShadow: `0 0 15px ${tech.glow}`
+                  boxShadow: `0 0 15px ${tech.glow}`,
                 }}
               >
                 <div className="w-10 h-10 rounded-xl bg-black/60 border border-slate-700 group-hover:border-cyan-400 flex items-center justify-center text-xl shrink-0 transition-transform group-hover:scale-110">
@@ -1096,7 +1267,8 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
             Engineered Modularity & Telemetry
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
-            Zero-allocation cards orchestrating 3D visual rendering, edge memory limits, and real-time audio harmonics.
+            Zero-allocation cards orchestrating 3D visual rendering, edge memory limits, and
+            real-time audio harmonics.
           </p>
         </div>
 
@@ -1105,7 +1277,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
           {/* Card 1: 3D Model Mesh Inspector (Spans 2 cols, 2 rows) */}
           <div className="md:col-span-2 md:row-span-2 bg-[#090b14]/90 border border-slate-800 hover:border-[#D4AF37]/60 rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden group shadow-xl transition-all">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
-            
+
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#D4AF37]">
@@ -1119,7 +1291,8 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                 Axis Mundi Procedural Topology
               </h3>
               <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                Rendered with zero-copy vertex passes. Geometry automatically simplifies sphere segments and disables halos/labels when density surpasses 300 nodes.
+                Rendered with zero-copy vertex passes. Geometry automatically simplifies sphere
+                segments and disables halos/labels when density surpasses 300 nodes.
               </p>
             </div>
 
@@ -1140,7 +1313,12 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
             </div>
 
             <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-800">
-              <span className="text-slate-400 font-mono">Status: <strong className={hasWebGL ? "text-emerald-400" : "text-amber-400"}>{hasWebGL ? "WebGL 2.0 Native" : "2.5D Canvas (Sandboxed)"}</strong></span>
+              <span className="text-slate-400 font-mono">
+                Status:{' '}
+                <strong className={hasWebGL ? 'text-emerald-400' : 'text-amber-400'}>
+                  {hasWebGL ? 'WebGL 2.0 Native' : '2.5D Canvas (Sandboxed)'}
+                </strong>
+              </span>
               <button
                 onClick={() => {
                   setWireframeMode(!wireframeMode);
@@ -1178,7 +1356,9 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
               <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-cyan-500 to-amber-500 w-[78%]" />
               </div>
-              <span className="text-[9px] font-mono text-slate-500 block">Threshold: 300 nodes</span>
+              <span className="text-[9px] font-mono text-slate-500 block">
+                Threshold: 300 nodes
+              </span>
             </div>
           </div>
 
@@ -1206,7 +1386,7 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
                 <span className="text-white font-bold">{ramUtilization.toFixed(1)}% (4.89 GB)</span>
               </div>
               <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div 
+                <div
                   className="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-red-500"
                   style={{ width: `${ramUtilization}%` }}
                 />
@@ -1221,7 +1401,9 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
               <span className="text-[10px] font-mono text-[#D4AF37] font-bold flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5" /> SOLFEGGIO TUNER
               </span>
-              <span className="text-[9px] font-mono text-cyan-300 font-bold">{solfeggioFreq} Hz</span>
+              <span className="text-[9px] font-mono text-cyan-300 font-bold">
+                {solfeggioFreq} Hz
+              </span>
             </div>
 
             <div>

@@ -3,7 +3,7 @@
 
 /**
  * CAMELOT-OS SOVEREIGN BOOTSTRAP INSTALLER (Ephemeral Node Delivery Vehicle)
- * 
+ *
  * Constitutional Mandate:
  * 1. ZERO NODE IN HOT-PATH: Node exists only to fetch, verify, extract, and ignite systemd/Rust/Go runtime.
  * 2. ARTHUR ED25519 SEAL: Sovereign verification required before any disk write or execution.
@@ -18,11 +18,14 @@ const { execSync } = require('child_process');
 const path = require('path');
 
 // Sovereign Ed25519 Public Key (Root of Trust - King Arthur)
-const ARTHUR_PUBLIC_KEY = process.env.CAMELOT_ARTHUR_PUBKEY || `-----BEGIN PUBLIC KEY-----
+const ARTHUR_PUBLIC_KEY =
+  process.env.CAMELOT_ARTHUR_PUBKEY ||
+  `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEANkF6j+n7Nn0Nq9F4J+qWcKxYn+5tB6F5A3hF7JgL+1Q=
 -----END PUBLIC KEY-----`;
 
-const MANIFEST_URL = process.env.CAMELOT_MANIFEST_URL || 'https://forge.camelot.os/install/manifest.json';
+const MANIFEST_URL =
+  process.env.CAMELOT_MANIFEST_URL || 'https://forge.camelot.os/install/manifest.json';
 const ALLOWED_TARGETS = ['vps', 'edge', 'kba', 'hub'];
 
 function parseArgs() {
@@ -56,17 +59,19 @@ function fetchBuffer(urlStr) {
     const parsed = new URL(urlStr);
     const client = parsed.protocol === 'https:' ? https : http;
 
-    client.get(urlStr, (res) => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        return resolve(fetchBuffer(res.headers.location));
-      }
-      if (res.statusCode !== 200) {
-        return reject(new Error(`HTTP ${res.statusCode} from ${urlStr}`));
-      }
-      const chunks = [];
-      res.on('data', (d) => chunks.push(d));
-      res.on('end', () => resolve(Buffer.concat(chunks)));
-    }).on('error', reject);
+    client
+      .get(urlStr, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          return resolve(fetchBuffer(res.headers.location));
+        }
+        if (res.statusCode !== 200) {
+          return reject(new Error(`HTTP ${res.statusCode} from ${urlStr}`));
+        }
+        const chunks = [];
+        res.on('data', (d) => chunks.push(d));
+        res.on('end', () => resolve(Buffer.concat(chunks)));
+      })
+      .on('error', reject);
   });
 }
 
@@ -79,7 +84,11 @@ async function run() {
   console.log('═══════════════════════════════════════════════════════════════');
 
   let tarBuffer = null;
-  const stageDir = fs.existsSync('/dev/shm') ? '/dev/shm' : (process.platform === 'win32' ? process.env.TEMP || 'C:\\Windows\\Temp' : '/tmp');
+  const stageDir = fs.existsSync('/dev/shm')
+    ? '/dev/shm'
+    : process.platform === 'win32'
+      ? process.env.TEMP || 'C:\\Windows\\Temp'
+      : '/tmp';
   const stagePayload = path.join(stageDir, `camelot_${target}_payload.tar.gz`);
 
   if (offlinePath) {
@@ -100,7 +109,9 @@ async function run() {
         try {
           sigBuf = await fetchBuffer(sigUrl);
         } catch (e) {
-          console.warn('⚠️  Warning: Signature endpoint not found; falling back to manifest sha256 lock.');
+          console.warn(
+            '⚠️  Warning: Signature endpoint not found; falling back to manifest sha256 lock.',
+          );
         }
 
         if (sigBuf) {
@@ -142,10 +153,17 @@ async function run() {
 
   // Write payload to secure staging area
   fs.writeFileSync(stagePayload, tarBuffer);
-  console.log(`📦 Payload staged at ${stagePayload} (${(tarBuffer.length / 1024 / 1024).toFixed(2)} MB)`);
+  console.log(
+    `📦 Payload staged at ${stagePayload} (${(tarBuffer.length / 1024 / 1024).toFixed(2)} MB)`,
+  );
 
-  const destDir = process.env.CAMELOT_DEST_DIR || (process.platform === 'win32' ? 'C:\\opt\\camelot' : '/opt/camelot');
-  const bootstrapBin = process.platform === 'win32' ? path.join(destDir, 'bin', 'camelot-bootstrap.exe') : path.join(destDir, 'bin', 'camelot-bootstrap');
+  const destDir =
+    process.env.CAMELOT_DEST_DIR ||
+    (process.platform === 'win32' ? 'C:\\opt\\camelot' : '/opt/camelot');
+  const bootstrapBin =
+    process.platform === 'win32'
+      ? path.join(destDir, 'bin', 'camelot-bootstrap.exe')
+      : path.join(destDir, 'bin', 'camelot-bootstrap');
 
   console.log(`🚀 Extracting bare-metal binaries to ${destDir}...`);
   try {
@@ -153,14 +171,18 @@ async function run() {
       if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
       execSync(`tar -xzf "${stagePayload}" -C "${destDir}"`, { stdio: 'inherit' });
     } else {
-      execSync(`sudo mkdir -p "${destDir}" && sudo tar -xzf "${stagePayload}" -C "${destDir}"`, { stdio: 'inherit' });
+      execSync(`sudo mkdir -p "${destDir}" && sudo tar -xzf "${stagePayload}" -C "${destDir}"`, {
+        stdio: 'inherit',
+      });
     }
   } catch (err) {
     console.error('🚨 Extraction failed:', err.message);
     process.exit(1);
   } finally {
     if (fs.existsSync(stagePayload)) {
-      try { fs.unlinkSync(stagePayload); } catch (_) {}
+      try {
+        fs.unlinkSync(stagePayload);
+      } catch (_) {}
     }
   }
 

@@ -23,11 +23,7 @@ interface CitadelTurntableProps {
   setQuadrant: (quadrant: number) => void;
 }
 
-function CitadelTurntable({
-  isRotating,
-  setIsRotating,
-  setQuadrant,
-}: CitadelTurntableProps) {
+function CitadelTurntable({ isRotating, setIsRotating, setQuadrant }: CitadelTurntableProps) {
   const meshRef = useRef<THREE.Group>(null);
   const lastX = useRef<number>(0);
   const rotationSpeed = useRef<number>(0);
@@ -94,12 +90,7 @@ function CitadelTurntable({
       {/* Central Cybertronia Spire (Hexagonal Pillar) */}
       <mesh position={[0, 1, 0]}>
         <cylinderGeometry args={[0.8, 1.2, 2.5, 6]} />
-        <meshStandardMaterial
-          color="#111111"
-          metalness={0.9}
-          roughness={0.1}
-          wireframe={false}
-        />
+        <meshStandardMaterial color="#111111" metalness={0.9} roughness={0.1} wireframe={false} />
       </mesh>
 
       {/* Orbiting Luxora Gold Rings */}
@@ -151,14 +142,20 @@ export function SpatialCitadel({ onQuadrantChange, className }: SpatialCitadelPr
   const quadrantLabels = [
     { title: 'Sovereign Core', desc: 'Cybertronia Root & 4GB Edge Ceiling', color: 'text-emerald' },
     { title: 'Omega Pantheon', desc: 'L7 Modality Hypervisors & Z3 Provers', color: 'text-gold' },
-    { title: 'WorldTree CloudBrain', desc: '294 Notebooks & Living Tissues', color: 'text-purple-400' },
+    {
+      title: 'WorldTree CloudBrain',
+      desc: '294 Notebooks & Living Tissues',
+      color: 'text-purple-400',
+    },
     { title: 'Excalibur Mobile', desc: 'Samsung S26 Ultra 120Hz Mesh', color: 'text-cyan' },
   ];
 
   const activeInfo = quadrantLabels[currentQuadrant - 1] ?? quadrantLabels[0];
 
   return (
-    <div className={`relative h-[360px] w-full overflow-hidden rounded-lg border border-gold/20 bg-black/90 ${className ?? ''}`}>
+    <div
+      className={`relative h-[360px] w-full overflow-hidden rounded-lg border border-gold/20 bg-black/90 ${className ?? ''}`}
+    >
       {/* Heads-Up Stage Indicator Overlay */}
       <div className="pointer-events-none absolute top-4 left-4 z-10 space-y-1">
         <p className="font-mono text-[10px] text-white/50 uppercase tracking-widest">

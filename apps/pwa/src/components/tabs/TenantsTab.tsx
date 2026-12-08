@@ -29,10 +29,11 @@ export const SOVEREIGN_TENANTS: TenantCartridge[] = [
     risk: 'R0',
     status: 'ACTIVE',
     category: 'Ecosystem Shell',
-    description: 'Mobile-first Windows-like dashboard, Cartridge Vault hotswap, Marketplace, Guild contracts, and OCEAN customizer.',
+    description:
+      'Mobile-first Windows-like dashboard, Cartridge Vault hotswap, Marketplace, Guild contracts, and OCEAN customizer.',
     units: 1,
     monthlyRevenue: 0,
-    capabilities: ['s26_edge_shell', 'hotswap_vault', 'marketplace', 'guild_board']
+    capabilities: ['s26_edge_shell', 'hotswap_vault', 'marketplace', 'guild_board'],
   },
   {
     id: 'excalibur-ecc',
@@ -42,10 +43,11 @@ export const SOVEREIGN_TENANTS: TenantCartridge[] = [
     risk: 'R5',
     status: 'ACTIVE',
     category: 'Sovereign Core',
-    description: 'Converged Node Inventory, 2D Holographic Globe, Alfred Audio Engine, and King Arthur Arch-Sovereign Directives.',
+    description:
+      'Converged Node Inventory, 2D Holographic Globe, Alfred Audio Engine, and King Arthur Arch-Sovereign Directives.',
     units: 3,
     monthlyRevenue: 45000,
-    capabilities: ['arch_sovereign_gate', 'scrcpy_relay', 'knox_enclave', 'sovereign_dag']
+    capabilities: ['arch_sovereign_gate', 'scrcpy_relay', 'knox_enclave', 'sovereign_dag'],
   },
   {
     id: 'kba-executive',
@@ -55,10 +57,11 @@ export const SOVEREIGN_TENANTS: TenantCartridge[] = [
     risk: 'R4',
     status: 'ACTIVE',
     category: 'Governance & Real Estate',
-    description: 'Executive Strategy, S-Corp Operating Directives, Cuyahoga County jurisdiction compliance, and GraphRAG knowledge base.',
+    description:
+      'Executive Strategy, S-Corp Operating Directives, Cuyahoga County jurisdiction compliance, and GraphRAG knowledge base.',
     units: 8,
     monthlyRevenue: 18200,
-    capabilities: ['graphrag_mempalace', 'z3_prover', 'governance_ledger', 'tenant_contracts']
+    capabilities: ['graphrag_mempalace', 'z3_prover', 'governance_ledger', 'tenant_contracts'],
   },
   {
     id: 'digital-factory',
@@ -68,10 +71,11 @@ export const SOVEREIGN_TENANTS: TenantCartridge[] = [
     risk: 'R3',
     status: 'ACTIVE',
     category: 'Commercial Engines',
-    description: 'The Midas Loop inbound lead engine, Firecrawl data pipelines, and Head Artworks physical artisan e-commerce matrix.',
+    description:
+      'The Midas Loop inbound lead engine, Firecrawl data pipelines, and Head Artworks physical artisan e-commerce matrix.',
     units: 4,
     monthlyRevenue: 27500,
-    capabilities: ['midas_loop', 'firecrawl_scraper', 'artisan_listings', 's_corp_operations']
+    capabilities: ['midas_loop', 'firecrawl_scraper', 'artisan_listings', 's_corp_operations'],
   },
   {
     id: '1vizion-rcrds',
@@ -81,11 +85,12 @@ export const SOVEREIGN_TENANTS: TenantCartridge[] = [
     risk: 'R3',
     status: 'ACTIVE',
     category: 'Audio & Media Distribution',
-    description: 'Automated UPC/ISRC binding, 3000x3000px artwork verification, Records Unchained 71228 sealing, and AI audio synthesis.',
+    description:
+      'Automated UPC/ISRC binding, 3000x3000px artwork verification, Records Unchained 71228 sealing, and AI audio synthesis.',
     units: 12,
     monthlyRevenue: 34000,
-    capabilities: ['isrc_upc_binding', 'artwork_verification_3000px', 'dsp_audio_physics']
-  }
+    capabilities: ['isrc_upc_binding', 'artwork_verification_3000px', 'dsp_audio_physics'],
+  },
 ];
 
 export function TenantsTab() {
@@ -115,7 +120,8 @@ export function TenantsTab() {
               Select Enterprise Tenant Cartridge
             </h2>
             <p className="text-xs text-white/50 mt-1 font-mono">
-              Choose a tenant realm to engage zero-trust credentials, mount VFS coordinates, and launch the Multivoice Router.
+              Choose a tenant realm to engage zero-trust credentials, mount VFS coordinates, and
+              launch the Multivoice Router.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -131,7 +137,7 @@ export function TenantsTab() {
 
       {/* ── Tenant Cards Grid ───────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {SOVEREIGN_TENANTS.map(tenant => (
+        {SOVEREIGN_TENANTS.map((tenant) => (
           <div
             key={tenant.id}
             className="border border-gold/20 bg-smoke-800/80 p-6 backdrop-blur-sm flex flex-col justify-between transition-all hover:border-gold/60 hover:shadow-gold group"
@@ -155,12 +161,14 @@ export function TenantsTab() {
               <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono">
                 <span className="text-white/40">Units / Nodes: {tenant.units}</span>
                 <span className="text-gold-royal font-bold">
-                  {tenant.monthlyRevenue > 0 ? `$${tenant.monthlyRevenue.toLocaleString()}/mo` : 'Core Shell'}
+                  {tenant.monthlyRevenue > 0
+                    ? `$${tenant.monthlyRevenue.toLocaleString()}/mo`
+                    : 'Core Shell'}
                 </span>
               </div>
 
               <div className="mt-3 flex flex-wrap gap-1">
-                {tenant.capabilities.map(cap => (
+                {tenant.capabilities.map((cap) => (
                   <span
                     key={cap}
                     className="text-[9px] font-mono px-1.5 py-0.5 border border-white/5 bg-obsidian text-white/40"

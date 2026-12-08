@@ -112,7 +112,8 @@ export default function PolyglotAscensionGrid() {
         </div>
         <div className="flex items-center gap-3">
           <span className="text-[11px] font-mono text-gray-400">
-            Rule 7 Zero Hot-Path Bloat: <span className="text-emerald-400 font-bold">100% NATIVE ENFORCED</span>
+            Rule 7 Zero Hot-Path Bloat:{' '}
+            <span className="text-emerald-400 font-bold">100% NATIVE ENFORCED</span>
           </span>
           <button
             onClick={triggerPulse}
@@ -147,9 +148,7 @@ export default function PolyglotAscensionGrid() {
                 </span>
               </div>
 
-              <p className="text-[11px] text-gray-400 font-sans leading-relaxed mb-3">
-                {eng.role}
-              </p>
+              <p className="text-[11px] text-gray-400 font-sans leading-relaxed mb-3">{eng.role}</p>
             </div>
 
             <div className="space-y-1.5 border-t border-gray-800/80 pt-2.5 font-mono text-[10px]">
@@ -174,7 +173,9 @@ export default function PolyglotAscensionGrid() {
           <HardDrive className="h-3.5 w-3.5 text-camelot-cyan" />
           Primary GPU: NVIDIA GeForce RTX 2050 (Vulkan 1.4.312 / 7,928 MB VRAM)
         </span>
-        <span>Last Audit Pulse: <span className="text-gray-300">{lastPulseTime}</span></span>
+        <span>
+          Last Audit Pulse: <span className="text-gray-300">{lastPulseTime}</span>
+        </span>
       </div>
     </div>
   );

@@ -102,8 +102,8 @@ export function AlfredDock() {
 
   useEffect(() => {
     fetch('/api/voice/personas')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
           setPersonas(data);
         }
@@ -111,7 +111,7 @@ export function AlfredDock() {
       .catch(() => {});
   }, []);
 
-  const activePersona = personas.find(p => p.id === activePersonaId) || personas[0];
+  const activePersona = personas.find((p) => p.id === activePersonaId) || personas[0];
 
   const startListening = async () => {
     try {
@@ -152,7 +152,7 @@ export function AlfredDock() {
   useEffect(() => {
     return () => {
       if (mediaStream.current) {
-        mediaStream.current.getTracks().forEach(track => track.stop());
+        mediaStream.current.getTracks().forEach((track) => track.stop());
       }
     };
   }, []);
@@ -182,7 +182,7 @@ export function AlfredDock() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {personas.map(p => {
+            {personas.map((p) => {
               const isSelected = p.id === activePersonaId;
               return (
                 <div
@@ -193,16 +193,22 @@ export function AlfredDock() {
                     triggerHaptic('tap');
                   }}
                   className={cn(
-                    "p-3 rounded-lg border cursor-pointer transition-all duration-200 text-xs space-y-2 bg-black/60",
+                    'p-3 rounded-lg border cursor-pointer transition-all duration-200 text-xs space-y-2 bg-black/60',
                     isSelected
-                      ? "border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.3)] bg-[#D4AF37]/5"
-                      : "border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/50"
+                      ? 'border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.3)] bg-[#D4AF37]/5'
+                      : 'border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/50',
                   )}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: p.accentColor }} />
-                      <span className="font-bold text-neutral-200" style={{ color: isSelected ? p.accentColor : undefined }}>
+                      <span
+                        className="w-2.5 h-2.5 rounded-full"
+                        style={{ backgroundColor: p.accentColor }}
+                      />
+                      <span
+                        className="font-bold text-neutral-200"
+                        style={{ color: isSelected ? p.accentColor : undefined }}
+                      >
                         {p.name}
                       </span>
                     </div>
@@ -225,7 +231,9 @@ export function AlfredDock() {
         {/* Background ambient glow matching active persona color */}
         <div
           className="absolute inset-0 pointer-events-none opacity-20 transition-all duration-500"
-          style={{ background: `linear-gradient(to top, ${activePersona.accentColor}, transparent)` }}
+          style={{
+            background: `linear-gradient(to top, ${activePersona.accentColor}, transparent)`,
+          }}
         />
 
         {/* Left side: Persona Selector & Active Status */}
@@ -237,9 +245,19 @@ export function AlfredDock() {
             style={{ borderColor: activePersona.accentColor }}
             title="Switch Voice Persona"
           >
-            <span className="w-2.5 h-2.5 rounded-full animate-pulse" style={{ backgroundColor: activePersona.accentColor }} />
-            <span className="text-xs font-bold text-neutral-100 hidden sm:inline">{activePersona.name}</span>
-            <ChevronUp className={cn("w-3.5 h-3.5 text-neutral-400 transition-transform", isPersonaDrawerOpen && "rotate-180")} />
+            <span
+              className="w-2.5 h-2.5 rounded-full animate-pulse"
+              style={{ backgroundColor: activePersona.accentColor }}
+            />
+            <span className="text-xs font-bold text-neutral-100 hidden sm:inline">
+              {activePersona.name}
+            </span>
+            <ChevronUp
+              className={cn(
+                'w-3.5 h-3.5 text-neutral-400 transition-transform',
+                isPersonaDrawerOpen && 'rotate-180',
+              )}
+            />
           </button>
 
           <div className="text-[10px] sm:text-xs font-mono flex flex-col">
@@ -249,8 +267,14 @@ export function AlfredDock() {
                 {activePersona.engine}
               </span>
             </span>
-            <span className={cn("opacity-90 font-medium truncate max-w-[200px] sm:max-w-xs", isListening ? "text-[#10B981]" : "text-[#D4AF37]/80")}>
-              {transcript || (isListening ? '> STREAMING DUPLEX AUDIO...' : '> WASM VAD STANDBY (:3001)')}
+            <span
+              className={cn(
+                'opacity-90 font-medium truncate max-w-[200px] sm:max-w-xs',
+                isListening ? 'text-[#10B981]' : 'text-[#D4AF37]/80',
+              )}
+            >
+              {transcript ||
+                (isListening ? '> STREAMING DUPLEX AUDIO...' : '> WASM VAD STANDBY (:3001)')}
             </span>
           </div>
         </div>
@@ -262,17 +286,21 @@ export function AlfredDock() {
             onPointerDown={startListening}
             onPointerUp={stopListening}
             onPointerLeave={stopListening}
-            aria-label={isListening ? "Release to stop voice transmission" : `Push and hold to speak with ${activePersona.name}`}
+            aria-label={
+              isListening
+                ? 'Release to stop voice transmission'
+                : `Push and hold to speak with ${activePersona.name}`
+            }
             aria-pressed={isListening}
             className={cn(
-              "min-h-[56px] min-w-[56px] sm:min-h-[64px] sm:min-w-[64px] rounded-xl flex items-center justify-center transition-all duration-200 touch-none cursor-pointer border-2 focus-visible:outline-none focus-visible:ring-2",
+              'min-h-[56px] min-w-[56px] sm:min-h-[64px] sm:min-w-[64px] rounded-xl flex items-center justify-center transition-all duration-200 touch-none cursor-pointer border-2 focus-visible:outline-none focus-visible:ring-2',
               isListening
-                ? "bg-[#D4AF37] text-[#050510] border-[#F1EFF4] scale-105 shadow-[0_0_40px_rgba(212,175,55,0.7)]"
-                : "bg-black/80 text-[#D4AF37] border-[#D4AF37] hover:bg-[#D4AF37]/15 active:scale-95 shadow-[0_0_20px_rgba(212,175,55,0.25)]"
+                ? 'bg-[#D4AF37] text-[#050510] border-[#F1EFF4] scale-105 shadow-[0_0_40px_rgba(212,175,55,0.7)]'
+                : 'bg-black/80 text-[#D4AF37] border-[#D4AF37] hover:bg-[#D4AF37]/15 active:scale-95 shadow-[0_0_20px_rgba(212,175,55,0.25)]',
             )}
             title="Push and hold to talk"
           >
-            <Mic className={cn("w-6 h-6 sm:w-7 sm:h-7", isListening && "animate-pulse")} />
+            <Mic className={cn('w-6 h-6 sm:w-7 sm:h-7', isListening && 'animate-pulse')} />
           </button>
         </div>
 
@@ -283,8 +311,8 @@ export function AlfredDock() {
               <div
                 key={i}
                 className={cn(
-                  "w-1 sm:w-1.5 rounded-full transition-all duration-100",
-                  isListening ? "animate-pulse opacity-100" : "h-1 opacity-40"
+                  'w-1 sm:w-1.5 rounded-full transition-all duration-100',
+                  isListening ? 'animate-pulse opacity-100' : 'h-1 opacity-40',
                 )}
                 style={{
                   backgroundColor: activePersona.accentColor,

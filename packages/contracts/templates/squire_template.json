@@ -17,30 +17,18 @@
       "dynamic_role": "Autonomous Edge Monitoring & Resource Trimming"
     },
     "ocean_vector": {
-      "O": 0.40,
+      "O": 0.4,
       "C": 0.99,
-      "E": 0.20,
+      "E": 0.2,
       "A": 0.85,
       "N": 0.05
     }
   },
-  "languages": [
-    "Python",
-    "Rust",
-    "Zig"
-  ],
+  "languages": ["Python", "Rust", "Zig"],
   "primary_language": "Python",
   "competence_map": {
-    "primary": [
-      "memory_working_set_trim",
-      "ghost_secret_scan",
-      "colony_index_maintenance"
-    ],
-    "secondary": [
-      "uma_memory_arbitrage",
-      "coldvault_vacuuming",
-      "tokenpress_compression"
-    ],
+    "primary": ["memory_working_set_trim", "ghost_secret_scan", "colony_index_maintenance"],
+    "secondary": ["uma_memory_arbitrage", "coldvault_vacuuming", "tokenpress_compression"],
     "prohibited": [
       "cloud_llm_inference",
       "direct_main_branch_write",

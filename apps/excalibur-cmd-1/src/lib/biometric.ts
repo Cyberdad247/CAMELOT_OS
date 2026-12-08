@@ -24,7 +24,7 @@ export async function captureFace(): Promise<BiometricInputs['face']> {
   return {
     vectorPreview: vector,
     livenessScore: 0.984,
-    timestamp: Date.now()
+    timestamp: Date.now(),
   };
 }
 
@@ -34,7 +34,7 @@ export async function captureVoice(): Promise<BiometricInputs['voice']> {
   return {
     sampleLengthMs: 2400,
     fundamentalFrequencyHz: 432,
-    wakeWordConfirmed: true
+    wakeWordConfirmed: true,
   };
 }
 
@@ -44,7 +44,7 @@ export async function scanQR(): Promise<BiometricInputs['qr']> {
   return {
     challengeId: `CHAL_${Date.now().toString(36).toUpperCase()}`,
     nonce,
-    signature: `ED25519_SIG_${Math.random().toString(36).substring(2, 12).toUpperCase()}`
+    signature: `ED25519_SIG_${Math.random().toString(36).substring(2, 12).toUpperCase()}`,
   };
 }
 
@@ -54,7 +54,7 @@ export async function encryptBiometricPacket(inputs: BiometricInputs): Promise<s
     ...inputs,
     hardwareOrigin: 'Samsung Galaxy S26 Ultra [Knox Vault PRF]',
     sealedAt: new Date().toISOString(),
-    protocol: 'CAMELOT_TRI_MODAL_v1000'
+    protocol: 'CAMELOT_TRI_MODAL_v1000',
   };
   return JSON.stringify(payload);
 }

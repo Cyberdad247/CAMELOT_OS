@@ -5,12 +5,12 @@ import { TacticalButton } from './ui/TacticalButton';
 import { BadgeGlyph, SystemStatusType } from './ui/BadgeGlyph';
 import { triggerHaptic } from '../lib/haptics';
 
-export function SovereignActions({ 
-  node, 
-  onAction 
-}: { 
-  node: NodeRecord | null,
-  onAction: (id: string, action: string) => Promise<void>
+export function SovereignActions({
+  node,
+  onAction,
+}: {
+  node: NodeRecord | null;
+  onAction: (id: string, action: string) => Promise<void>;
 }) {
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
 
@@ -75,9 +75,9 @@ export function SovereignActions({
         </div>
         <BadgeGlyph status={mapNodeStatusToBadge(node.status)} size="sm" />
       </div>
-      
+
       <div className="flex-1 p-4 sm:p-5 flex flex-col gap-3 justify-center">
-        <TacticalButton 
+        <TacticalButton
           variant="gold"
           size="md"
           loading={loadingAction === 'insert'}
@@ -89,7 +89,7 @@ export function SovereignActions({
           Insert Node
         </TacticalButton>
 
-        <TacticalButton 
+        <TacticalButton
           variant="danger"
           size="md"
           loading={loadingAction === 'eject'}
@@ -100,8 +100,8 @@ export function SovereignActions({
         >
           Eject Node
         </TacticalButton>
-        
-        <TacticalButton 
+
+        <TacticalButton
           variant="purple"
           size="md"
           loading={loadingAction === 'approve'}

@@ -39,7 +39,10 @@ export function GuildBoard() {
         <div className="p-3 bg-purple-950/50 border border-purple-400 rounded-lg text-xs font-['JetBrains_Mono'] text-purple-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-            <span>Contract {claimedNotice} bound to sovereign execution DAG. Sir Boris & Sir Codex dispatched.</span>
+            <span>
+              Contract {claimedNotice} bound to sovereign execution DAG. Sir Boris & Sir Codex
+              dispatched.
+            </span>
           </div>
           <span className="text-[10px] bg-purple-900/60 px-2 py-0.5 rounded">IN KINETIC QUEUE</span>
         </div>
@@ -81,7 +84,10 @@ export function GuildBoard() {
                   TASK DAG BREAKDOWN
                 </span>
                 {contract.dagSteps.map((step, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs font-['Spectral'] text-[#F1EFF4]/80">
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2 text-xs font-['Spectral'] text-[#F1EFF4]/80"
+                  >
                     <span className="w-4 h-4 rounded-full bg-[#4B0082]/60 text-[9px] font-mono flex items-center justify-center text-[#D4AF37]">
                       {idx + 1}
                     </span>

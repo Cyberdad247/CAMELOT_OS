@@ -60,12 +60,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "CANDIDATE",
-        "QUARANTINED",
-        "REJECTED",
-        "SUPERSEDED"
-      ]
+      "enum": ["CANDIDATE", "QUARANTINED", "REJECTED", "SUPERSEDED"]
     },
     "derived_from": {
       "type": "array",
@@ -124,13 +119,7 @@
     },
     "memory_class": {
       "type": "string",
-      "enum": [
-        "episodic",
-        "semantic",
-        "relational",
-        "enterprise",
-        "procedural-candidate"
-      ]
+      "enum": ["episodic", "semantic", "relational", "enterprise", "procedural-candidate"]
     },
     "content": {
       "type": "object"

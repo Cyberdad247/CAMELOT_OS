@@ -22,7 +22,9 @@ export function HolographicClientOracle() {
   const [isMicActive, setIsMicActive] = useState<boolean>(false);
   const [isOracleSpeaking, setIsOracleSpeaking] = useState<boolean>(false);
   const [audioLatencyMs, setAudioLatencyMs] = useState<number>(18);
-  const [waveformBars, setWaveformBars] = useState<number[]>([20, 45, 75, 30, 90, 60, 40, 85, 55, 30, 65, 40]);
+  const [waveformBars, setWaveformBars] = useState<number[]>([
+    20, 45, 75, 30, 90, 60, 40, 85, 55, 30, 65, 40,
+  ]);
   const [inputText, setInputText] = useState<string>('');
   const [clientQueryMetric, setClientQueryMetric] = useState<string>('SEO Forensic Yields');
 
@@ -103,9 +105,17 @@ export function HolographicClientOracle() {
     } catch {
       // Resilient fallback
       let replyText = `Confirmed. Routing your query regarding "${query}" through the Round Table DAG. All telemetry checks are passing with zero drift.`;
-      if (query.toLowerCase().includes('roas') || query.toLowerCase().includes('ad') || query.toLowerCase().includes('paid')) {
+      if (
+        query.toLowerCase().includes('roas') ||
+        query.toLowerCase().includes('ad') ||
+        query.toLowerCase().includes('paid')
+      ) {
         replyText = `Understood. Analyzing multi-channel ad attribution across Meta and Google Ads. Current blended ROAS stands at 4.28x with $18,450 net monthly margin lift. Ad creative scaling approved.`;
-      } else if (query.toLowerCase().includes('marketing') || query.toLowerCase().includes('seo') || query.toLowerCase().includes('funnel')) {
+      } else if (
+        query.toLowerCase().includes('marketing') ||
+        query.toLowerCase().includes('seo') ||
+        query.toLowerCase().includes('funnel')
+      ) {
         replyText = `Swarm telemetry active. Sir Visage has compiled 12 high-converting hooks with a predicted +24% CTR. Deployed live to A2UI staging.`;
       }
       const oracleMsg: OracleMessage = {
@@ -230,15 +240,15 @@ export function HolographicClientOracle() {
                 isOracleSpeaking
                   ? 'scale-110 shadow-[0_0_60px_rgba(255,215,0,0.8)]'
                   : isMicActive
-                  ? 'scale-105 shadow-[0_0_60px_rgba(0,229,255,0.8)]'
-                  : 'hover:scale-105'
+                    ? 'scale-105 shadow-[0_0_60px_rgba(0,229,255,0.8)]'
+                    : 'hover:scale-105'
               }`}
               style={{
                 background: isOracleSpeaking
                   ? 'radial-gradient(circle at 35% 30%, #FFD700, #D4AF37 55%, #050508 85%)'
                   : isMicActive
-                  ? 'radial-gradient(circle at 35% 30%, #00E5FF, #0088AA 55%, #050508 85%)'
-                  : 'radial-gradient(circle at 35% 30%, #D4AF37, #8A6D1C 55%, #050508 85%)',
+                    ? 'radial-gradient(circle at 35% 30%, #00E5FF, #0088AA 55%, #050508 85%)'
+                    : 'radial-gradient(circle at 35% 30%, #D4AF37, #8A6D1C 55%, #050508 85%)',
               }}
             >
               {/* Persona Center Glyph */}
@@ -263,8 +273,8 @@ export function HolographicClientOracle() {
                     backgroundColor: isOracleSpeaking
                       ? '#FFD700'
                       : isMicActive
-                      ? '#00E5FF'
-                      : '#D4AF37',
+                        ? '#00E5FF'
+                        : '#D4AF37',
                     opacity: isOracleSpeaking || isMicActive ? 0.9 : 0.4,
                   }}
                 />
@@ -302,8 +312,18 @@ export function HolographicClientOracle() {
           {/* Stream Header */}
           <div className="flex justify-between items-center border-b border-slate-800 pb-3 mb-3">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-              <svg className="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              <svg
+                className="w-3.5 h-3.5 text-gold"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                />
               </svg>
               LIVE ORACLE INTELLIGENCE FEED
             </span>
@@ -324,7 +344,11 @@ export function HolographicClientOracle() {
                 }`}
               >
                 <div className="flex justify-between items-center mb-1 text-[10px]">
-                  <span className={m.role === 'oracle' ? 'text-gold font-bold' : 'text-[#00E5FF] font-bold'}>
+                  <span
+                    className={
+                      m.role === 'oracle' ? 'text-gold font-bold' : 'text-[#00E5FF] font-bold'
+                    }
+                  >
                     {m.sender.toUpperCase()}
                   </span>
                   <span className="text-slate-500">{m.timestamp}</span>
@@ -361,7 +385,10 @@ export function HolographicClientOracle() {
           </div>
 
           {/* Input Bar Form */}
-          <form onSubmit={handleSendMessage} className="mt-3 pt-3 border-t border-slate-800 flex gap-2">
+          <form
+            onSubmit={handleSendMessage}
+            className="mt-3 pt-3 border-t border-slate-800 flex gap-2"
+          >
             <input
               type="text"
               value={inputText}

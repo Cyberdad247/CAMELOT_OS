@@ -5,7 +5,14 @@
 import type { FormEvent } from 'react';
 import { useBifrost } from '../context/BifrostContext';
 import { useLakishaVoice } from '../hooks/useLakishaVoice';
-import { QUERY_BUDGET_MS, TTFA_BUDGET_MS, budgetStatus, formatMs, getLatencyHistory, recordLatencySample } from '../lib/telemetry';
+import {
+  QUERY_BUDGET_MS,
+  TTFA_BUDGET_MS,
+  budgetStatus,
+  formatMs,
+  getLatencyHistory,
+  recordLatencySample,
+} from '../lib/telemetry';
 import { Sparkline } from './Sparkline';
 import { SymbolectVisualizer } from './SymbolectVisualizer';
 
@@ -23,7 +30,11 @@ function TelemetryMetric({
   // conventional "error" state.
   const dot = status === 'breach' ? 'bg-gold-royal' : status === 'warn' ? 'bg-gold' : 'bg-violet';
   const value =
-    status === 'breach' ? 'text-gold-royal' : status === 'warn' ? 'text-gold-light' : 'text-white/60';
+    status === 'breach'
+      ? 'text-gold-royal'
+      : status === 'warn'
+        ? 'text-gold-light'
+        : 'text-white/60';
   return (
     <span className="flex items-center gap-1.5">
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
@@ -225,9 +236,7 @@ export function LakishaHUD() {
               >
                 {omniLabel}
                 {!omniBypass && omni?.confidence != null && (
-                  <span className="ml-1 text-white/35">
-                    · {Math.round(omni.confidence * 100)}%
-                  </span>
+                  <span className="ml-1 text-white/35">· {Math.round(omni.confidence * 100)}%</span>
                 )}
               </span>
             )}

@@ -46,7 +46,9 @@ export default function SovereignHeader({
       }
     } else {
       try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -116,7 +118,9 @@ export default function SovereignHeader({
               <path d="M12 16h.01" />
             </svg>
             <span className="font-bold text-[#F9F8F6]">Cleveland Family-Crafted</span>
-            <span className="text-[#D4AF37]/40 hidden sm:inline" aria-hidden="true">|</span>
+            <span className="text-[#D4AF37]/40 hidden sm:inline" aria-hidden="true">
+              |
+            </span>
             <span className="text-[#C86446] font-medium hidden sm:inline">
               Greater Cleveland, OH (41.4993° N, 81.6944° W)
             </span>
@@ -126,7 +130,10 @@ export default function SovereignHeader({
             <span className="hidden md:inline">✓ 100% Midwestern Soy Wax</span>
             <span>✓ Phthalate & Lead-Free</span>
             <div className="flex items-center space-x-1.5 text-[#D4AF37]">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#10B981] animate-pulse" aria-hidden="true" />
+              <span
+                className="inline-block w-2 h-2 rounded-full bg-[#10B981] animate-pulse"
+                aria-hidden="true"
+              />
               <span className="font-bold text-[#10B981]">{batchRun}</span>
             </div>
           </div>
@@ -136,7 +143,10 @@ export default function SovereignHeader({
       {/* 2. PRIMARY SOVEREIGN NAVIGATION BAR */}
       <header className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
         {/* Brand Plaque & Heraldic Logo */}
-        <a href="/headartworks" className="flex items-center space-x-3 group focus:outline-none focus:ring-1 focus:ring-[#D4AF37]">
+        <a
+          href="/headartworks"
+          className="flex items-center space-x-3 group focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+        >
           <div className="w-9 h-9 border-2 border-[#D4AF37] bg-black flex items-center justify-center font-bold text-[#D4AF37] text-xs shadow-[0_0_15px_rgba(212,175,55,0.2)] group-hover:border-[#F9F8F6] transition-colors">
             HA
           </div>
@@ -151,20 +161,38 @@ export default function SovereignHeader({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Main Navigation" className="hidden lg:flex items-center space-x-6 text-xs font-mono uppercase tracking-wider">
-          <a href="#categories" className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1">
+        <nav
+          aria-label="Main Navigation"
+          className="hidden lg:flex items-center space-x-6 text-xs font-mono uppercase tracking-wider"
+        >
+          <a
+            href="#categories"
+            className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1"
+          >
             Taxonomy
           </a>
-          <a href="#sensory-shelf" className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1">
+          <a
+            href="#sensory-shelf"
+            className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1"
+          >
             Sensory Shelf
           </a>
-          <a href="#scent-journey" className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1">
+          <a
+            href="#scent-journey"
+            className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1"
+          >
             Scent Journey
           </a>
-          <a href="#grimoire" className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1">
+          <a
+            href="#grimoire"
+            className="text-[#F9F8F6]/75 hover:text-[#D4AF37] transition-colors py-1"
+          >
             Grimoire
           </a>
-          <a href="#stockists" className="text-[#C86446] hover:text-[#D4AF37] transition-colors py-1 font-semibold">
+          <a
+            href="#stockists"
+            className="text-[#C86446] hover:text-[#D4AF37] transition-colors py-1 font-semibold"
+          >
             Stockists
           </a>
         </nav>
@@ -175,15 +203,21 @@ export default function SovereignHeader({
           <button
             type="button"
             onClick={toggleAmbientAudio}
-            title={isPlayingAudio ? 'Mute 432Hz Hearth Ambience' : 'Listen to 432Hz Hearth Ambience'}
-            aria-label={isPlayingAudio ? 'Mute 432Hz Hearth Ambience' : 'Listen to 432Hz Hearth Ambience'}
+            title={
+              isPlayingAudio ? 'Mute 432Hz Hearth Ambience' : 'Listen to 432Hz Hearth Ambience'
+            }
+            aria-label={
+              isPlayingAudio ? 'Mute 432Hz Hearth Ambience' : 'Listen to 432Hz Hearth Ambience'
+            }
             className={`p-2 border transition-all flex items-center space-x-1.5 text-xs font-mono ${
               isPlayingAudio
                 ? 'border-[#10B981] bg-[#10B981]/10 text-[#10B981] shadow-[0_0_10px_rgba(16,185,129,0.3)]'
                 : 'border-[#D4AF37]/30 hover:border-[#D4AF37] text-[#D4AF37]/75 hover:text-[#D4AF37]'
             }`}
           >
-            <span className="text-sm" aria-hidden="true">{isPlayingAudio ? '🔊' : '🔈'}</span>
+            <span className="text-sm" aria-hidden="true">
+              {isPlayingAudio ? '🔊' : '🔈'}
+            </span>
             <span className="hidden xl:inline text-[10px] uppercase tracking-wider">
               {isPlayingAudio ? '432Hz Active' : '432Hz Ambience'}
             </span>
@@ -192,10 +226,13 @@ export default function SovereignHeader({
           {/* Lady Aurelia Concierge Quick Consult */}
           <button
             type="button"
-            onClick={onOpenConsultation || (() => {
-              const el = document.getElementById('aurelia-concierge');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            })}
+            onClick={
+              onOpenConsultation ||
+              (() => {
+                const el = document.getElementById('aurelia-concierge');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              })
+            }
             className="hidden sm:inline-flex items-center space-x-1.5 py-1.5 px-3 border border-[#D4AF37]/50 bg-[#141419] hover:bg-[#D4AF37] text-[#D4AF37] hover:text-[#070709] text-[11px] font-mono uppercase tracking-widest font-semibold transition-all shadow-sm"
           >
             <span>✨ Consult Aurelia</span>
@@ -204,10 +241,13 @@ export default function SovereignHeader({
           {/* Dynamic Cart Drawer Button */}
           <button
             type="button"
-            onClick={onOpenCart || (() => {
-              const el = document.getElementById('cart-drawer');
-              if (el) el.classList.remove('translate-x-full');
-            })}
+            onClick={
+              onOpenCart ||
+              (() => {
+                const el = document.getElementById('cart-drawer');
+                if (el) el.classList.remove('translate-x-full');
+              })
+            }
             aria-label={`View Shopping Bag (${cartCount} items)`}
             className="py-1.5 px-3.5 bg-[#D4AF37] text-[#070709] hover:bg-[#c49f2b] transition-all text-xs font-mono font-bold uppercase tracking-wider flex items-center space-x-2 shadow-md hover:shadow-[0_0_15px_rgba(212,175,55,0.4)]"
           >
@@ -240,9 +280,19 @@ export default function SovereignHeader({
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               )}
             </svg>
           </button>

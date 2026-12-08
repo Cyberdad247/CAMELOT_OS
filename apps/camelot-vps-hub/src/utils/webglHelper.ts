@@ -18,11 +18,15 @@ export function isWebGLAvailable(): boolean {
 
   try {
     const canvas = document.createElement('canvas');
-    
+
     // Intercept context creation error event
-    canvas.addEventListener('webglcontextcreationerror', (e) => {
-      e.preventDefault();
-    }, false);
+    canvas.addEventListener(
+      'webglcontextcreationerror',
+      (e) => {
+        e.preventDefault();
+      },
+      false,
+    );
 
     // Suppress console output during probe to avoid polluting logs or triggering alarms
     const origError = console.error;
@@ -32,9 +36,10 @@ export function isWebGLAvailable(): boolean {
 
     let gl: any = null;
     try {
-      gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false }) ||
-           canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false }) ||
-           canvas.getContext('experimental-webgl', { failIfMajorPerformanceCaveat: false });
+      gl =
+        canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false }) ||
+        canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false }) ||
+        canvas.getContext('experimental-webgl', { failIfMajorPerformanceCaveat: false });
     } catch {
       gl = null;
     } finally {

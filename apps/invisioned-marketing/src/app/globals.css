@@ -6,14 +6,14 @@
   --foreground-rgb: 248, 250, 252;
   --background-start-rgb: 11, 11, 14;
   --background-end-rgb: 18, 18, 23;
-  --gold-accent: #D4AF37;
+  --gold-accent: #d4af37;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #0B0B0E;
+  background: #0b0b0e;
   min-height: 100vh;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
 }
 
 /* Custom scrollbars */
@@ -23,7 +23,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0E;
+  background: #0b0b0e;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -32,5 +32,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+  background: #d4af37;
 }

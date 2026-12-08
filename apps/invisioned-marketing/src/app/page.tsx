@@ -114,7 +114,8 @@ export default function InvisionedMarketingHome() {
       {/* Footer / Provenance Bar */}
       <footer className="border-t border-slate-900 bg-[#0B0B0E] px-6 py-4 text-center text-xs text-slate-500 font-mono">
         <div>
-          Invisioned Marketing Inc. &bull; Sovereign Agentic Monorepo &bull; Crystal ID: <span className="text-[#D4AF37]">VKG_5BB18D058C279F76</span> &bull; Anya Gate Verified
+          Invisioned Marketing Inc. &bull; Sovereign Agentic Monorepo &bull; Crystal ID:{' '}
+          <span className="text-[#D4AF37]">VKG_5BB18D058C279F76</span> &bull; Anya Gate Verified
         </div>
       </footer>
     </div>

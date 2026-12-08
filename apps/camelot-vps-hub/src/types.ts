@@ -3,11 +3,11 @@
  * Specification for Camelot-OS vMAX OMEGA TITAN Baremetal Hub on 8GB InterServer VPS
  */
 
-export type ServiceCategory = 
-  | 'core_orchestration' 
-  | 'data_memory' 
-  | 'runtimes_routing' 
-  | 'intelligence_tools' 
+export type ServiceCategory =
+  | 'core_orchestration'
+  | 'data_memory'
+  | 'runtimes_routing'
+  | 'intelligence_tools'
   | 'security_mesh'
   | 'cognitive_intelligence';
 
@@ -61,7 +61,13 @@ export interface TerminalLog {
 
 export interface AgentMission {
   id: string;
-  agentId: 'sir_codex' | 'sir_galahad' | 'sir_lancelot' | 'lady_guinevere' | 'merlin' | 'sir_percival';
+  agentId:
+    | 'sir_codex'
+    | 'sir_galahad'
+    | 'sir_lancelot'
+    | 'lady_guinevere'
+    | 'merlin'
+    | 'sir_percival';
   agentName: string;
   agentTitle: string;
   prompt: string;

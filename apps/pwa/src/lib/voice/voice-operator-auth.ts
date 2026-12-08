@@ -66,7 +66,7 @@ export function isLocalRequest(request: NextRequest): boolean {
 function validateSessionCookie(
   cookie: string,
   secret: string,
-  nowSeconds = Math.floor(Date.now() / 1000)
+  nowSeconds = Math.floor(Date.now() / 1000),
 ): boolean {
   const [version, issuedAtText, expiresAtText, nonce, suppliedSignature, ...extra] =
     cookie.split('.');

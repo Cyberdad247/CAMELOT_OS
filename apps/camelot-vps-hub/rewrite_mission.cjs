@@ -2,8 +2,8 @@ const fs = require('fs');
 let content = fs.readFileSync('src/components/MissionArena.tsx', 'utf-8');
 
 // The original handleRun block to replace:
-const handleRunStart = "  const handleRun = () => {";
-const handleRunEnd = "    }, 800);\n  };";
+const handleRunStart = '  const handleRun = () => {';
+const handleRunEnd = '    }, 800);\n  };';
 
 const startIdx = content.indexOf(handleRunStart);
 const endIdx = content.indexOf(handleRunEnd, startIdx) + handleRunEnd.length;

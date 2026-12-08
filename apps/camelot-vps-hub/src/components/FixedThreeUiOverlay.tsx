@@ -1,26 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { isWebGLAvailable } from '../utils/webglHelper';
-import { 
-  Layers, 
-  RotateCcw, 
-  X, 
-  Maximize2, 
-  Minimize2, 
-  MousePointer, 
-  Compass, 
-  Box, 
-  Sparkles, 
-  ShieldCheck, 
-  Info, 
-  Eye, 
-  Sliders, 
-  Volume2, 
+import {
+  Layers,
+  RotateCcw,
+  X,
+  Maximize2,
+  Minimize2,
+  MousePointer,
+  Compass,
+  Box,
+  Sparkles,
+  ShieldCheck,
+  Info,
+  Eye,
+  Sliders,
+  Volume2,
   VolumeX,
   Lock,
   Unlock,
   Move,
-  ArrowDown
+  ArrowDown,
 } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 
@@ -41,7 +41,7 @@ interface SelectedNodeInfo {
 
 export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
   onClose,
-  isEmbedded = false
+  isEmbedded = false,
 }) => {
   // Canvas and Container Refs
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -63,7 +63,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
     color: '#D4AF37',
     position: { x: 0, y: 3.5, z: 0 },
     connections: 12,
-    status: 'ACTIVE_ZERO_TRUST'
+    status: 'ACTIVE_ZERO_TRUST',
   });
   const [isPanelCollapsed, setIsPanelCollapsed] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -102,7 +102,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
           canvas,
           antialias: true,
           alpha: true,
-          powerPreference: 'high-performance'
+          powerPreference: 'high-performance',
         });
       } catch {
         renderer = null;
@@ -151,9 +151,15 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
       const nodeGeom = new THREE.SphereGeometry(0.8, 32, 32);
       const colors = [0xd4af37, 0x00e5ff, 0xc084fc, 0x10b981, 0xf59e0b];
       const names = [
-        'Apex Memcastle Core', 'Cognitive Canopy Node', 'Twin Brains Sync',
-        'Axis Trunk SSM', 'Ouroboros Loop', 'Ancient Roots Conduit',
-        'Viking Refractions DMA', 'Redis Vector Palace', 'Zero-Trust Gate'
+        'Apex Memcastle Core',
+        'Cognitive Canopy Node',
+        'Twin Brains Sync',
+        'Axis Trunk SSM',
+        'Ouroboros Loop',
+        'Ancient Roots Conduit',
+        'Viking Refractions DMA',
+        'Redis Vector Palace',
+        'Zero-Trust Gate',
       ];
 
       const nodesList: THREE.Mesh[] = [];
@@ -170,7 +176,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
           emissiveIntensity: 0.3,
           roughness: 0.2,
           metalness: 0.8,
-          wireframe: wireframeMode
+          wireframe: wireframeMode,
         });
 
         const mesh = new THREE.Mesh(nodeGeom, mat);
@@ -181,7 +187,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
           type: i % 2 === 0 ? 'Primary Gateway' : 'Data Conduit',
           color: `#${colorHex.toString(16).padStart(6, '0')}`,
           connections: Math.floor(Math.random() * 10) + 3,
-          status: 'ONLINE_SECURE'
+          status: 'ONLINE_SECURE',
         };
         group.add(mesh);
         nodesList.push(mesh);
@@ -191,7 +197,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
       const lineMat = new THREE.LineBasicMaterial({
         color: 0x38bdf8,
         transparent: true,
-        opacity: 0.4
+        opacity: 0.4,
       });
 
       for (let i = 0; i < nodesList.length; i++) {
@@ -229,7 +235,9 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
 
         if (cameraRef.current && objectsGroupRef.current) {
           raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
-          const intersects = raycasterRef.current.intersectObjects(objectsGroupRef.current.children);
+          const intersects = raycasterRef.current.intersectObjects(
+            objectsGroupRef.current.children,
+          );
           if (intersects.length > 0) {
             const hit = intersects[0].object;
             if (hit.userData && hit.userData.name) {
@@ -263,7 +271,9 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
 
         if (cameraRef.current && objectsGroupRef.current) {
           raycasterRef.current.setFromCamera(mouseRef.current, cameraRef.current);
-          const intersects = raycasterRef.current.intersectObjects(objectsGroupRef.current.children);
+          const intersects = raycasterRef.current.intersectObjects(
+            objectsGroupRef.current.children,
+          );
           if (intersects.length > 0) {
             const hitMesh = intersects[0].object as THREE.Mesh;
             if (hitMesh.userData) {
@@ -276,10 +286,10 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
                 position: {
                   x: Number(hitMesh.position.x.toFixed(2)),
                   y: Number(hitMesh.position.y.toFixed(2)),
-                  z: Number(hitMesh.position.z.toFixed(2))
+                  z: Number(hitMesh.position.z.toFixed(2)),
                 },
                 connections: hitMesh.userData.connections,
-                status: hitMesh.userData.status
+                status: hitMesh.userData.status,
               });
             }
           }
@@ -332,8 +342,10 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
         animId = requestAnimationFrame(render25D);
         rotY += 0.008;
 
-        const cw = (canvas.width = (parent.clientWidth || window.innerWidth) * Math.min(window.devicePixelRatio, 2));
-        const ch = (canvas.height = (parent.clientHeight || window.innerHeight) * Math.min(window.devicePixelRatio, 2));
+        const cw = (canvas.width =
+          (parent.clientWidth || window.innerWidth) * Math.min(window.devicePixelRatio, 2));
+        const ch = (canvas.height =
+          (parent.clientHeight || window.innerHeight) * Math.min(window.devicePixelRatio, 2));
         ctx.clearRect(0, 0, cw, ch);
 
         const cx = cw / 2;
@@ -398,7 +410,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
   };
 
   return (
-    <div 
+    <div
       ref={containerRef}
       className={`relative w-full ${isEmbedded ? 'h-[720px] rounded-3xl' : 'h-screen fixed inset-0'} bg-[#0d0c15] text-slate-100 overflow-hidden select-none font-sans`}
     >
@@ -412,7 +424,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
         className="absolute top-0 left-0 w-full h-full cursor-grab active:cursor-grabbing transition-opacity duration-300"
         style={{
           zIndex: 0,
-          pointerEvents: canvasPointerEvents
+          pointerEvents: canvasPointerEvents,
         }}
         title="Three.js 3D Viewport - Click objects to inspect"
       />
@@ -428,12 +440,12 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
           2. HTML UI OVERLAY CONTAINER (Z-INDEX: 1, POINTER-EVENTS: NONE)
           Passes clicks through to canvas unless over interactive UI elements
           ========================================================================= */}
-      <div 
+      <div
         id="ui-overlay"
         className="absolute top-0 left-0 w-full h-full flex flex-col justify-between"
         style={{
           zIndex: 1,
-          pointerEvents: 'none' // Crucial: Allows 3D mouse interaction through overlay
+          pointerEvents: 'none', // Crucial: Allows 3D mouse interaction through overlay
         }}
       >
         {/* =========================================================================
@@ -489,7 +501,11 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
               }`}
               title="Toggle Pointer Events on 3D Canvas"
             >
-              {canvasPointerEvents === 'auto' ? <Unlock className="w-3.5 h-3.5 text-emerald-400" /> : <Lock className="w-3.5 h-3.5 text-amber-400" />}
+              {canvasPointerEvents === 'auto' ? (
+                <Unlock className="w-3.5 h-3.5 text-emerald-400" />
+              ) : (
+                <Lock className="w-3.5 h-3.5 text-amber-400" />
+              )}
               <span>3D Input: {canvasPointerEvents === 'auto' ? 'ALLOWED' : 'BLOCKED'}</span>
             </button>
 
@@ -538,15 +554,18 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
             Per Section 3: Advanced Scrollable Content Over Fixed Canvas
             ========================================================================= */}
         {scrollModeActive ? (
-          <div 
+          <div
             onScroll={handleScrollContent}
             className="w-full flex-1 overflow-y-auto pointer-events-auto z-1 px-6 py-8 space-y-[80vh] scroll-smooth"
           >
             <div className="max-w-md bg-[#1a1825]/90 border border-[#1f1d2e] rounded-2xl p-6 backdrop-blur-md shadow-2xl space-y-2">
-              <span className="text-[10px] font-mono text-[#D4AF37] uppercase tracking-wider">Scroll Section 01</span>
+              <span className="text-[10px] font-mono text-[#D4AF37] uppercase tracking-wider">
+                Scroll Section 01
+              </span>
               <h2 className="text-xl font-bold font-heraldic text-white">Axis Mundi Apex Strata</h2>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Scroll down to navigate camera altitude through the 3D space. The canvas remains <code className="text-[#D4AF37]">position: fixed</code> at z-index 0.
+                Scroll down to navigate camera altitude through the 3D space. The canvas remains{' '}
+                <code className="text-[#D4AF37]">position: fixed</code> at z-index 0.
               </p>
               <div className="pt-2 text-[10px] font-mono text-cyan-400 flex items-center gap-1">
                 <ArrowDown className="w-3.5 h-3.5 animate-bounce" /> Scroll to transition camera...
@@ -554,18 +573,28 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
             </div>
 
             <div className="max-w-md bg-[#1a1825]/90 border border-cyan-800/60 rounded-2xl p-6 backdrop-blur-md shadow-2xl space-y-2 ml-auto">
-              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">Scroll Section 02</span>
-              <h2 className="text-xl font-bold font-heraldic text-white">Cognitive Canopy & Twin Brains</h2>
+              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">
+                Scroll Section 02
+              </span>
+              <h2 className="text-xl font-bold font-heraldic text-white">
+                Cognitive Canopy & Twin Brains
+              </h2>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Camera position Z updates dynamically from {15 - scrollProgress * 8} to 7 as scroll progress increases.
+                Camera position Z updates dynamically from {15 - scrollProgress * 8} to 7 as scroll
+                progress increases.
               </p>
             </div>
 
             <div className="max-w-md bg-[#1a1825]/90 border border-purple-800/60 rounded-2xl p-6 backdrop-blur-md shadow-2xl space-y-2">
-              <span className="text-[10px] font-mono text-purple-400 uppercase tracking-wider">Scroll Section 03</span>
-              <h2 className="text-xl font-bold font-heraldic text-white">Ancient VFS Root Refractions</h2>
+              <span className="text-[10px] font-mono text-purple-400 uppercase tracking-wider">
+                Scroll Section 03
+              </span>
+              <h2 className="text-xl font-bold font-heraldic text-white">
+                Ancient VFS Root Refractions
+              </h2>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Full 3D object hit testing and raycasting remains fully operational over the background scene.
+                Full 3D object hit testing and raycasting remains fully operational over the
+                background scene.
               </p>
             </div>
           </div>
@@ -578,8 +607,8 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
                   <MousePointer className="w-3.5 h-3.5" /> 3D INTERACTION GUIDE
                 </div>
                 <p className="text-slate-400 text-[10px]">
-                  • Drag on canvas to rotate 3D node lattice<br />
-                  • Click any sphere to select node & inspect in right panel
+                  • Drag on canvas to rotate 3D node lattice
+                  <br />• Click any sphere to select node & inspect in right panel
                 </p>
               </div>
             </div>
@@ -590,9 +619,11 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
             2.3 COLLAPSIBLE SIDE PANEL / NODE INSPECTOR (Z-INDEX: 20, POINTER-EVENTS: AUTO)
             Per Section 4.2: Collapsible Side Panel
             ========================================================================= */}
-        <aside 
+        <aside
           className={`hud-panel absolute top-20 right-6 w-80 max-h-[calc(100vh-160px)] bg-[#1a1825]/95 border border-[#1f1d2e] rounded-2xl p-5 shadow-2xl z-20 pointer-events-auto backdrop-blur-md overflow-y-auto transition-all duration-300 ${
-            isPanelCollapsed ? 'translate-x-[calc(100%+40px)] opacity-50' : 'translate-x-0 opacity-100'
+            isPanelCollapsed
+              ? 'translate-x-[calc(100%+40px)] opacity-50'
+              : 'translate-x-0 opacity-100'
           }`}
         >
           <div className="flex items-center justify-between border-b border-[#1f1d2e] pb-3 mb-3">
@@ -613,22 +644,28 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
               <div className="p-3 rounded-xl bg-black/60 border border-slate-800 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white text-sm">{selectedNode.name}</span>
-                  <span 
+                  <span
                     className="w-3 h-3 rounded-full shadow-[0_0_8px_currentColor]"
                     style={{ backgroundColor: selectedNode.color, color: selectedNode.color }}
                   />
                 </div>
-                <div className="text-[10px] text-slate-400">{selectedNode.id} • {selectedNode.type}</div>
+                <div className="text-[10px] text-slate-400">
+                  {selectedNode.id} • {selectedNode.type}
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-[10px]">
                 <div className="bg-black/40 border border-slate-800 rounded-lg p-2">
                   <span className="text-slate-500 block">POSITION (X,Y,Z)</span>
-                  <span className="text-cyan-300 font-bold">{selectedNode.position.x}, {selectedNode.position.y}, {selectedNode.position.z}</span>
+                  <span className="text-cyan-300 font-bold">
+                    {selectedNode.position.x}, {selectedNode.position.y}, {selectedNode.position.z}
+                  </span>
                 </div>
                 <div className="bg-black/40 border border-slate-800 rounded-lg p-2">
                   <span className="text-slate-500 block">CONNECTIONS</span>
-                  <span className="text-emerald-400 font-bold">{selectedNode.connections} Edges</span>
+                  <span className="text-emerald-400 font-bold">
+                    {selectedNode.connections} Edges
+                  </span>
                 </div>
               </div>
 
@@ -678,9 +715,15 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
             ========================================================================= */}
         <footer className="hud-footer w-full h-10 bg-gradient-to-t from-[#1a1825]/95 via-[#1a1825]/80 to-transparent border-t border-[#1f1d2e] px-6 flex items-center justify-between text-xs font-mono text-slate-400 z-10 pointer-events-auto backdrop-blur-md">
           <div className="flex items-center gap-6">
-            <span>Nodes: <strong className="text-white">{nodeCount}</strong></span>
-            <span>Edges: <strong className="text-cyan-400">{edgeCount}</strong></span>
-            <span className="hidden md:inline">Renderer: <strong className="text-emerald-400">THREE.WebGLRenderer</strong></span>
+            <span>
+              Nodes: <strong className="text-white">{nodeCount}</strong>
+            </span>
+            <span>
+              Edges: <strong className="text-cyan-400">{edgeCount}</strong>
+            </span>
+            <span className="hidden md:inline">
+              Renderer: <strong className="text-emerald-400">THREE.WebGLRenderer</strong>
+            </span>
           </div>
 
           <div className="flex items-center gap-4 text-[11px]">
@@ -689,7 +732,9 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
                 Scroll Progress: <strong>{(scrollProgress * 100).toFixed(0)}%</strong>
               </span>
             )}
-            <span className="text-slate-500 hidden sm:inline">🖱️ Drag: Rotate | Click Node: Raycast Inspect</span>
+            <span className="text-slate-500 hidden sm:inline">
+              🖱️ Drag: Rotate | Click Node: Raycast Inspect
+            </span>
           </div>
         </footer>
       </div>
@@ -700,7 +745,7 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
           Blocks canvas interaction while active
           ========================================================================= */}
       {isModalOpen && (
-        <div 
+        <div
           className="ui-modal-overlay fixed inset-0 w-full h-full bg-black/75 backdrop-blur-md z-[100] pointer-events-auto flex items-center justify-center p-4 animate-fadeIn"
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsModalOpen(false);
@@ -723,7 +768,9 @@ export const FixedThreeUiOverlay: React.FC<FixedThreeUiOverlayProps> = ({
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed">
-              This dialog operates at <code className="text-[#D4AF37]">z-index: 100</code> with full pointer capture. While open, background 3D raycasting and mouse drag are automatically safe.
+              This dialog operates at <code className="text-[#D4AF37]">z-index: 100</code> with full
+              pointer capture. While open, background 3D raycasting and mouse drag are automatically
+              safe.
             </p>
 
             <div className="p-3 rounded-2xl bg-black/60 border border-slate-800 space-y-2 text-xs font-mono">

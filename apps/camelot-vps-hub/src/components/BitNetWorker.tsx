@@ -2,43 +2,53 @@ import React, { useState } from 'react';
 import { BrainCircuit, Cpu, Zap, Database, Activity, Code2, Layers } from 'lucide-react';
 
 export const BitNetWorker: React.FC = () => {
-  const [prompt, setPrompt] = useState('Initialize cognitive diagnostics and yield ternary validation matrix.');
+  const [prompt, setPrompt] = useState(
+    'Initialize cognitive diagnostics and yield ternary validation matrix.',
+  );
   const [status, setStatus] = useState<'IDLE' | 'SANDBOXING' | 'INFERENCING' | 'COMPLETE'>('IDLE');
   const [logs, setLogs] = useState<string[]>([
-    "Systemd Slice: camelot-intelligence.slice [ACTIVE]",
-    "Memory Limit: 2.0GB (Hard Ceiling)",
-    "Weight Quantization: {-1, 0, 1} (BitNet 1.58b)",
-    "Pre-allocated VRAM/RAM Buffer: 312.4 MB",
-    "Zero Dynamic Heap: VERIFIED"
+    'Systemd Slice: camelot-intelligence.slice [ACTIVE]',
+    'Memory Limit: 2.0GB (Hard Ceiling)',
+    'Weight Quantization: {-1, 0, 1} (BitNet 1.58b)',
+    'Pre-allocated VRAM/RAM Buffer: 312.4 MB',
+    'Zero Dynamic Heap: VERIFIED',
   ]);
-  
+
   const [metrics, setMetrics] = useState({
     tps: 0,
     memory: 312.4,
-    latency: 0
+    latency: 0,
   });
 
   const handleInference = () => {
     if (!prompt.trim() || status === 'SANDBOXING' || status === 'INFERENCING') return;
-    
+
     setStatus('SANDBOXING');
-    setLogs(prev => [...prev, `[WASMTIME] Initializing zero-heap WASI sandbox for task...`, `[WASMTIME] Memory bounded to 1024 pages (64MB)...`]);
-    
+    setLogs((prev) => [
+      ...prev,
+      `[WASMTIME] Initializing zero-heap WASI sandbox for task...`,
+      `[WASMTIME] Memory bounded to 1024 pages (64MB)...`,
+    ]);
+
     setTimeout(() => {
       setStatus('INFERENCING');
-      setLogs(prev => [...prev, `[BITNET] Wasmtime host delegated inference vector to Ternary Engine.`, `[BITNET] Processing 1.58b parameters...`]);
-      
+      setLogs((prev) => [
+        ...prev,
+        `[BITNET] Wasmtime host delegated inference vector to Ternary Engine.`,
+        `[BITNET] Processing 1.58b parameters...`,
+      ]);
+
       setTimeout(() => {
         setStatus('COMPLETE');
         setMetrics({
           tps: 42.5 + Math.random() * 5,
           memory: 312.4, // Constant!
-          latency: 245
+          latency: 245,
         });
-        setLogs(prev => [
-          ...prev, 
+        setLogs((prev) => [
+          ...prev,
           `[BITNET_OUT] Acknowledged prompt. Processed strictly with -1, 0, 1 weights.`,
-          `[WASMTIME] Execution context tore down. 0 bytes leaked.`
+          `[WASMTIME] Execution context tore down. 0 bytes leaked.`,
         ]);
       }, 1500);
     }, 1000);
@@ -55,11 +65,14 @@ export const BitNetWorker: React.FC = () => {
               <span>PHASE 4: BITNET TERNARY ENGINE</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              1.58b Parameter Model constrained to OS `camelot-intelligence.slice`. Routed via Wasmtime Host.
+              1.58b Parameter Model constrained to OS `camelot-intelligence.slice`. Routed via
+              Wasmtime Host.
             </p>
           </div>
           <div className="flex items-center gap-2 px-3 py-1 bg-black border border-fuchsia-900 rounded-full text-[10px] font-mono text-fuchsia-200">
-            <span className={`w-2 h-2 rounded-full ${status === 'IDLE' || status === 'COMPLETE' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`}></span>
+            <span
+              className={`w-2 h-2 rounded-full ${status === 'IDLE' || status === 'COMPLETE' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`}
+            ></span>
             {status}
           </div>
         </div>
@@ -67,20 +80,36 @@ export const BitNetWorker: React.FC = () => {
         {/* Telemetry Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
           <div className="p-3 bg-black border border-slate-800 rounded-xl">
-            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1"><Layers className="w-3 h-3"/> QUANTIZATION</div>
+            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1">
+              <Layers className="w-3 h-3" /> QUANTIZATION
+            </div>
             <div className="text-sm text-cyan-400 font-bold">BitNet-1.58b</div>
           </div>
           <div className="p-3 bg-black border border-slate-800 rounded-xl">
-            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1"><Database className="w-3 h-3"/> FOOTPRINT</div>
-            <div className="text-sm text-amber-400 font-bold">{metrics.memory.toFixed(1)} MB <span className="text-[10px] text-slate-600">(STATIC)</span></div>
+            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1">
+              <Database className="w-3 h-3" /> FOOTPRINT
+            </div>
+            <div className="text-sm text-amber-400 font-bold">
+              {metrics.memory.toFixed(1)} MB{' '}
+              <span className="text-[10px] text-slate-600">(STATIC)</span>
+            </div>
           </div>
           <div className="p-3 bg-black border border-slate-800 rounded-xl">
-            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1"><Zap className="w-3 h-3"/> INFERENCE SPEED</div>
-            <div className="text-sm text-emerald-400 font-bold">{metrics.tps.toFixed(1)} <span className="text-[10px] text-slate-600">t/s</span></div>
+            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1">
+              <Zap className="w-3 h-3" /> INFERENCE SPEED
+            </div>
+            <div className="text-sm text-emerald-400 font-bold">
+              {metrics.tps.toFixed(1)} <span className="text-[10px] text-slate-600">t/s</span>
+            </div>
           </div>
           <div className="p-3 bg-black border border-slate-800 rounded-xl">
-            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1"><Cpu className="w-3 h-3"/> LATENCY</div>
-            <div className="text-sm text-fuchsia-400 font-bold">{status === 'IDLE' ? '--' : metrics.latency} <span className="text-[10px] text-slate-600">ms</span></div>
+            <div className="text-[10px] text-slate-500 mb-1 font-mono flex items-center gap-1">
+              <Cpu className="w-3 h-3" /> LATENCY
+            </div>
+            <div className="text-sm text-fuchsia-400 font-bold">
+              {status === 'IDLE' ? '--' : metrics.latency}{' '}
+              <span className="text-[10px] text-slate-600">ms</span>
+            </div>
           </div>
         </div>
       </div>
@@ -119,13 +148,16 @@ export const BitNetWorker: React.FC = () => {
           </h3>
           <div className="flex-1 bg-[#03050a] border border-slate-800/80 rounded-xl p-3 font-mono text-[10px] space-y-1.5 overflow-y-auto max-h-[200px]">
             {logs.map((log, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className={`${
-                  log.includes('VERIFIED') ? 'text-emerald-400 font-bold' : 
-                  log.includes('[WASMTIME]') ? 'text-cyan-400' : 
-                  log.includes('[BITNET_OUT]') ? 'text-fuchsia-300 bg-fuchsia-950/30 p-1 border border-fuchsia-900/50 rounded mt-2 mb-2' : 
-                  'text-slate-400'
+                  log.includes('VERIFIED')
+                    ? 'text-emerald-400 font-bold'
+                    : log.includes('[WASMTIME]')
+                      ? 'text-cyan-400'
+                      : log.includes('[BITNET_OUT]')
+                        ? 'text-fuchsia-300 bg-fuchsia-950/30 p-1 border border-fuchsia-900/50 rounded mt-2 mb-2'
+                        : 'text-slate-400'
                 }`}
               >
                 {log}

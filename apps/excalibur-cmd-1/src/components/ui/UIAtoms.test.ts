@@ -38,7 +38,9 @@ describe('Excalibur UI Atoms Design System', () => {
 
     it('renders loading spinner and disables click', () => {
       const handleClick = vi.fn();
-      render(React.createElement(TacticalButton, { loading: true, onClick: handleClick }, 'Submit'));
+      render(
+        React.createElement(TacticalButton, { loading: true, onClick: handleClick }, 'Submit'),
+      );
 
       const btn = screen.getByRole('button', { name: /submit/i });
       expect(btn).toBeDisabled();
@@ -56,7 +58,9 @@ describe('Excalibur UI Atoms Design System', () => {
     });
 
     it('supports custom label and glyph overrides', () => {
-      render(React.createElement(BadgeGlyph, { status: 'AIRGAP', label: 'OFFLINE VAULT', glyph: '🔒' }));
+      render(
+        React.createElement(BadgeGlyph, { status: 'AIRGAP', label: 'OFFLINE VAULT', glyph: '🔒' }),
+      );
       expect(screen.getByText('OFFLINE VAULT')).toBeInTheDocument();
       expect(screen.getByText('🔒')).toBeInTheDocument();
     });
@@ -71,7 +75,7 @@ describe('Excalibur UI Atoms Design System', () => {
           ceiling: 4096,
           unit: 'MB',
           delta: 5,
-        })
+        }),
       );
 
       expect(screen.getByText('RAM ALLOCATION')).toBeInTheDocument();
@@ -88,7 +92,7 @@ describe('Excalibur UI Atoms Design System', () => {
         React.createElement(CommandInput, {
           onSubmit: handleSubmit,
           placeholder: 'Type command...',
-        })
+        }),
       );
 
       const input = screen.getByPlaceholderText('Type command...');
@@ -107,8 +111,8 @@ describe('Excalibur UI Atoms Design System', () => {
         React.createElement(
           GlassPanel,
           { tier: 'sovereign', density: 'compact' },
-          React.createElement('div', null, 'Content')
-        )
+          React.createElement('div', null, 'Content'),
+        ),
       );
 
       const panel = container.firstChild as HTMLElement;

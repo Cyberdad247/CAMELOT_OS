@@ -1,16 +1,16 @@
-import { 
-  collection, 
-  doc, 
-  setDoc, 
-  updateDoc, 
-  deleteDoc, 
-  getDocs, 
-  query, 
-  where, 
-  serverTimestamp, 
+import {
+  collection,
+  doc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  getDocs,
+  query,
+  where,
+  serverTimestamp,
   orderBy,
   limit,
-  addDoc
+  addDoc,
 } from 'firebase/firestore';
 import { db, auth } from './firebase';
 import { Persona } from '../types/persona';
@@ -24,10 +24,14 @@ export interface FirestoreErrorInfo {
     email: string | null;
     emailVerified: boolean;
     isAnonymous: boolean;
-  }
+  };
 }
 
-function handleFirestoreError(error: any, operation: FirestoreErrorInfo['operationType'], path: string | null): never {
+function handleFirestoreError(
+  error: any,
+  operation: FirestoreErrorInfo['operationType'],
+  path: string | null,
+): never {
   const user = auth.currentUser;
   const errorInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
@@ -38,7 +42,7 @@ function handleFirestoreError(error: any, operation: FirestoreErrorInfo['operati
       email: user?.email || null,
       emailVerified: user?.emailVerified || false,
       isAnonymous: user?.isAnonymous || false,
-    }
+    },
   };
   throw new Error(JSON.stringify(errorInfo));
 }
@@ -49,11 +53,15 @@ export const personaService = {
     const path = `personas/${persona.id}`;
     try {
       const docRef = doc(db, 'personas', persona.id);
-      await setDoc(docRef, {
-        ...persona,
-        ownerId: auth.currentUser.uid,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
+      await setDoc(
+        docRef,
+        {
+          ...persona,
+          ownerId: auth.currentUser.uid,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true },
+      );
     } catch (e) {
       handleFirestoreError(e, 'write', path);
     }
@@ -73,16 +81,16 @@ export const personaService = {
     const path = 'personas';
     try {
       const q = query(
-        collection(db, 'personas'), 
+        collection(db, 'personas'),
         where('ownerId', '==', auth.currentUser.uid),
-        orderBy('updatedAt', 'desc')
+        orderBy('updatedAt', 'desc'),
       );
       const snapshot = await getDocs(q);
-      return snapshot.docs.map(doc => doc.data() as Persona);
+      return snapshot.docs.map((doc) => doc.data() as Persona);
     } catch (e) {
       handleFirestoreError(e, 'list', path);
     }
-  }
+  },
 };
 
 export const transcriptService = {
@@ -95,10 +103,10 @@ export const transcriptService = {
         personaId,
         ownerId: auth.currentUser.uid,
         messages,
-        createdAt: serverTimestamp()
+        createdAt: serverTimestamp(),
       });
     } catch (e) {
       handleFirestoreError(e, 'create', path);
     }
-  }
+  },
 };

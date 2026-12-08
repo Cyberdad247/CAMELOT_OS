@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
@@ -9,9 +9,18 @@ export default defineConfig(() => {
     resolve: {
       alias: [
         { find: '@', replacement: path.resolve(__dirname, '.') },
-        { find: /^three\/webgpu$/, replacement: path.resolve(__dirname, 'node_modules/three/build/three.webgpu.js') },
-        { find: /^three\/examples\/jsm\/(.*)/, replacement: path.resolve(__dirname, 'node_modules/three/examples/jsm/$1') },
-        { find: /^three$/, replacement: path.resolve(__dirname, 'node_modules/three/build/three.module.js') },
+        {
+          find: /^three\/webgpu$/,
+          replacement: path.resolve(__dirname, 'node_modules/three/build/three.webgpu.js'),
+        },
+        {
+          find: /^three\/examples\/jsm\/(.*)/,
+          replacement: path.resolve(__dirname, 'node_modules/three/examples/jsm/$1'),
+        },
+        {
+          find: /^three$/,
+          replacement: path.resolve(__dirname, 'node_modules/three/build/three.module.js'),
+        },
       ],
     },
     server: {

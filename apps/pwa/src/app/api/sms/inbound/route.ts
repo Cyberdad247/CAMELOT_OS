@@ -12,11 +12,7 @@ const GATEWAY_USER = process.env.SMS_GATEWAY_CLOUD_USER || 'FZLPA0';
 const GATEWAY_PASS = process.env.SMS_GATEWAY_CLOUD_PASS || 'gf0fiwcrmeq3dv';
 const S26_DEVICE_ID = process.env.SMS_GATEWAY_DEVICE_ID || 'ChPxbmCRnHQqCETmgZdlW';
 
-const AUTHORIZED_SENDERS = [
-  '+12165864607',
-  '12165864607',
-  '2165864607',
-];
+const AUTHORIZED_SENDERS = ['+12165864607', '12165864607', '2165864607'];
 
 function isAuthorized(sender: string): boolean {
   const clean = sender.replace(/[^\d+]/g, '');

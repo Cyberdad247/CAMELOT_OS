@@ -1,12 +1,20 @@
-import { WorldTreeGraphData, GraphNode, GraphLink, NodeState, RiskTier, NodeKind, LinkKind } from '../types/worldTreeGraph';
+import {
+  WorldTreeGraphData,
+  GraphNode,
+  GraphLink,
+  NodeState,
+  RiskTier,
+  NodeKind,
+  LinkKind,
+} from '../types/worldTreeGraph';
 
 export const STATE_COLORS: Record<NodeState, string> = {
-  verified: '#f5c542',          // gold
-  running: '#00e5ff',           // cyan
+  verified: '#f5c542', // gold
+  running: '#00e5ff', // cyan
   approval_required: '#ffbf00', // amber
-  failed: '#ff4444',            // red
-  quarantined: '#9d4edd',       // violet
-  stale: '#888888'              // gray
+  failed: '#ff4444', // red
+  quarantined: '#9d4edd', // violet
+  stale: '#888888', // gray
 };
 
 export const LINK_COLORS: Record<string, string> = {
@@ -15,7 +23,7 @@ export const LINK_COLORS: Record<string, string> = {
   verifies: '#10b981',
   flows_to: '#eab308',
   synthesizes: '#f43f5e',
-  quarantines: '#a855f7'
+  quarantines: '#a855f7',
 };
 
 // Base Canonical 50-node World Tree Dataset
@@ -42,7 +50,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 15,
       color: STATE_COLORS.approval_required,
       stratum: 'apex',
-      summary: 'Enterprise CRM sync with strict customer PII verification barrier.'
+      summary: 'Enterprise CRM sync with strict customer PII verification barrier.',
     },
     {
       id: 'task_01',
@@ -60,7 +68,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 14,
       color: STATE_COLORS.verified,
       stratum: 'apex',
-      summary: 'Z3 verified token validation lease via Redis Memcastle 6379.'
+      summary: 'Z3 verified token validation lease via Redis Memcastle 6379.',
     },
     {
       id: 'manifest_01',
@@ -78,7 +86,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 12,
       color: STATE_COLORS.running,
       stratum: 'brains',
-      summary: 'WASM32 zero-copy memory slab with deterministic execution hash.'
+      summary: 'WASM32 zero-copy memory slab with deterministic execution hash.',
     },
     {
       id: 'verifier_01',
@@ -96,7 +104,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 18,
       color: STATE_COLORS.verified,
       stratum: 'apex',
-      summary: 'Continuous SMT solver verification enforcing Axioms 1-44.'
+      summary: 'Continuous SMT solver verification enforcing Axioms 1-44.',
     },
     {
       id: 'ouroboros_ssm',
@@ -114,7 +122,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 20,
       color: STATE_COLORS.running,
       stratum: 'ouroboros',
-      summary: 'BitNet recurrent weights in {-1, 0, 1} cycling under 8GB protocol.'
+      summary: 'BitNet recurrent weights in {-1, 0, 1} cycling under 8GB protocol.',
     },
     {
       id: 'viking_dma',
@@ -132,7 +140,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 16,
       color: STATE_COLORS.verified,
       stratum: 'rivers',
-      summary: 'Zero-copy DMA ring refractions from /vfs/refractions/*.'
+      summary: 'Zero-copy DMA ring refractions from /vfs/refractions/*.',
     },
     {
       id: 'twin_brains_sink',
@@ -150,7 +158,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 17,
       color: STATE_COLORS.running,
       stratum: 'brains',
-      summary: 'Bi-directional notebook sync (Open-Notebook ⟷ NotebookLM).'
+      summary: 'Bi-directional notebook sync (Open-Notebook ⟷ NotebookLM).',
     },
     {
       id: 'quarantined_worker',
@@ -168,7 +176,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 10,
       color: STATE_COLORS.quarantined,
       stratum: 'apex',
-      summary: 'External probe blocked by EXCALIBUR Zero-Trust Aegis Shield.'
+      summary: 'External probe blocked by EXCALIBUR Zero-Trust Aegis Shield.',
     },
     {
       id: 'stale_cache_node',
@@ -186,7 +194,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 8,
       color: STATE_COLORS.stale,
       stratum: 'ouroboros',
-      summary: 'Expired TTL cache waiting for garbage collection prune.'
+      summary: 'Expired TTL cache waiting for garbage collection prune.',
     },
     {
       id: 'failed_handshake',
@@ -204,50 +212,149 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val: 11,
       color: STATE_COLORS.failed,
       stratum: 'apex',
-      summary: 'Peer latency exceeded 120ms threshold, circuit breaker open.'
-    }
+      summary: 'Peer latency exceeded 120ms threshold, circuit breaker open.',
+    },
   );
 
   // Canonical initial links
   links.push(
-    { source: 'task_01', target: 'manifest_01', kind: 'produced', color: LINK_COLORS.produced, curvature: 0.0, active: true },
-    { source: 'mission_01', target: 'manifest_01', kind: 'depends_on', color: LINK_COLORS.depends_on, curvature: 0.0 },
-    { source: 'verifier_01', target: 'task_01', kind: 'verifies', color: LINK_COLORS.verifies, curvature: 0.0, active: true },
-    { source: 'verifier_01', target: 'ouroboros_ssm', kind: 'verifies', color: LINK_COLORS.verifies, curvature: 0.0, active: true },
-    { source: 'manifest_01', target: 'viking_dma', kind: 'flows_to', color: LINK_COLORS.flows_to, curvature: 0.0, active: true },
-    { source: 'ouroboros_ssm', target: 'viking_dma', kind: 'synthesizes', color: LINK_COLORS.synthesizes, curvature: 0.0, active: true },
-    { source: 'verifier_01', target: 'quarantined_worker', kind: 'quarantines', color: LINK_COLORS.quarantines, curvature: 0.0 },
-    { source: 'twin_brains_sink', target: 'ouroboros_ssm', kind: 'flows_to', color: LINK_COLORS.flows_to, curvature: 0.0, active: true },
-    { source: 'verifier_01', target: 'failed_handshake', kind: 'quarantines', color: LINK_COLORS.quarantines, curvature: 0.0 }
+    {
+      source: 'task_01',
+      target: 'manifest_01',
+      kind: 'produced',
+      color: LINK_COLORS.produced,
+      curvature: 0.0,
+      active: true,
+    },
+    {
+      source: 'mission_01',
+      target: 'manifest_01',
+      kind: 'depends_on',
+      color: LINK_COLORS.depends_on,
+      curvature: 0.0,
+    },
+    {
+      source: 'verifier_01',
+      target: 'task_01',
+      kind: 'verifies',
+      color: LINK_COLORS.verifies,
+      curvature: 0.0,
+      active: true,
+    },
+    {
+      source: 'verifier_01',
+      target: 'ouroboros_ssm',
+      kind: 'verifies',
+      color: LINK_COLORS.verifies,
+      curvature: 0.0,
+      active: true,
+    },
+    {
+      source: 'manifest_01',
+      target: 'viking_dma',
+      kind: 'flows_to',
+      color: LINK_COLORS.flows_to,
+      curvature: 0.0,
+      active: true,
+    },
+    {
+      source: 'ouroboros_ssm',
+      target: 'viking_dma',
+      kind: 'synthesizes',
+      color: LINK_COLORS.synthesizes,
+      curvature: 0.0,
+      active: true,
+    },
+    {
+      source: 'verifier_01',
+      target: 'quarantined_worker',
+      kind: 'quarantines',
+      color: LINK_COLORS.quarantines,
+      curvature: 0.0,
+    },
+    {
+      source: 'twin_brains_sink',
+      target: 'ouroboros_ssm',
+      kind: 'flows_to',
+      color: LINK_COLORS.flows_to,
+      curvature: 0.0,
+      active: true,
+    },
+    {
+      source: 'verifier_01',
+      target: 'failed_handshake',
+      kind: 'quarantines',
+      color: LINK_COLORS.quarantines,
+      curvature: 0.0,
+    },
   );
 
   // Generate remaining nodes to reach target count (50, 200, 500)
-  const nodeKinds: NodeKind[] = ['mission', 'task', 'manifest', 'verifier', 'service', 'memory_palace', 'drakkar_buffer', 'ssm_loop'];
-  const nodeStates: NodeState[] = ['verified', 'verified', 'running', 'approval_required', 'running', 'failed', 'quarantined', 'stale'];
-  const strata: ('apex' | 'brains' | 'ouroboros' | 'rivers')[] = ['apex', 'brains', 'ouroboros', 'rivers'];
+  const nodeKinds: NodeKind[] = [
+    'mission',
+    'task',
+    'manifest',
+    'verifier',
+    'service',
+    'memory_palace',
+    'drakkar_buffer',
+    'ssm_loop',
+  ];
+  const nodeStates: NodeState[] = [
+    'verified',
+    'verified',
+    'running',
+    'approval_required',
+    'running',
+    'failed',
+    'quarantined',
+    'stale',
+  ];
+  const strata: ('apex' | 'brains' | 'ouroboros' | 'rivers')[] = [
+    'apex',
+    'brains',
+    'ouroboros',
+    'rivers',
+  ];
   const labels = [
-    'Telemetry Tap', 'Rust Operator RPC', 'Neo4j Schema Lens', 'BitNet Quantizer', 
-    'Anya Gatekeeper', 'Memfd Slab Malloc', 'Z3 Sat Checker', 'HTMX Fragment Stream', 
-    'Kernel Ring 0 DMA', 'KVM Hypervisor Bridge', 'Zero-Trust Shield', 'Audit Ledger Receipt',
-    'Cognitive Sink Proxy', 'Prometheus Scraper', 'Envoy Sidecar Filter', 'PostgreSQL WAL2 Tap',
-    'OpenClaw ARM Driver', 'Drakkar Packet Buffer', 'Ouroboros Weight Matrix', 'WASI Pure Logic'
+    'Telemetry Tap',
+    'Rust Operator RPC',
+    'Neo4j Schema Lens',
+    'BitNet Quantizer',
+    'Anya Gatekeeper',
+    'Memfd Slab Malloc',
+    'Z3 Sat Checker',
+    'HTMX Fragment Stream',
+    'Kernel Ring 0 DMA',
+    'KVM Hypervisor Bridge',
+    'Zero-Trust Shield',
+    'Audit Ledger Receipt',
+    'Cognitive Sink Proxy',
+    'Prometheus Scraper',
+    'Envoy Sidecar Filter',
+    'PostgreSQL WAL2 Tap',
+    'OpenClaw ARM Driver',
+    'Drakkar Packet Buffer',
+    'Ouroboros Weight Matrix',
+    'WASI Pure Logic',
   ];
 
   const existingCount = nodes.length;
   for (let i = existingCount; i < nodeCount; i++) {
     const kind = nodeKinds[i % nodeKinds.length];
     const state = nodeStates[(i * 3 + 1) % nodeStates.length];
-    const riskTier: RiskTier = (`R${(i % 4) + 1}`) as RiskTier;
-    const trustTier = state === 'verified' ? 3 : state === 'running' ? 2 : state === 'approval_required' ? 1 : 0;
+    const riskTier: RiskTier = `R${(i % 4) + 1}` as RiskTier;
+    const trustTier =
+      state === 'verified' ? 3 : state === 'running' ? 2 : state === 'approval_required' ? 1 : 0;
     const stratum = strata[i % strata.length];
-    
+
     // Spread in 2D space with organic radial distribution
     const radius = 100 + Math.sqrt(i) * 22;
     const angle = (i * 137.5 * Math.PI) / 180; // Golden angle distribution
     const x = Math.round(Math.cos(angle) * radius);
     const y = Math.round(Math.sin(angle) * radius);
 
-    const val = 5 + (trustTier * 3) + (i % 4);
+    const val = 5 + trustTier * 3 + (i % 4);
     const label = `${labels[i % labels.length]} #${i + 1}`;
 
     nodes.push({
@@ -266,7 +373,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       val,
       color: STATE_COLORS[state],
       stratum,
-      summary: `Automated topology entity under tenant ten_01 scope. Trust tier T${trustTier}.`
+      summary: `Automated topology entity under tenant ten_01 scope. Trust tier T${trustTier}.`,
     });
   }
 
@@ -282,7 +389,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
       kind,
       color: LINK_COLORS[kind] || '#6b4c9a',
       curvature: 0.0,
-      active: nodes[i].state === 'running' || nodes[i].state === 'verified'
+      active: nodes[i].state === 'running' || nodes[i].state === 'verified',
     });
 
     // Cross link for interesting graph topology
@@ -295,7 +402,7 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
         kind: 'verifies',
         color: LINK_COLORS.verifies,
         curvature: 0.0,
-        active: false
+        active: false,
       });
     }
   }
@@ -303,16 +410,19 @@ export function generateCanonicalGraph(nodeCount: 50 | 200 | 500 = 50): WorldTre
   return {
     scope: {
       tenant_id: 'ten_01',
-      workspace_id: 'ws_01'
+      workspace_id: 'ws_01',
     },
     revision: 412,
     nodes,
-    links
+    links,
   };
 }
 
 // Global fetch proxy helper to satisfy: fetch('/v1/graph/timeline?scope=current')
-export async function fetchWorldTreeTimeline(scope = 'current', nodeCount: 50 | 200 | 500 = 50): Promise<WorldTreeGraphData> {
+export async function fetchWorldTreeTimeline(
+  scope = 'current',
+  nodeCount: 50 | 200 | 500 = 50,
+): Promise<WorldTreeGraphData> {
   // Check if real server has this endpoint
   try {
     const res = await fetch(`/v1/graph/timeline?scope=${scope}`);

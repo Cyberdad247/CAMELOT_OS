@@ -16,9 +16,7 @@
     "incremental": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@camelot/voice-first-runtime": [
-        "./src/lib/voice-first-runtime/index.ts"
-      ]
+      "@camelot/voice-first-runtime": ["./src/lib/voice-first-runtime/index.ts"]
     },
     "plugins": [
       {

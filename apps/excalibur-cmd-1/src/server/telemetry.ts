@@ -7,16 +7,16 @@ telemetryRouter.get('/', (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
-  
+
   // Send an initial snapshot
   const sendSnapshot = () => {
     // Determine process memory RSS & scale to edge host simulation
     const mem = process.memoryUsage();
-    const nodeRssMB = Math.round(mem.rss / 1024 / 1024 * 10) / 10;
+    const nodeRssMB = Math.round((mem.rss / 1024 / 1024) * 10) / 10;
     // Edge system total usage (Go registry + Rust DSP + Node + OS kernel) bounded strictly within 4096MB
     const simulatedHostUsedMB = Math.min(
       4096,
-      Math.round((780 + nodeRssMB * 1.8 + (Math.random() * 40 - 20)) * 10) / 10
+      Math.round((780 + nodeRssMB * 1.8 + (Math.random() * 40 - 20)) * 10) / 10,
     );
     const ramCeilingMB = 4096;
     const ramPercent = Math.round((simulatedHostUsedMB / ramCeilingMB) * 1000) / 10;
@@ -31,8 +31,8 @@ telemetryRouter.get('/', (req, res) => {
       ramCeilingMB,
       ramPercent,
       madvReclaimedMB,
-      hardwareCeiling: "4GB_RAM_STRICT",
-      alerts: simulatedHostUsedMB > 3600 ? ['[ALERT] Approaching 4GB cgroup high water mark'] : []
+      hardwareCeiling: '4GB_RAM_STRICT',
+      alerts: simulatedHostUsedMB > 3600 ? ['[ALERT] Approaching 4GB cgroup high water mark'] : [],
     };
     res.write(`data: ${JSON.stringify(data)}\n\n`);
   };

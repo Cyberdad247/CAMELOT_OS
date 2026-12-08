@@ -43,11 +43,7 @@
     },
     "promotion_mode": {
       "type": "string",
-      "enum": [
-        "BOOTSTRAP",
-        "PLANNED",
-        "FAILOVER"
-      ]
+      "enum": ["BOOTSTRAP", "PLANNED", "FAILOVER"]
     },
     "issued_at": {
       "type": "string",
@@ -59,11 +55,7 @@
     },
     "lifecycle": {
       "type": "string",
-      "enum": [
-        "ACTIVE",
-        "SUPERSEDED",
-        "REVOKED"
-      ]
+      "enum": ["ACTIVE", "SUPERSEDED", "REVOKED"]
     },
     "receipt_head": {
       "type": "string",

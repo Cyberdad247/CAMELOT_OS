@@ -30,15 +30,10 @@ export function SovereignCommandDashboard() {
           ...node,
           latency: Math.max(
             4,
-            node.latency + (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 3)
+            node.latency + (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 3),
           ),
-          status:
-            Math.random() > 0.85
-              ? 'ACTIVE'
-              : Math.random() > 0.5
-              ? 'ANALYZING'
-              : node.status,
-        }))
+          status: Math.random() > 0.85 ? 'ACTIVE' : Math.random() > 0.5 ? 'ANALYZING' : node.status,
+        })),
       );
       setPipelineValue((prev) => prev + Math.floor(Math.random() * 500));
     }, 2500);
@@ -77,7 +72,9 @@ export function SovereignCommandDashboard() {
         {/* Pipeline Value Widget (Spans 4 cols) */}
         <div className="md:col-span-4 bg-[#121217] border border-[#2A2A35] rounded-2xl p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-camelot-gold/50 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)]">
           <div className="flex justify-between items-center text-slate-400">
-            <span className="text-xs font-mono uppercase tracking-wider">Active Pipeline (B2B)</span>
+            <span className="text-xs font-mono uppercase tracking-wider">
+              Active Pipeline (B2B)
+            </span>
             <TrendingUp className="w-4 h-4 text-camelot-gold" />
           </div>
           <div>
@@ -114,13 +111,15 @@ export function SovereignCommandDashboard() {
                       node.status === 'ACTIVE'
                         ? 'bg-emerald-400 animate-pulse'
                         : node.status === 'ANALYZING'
-                        ? 'bg-camelot-gold animate-pulse'
-                        : 'bg-slate-600'
+                          ? 'bg-camelot-gold animate-pulse'
+                          : 'bg-slate-600'
                     }`}
                   />
                   <div>
                     <span className="text-sm font-bold text-white block">{node.role}</span>
-                    <span className="text-[10px] font-mono text-slate-500 uppercase">{node.id}</span>
+                    <span className="text-[10px] font-mono text-slate-500 uppercase">
+                      {node.id}
+                    </span>
                   </div>
                 </div>
 
@@ -130,8 +129,8 @@ export function SovereignCommandDashboard() {
                       node.status === 'ACTIVE'
                         ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
                         : node.status === 'ANALYZING'
-                        ? 'border-camelot-gold/40 text-camelot-gold bg-camelot-gold/10'
-                        : 'border-slate-700 text-slate-400 bg-slate-800'
+                          ? 'border-camelot-gold/40 text-camelot-gold bg-camelot-gold/10'
+                          : 'border-slate-700 text-slate-400 bg-slate-800'
                     }`}
                   >
                     {node.status}
@@ -156,7 +155,8 @@ export function SovereignCommandDashboard() {
               Zero-Trust APEE v7.0
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              Kyber-768 mTLS tunnel active on Tailscale dark mesh. Zero unverified AST code injection.
+              Kyber-768 mTLS tunnel active on Tailscale dark mesh. Zero unverified AST code
+              injection.
             </p>
             <div className="mt-3 flex items-center gap-2">
               <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded">

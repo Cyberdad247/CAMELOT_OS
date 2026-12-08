@@ -67,7 +67,9 @@ export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null
       <div className="flex items-center gap-3 sm:gap-5 text-xs font-mono text-[#F1EFF4]/80">
         {/* RAM Telemetry Gauge with MicroSparkline */}
         <div className="flex items-center gap-2 border border-[#4B0082]/60 px-2.5 py-1 bg-black/40 rounded">
-          <HardDrive className={`w-3.5 h-3.5 shrink-0 ${isHighRam ? 'text-[#DE4258] animate-pulse' : 'text-[#D4AF37]'}`} />
+          <HardDrive
+            className={`w-3.5 h-3.5 shrink-0 ${isHighRam ? 'text-[#DE4258] animate-pulse' : 'text-[#D4AF37]'}`}
+          />
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5 text-[11px]">
               <span className="text-[#D4AF37] font-bold">RAM:</span>
@@ -86,7 +88,12 @@ export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null
           </div>
           {/* Micro Sparkline */}
           <div className="hidden md:block pl-1 border-l border-white/10">
-            <MicroSparkline data={ramHistory} color={isHighRam ? 'garnet' : 'gold'} width={44} height={18} />
+            <MicroSparkline
+              data={ramHistory}
+              color={isHighRam ? 'garnet' : 'gold'}
+              width={44}
+              height={18}
+            />
           </div>
         </div>
 

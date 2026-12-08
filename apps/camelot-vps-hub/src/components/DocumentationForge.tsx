@@ -21,7 +21,7 @@ import {
   CheckCircle2,
   Sparkles,
   ExternalLink,
-  Code2
+  Code2,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -63,14 +63,15 @@ Deploy a sovereign, bare-metal VPS Hub as the master control plane for Camelot-O
 - **Output Quality:** Gideon verification pass rate >95%.
 - **Planning Rigor:** 100% of missions have typed DAGs and evidence refs.
 - **Security:** Zero cross-tenant data access in adversarial tests.
-- **Performance:** P99 API latency <200ms at 1.1GB RAM cap.`
+- **Performance:** P99 API latency <200ms at 1.1GB RAM cap.`,
   },
   {
     path: 'docs/BRD.md',
     title: 'Business Requirements Document',
     category: 'Requirements',
     icon: FileText,
-    summary: 'Business objectives, stakeholder matrices, cost reduction models, and success metrics',
+    summary:
+      'Business objectives, stakeholder matrices, cost reduction models, and success metrics',
     content: `# Business Requirements Document: Camelot-VPS Hub
 
 ## 1. Business Objectives
@@ -95,7 +96,7 @@ Deploy a sovereign, bare-metal VPS Hub as the master control plane for Camelot-O
 - **Deployment Time:** <2 hours from VPS provision to HUD access.
 - **Audit Readiness:** Receipt export passes hash-chain verification.
 - **Telephony Compliance:** 100% of SMS/calls have consent registry entries.
-- **Model Cost:** 20% reduction vs. cloud-only inference.`
+- **Model Cost:** 20% reduction vs. cloud-only inference.`,
   },
   {
     path: 'docs/SRS.md',
@@ -126,7 +127,7 @@ Deploy a sovereign, bare-metal VPS Hub as the master control plane for Camelot-O
 | NFR-2 | API latency (P99) | <200ms |
 | NFR-3 | Error rate | <5% |
 | NFR-4 | Tenant isolation | 100% RLS enforcement |
-| NFR-5 | Receipt integrity | Hash-chain verification 100% pass |`
+| NFR-5 | Receipt integrity | Hash-chain verification 100% pass |`,
   },
   {
     path: 'docs/SAD.md',
@@ -172,7 +173,7 @@ graph TD
 
 - **VPS:** InterServer KVM, Ubuntu 22.04/24.04, 8GB RAM, 2+ vCPU.
 - **VNC:** TightVNC :1, UFW allow from IPv6 \`2603:6010:fb00:2e52:8831:f263:3cd7:1bfb\` only.
-- **Services:** systemd units for Bifrost, WorldTree, Multivoice, Hermes, VFS, Receipts, Gideon.`
+- **Services:** systemd units for Bifrost, WorldTree, Multivoice, Hermes, VFS, Receipts, Gideon.`,
   },
   {
     path: 'docs/Database.md',
@@ -257,7 +258,7 @@ See prior Cypher constraints and indexes (organization_id_unique, tenant_id_uniq
 
 ## 3. Qdrant Collection
 
-\`camelot_context_v1\`, 1024-dim cosine, payload indexes on \`tenant_id\`, \`workspace_id\`, \`status\`, \`classification\`.`
+\`camelot_context_v1\`, 1024-dim cosine, payload indexes on \`tenant_id\`, \`workspace_id\`, \`status\`, \`classification\`.`,
   },
   {
     path: 'docs/API-Spec.yaml',
@@ -315,7 +316,7 @@ components:
     X-Camelot-Lease-ID:
       type: apiKey
       in: header
-      name: X-Camelot-Lease-ID`
+      name: X-Camelot-Lease-ID`,
   },
   {
     path: 'docs/UI-DesignSystem/README.md',
@@ -351,7 +352,7 @@ components:
 ## 3. Accessibility
 
 - All canvas data mirrored in DOM fallback.
-- Semantic HTML, ARIA labels, keyboard navigation.`
+- Semantic HTML, ARIA labels, keyboard navigation.`,
   },
   {
     path: 'docs/CI-CD.md',
@@ -374,7 +375,7 @@ components:
 
 - MinIO credentials (Vault or environment).
 - Neo4j/Qdrant auth (environment).
-- Ed25519 lease signing key (HSM or Vault).`
+- Ed25519 lease signing key (HSM or Vault).`,
   },
   {
     path: 'docs/Security.md',
@@ -399,7 +400,7 @@ components:
 - **Auth:** mTLS for node auth, session cookies for browser.
 - **Tenant Derivation:** Server-side only, never trust client.
 - **Audit:** Receipt export with hash-chain verification.
-- **Compliance:** SOC 2-aligned evidence (access logs, policy decisions).`
+- **Compliance:** SOC 2-aligned evidence (access logs, policy decisions).`,
   },
   {
     path: 'docs/Performance.md',
@@ -426,14 +427,15 @@ components:
 
 - **Caching:** Redis for context packets, idempotency keys.
 - **Indexing:** Neo4j fulltext, Qdrant payload indexes.
-- **Cgroups:** MemoryMax, CPUQuota for all services.`
+- **Cgroups:** MemoryMax, CPUQuota for all services.`,
   },
   {
     path: 'docs/Monitoring.md',
     title: 'Monitoring & Alerting Runbook',
     category: 'Operations & Security',
     icon: Activity,
-    summary: 'Prometheus metrics, camelot-vitals daemon, >90% RAM SIGSTOP triggers, and Grafana HUD',
+    summary:
+      'Prometheus metrics, camelot-vitals daemon, >90% RAM SIGSTOP triggers, and Grafana HUD',
     content: `# Monitoring & Alerting: Camelot-VPS Hub
 
 ## 1. Metrics
@@ -454,14 +456,15 @@ components:
 ## 3. Dashboards
 
 - Grafana: RAM, CPU, latency, error rate, receipt rate.
-- HUD: Vitals panel, receipt timeline.`
+- HUD: Vitals panel, receipt timeline.`,
   },
   {
     path: 'docs/Runbook.md',
     title: 'Deployment & Rollback Runbook',
     category: 'Operations & Security',
     icon: Server,
-    summary: 'Zero-downtime deployment steps on 162.35.107.134 and receipt replay rollback mechanics',
+    summary:
+      'Zero-downtime deployment steps on 162.35.107.134 and receipt replay rollback mechanics',
     content: `# Deployment & Rollback Runbook
 
 ## 1. Deployment
@@ -495,7 +498,7 @@ sudo systemctl restart camelot-bifrost
 
 # Replay receipts to last-good state
 camelot-revert --receipt 0xLAST_GOOD
-\`\`\``
+\`\`\``,
   },
   {
     path: 'CHANGELOG.md',
@@ -521,8 +524,8 @@ camelot-revert --receipt 0xLAST_GOOD
 - Initial release.
 
 ### Fixed
-- N/A.`
-  }
+- N/A.`,
+  },
 ];
 
 interface DocumentationForgeProps {
@@ -532,7 +535,7 @@ interface DocumentationForgeProps {
 
 export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
   onNavigateTab,
-  onExecuteCommand
+  onExecuteCommand,
 }) => {
   const [selectedPath, setSelectedPath] = useState<string>('docs/PRD.md');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -541,7 +544,13 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
   const [copiedFile, setCopiedFile] = useState<boolean>(false);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
 
-  const categories = ['All', 'Requirements', 'Architecture & Data', 'Design & Pipeline', 'Operations & Security'];
+  const categories = [
+    'All',
+    'Requirements',
+    'Architecture & Data',
+    'Design & Pipeline',
+    'Operations & Security',
+  ];
 
   // Filtered files
   const filteredFiles = useMemo(() => {
@@ -580,7 +589,7 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
     confetti({
       particleCount: 50,
       spread: 60,
-      origin: { y: 0.2 }
+      origin: { y: 0.2 },
     });
     setTimeout(() => setCopiedAll(false), 2500);
   };
@@ -605,7 +614,9 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono font-bold text-[#D4AF37] tracking-wider text-sm">νKG_CRYSTAL DOCS FORGE</span>
+              <span className="font-mono font-bold text-[#D4AF37] tracking-wider text-sm">
+                νKG_CRYSTAL DOCS FORGE
+              </span>
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/50">
                 GRILLE_GATE PASSED
               </span>
@@ -625,7 +636,11 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#c49f2f] text-black font-mono font-bold text-xs transition-all shadow-[0_0_15px_rgba(212,175,55,0.4)] cursor-pointer"
             title="Copy all 13 documentation files in TOON format with --- FILE: <path> --- headers"
           >
-            {copiedAll ? <Check className="w-3.5 h-3.5 text-black" /> : <Copy className="w-3.5 h-3.5 text-black" />}
+            {copiedAll ? (
+              <Check className="w-3.5 h-3.5 text-black" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 text-black" />
+            )}
             <span>{copiedAll ? 'ALL 13 FILES COPIED!' : 'COPY FULL TOON CRYSTAL'}</span>
           </button>
 
@@ -703,17 +718,25 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                   <div className="flex items-start gap-2.5">
                     <div
                       className={`p-1.5 rounded mt-0.5 ${
-                        isSelected ? 'bg-[#D4AF37]/20 text-[#D4AF37]' : 'bg-gray-800/40 text-gray-400'
+                        isSelected
+                          ? 'bg-[#D4AF37]/20 text-[#D4AF37]'
+                          : 'bg-gray-800/40 text-gray-400'
                       }`}
                     >
                       <IconComp className="w-3.5 h-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-mono text-xs font-bold text-gray-200 truncate">{doc.title}</span>
-                        <span className="font-mono text-[9px] text-[#D4AF37] uppercase">{doc.category.split(' ')[0]}</span>
+                        <span className="font-mono text-xs font-bold text-gray-200 truncate">
+                          {doc.title}
+                        </span>
+                        <span className="font-mono text-[9px] text-[#D4AF37] uppercase">
+                          {doc.category.split(' ')[0]}
+                        </span>
                       </div>
-                      <div className="font-mono text-[10px] text-cyan-400/90 truncate">{doc.path}</div>
+                      <div className="font-mono text-[10px] text-cyan-400/90 truncate">
+                        {doc.path}
+                      </div>
                       <p className="text-[11px] text-gray-400 line-clamp-1 mt-0.5">{doc.summary}</p>
                     </div>
                   </div>
@@ -755,7 +778,8 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                   </span>
                 </h2>
                 <div className="text-[11px] text-gray-400 font-mono">
-                  {activeDoc.content.split('\n').length} lines • {activeDoc.content.length} bytes • TOON standard
+                  {activeDoc.content.split('\n').length} lines • {activeDoc.content.length} bytes •
+                  TOON standard
                 </div>
               </div>
             </div>
@@ -766,7 +790,9 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                 <button
                   onClick={() => setViewMode('rendered')}
                   className={`px-2.5 py-1 rounded text-[11px] font-mono transition-all cursor-pointer ${
-                    viewMode === 'rendered' ? 'bg-[#D4AF37] text-black font-bold' : 'text-gray-400 hover:text-white'
+                    viewMode === 'rendered'
+                      ? 'bg-[#D4AF37] text-black font-bold'
+                      : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   Rendered
@@ -774,7 +800,9 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                 <button
                   onClick={() => setViewMode('raw')}
                   className={`px-2.5 py-1 rounded text-[11px] font-mono transition-all cursor-pointer ${
-                    viewMode === 'raw' ? 'bg-[#D4AF37] text-black font-bold' : 'text-gray-400 hover:text-white'
+                    viewMode === 'raw'
+                      ? 'bg-[#D4AF37] text-black font-bold'
+                      : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   Raw TOON
@@ -787,7 +815,11 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                 className="flex items-center gap-1 px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-mono transition-all border border-gray-700 cursor-pointer"
                 title="Copy single file with --- FILE: <path> --- header"
               >
-                {copiedFile ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedFile ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
                 <span>{copiedFile ? 'COPIED' : 'COPY'}</span>
               </button>
 
@@ -818,7 +850,9 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                     <span className="text-xs font-mono text-[#D4AF37] uppercase tracking-wider">
                       {activeDoc.category} SPECIFICATION
                     </span>
-                    <span className="font-mono text-[10px] text-gray-400">UNIX PATH: /{activeDoc.path}</span>
+                    <span className="font-mono text-[10px] text-gray-400">
+                      UNIX PATH: /{activeDoc.path}
+                    </span>
                   </div>
                   <h1 className="text-xl font-bold text-white mt-1">{activeDoc.title}</h1>
                   <p className="text-xs text-gray-300 mt-1">{activeDoc.summary}</p>
@@ -835,7 +869,9 @@ export const DocumentationForge: React.FC<DocumentationForgeProps> = ({
                     <ShieldCheck className="w-4 h-4 text-cyan-400" />
                     <span>Z3 & GIDEON VERIFICATION: INVARIANTS SATISFIED</span>
                   </div>
-                  <span className="text-gray-400 text-[11px]">HASH: sha256:0x{Math.random().toString(16).substring(2, 10)}...</span>
+                  <span className="text-gray-400 text-[11px]">
+                    HASH: sha256:0x{Math.random().toString(16).substring(2, 10)}...
+                  </span>
                 </div>
               </div>
             )}
@@ -875,7 +911,10 @@ function renderDocMarkdown(content: string) {
               {tableRows.map((row, rIdx) => (
                 <tr key={rIdx} className="hover:bg-[#161329] transition-colors">
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="p-2.5 border-r border-gray-800 last:border-r-0 text-gray-300">
+                    <td
+                      key={cIdx}
+                      className="p-2.5 border-r border-gray-800 last:border-r-0 text-gray-300"
+                    >
                       {cell.trim()}
                     </td>
                   ))}
@@ -883,7 +922,7 @@ function renderDocMarkdown(content: string) {
               ))}
             </tbody>
           </table>
-        </div>
+        </div>,
       );
       inTable = false;
       tableHeader = [];
@@ -900,7 +939,10 @@ function renderDocMarkdown(content: string) {
         // flush code block
         const fullCode = codeBuffer.join('\n');
         elements.push(
-          <div key={`code-${i}`} className="my-3 rounded-lg overflow-hidden border border-gray-800 bg-[#050508]">
+          <div
+            key={`code-${i}`}
+            className="my-3 rounded-lg overflow-hidden border border-gray-800 bg-[#050508]"
+          >
             <div className="px-3 py-1 bg-[#12101e] border-b border-gray-800 text-[10px] font-mono text-[#D4AF37] flex items-center justify-between">
               <span>{codeLang || 'CODE'}</span>
               <span className="text-gray-500">{codeBuffer.length} lines</span>
@@ -908,7 +950,7 @@ function renderDocMarkdown(content: string) {
             <pre className="p-3 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">
               <code>{fullCode}</code>
             </pre>
-          </div>
+          </div>,
         );
         inCodeBlock = false;
         codeBuffer = [];
@@ -928,7 +970,10 @@ function renderDocMarkdown(content: string) {
 
     // Markdown Table handling
     if (line.includes('|') && line.trim().startsWith('|')) {
-      const parts = line.split('|').map((p) => p.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+      const parts = line
+        .split('|')
+        .map((p) => p.trim())
+        .filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
       // Check if separator line
       if (parts.every((p) => /^:?-+:?$/.test(p))) {
         // it's the header separator
@@ -948,35 +993,41 @@ function renderDocMarkdown(content: string) {
     // Headings
     if (line.startsWith('# ')) {
       elements.push(
-        <h1 key={i} className="text-lg font-bold text-white font-mono mt-6 mb-2 border-b border-gray-800 pb-2">
+        <h1
+          key={i}
+          className="text-lg font-bold text-white font-mono mt-6 mb-2 border-b border-gray-800 pb-2"
+        >
           {line.replace('# ', '')}
-        </h1>
+        </h1>,
       );
     } else if (line.startsWith('## ')) {
       elements.push(
-        <h2 key={i} className="text-sm font-bold text-[#D4AF37] font-mono mt-5 mb-2 flex items-center gap-2">
+        <h2
+          key={i}
+          className="text-sm font-bold text-[#D4AF37] font-mono mt-5 mb-2 flex items-center gap-2"
+        >
           <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
           <span>{line.replace('## ', '')}</span>
-        </h2>
+        </h2>,
       );
     } else if (line.startsWith('### ')) {
       elements.push(
         <h3 key={i} className="text-xs font-bold text-cyan-300 font-mono mt-4 mb-1">
           {line.replace('### ', '')}
-        </h3>
+        </h3>,
       );
     } else if (line.trim().startsWith('- ')) {
       elements.push(
         <div key={i} className="flex items-start gap-2 my-1 text-gray-300">
           <span className="text-[#D4AF37] mt-1 text-xs">•</span>
           <span>{line.trim().replace(/^- /, '')}</span>
-        </div>
+        </div>,
       );
     } else if (line.trim().length > 0) {
       elements.push(
         <p key={i} className="my-1.5 text-gray-300 leading-relaxed">
           {line}
-        </p>
+        </p>,
       );
     }
   }

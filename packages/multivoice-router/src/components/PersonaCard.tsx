@@ -16,11 +16,11 @@ interface PersonaCardProps {
 
 export function PersonaCard({ persona, isSelected, onSelect, onEdit, disabled }: PersonaCardProps) {
   return (
-    <Card 
+    <Card
       className={cn(
-        "cursor-pointer transition-all hover:border-primary/50 relative group overflow-hidden",
-        isSelected && "border-primary ring-2 ring-primary/20",
-        disabled && "opacity-50 cursor-not-allowed"
+        'cursor-pointer transition-all hover:border-primary/50 relative group overflow-hidden',
+        isSelected && 'border-primary ring-2 ring-primary/20',
+        disabled && 'opacity-50 cursor-not-allowed',
       )}
       onClick={() => !disabled && onSelect(persona)}
     >
@@ -55,11 +55,9 @@ export function PersonaCard({ persona, isSelected, onSelect, onEdit, disabled }:
         </div>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-          {persona.description}
-        </p>
+        <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{persona.description}</p>
         <div className="flex flex-wrap gap-1">
-          {persona.attributes.expertise.map(exp => (
+          {persona.attributes.expertise.map((exp) => (
             <Badge key={exp} variant="secondary" className="text-[10px] px-1.5 py-0">
               {exp}
             </Badge>

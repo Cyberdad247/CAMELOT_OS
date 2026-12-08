@@ -48,7 +48,11 @@ describe('operator BFF', () => {
       headers: { 'x-operator-token': 'test-token' },
     });
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { schemaVersion: string; integrity: string; taskGraph: unknown[] };
+    const body = (await res.json()) as {
+      schemaVersion: string;
+      integrity: string;
+      taskGraph: unknown[];
+    };
     expect(body.schemaVersion).toBe('operator-task-snapshot/1');
     expect(body.integrity).toBe('verified');
     expect(Array.isArray(body.taskGraph)).toBe(true);
@@ -118,12 +122,24 @@ describe('operator BFF', () => {
         kind: 'vfs.read.attestation',
         actorId: 'boris',
         actorRole: 'boris',
-        payload: { path: 'apps/pwa/src/app.tsx', apiKey: 'secret-key-to-redact', status: 'verified' },
+        payload: {
+          path: 'apps/pwa/src/app.tsx',
+          apiKey: 'secret-key-to-redact',
+          status: 'verified',
+        },
         receiptRef: 'receipt://vfs/attestation/01',
       }),
     });
     expect(res.status).toBe(201);
-    const body = (await res.json()) as { status: string; envelope: { schemaVersion: string; kind: string; payload: Record<string, unknown>; receiptRef: string } };
+    const body = (await res.json()) as {
+      status: string;
+      envelope: {
+        schemaVersion: string;
+        kind: string;
+        payload: Record<string, unknown>;
+        receiptRef: string;
+      };
+    };
     expect(body.status).toBe('RECORDED');
     expect(body.envelope.schemaVersion).toBe('operator-evidence/1');
     expect(body.envelope.kind).toBe('vfs.read.attestation');
@@ -147,22 +163,28 @@ describe('operator BFF', () => {
           generatedAt: new Date().toISOString(),
           gideonVerdict: 'pending',
         },
-        tests: [{
-          schemaVersion: 'test-run-result/1',
-          runId: 'run_1',
-          taskId: 'task_1',
-          correlationId: 'cor_1',
-          runner: 'boris-gideon-adapter',
-          status: 'passed',
-          startedAt: new Date().toISOString(),
-          suites: [{ name: 'test-suite', status: 'passed', durationMs: 100 }],
-          summary: { total: 1, passed: 1, failed: 0, skipped: 0 },
-          outputHash: 'sha256:test_out',
-        }],
+        tests: [
+          {
+            schemaVersion: 'test-run-result/1',
+            runId: 'run_1',
+            taskId: 'task_1',
+            correlationId: 'cor_1',
+            runner: 'boris-gideon-adapter',
+            status: 'passed',
+            startedAt: new Date().toISOString(),
+            suites: [{ name: 'test-suite', status: 'passed', durationMs: 100 }],
+            summary: { total: 1, passed: 1, failed: 0, skipped: 0 },
+            outputHash: 'sha256:test_out',
+          },
+        ],
       }),
     });
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { status: string; verdict: string; envelope: { kind: string; payload: Record<string, unknown> } };
+    const body = (await res.json()) as {
+      status: string;
+      verdict: string;
+      envelope: { kind: string; payload: Record<string, unknown> };
+    };
     expect(body.status).toBe('EVALUATED');
     expect(body.verdict).toBe('pass');
     expect(body.envelope.kind).toBe('gideon.verdict');

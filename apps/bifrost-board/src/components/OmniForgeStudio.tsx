@@ -1,22 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Workflow, 
-  CheckCircle2, 
-  Circle, 
-  Loader2, 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
-  Play, 
-  Hash, 
-  FileCode, 
-  Terminal, 
-  Check, 
+import {
+  Workflow,
+  CheckCircle2,
+  Circle,
+  Loader2,
+  ShieldCheck,
+  Cpu,
+  Layers,
+  Play,
+  Hash,
+  FileCode,
+  Terminal,
+  Check,
   Network,
   Lock,
   Boxes,
   Zap,
-  Activity
+  Activity,
 } from 'lucide-react';
 
 export interface StageState {
@@ -128,7 +128,14 @@ const DAG_NODES: DAGNode[] = [
   { id: 'n2', label: 'Constitution Spec', assignee: 'Merlin_Ω', x: 190, y: 70, status: 'VERIFIED' },
   { id: 'n3', label: 'AST Scaffolding', assignee: 'Sir_Forge', x: 330, y: 35, status: 'VERIFIED' },
   { id: 'n4', label: 'WASM MicroVM', assignee: 'Sir_Octavian', x: 330, y: 105, status: 'VERIFIED' },
-  { id: 'n5', label: 'Z3 Convexity Prove', assignee: 'Sir_Codex', x: 470, y: 70, status: 'VERIFIED' },
+  {
+    id: 'n5',
+    label: 'Z3 Convexity Prove',
+    assignee: 'Sir_Codex',
+    x: 470,
+    y: 70,
+    status: 'VERIFIED',
+  },
   { id: 'n6', label: 'Provenance Seal', assignee: 'Sir_Helios', x: 600, y: 70, status: 'VERIFIED' },
 ];
 
@@ -151,7 +158,9 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
   const [selectedStageId, setSelectedStageId] = useState<number>(1);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [runDurationMs, setRunDurationMs] = useState<number>(203.83);
-  const [lastReceipt, setLastReceipt] = useState<string>('485657f4238121506cd73c468cb2db2cc5b708c19a6a9fcd665b622411bb625e');
+  const [lastReceipt, setLastReceipt] = useState<string>(
+    '485657f4238121506cd73c468cb2db2cc5b708c19a6a9fcd665b622411bb625e',
+  );
   const [copiedHash, setCopiedHash] = useState<boolean>(false);
 
   const selectedStage = stages.find((s) => s.id === selectedStageId) || stages[0];
@@ -165,7 +174,7 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
       prev.map((s) => ({
         ...s,
         status: 'PENDING',
-      }))
+      })),
     );
 
     let currentStep = 0;
@@ -180,13 +189,15 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
               return { ...s, status: 'VERIFIED' };
             }
             return { ...s, status: 'PENDING' };
-          })
+          }),
         );
         currentStep++;
       } else {
         clearInterval(interval);
         // Generate new dynamic receipt
-        const randHex = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+        const randHex = Array.from({ length: 64 }, () =>
+          Math.floor(Math.random() * 16).toString(16),
+        ).join('');
         setLastReceipt(randHex);
         setRunDurationMs(Math.round(180 + Math.random() * 40));
         setIsRunning(false);
@@ -194,7 +205,7 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
           prev.map((s) => ({
             ...s,
             status: 'VERIFIED',
-          }))
+          })),
         );
         if (onReceiptGenerated) {
           onReceiptGenerated(randHex);
@@ -227,7 +238,9 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
               </span>
             </div>
             <p className="text-xs text-gray-400 font-mono">
-              Operator: <span className="text-camelot-violet font-semibold">Merlin_Ω ⊕ Sir_Forge</span> | Constitution: <span className="text-camelot-cyan">const_engineering_v1</span>
+              Operator:{' '}
+              <span className="text-camelot-violet font-semibold">Merlin_Ω ⊕ Sir_Forge</span> |
+              Constitution: <span className="text-camelot-cyan">const_engineering_v1</span>
             </p>
           </div>
         </div>
@@ -317,8 +330,8 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
                       stage.status === 'VERIFIED'
                         ? 'bg-emerald-950/80 border-emerald-500 text-emerald-400'
                         : stage.status === 'RUNNING'
-                        ? 'bg-amber-950/80 border-amber-400 text-amber-300 animate-pulse'
-                        : 'bg-gray-900 border-gray-700 text-gray-500'
+                          ? 'bg-amber-950/80 border-amber-400 text-amber-300 animate-pulse'
+                          : 'bg-gray-900 border-gray-700 text-gray-500'
                     }`}
                   >
                     {stage.status === 'VERIFIED' ? (
@@ -352,8 +365,8 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
                   selectedStage.status === 'VERIFIED'
                     ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30'
                     : selectedStage.status === 'RUNNING'
-                    ? 'bg-amber-950 text-amber-300 border border-amber-500/30'
-                    : 'bg-gray-800 text-gray-400'
+                      ? 'bg-amber-950 text-amber-300 border border-amber-500/30'
+                      : 'bg-gray-800 text-gray-400'
                 }`}
               >
                 {selectedStage.status}
@@ -457,7 +470,7 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
               <span className="text-emerald-400 text-[10px]">VERDICT: SATISFIED</span>
             </div>
             <pre className="text-[10px] text-gray-300 overflow-x-auto p-2 bg-black/80 rounded">
-{`{
+              {`{
   "theorem": "Omni-Forge_Integration_Convexity",
   "solver": "Z3_SMT_PROVER",
   "status": "SATISFIED",
@@ -487,7 +500,11 @@ export default function OmniForgeStudio({ onReceiptGenerated }: OmniForgeStudioP
             className="p-1 hover:bg-white/10 rounded text-gray-400 hover:text-camelot-cyan transition-colors"
             title="Copy Receipt Hash"
           >
-            {copiedHash ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Terminal className="h-3.5 w-3.5" />}
+            {copiedHash ? (
+              <Check className="h-3.5 w-3.5 text-green-400" />
+            ) : (
+              <Terminal className="h-3.5 w-3.5" />
+            )}
           </button>
         </div>
         <div className="text-[11px] text-gray-400">

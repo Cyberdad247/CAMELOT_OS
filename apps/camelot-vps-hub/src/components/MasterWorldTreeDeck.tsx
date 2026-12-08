@@ -1,21 +1,21 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { 
-  Sparkles, 
-  Volume2, 
-  VolumeX, 
-  Compass, 
-  Maximize2, 
+import {
+  Sparkles,
+  Volume2,
+  VolumeX,
+  Compass,
+  Maximize2,
   Minimize2,
-  Activity, 
-  ShieldCheck, 
-  Layers, 
-  Terminal, 
-  RefreshCw, 
-  Zap, 
-  Eye, 
+  Activity,
+  ShieldCheck,
+  Layers,
+  Terminal,
+  RefreshCw,
+  Zap,
+  Eye,
   EyeOff,
-  Radio, 
-  Play, 
+  Radio,
+  Play,
   RotateCw,
   Cpu,
   Database,
@@ -45,15 +45,23 @@ import {
   Gauge,
   Server,
   Columns2,
-  Pause
+  Pause,
 } from 'lucide-react';
 import { ThreeWorldTreeScene } from './ThreeWorldTreeScene';
 import { WorldTreeVisual } from './WorldTreeVisual';
 import { audioEngine } from '../utils/audioEngine';
-const MemcastleModal = lazy(() => import('./MemcastleModal').then(m => ({ default: m.MemcastleModal })));
-const TwinBrainsModal = lazy(() => import('./TwinBrainsModal').then(m => ({ default: m.TwinBrainsModal })));
-const VikingRefractionsModal = lazy(() => import('./VikingRefractionsModal').then(m => ({ default: m.VikingRefractionsModal })));
-const OuroborosModal = lazy(() => import('./OuroborosModal').then(m => ({ default: m.OuroborosModal })));
+const MemcastleModal = lazy(() =>
+  import('./MemcastleModal').then((m) => ({ default: m.MemcastleModal })),
+);
+const TwinBrainsModal = lazy(() =>
+  import('./TwinBrainsModal').then((m) => ({ default: m.TwinBrainsModal })),
+);
+const VikingRefractionsModal = lazy(() =>
+  import('./VikingRefractionsModal').then((m) => ({ default: m.VikingRefractionsModal })),
+);
+const OuroborosModal = lazy(() =>
+  import('./OuroborosModal').then((m) => ({ default: m.OuroborosModal })),
+);
 import { WorldTreeHUD } from './worldtree/WorldTreeHUD';
 import { SovereignWorldTreeScrollingExperience } from './SovereignWorldTreeScrollingExperience';
 import { Interactive3DShowcase } from './Interactive3DShowcase';
@@ -99,7 +107,7 @@ const STRATA: StratumConfig[] = [
     panYPercent: 12,
     zoomScale: 1.08,
     themeColor: '#D4AF37',
-    accentBorder: 'rgba(212, 175, 55, 0.6)'
+    accentBorder: 'rgba(212, 175, 55, 0.6)',
   },
   {
     id: 'brains',
@@ -115,7 +123,7 @@ const STRATA: StratumConfig[] = [
     panYPercent: -15,
     zoomScale: 1.15,
     themeColor: '#C084FC',
-    accentBorder: 'rgba(192, 132, 252, 0.6)'
+    accentBorder: 'rgba(192, 132, 252, 0.6)',
   },
   {
     id: 'ouroboros',
@@ -124,14 +132,14 @@ const STRATA: StratumConfig[] = [
     altitude: '+1200m',
     scrollStart: 0.58,
     scrollEnd: 0.82,
-    targetScroll: 0.70,
+    targetScroll: 0.7,
     icon: '⚡',
     rotX: 20,
     rotY: 10,
     panYPercent: -42,
-    zoomScale: 1.20,
+    zoomScale: 1.2,
     themeColor: '#F59E0B',
-    accentBorder: 'rgba(245, 158, 11, 0.6)'
+    accentBorder: 'rgba(245, 158, 11, 0.6)',
   },
   {
     id: 'rivers',
@@ -147,19 +155,21 @@ const STRATA: StratumConfig[] = [
     panYPercent: -68,
     zoomScale: 1.12,
     themeColor: '#10B981',
-    accentBorder: 'rgba(16, 185, 129, 0.6)'
-  }
+    accentBorder: 'rgba(16, 185, 129, 0.6)',
+  },
 ];
 
 export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   vitals,
   onOpenTerminalModal,
   onNavigateTab,
-  onExecuteCommand
+  onExecuteCommand,
 }) => {
   // Continuity Architecture State
   // Continuity Layout: 'showcase' (Gemini 3.8 Flash Interactive 3D Showcase) | 'scroller' (Scrolling Interactive UI of 7 Pictures) | 'hud' (Continuous 2D ➔ 3D HUD) | 'unified' (Morphing Canvas) | 'split' (Dual-Sync) | 'overlay' (Fixed Canvas + Pass-Through UI Overlay)
-  const [continuityLayout, setContinuityLayout] = useState<'showcase' | 'scroller' | 'hud' | 'unified' | 'split' | 'overlay'>('showcase');
+  const [continuityLayout, setContinuityLayout] = useState<
+    'showcase' | 'scroller' | 'hud' | 'unified' | 'split' | 'overlay'
+  >('showcase');
 
   // Continuous Dimension Factor: 0.00 (2.0D Flat Blueprint) to 1.00 (3.0D Spatial WebGL)
   const [dimensionBlend, setDimensionBlend] = useState<number>(0.75);
@@ -188,7 +198,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   const [energyPulseTrigger, setEnergyPulseTrigger] = useState(0);
 
   // Active Modals
-  const [activeModal, setActiveModal] = useState<'memcastle' | 'twin_brains' | 'viking' | 'ouroboros' | null>(null);
+  const [activeModal, setActiveModal] = useState<
+    'memcastle' | 'twin_brains' | 'viking' | 'ouroboros' | null
+  >(null);
 
   // Parallax Mouse tilt state
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
@@ -216,9 +228,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   const [showRespirationPanel, setShowRespirationPanel] = useState<boolean>(false);
 
   const capacityMB = vitals?.scarcityCapMB || 8192; // 8GB Boundary
-  const activeUsedRamMB = simulatedRamMB !== null 
-    ? simulatedRamMB 
-    : (vitals?.usedRamMB ?? 4890);
+  const activeUsedRamMB = simulatedRamMB !== null ? simulatedRamMB : (vitals?.usedRamMB ?? 4890);
 
   const ramRatio = Math.min(Math.max(activeUsedRamMB / capacityMB, 0.08), 0.995);
   const ramPercent = Math.round(ramRatio * 100);
@@ -233,13 +243,14 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   const breathsPerMinute = Math.round(60 / breatheDurationSec);
 
   // Glow color & depth shift with 8GB scarcity pressure
-  const breatheGlowColor = ramRatio > 0.88 
-    ? 'rgba(239, 68, 68, 0.75)' // Emergency red/crimson near 8GB limit
-    : ramRatio > 0.72 
-      ? 'rgba(245, 158, 11, 0.7)' // Amber heavy pressure
-      : ramRatio > 0.45 
-        ? 'rgba(212, 175, 55, 0.65)' // Luxora Gold nominal
-        : 'rgba(34, 211, 238, 0.65)'; // Cyan agile light
+  const breatheGlowColor =
+    ramRatio > 0.88
+      ? 'rgba(239, 68, 68, 0.75)' // Emergency red/crimson near 8GB limit
+      : ramRatio > 0.72
+        ? 'rgba(245, 158, 11, 0.7)' // Amber heavy pressure
+        : ramRatio > 0.45
+          ? 'rgba(212, 175, 55, 0.65)' // Luxora Gold nominal
+          : 'rgba(34, 211, 238, 0.65)'; // Cyan agile light
 
   const breatheScale = (1.025 + ramRatio * 0.035).toFixed(3);
   const breatheZ = Math.round(12 + ramRatio * 18);
@@ -278,7 +289,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
         if (!scrollContainerRef.current) return;
         const rect = scrollContainerRef.current.getBoundingClientRect();
         const totalHeight = scrollContainerRef.current.scrollHeight - window.innerHeight;
-        
+
         if (totalHeight <= 0) {
           setScrollProgress(0);
           return;
@@ -310,7 +321,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
-      
+
       if (e.key === 'c' || e.key === 'C') {
         audioEngine.playClick();
         setCinemaMode((prev) => !prev);
@@ -326,7 +337,11 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
       if (e.key === 'b' || e.key === 'B') {
         audioEngine.playClick();
         setBreatheModeActive((prev) => !prev);
-        showFeedback(breatheModeActive ? 'World Tree Breathe: Paused' : 'World Tree Breathe: Synchronized with 8GB RAM');
+        showFeedback(
+          breatheModeActive
+            ? 'World Tree Breathe: Paused'
+            : 'World Tree Breathe: Synchronized with 8GB RAM',
+        );
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -371,10 +386,10 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
     audioEngine.playClick();
     if (!scrollContainerRef.current) return;
     const totalHeight = scrollContainerRef.current.scrollHeight - window.innerHeight;
-    const targetScrollY = scrollContainerRef.current.offsetTop + (totalHeight * targetProgress);
+    const targetScrollY = scrollContainerRef.current.offsetTop + totalHeight * targetProgress;
     window.scrollTo({
       top: targetScrollY,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
   };
 
@@ -397,9 +412,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   };
 
   // Determine current active stratum
-  const currentStratum = STRATA.find(
-    (s) => scrollProgress >= s.scrollStart && scrollProgress <= s.scrollEnd
-  ) || STRATA[0];
+  const currentStratum =
+    STRATA.find((s) => scrollProgress >= s.scrollStart && scrollProgress <= s.scrollEnd) ||
+    STRATA[0];
 
   // Interpolate camera parameters smoothly across strata
   const getInterpolatedCamera = () => {
@@ -419,7 +434,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
     const sA = STRATA[sIndex];
     const sB = STRATA[sIndex + 1] || sA;
-    const segRange = (sB.scrollStart - sA.scrollStart) || 0.3;
+    const segRange = sB.scrollStart - sA.scrollStart || 0.3;
     const t = Math.min(Math.max((scrollProgress - sA.scrollStart) / segRange, 0), 1);
 
     const rotX = sA.rotX + (sB.rotX - sA.rotX) * t;
@@ -434,19 +449,23 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
   const dFactor = dimensionBlend * (depthScale / 100);
 
   // Final 3D rotation with optional mouse parallax, continuous with dimensionBlend
-  const finalRotX = isKineticOrbiting ? 0 : (camera.rotX * dimensionBlend) + (parallaxEnabled ? mouseTilt.y * dimensionBlend : 0);
-  const finalRotY = isKineticOrbiting ? 0 : (camera.rotY * dimensionBlend) + (parallaxEnabled ? mouseTilt.x * dimensionBlend : 0);
-  const perspectiveCss = dimensionBlend < 0.03 ? 'none' : `${Math.round(2800 - dimensionBlend * 1600)}px`;
+  const finalRotX = isKineticOrbiting
+    ? 0
+    : camera.rotX * dimensionBlend + (parallaxEnabled ? mouseTilt.y * dimensionBlend : 0);
+  const finalRotY = isKineticOrbiting
+    ? 0
+    : camera.rotY * dimensionBlend + (parallaxEnabled ? mouseTilt.x * dimensionBlend : 0);
+  const perspectiveCss =
+    dimensionBlend < 0.03 ? 'none' : `${Math.round(2800 - dimensionBlend * 1600)}px`;
   const blueprintOpacity = showBlueprintWireframe ? Math.max(0.12, 1 - dimensionBlend * 0.45) : 0;
 
   return (
-    <div 
+    <div
       ref={scrollContainerRef}
       className="relative w-full bg-[#050505] text-slate-100 font-mono select-none overflow-x-hidden min-h-[320vh]"
     >
       {/* ================= FIXED TOP STATUS & CONTROLS BAR ================= */}
       <div className="fixed top-0 inset-x-0 z-40 bg-[#050505]/95 border-b border-[#D4AF37]/30 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xl backdrop-blur-xl">
-        
         {/* Left: Brand Identity & Active Stratum Readout */}
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
@@ -454,7 +473,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
             <span className="font-bold text-[#D4AF37] tracking-wider text-sm flex items-center gap-1.5">
               <span>Ω_EXCALIBUR_V1000</span>
               <span className="text-slate-600 text-xs">•</span>
-              <span className="text-cyan-300 font-sans font-semibold text-xs">SCROLL 3D WORLD TREE</span>
+              <span className="text-cyan-300 font-sans font-semibold text-xs">
+                SCROLL 3D WORLD TREE
+              </span>
             </span>
           </div>
 
@@ -463,7 +484,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
           {/* Active Stratum Indicator */}
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/80 border border-[#D4AF37]/40 text-[11px]">
             <span>{currentStratum.icon}</span>
-            <span className="text-[#D4AF37] font-bold uppercase">{currentStratum.name.split('&')[0]}</span>
+            <span className="text-[#D4AF37] font-bold uppercase">
+              {currentStratum.name.split('&')[0]}
+            </span>
             <span className="text-slate-500 font-mono text-[10px]">
               [{Math.round(scrollProgress * 100)}%]
             </span>
@@ -539,7 +562,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
             {/* Continuous Continuity Slider */}
             <div className="flex items-center gap-1.5 w-20 sm:w-28 xl:w-32 px-1">
               <span className="text-[8px] text-slate-500 font-mono">2D</span>
-              <input 
+              <input
                 type="range"
                 min="0"
                 max="100"
@@ -607,7 +630,11 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
           <button
             onClick={() => {
               setShowBlueprintWireframe(!showBlueprintWireframe);
-              showFeedback(showBlueprintWireframe ? 'Blueprint wireframe hidden' : 'Blueprint architectural wireframe & elevation datum active');
+              showFeedback(
+                showBlueprintWireframe
+                  ? 'Blueprint wireframe hidden'
+                  : 'Blueprint architectural wireframe & elevation datum active',
+              );
             }}
             className={`px-2.5 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 border transition-all cursor-pointer ${
               showBlueprintWireframe
@@ -631,22 +658,30 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
             }`}
             title="Inspect & Tune World Tree Respiration (Synchronized with 8GB RAM Confinement)"
           >
-            <Activity 
+            <Activity
               className={`w-3.5 h-3.5 ${
-                ramRatio > 0.88 ? 'text-red-400' : ramRatio > 0.72 ? 'text-amber-400' : 'text-[#D4AF37]'
+                ramRatio > 0.88
+                  ? 'text-red-400'
+                  : ramRatio > 0.72
+                    ? 'text-amber-400'
+                    : 'text-[#D4AF37]'
               }`}
               style={{
-                animation: `pulse ${breatheDurationCss} ease-in-out infinite`
+                animation: `pulse ${breatheDurationCss} ease-in-out infinite`,
               }}
             />
             <span className="hidden xl:inline text-slate-400">PULSE:</span>
             <span className="text-cyan-300 font-mono">{breatheDurationCss}</span>
             <span className="text-slate-500 text-[9px]">({breathsPerMinute} BPM)</span>
-            <span className={`text-[8px] px-1 py-0.2 rounded font-mono ${
-              ramRatio > 0.88 ? 'bg-red-950 text-red-300 border border-red-500/50' : 
-              ramRatio > 0.72 ? 'bg-amber-950 text-amber-300 border border-amber-500/50' : 
-              'bg-emerald-950 text-emerald-300 border border-emerald-500/50'
-            }`}>
+            <span
+              className={`text-[8px] px-1 py-0.2 rounded font-mono ${
+                ramRatio > 0.88
+                  ? 'bg-red-950 text-red-300 border border-red-500/50'
+                  : ramRatio > 0.72
+                    ? 'bg-amber-950 text-amber-300 border border-amber-500/50'
+                    : 'bg-emerald-950 text-emerald-300 border border-emerald-500/50'
+              }`}
+            >
               {ramPercent}% RAM
             </span>
           </button>
@@ -660,7 +695,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               onClick={() => {
                 audioEngine.playClick();
                 setContinuityLayout('showcase');
-                showFeedback('GEMINI 3.8 FLASH 3D SHOWCASE: Cinematic Model Orbit, Two-Row Marquee & Bento Grid');
+                showFeedback(
+                  'GEMINI 3.8 FLASH 3D SHOWCASE: Cinematic Model Orbit, Two-Row Marquee & Bento Grid',
+                );
               }}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 continuityLayout === 'showcase'
@@ -677,7 +714,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               onClick={() => {
                 audioEngine.playClick();
                 setContinuityLayout('scroller');
-                showFeedback('SCROLL MATRIX: Interactive 7-Picture World Tree Strata (Apex to VFS Roots & Throne Room)');
+                showFeedback(
+                  'SCROLL MATRIX: Interactive 7-Picture World Tree Strata (Apex to VFS Roots & Throne Room)',
+                );
               }}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 continuityLayout === 'scroller'
@@ -727,7 +766,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               onClick={() => {
                 audioEngine.playClick();
                 setContinuityLayout('split');
-                showFeedback('DUAL-SYNC SPLIT: 2D Blueprint & 3D Spatial Chamber side-by-side with quantum synchronization');
+                showFeedback(
+                  'DUAL-SYNC SPLIT: 2D Blueprint & 3D Spatial Chamber side-by-side with quantum synchronization',
+                );
               }}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                 continuityLayout === 'split'
@@ -744,7 +785,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               onClick={() => {
                 audioEngine.playClick();
                 setContinuityLayout('overlay');
-                showFeedback('3D CANVAS OVERLAY: Fixed Three.js viewport (z-0) with HTML UI Overlay (z-1+)');
+                showFeedback(
+                  '3D CANVAS OVERLAY: Fixed Three.js viewport (z-0) with HTML UI Overlay (z-1+)',
+                );
               }}
               className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                 continuityLayout === 'overlay'
@@ -764,7 +807,11 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               onClick={() => {
                 audioEngine.playClick();
                 setIsKineticOrbiting(!isKineticOrbiting);
-                showFeedback(isKineticOrbiting ? 'Kinetic Orbit: Paused' : 'Kinetic Orbit: Sweeping camera active');
+                showFeedback(
+                  isKineticOrbiting
+                    ? 'Kinetic Orbit: Paused'
+                    : 'Kinetic Orbit: Sweeping camera active',
+                );
               }}
               className={`px-2.5 py-1 rounded-lg border text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 isKineticOrbiting
@@ -798,8 +845,8 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               setCinemaMode(!cinemaMode);
             }}
             className={`px-2.5 py-1 rounded-lg border text-[10px] flex items-center gap-1.5 transition-all cursor-pointer ${
-              cinemaMode 
-                ? 'bg-purple-950 border-purple-400 text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.4)]' 
+              cinemaMode
+                ? 'bg-purple-950 border-purple-400 text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.4)]'
                 : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
             }`}
             title="Toggle Clean Cinema View (Hide all overlays - Press 'C')"
@@ -812,13 +859,17 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
             className={`px-2.5 py-1 rounded-lg border text-[10px] flex items-center gap-1.5 transition-all cursor-pointer ${
-              soundEnabled 
-                ? 'bg-cyan-950/80 border-cyan-500 text-cyan-300' 
+              soundEnabled
+                ? 'bg-cyan-950/80 border-cyan-500 text-cyan-300'
                 : 'bg-slate-900 border-slate-700 text-slate-500'
             }`}
             title="Toggle Synthesizer Sound Effects"
           >
-            {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+            {soundEnabled ? (
+              <Volume2 className="w-3.5 h-3.5" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5" />
+            )}
             <span>{soundEnabled ? 'AUDIO FX' : 'MUTED'}</span>
           </button>
 
@@ -885,11 +936,13 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
             {/* Visual RAM Bar */}
             <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-              <div 
+              <div
                 className={`h-full transition-all duration-300 ${
-                  ramRatio > 0.88 ? 'bg-gradient-to-r from-amber-500 to-red-500' :
-                  ramRatio > 0.72 ? 'bg-gradient-to-r from-emerald-500 to-amber-500' :
-                  'bg-gradient-to-r from-cyan-400 to-emerald-400'
+                  ramRatio > 0.88
+                    ? 'bg-gradient-to-r from-amber-500 to-red-500'
+                    : ramRatio > 0.72
+                      ? 'bg-gradient-to-r from-emerald-500 to-amber-500'
+                      : 'bg-gradient-to-r from-cyan-400 to-emerald-400'
                 }`}
                 style={{ width: `${ramPercent}%` }}
               />
@@ -904,15 +957,21 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
             <div className="flex items-center justify-between text-[10px]">
               <span className="text-slate-500">PHYSIOLOGICAL STATE:</span>
-              <span className={`font-bold ${
-                ramRatio > 0.88 ? 'text-red-400' : ramRatio > 0.72 ? 'text-amber-300' : 'text-emerald-400'
-              }`}>
-                {ramRatio > 0.88 
-                  ? 'CRITICAL 8GB CAPACITY SLOWDOWN' 
-                  : ramRatio > 0.72 
-                    ? 'HEAVY LOAD SLOWING DOWN' 
-                    : ramRatio > 0.45 
-                      ? 'NOMINAL RESTING RHYTHM' 
+              <span
+                className={`font-bold ${
+                  ramRatio > 0.88
+                    ? 'text-red-400'
+                    : ramRatio > 0.72
+                      ? 'text-amber-300'
+                      : 'text-emerald-400'
+                }`}
+              >
+                {ramRatio > 0.88
+                  ? 'CRITICAL 8GB CAPACITY SLOWDOWN'
+                  : ramRatio > 0.72
+                    ? 'HEAVY LOAD SLOWING DOWN'
+                    : ramRatio > 0.45
+                      ? 'NOMINAL RESTING RHYTHM'
                       : 'AGILE / FAST PULSE'}
               </span>
             </div>
@@ -926,7 +985,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                 {(activeUsedRamMB / 1024).toFixed(2)} GB
               </span>
             </div>
-            <input 
+            <input
               type="range"
               min="1024"
               max="8150"
@@ -1026,7 +1085,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
       )}
 
       {/* ================= RIGHT FLOATING STRATUM QUICK-NAV RAIL ================= */}
-      <aside 
+      <aside
         aria-label="Stratum Navigation"
         className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2.5 p-2 bg-black/80 rounded-2xl border border-[#D4AF37]/30 backdrop-blur-xl shadow-2xl"
       >
@@ -1048,14 +1107,18 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
             >
               <span className="text-sm">{s.icon}</span>
               <div className="hidden lg:block">
-                <div className={`text-[10px] font-bold tracking-wider ${isActive ? 'text-[#D4AF37]' : 'text-slate-300'}`}>
+                <div
+                  className={`text-[10px] font-bold tracking-wider ${isActive ? 'text-[#D4AF37]' : 'text-slate-300'}`}
+                >
                   S{4 - idx}: {s.name.split(' ')[0]}
                 </div>
                 <div className="text-[8px] text-slate-500 font-mono">
                   {Math.round(s.scrollStart * 100)}% - {Math.round(s.scrollEnd * 100)}%
                 </div>
               </div>
-              <div className={`w-1.5 h-1.5 rounded-full ml-auto ${isActive ? 'bg-[#D4AF37] animate-ping' : 'bg-slate-700'}`} />
+              <div
+                className={`w-1.5 h-1.5 rounded-full ml-auto ${isActive ? 'bg-[#D4AF37] animate-ping' : 'bg-slate-700'}`}
+              />
             </button>
           );
         })}
@@ -1063,7 +1126,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
         {/* Scroll percentage bar */}
         <div className="mt-1 pt-1.5 border-t border-slate-800 flex flex-col items-center">
           <div className="w-1.5 h-14 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-            <div 
+            <div
               className="w-full bg-gradient-to-b from-[#D4AF37] via-cyan-400 to-[#10B981] rounded-full transition-all duration-150"
               style={{ height: `${scrollProgress * 100}%` }}
             />
@@ -1086,7 +1149,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
         </div>
       ) : continuityLayout === 'scroller' ? (
         <div className="w-full">
-          <SovereignWorldTreeScrollingExperience 
+          <SovereignWorldTreeScrollingExperience
             onNavigateTab={onNavigateTab}
             onExecuteCommand={onExecuteCommand}
           />
@@ -1100,9 +1163,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
           {/* WorldTreeHUD accepts only `onOpenModal` and `className`; it reads
               neither `onNavigateTab` nor `onExecuteCommand`, so passing them was
               dead wiring that type-checked only by being untyped. */}
-          <WorldTreeHUD 
-            onOpenModal={(m) => setActiveModal(m)}
-          />
+          <WorldTreeHUD onOpenModal={(m) => setActiveModal(m)} />
         </div>
       ) : continuityLayout === 'split' ? (
         <div className="w-full max-w-[1780px] mx-auto p-2 sm:p-4 pt-16 space-y-4">
@@ -1120,7 +1181,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
             <div className="flex items-center gap-3 text-[11px] font-mono">
               <span className="text-slate-400">STRATUM:</span>
-              <span className="text-cyan-300 font-bold uppercase">{currentStratum.name.split('&')[0]}</span>
+              <span className="text-cyan-300 font-bold uppercase">
+                {currentStratum.name.split('&')[0]}
+              </span>
               <span className="text-slate-600">|</span>
               <span className="text-slate-400">DESCENT:</span>
               <span className="text-[#D4AF37] font-bold">{Math.round(scrollProgress * 100)}%</span>
@@ -1156,7 +1219,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                   onOpenTwinBrains={() => setActiveModal('twin_brains')}
                   onOpenOuroboros={() => setActiveModal('ouroboros')}
                   onOpenViking={() => setActiveModal('viking')}
-                  onOpenGraphify={() => onNavigateTab ? onNavigateTab('vkg') : undefined}
+                  onOpenGraphify={() => (onNavigateTab ? onNavigateTab('vkg') : undefined)}
                 />
               </div>
 
@@ -1186,32 +1249,33 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
               </div>
 
               {/* 3D Scene Viewport */}
-              <div 
+              <div
                 className="relative flex-1 w-full overflow-hidden flex items-center justify-center p-2"
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
                 style={{ perspective: '1400px' }}
               >
-                <div 
+                <div
                   className="relative w-full h-full min-h-[560px] rounded-2xl border border-[#D4AF37]/40 overflow-hidden shadow-2xl transition-transform duration-300 ease-out"
                   style={{
                     transformStyle: 'preserve-3d',
                     transform: `rotateX(${finalRotX}deg) rotateY(${finalRotY}deg) translateZ(15px)`,
-                    backgroundColor: '#050505'
+                    backgroundColor: '#050505',
                   }}
                 >
                   {/* Master Image */}
-                  <div 
+                  <div
                     className="absolute inset-0 pointer-events-none transition-transform duration-300 ease-out"
                     style={{
                       transform: `translateY(${camera.panY}%) scale(${camera.scale})`,
-                      transformStyle: 'preserve-3d'
+                      transformStyle: 'preserve-3d',
                     }}
                   >
-                    <img 
+                    <img
                       src="/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png"
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = 'https://i.postimg.cc/Lssx07X3/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png';
+                        (e.currentTarget as HTMLImageElement).src =
+                          'https://i.postimg.cc/Lssx07X3/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png';
                       }}
                       alt="Camelot-OS Sovereign World Tree"
                       referrerPolicy="no-referrer"
@@ -1220,7 +1284,7 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                   </div>
 
                   {/* WebGL Overlay */}
-                  <ThreeWorldTreeScene 
+                  <ThreeWorldTreeScene
                     energyPulseTrigger={energyPulseTrigger}
                     depthLayer={5}
                     onHotspotClick={(zone) => {
@@ -1236,11 +1300,15 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                       <div className="flex items-center gap-2">
                         <span className="text-lg">{currentStratum.icon}</span>
                         <div>
-                          <div className="text-[10px] font-bold text-white uppercase">{currentStratum.name}</div>
+                          <div className="text-[10px] font-bold text-white uppercase">
+                            {currentStratum.name}
+                          </div>
                           <div className="text-[9px] text-slate-400">{currentStratum.subTitle}</div>
                         </div>
                       </div>
-                      <span className="text-[#D4AF37] font-bold font-mono text-[11px]">{currentStratum.altitude}</span>
+                      <span className="text-[#D4AF37] font-bold font-mono text-[11px]">
+                        {currentStratum.altitude}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -1248,7 +1316,9 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
               {/* Bottom Telemetry Bar */}
               <div className="p-2 bg-black/80 border-t border-[#D4AF37]/40 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-                <span>PITCH: {finalRotX.toFixed(1)}° • YAW: {finalRotY.toFixed(1)}°</span>
+                <span>
+                  PITCH: {finalRotX.toFixed(1)}° • YAW: {finalRotY.toFixed(1)}°
+                </span>
                 <span className="text-[#D4AF37]">PULSE: {breatheDurationCss}</span>
                 <span>DMA REFRACTION: 12μs</span>
               </div>
@@ -1257,9 +1327,8 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
         </div>
       ) : (
         <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-12 pb-2">
-          
           {/* 3D SCENE STAGE WRAPPER */}
-          <div 
+          <div
             className="relative w-full h-full flex items-center justify-center p-2 sm:p-4 overflow-hidden"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -1268,71 +1337,78 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
             }}
           >
             {/* The Physical 3D Tilting Frame */}
-            <div 
+            <div
               className={`relative w-full h-full max-w-[1720px] max-h-[92vh] rounded-3xl border transition-all duration-300 ease-out overflow-hidden shadow-2xl ${
-                dimensionBlend > 0.4 
-                  ? 'border-[#D4AF37]/50 shadow-[0_0_80px_rgba(0,0,0,0.9)]' 
+                dimensionBlend > 0.4
+                  ? 'border-[#D4AF37]/50 shadow-[0_0_80px_rgba(0,0,0,0.9)]'
                   : 'border-cyan-500/50 shadow-[0_0_40px_rgba(0,0,0,0.7)]'
               } ${isKineticOrbiting ? 'animate-kinetic-orbit' : ''}`}
               style={{
                 transformStyle: 'preserve-3d',
-                transform: dimensionBlend < 0.05
-                  ? 'rotateX(0deg) rotateY(0deg) translateZ(0px)'
-                  : isKineticOrbiting
-                    ? undefined
-                    : `rotateX(${finalRotX}deg) rotateY(${finalRotY}deg) translateZ(${20 * dFactor}px)`,
-                backgroundColor: '#050505'
+                transform:
+                  dimensionBlend < 0.05
+                    ? 'rotateX(0deg) rotateY(0deg) translateZ(0px)'
+                    : isKineticOrbiting
+                      ? undefined
+                      : `rotateX(${finalRotX}deg) rotateY(${finalRotY}deg) translateZ(${20 * dFactor}px)`,
+                backgroundColor: '#050505',
               }}
             >
               {/* LAYER -1: DEEP COSMIC NEBULA & MATRIX GRID (translateZ: -60px) */}
-              <div 
+              <div
                 className="absolute inset-0 pointer-events-none transition-transform duration-500"
                 style={{
                   transform: `translateZ(${-60 * dFactor}px) scale(${1 + 0.08 * dFactor})`,
                   transformStyle: 'preserve-3d',
-                  backgroundImage: 'radial-gradient(ellipse at center, rgba(46, 8, 84, 0.4) 0%, rgba(5, 5, 5, 0.95) 75%)'
+                  backgroundImage:
+                    'radial-gradient(ellipse at center, rgba(46, 8, 84, 0.4) 0%, rgba(5, 5, 5, 0.95) 75%)',
                 }}
               >
-                <div 
+                <div
                   className="absolute inset-0 opacity-15"
                   style={{
                     backgroundImage: 'radial-gradient(rgba(212, 175, 55, 0.4) 1px, transparent 0)',
-                    backgroundSize: '36px 36px'
+                    backgroundSize: '36px 36px',
                   }}
                 />
               </div>
 
               {/* Bio-luminescent Respiration Aura (Synchronized with 8GB RAM Confinement) */}
-              <div 
+              <div
                 className={`absolute inset-0 pointer-events-none rounded-3xl transition-opacity duration-700 ${breatheModeActive ? 'world-tree-aura-active' : ''}`}
-                style={{
-                  background: `radial-gradient(ellipse at 50% 50%, ${breatheGlowColor} 0%, rgba(46, 8, 84, 0.25) 55%, transparent 80%)`,
-                  '--tree-breathe-duration': breatheDurationCss,
-                } as React.CSSProperties}
+                style={
+                  {
+                    background: `radial-gradient(ellipse at 50% 50%, ${breatheGlowColor} 0%, rgba(46, 8, 84, 0.25) 55%, transparent 80%)`,
+                    '--tree-breathe-duration': breatheDurationCss,
+                  } as React.CSSProperties
+                }
               />
 
               {/* LAYER 0: THE MASTER WORLD TREE ARTWORK IMAGE (Smoothly Panned by Scroll & Pulsing with 8GB RAM) */}
-              <div 
+              <div
                 className="absolute inset-0 pointer-events-none transition-transform duration-300 ease-out overflow-hidden"
                 style={{
                   transform: `translateY(${camera.panY}%) scale(${camera.scale}) translateZ(0px)`,
-                  transformStyle: 'preserve-3d'
+                  transformStyle: 'preserve-3d',
                 }}
               >
                 {/* Breathe Animated Image Container */}
-                <div 
+                <div
                   className={`w-full h-full ${breatheModeActive ? 'world-tree-breathe-active' : ''}`}
-                  style={{
-                    '--tree-breathe-duration': breatheDurationCss,
-                    '--tree-breathe-glow': breatheGlowColor,
-                    '--tree-breathe-scale': breatheScale,
-                    '--tree-breathe-z': `${breatheZ}px`,
-                  } as React.CSSProperties}
+                  style={
+                    {
+                      '--tree-breathe-duration': breatheDurationCss,
+                      '--tree-breathe-glow': breatheGlowColor,
+                      '--tree-breathe-scale': breatheScale,
+                      '--tree-breathe-z': `${breatheZ}px`,
+                    } as React.CSSProperties
+                  }
                 >
-                  <img 
+                  <img
                     src="/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png"
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = 'https://i.postimg.cc/Lssx07X3/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png';
+                      (e.currentTarget as HTMLImageElement).src =
+                        'https://i.postimg.cc/Lssx07X3/1787629062694-01a036fd-ed60-74c1-b1c7-5e5177f9ba69.png';
                     }}
                     alt="Camelot-OS Sovereign World Tree Full Page Control Center"
                     referrerPolicy="no-referrer"
@@ -1341,11 +1417,12 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                 </div>
 
                 {/* Ambient Depth Scanlines & Vignettes */}
-                <div 
+                <div
                   className="absolute inset-0 pointer-events-none opacity-10"
                   style={{
-                    backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, #22d3ee 3px, #22d3ee 4px)',
-                    backgroundSize: '100% 4px'
+                    backgroundImage:
+                      'repeating-linear-gradient(0deg, transparent, transparent 3px, #22d3ee 3px, #22d3ee 4px)',
+                    backgroundSize: '100% 4px',
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-transparent to-[#050505]/70 pointer-events-none" />
@@ -1354,28 +1431,39 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
               {/* LAYER 0.5: 2D ARCHITECTURAL BLUEPRINT & ELEVATION DATUM WIREFRAME OVERLAY */}
               {showBlueprintWireframe && (
-                <div 
+                <div
                   className="absolute inset-0 pointer-events-none z-10 transition-opacity duration-300"
-                  style={{ 
+                  style={{
                     opacity: blueprintOpacity,
                     transform: `translateZ(${12 * (1 - dimensionBlend)}px)`,
-                    transformStyle: 'preserve-3d'
+                    transformStyle: 'preserve-3d',
                   }}
                 >
-                  <svg 
-                    className="w-full h-full" 
-                    viewBox="0 0 1000 700" 
-                    preserveAspectRatio="none"
-                  >
+                  <svg className="w-full h-full" viewBox="0 0 1000 700" preserveAspectRatio="none">
                     <defs>
                       {/* Architectural Blueprint Grid Pattern */}
                       <pattern id="cadGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(34, 211, 238, 0.14)" strokeWidth="0.8" />
+                        <path
+                          d="M 40 0 L 0 0 0 40"
+                          fill="none"
+                          stroke="rgba(34, 211, 238, 0.14)"
+                          strokeWidth="0.8"
+                        />
                         <circle cx="0" cy="0" r="1.2" fill="rgba(34, 211, 238, 0.25)" />
                       </pattern>
-                      <pattern id="cadMajorGrid" width="200" height="200" patternUnits="userSpaceOnUse">
+                      <pattern
+                        id="cadMajorGrid"
+                        width="200"
+                        height="200"
+                        patternUnits="userSpaceOnUse"
+                      >
                         <rect width="200" height="200" fill="url(#cadGrid)" />
-                        <path d="M 200 0 L 0 0 0 200" fill="none" stroke="rgba(212, 175, 55, 0.25)" strokeWidth="1.2" />
+                        <path
+                          d="M 200 0 L 0 0 0 200"
+                          fill="none"
+                          stroke="rgba(212, 175, 55, 0.25)"
+                          strokeWidth="1.2"
+                        />
                       </pattern>
                     </defs>
 
@@ -1383,65 +1471,179 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                     <rect width="1000" height="700" fill="url(#cadMajorGrid)" />
 
                     {/* Central Plumb Line (Axis Mundi Trunk Alignment) */}
-                    <line 
-                      x1="500" y1="20" x2="500" y2="680" 
-                      stroke="rgba(212, 175, 55, 0.6)" 
-                      strokeWidth="1.5" 
+                    <line
+                      x1="500"
+                      y1="20"
+                      x2="500"
+                      y2="680"
+                      stroke="rgba(212, 175, 55, 0.6)"
+                      strokeWidth="1.5"
                       strokeDasharray="6 4"
                     />
 
                     {/* Stratum Datum Elevation Lines */}
                     {/* S4: Apex Spire */}
                     <g transform="translate(0, 110)">
-                      <line x1="80" y1="0" x2="920" y2="0" stroke="rgba(212, 175, 55, 0.55)" strokeWidth="1.2" strokeDasharray="4 2" />
+                      <line
+                        x1="80"
+                        y1="0"
+                        x2="920"
+                        y2="0"
+                        stroke="rgba(212, 175, 55, 0.55)"
+                        strokeWidth="1.2"
+                        strokeDasharray="4 2"
+                      />
                       <circle cx="500" cy="0" r="5" fill="#D4AF37" />
-                      <circle cx="500" cy="0" r="14" fill="none" stroke="#D4AF37" strokeWidth="0.8" strokeDasharray="3 3" />
-                      <text x="90" y="-8" fill="#D4AF37" fontSize="10" fontFamily="monospace" fontWeight="bold">
+                      <circle
+                        cx="500"
+                        cy="0"
+                        r="14"
+                        fill="none"
+                        stroke="#D4AF37"
+                        strokeWidth="0.8"
+                        strokeDasharray="3 3"
+                      />
+                      <text
+                        x="90"
+                        y="-8"
+                        fill="#D4AF37"
+                        fontSize="10"
+                        fontFamily="monospace"
+                        fontWeight="bold"
+                      >
                         DATUM S4 // EL +4500m [APEX MEMCASTLE] // PORT: 6379
                       </text>
                     </g>
 
                     {/* S3: Twin Quantum Brains */}
                     <g transform="translate(0, 270)">
-                      <line x1="80" y1="0" x2="920" y2="0" stroke="rgba(168, 85, 247, 0.55)" strokeWidth="1.2" strokeDasharray="4 2" />
+                      <line
+                        x1="80"
+                        y1="0"
+                        x2="920"
+                        y2="0"
+                        stroke="rgba(168, 85, 247, 0.55)"
+                        strokeWidth="1.2"
+                        strokeDasharray="4 2"
+                      />
                       <circle cx="500" cy="0" r="5" fill="#c084fc" />
-                      <circle cx="500" cy="0" r="14" fill="none" stroke="#c084fc" strokeWidth="0.8" strokeDasharray="3 3" />
-                      <text x="90" y="-8" fill="#c084fc" fontSize="10" fontFamily="monospace" fontWeight="bold">
+                      <circle
+                        cx="500"
+                        cy="0"
+                        r="14"
+                        fill="none"
+                        stroke="#c084fc"
+                        strokeWidth="0.8"
+                        strokeDasharray="3 3"
+                      />
+                      <text
+                        x="90"
+                        y="-8"
+                        fill="#c084fc"
+                        fontSize="10"
+                        fontFamily="monospace"
+                        fontWeight="bold"
+                      >
                         DATUM S3 // EL +2800m [TWIN QUANTUM BRAINS] // OPEN-NOTEBOOK
                       </text>
                     </g>
 
                     {/* S2: Ouroboros Ternary SSM */}
                     <g transform="translate(0, 430)">
-                      <line x1="80" y1="0" x2="920" y2="0" stroke="rgba(245, 158, 11, 0.55)" strokeWidth="1.2" strokeDasharray="4 2" />
+                      <line
+                        x1="80"
+                        y1="0"
+                        x2="920"
+                        y2="0"
+                        stroke="rgba(245, 158, 11, 0.55)"
+                        strokeWidth="1.2"
+                        strokeDasharray="4 2"
+                      />
                       <circle cx="500" cy="0" r="5" fill="#fbbf24" />
-                      <circle cx="500" cy="0" r="14" fill="none" stroke="#fbbf24" strokeWidth="0.8" strokeDasharray="3 3" />
-                      <text x="90" y="-8" fill="#fbbf24" fontSize="10" fontFamily="monospace" fontWeight="bold">
+                      <circle
+                        cx="500"
+                        cy="0"
+                        r="14"
+                        fill="none"
+                        stroke="#fbbf24"
+                        strokeWidth="0.8"
+                        strokeDasharray="3 3"
+                      />
+                      <text
+                        x="90"
+                        y="-8"
+                        fill="#fbbf24"
+                        fontSize="10"
+                        fontFamily="monospace"
+                        fontWeight="bold"
+                      >
                         DATUM S2 // EL +1200m [1.58b OUROBOROS SSM] // TERNARY LOOP
                       </text>
                     </g>
 
                     {/* S1: Viking Drakkar Emerald Basin */}
                     <g transform="translate(0, 590)">
-                      <line x1="80" y1="0" x2="920" y2="0" stroke="rgba(16, 185, 129, 0.55)" strokeWidth="1.2" strokeDasharray="4 2" />
+                      <line
+                        x1="80"
+                        y1="0"
+                        x2="920"
+                        y2="0"
+                        stroke="rgba(16, 185, 129, 0.55)"
+                        strokeWidth="1.2"
+                        strokeDasharray="4 2"
+                      />
                       <circle cx="500" cy="0" r="5" fill="#34d399" />
-                      <circle cx="500" cy="0" r="14" fill="none" stroke="#34d399" strokeWidth="0.8" strokeDasharray="3 3" />
-                      <text x="90" y="-8" fill="#34d399" fontSize="10" fontFamily="monospace" fontWeight="bold">
+                      <circle
+                        cx="500"
+                        cy="0"
+                        r="14"
+                        fill="none"
+                        stroke="#34d399"
+                        strokeWidth="0.8"
+                        strokeDasharray="3 3"
+                      />
+                      <text
+                        x="90"
+                        y="-8"
+                        fill="#34d399"
+                        fontSize="10"
+                        fontFamily="monospace"
+                        fontWeight="bold"
+                      >
                         DATUM S1 // EL +0000m [EMERALD RIVERS // VIKING PROTOCOL] // DMA RING
                       </text>
                     </g>
 
                     {/* CAD Drawing Title Block (Bottom-Right) */}
                     <g transform="translate(770, 605)">
-                      <rect width="210" height="75" fill="rgba(5, 5, 5, 0.9)" stroke="rgba(212, 175, 55, 0.6)" strokeWidth="1.2" rx="4" />
-                      <text x="10" y="18" fill="#D4AF37" fontSize="9" fontFamily="monospace" fontWeight="bold">
+                      <rect
+                        width="210"
+                        height="75"
+                        fill="rgba(5, 5, 5, 0.9)"
+                        stroke="rgba(212, 175, 55, 0.6)"
+                        strokeWidth="1.2"
+                        rx="4"
+                      />
+                      <text
+                        x="10"
+                        y="18"
+                        fill="#D4AF37"
+                        fontSize="9"
+                        fontFamily="monospace"
+                        fontWeight="bold"
+                      >
                         DWG: CAMELOT_WORLD_TREE
                       </text>
                       <text x="10" y="34" fill="#22d3ee" fontSize="8" fontFamily="monospace">
                         CONTINUITY: {(2.0 + dimensionBlend).toFixed(2)}D
                       </text>
                       <text x="10" y="50" fill="#94a3b8" fontSize="8" fontFamily="monospace">
-                        PROJECTION: {dimensionBlend < 0.1 ? 'ORTHOGRAPHIC 2D' : dimensionBlend > 0.8 ? 'VOLUMETRIC 3D' : 'ISOMETRIC HYBRID'}
+                        PROJECTION:{' '}
+                        {dimensionBlend < 0.1
+                          ? 'ORTHOGRAPHIC 2D'
+                          : dimensionBlend > 0.8
+                            ? 'VOLUMETRIC 3D'
+                            : 'ISOMETRIC HYBRID'}
                       </text>
                       <text x="10" y="65" fill="#34d399" fontSize="8" fontFamily="monospace">
                         Z3_SAT: 44/44 PASS
@@ -1453,25 +1655,27 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
               {/* Respiratory Expanding Wave Ripple at Core of Axis Mundi */}
               {breatheModeActive && (
-                <div 
+                <div
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-[#D4AF37]/35 pointer-events-none tree-ripple-effect"
-                  style={{
-                    '--tree-breathe-duration': breatheDurationCss,
-                    boxShadow: `0 0 35px ${breatheGlowColor}`
-                  } as React.CSSProperties}
+                  style={
+                    {
+                      '--tree-breathe-duration': breatheDurationCss,
+                      boxShadow: `0 0 35px ${breatheGlowColor}`,
+                    } as React.CSSProperties
+                  }
                 />
               )}
 
               {/* Three.js WebGL Particle Overlay (smoothly blends opacity with dimension factor) */}
               {enableThreeWebGL && (
-                <div 
+                <div
                   className="absolute inset-0 z-15 transition-opacity duration-300"
-                  style={{ 
+                  style={{
                     opacity: Math.max(0.12, dimensionBlend),
-                    pointerEvents: dimensionBlend > 0.25 ? 'auto' : 'none'
+                    pointerEvents: dimensionBlend > 0.25 ? 'auto' : 'none',
                   }}
                 >
-                  <ThreeWorldTreeScene 
+                  <ThreeWorldTreeScene
                     energyPulseTrigger={energyPulseTrigger}
                     depthLayer={5}
                     onHotspotClick={(zone) => {
@@ -1485,35 +1689,38 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
               {/* LAYER 1: Z-STANCHION LASER CONNECTOR GUIDES */}
               {dimensionBlend > 0.25 && dFactor > 0.15 && !cinemaMode && (
-                <div className="absolute inset-0 pointer-events-none z-20" style={{ transformStyle: 'preserve-3d' }}>
-                  <div 
+                <div
+                  className="absolute inset-0 pointer-events-none z-20"
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
+                  <div
                     className="z-stanchion"
                     style={{
                       top: '12%',
                       left: '50%',
                       height: '24px',
                       transform: `translateZ(${60 * dFactor}px) rotateX(90deg)`,
-                      borderColor: 'rgba(212, 175, 55, 0.6)'
+                      borderColor: 'rgba(212, 175, 55, 0.6)',
                     }}
                   />
-                  <div 
+                  <div
                     className="z-stanchion"
                     style={{
                       top: '40%',
                       left: '26%',
                       height: '24px',
                       transform: `translateZ(${50 * dFactor}px) rotateX(90deg)`,
-                      borderColor: 'rgba(192, 132, 252, 0.6)'
+                      borderColor: 'rgba(192, 132, 252, 0.6)',
                     }}
                   />
-                  <div 
+                  <div
                     className="z-stanchion"
                     style={{
                       top: '55%',
                       left: '50%',
                       height: '28px',
                       transform: `translateZ(${55 * dFactor}px) rotateX(90deg)`,
-                      borderColor: 'rgba(245, 158, 11, 0.6)'
+                      borderColor: 'rgba(245, 158, 11, 0.6)',
                     }}
                   />
                 </div>
@@ -1521,16 +1728,16 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
 
               {/* LAYER 2: EMBEDDED DYNAMIC STRATUM CARD (Highlights Active Stratum on Scroll) */}
               {!cinemaMode && (
-                <div 
+                <div
                   className="absolute inset-0 pointer-events-none z-30 flex flex-col justify-between p-4 sm:p-6"
                   style={{
                     transformStyle: 'preserve-3d',
                     transform: `translateZ(${80 * dFactor}px)`,
-                    transition: 'transform 300ms ease-out'
+                    transition: 'transform 300ms ease-out',
                   }}
                 >
                   {/* Top Left: Active Stratum Hero Card */}
-                  <div 
+                  <div
                     className="max-w-md pointer-events-auto transition-all duration-500"
                     style={{ transformStyle: 'preserve-3d' }}
                   >
@@ -1611,12 +1818,12 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                   </div>
 
                   {/* Top Right: System Invariants Live Flank + World Tree Respiration Telemetry */}
-                  <div 
+                  <div
                     className="self-start hidden md:block max-w-xs pointer-events-auto transition-all space-y-2.5"
                     style={{ transformStyle: 'preserve-3d' }}
                   >
                     {/* Live Respiration Gauge Card */}
-                    <div 
+                    <div
                       onClick={() => setShowRespirationPanel(true)}
                       className="hud-panel hud-panel-luxora rounded-2xl p-3 text-[10px] space-y-2 backdrop-blur-xl border border-[#D4AF37]/50 shadow-2xl cursor-pointer hover:border-[#D4AF37] transition-all"
                     >
@@ -1625,9 +1832,15 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                           <Activity className="w-3.5 h-3.5 animate-pulse text-[#D4AF37]" />
                           <span>TREE RESPIRATION</span>
                         </div>
-                        <span className={`text-[8px] px-1.5 py-0.2 rounded font-bold ${
-                          ramRatio > 0.88 ? 'bg-red-950 text-red-300' : ramRatio > 0.72 ? 'bg-amber-950 text-amber-300' : 'bg-emerald-950 text-emerald-300'
-                        }`}>
+                        <span
+                          className={`text-[8px] px-1.5 py-0.2 rounded font-bold ${
+                            ramRatio > 0.88
+                              ? 'bg-red-950 text-red-300'
+                              : ramRatio > 0.72
+                                ? 'bg-amber-950 text-amber-300'
+                                : 'bg-emerald-950 text-emerald-300'
+                          }`}
+                        >
                           {breatheDurationCss} / breath
                         </span>
                       </div>
@@ -1638,13 +1851,18 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                           <span className="text-cyan-300 font-bold">{breathsPerMinute} BPM</span>
                         </div>
                         <div className="w-full h-1 bg-slate-900 rounded-full overflow-hidden">
-                          <div 
+                          <div
                             className="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 transition-all duration-300"
                             style={{ width: `${ramPercent}%` }}
                           />
                         </div>
                         <div className="text-[8px] text-slate-500 text-right">
-                          {ramPercent}% RAM • {ramRatio > 0.88 ? 'Slowest Labored Heave' : ramRatio > 0.72 ? 'Slowing under Load' : 'Nominal Pulse'}
+                          {ramPercent}% RAM •{' '}
+                          {ramRatio > 0.88
+                            ? 'Slowest Labored Heave'
+                            : ramRatio > 0.72
+                              ? 'Slowing under Load'
+                              : 'Nominal Pulse'}
                         </div>
                       </div>
                     </div>
@@ -1680,54 +1898,70 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                   <div className="relative w-full h-32 flex items-center justify-center pointer-events-none">
                     {/* Hotspot 1: APEX REDIS MEMCASTLE */}
                     {currentStratum.id === 'apex' && (
-                      <div 
+                      <div
                         onClick={() => {
                           audioEngine.playClick();
                           setActiveModal('memcastle');
                         }}
                         className="pointer-events-auto cursor-pointer hud-panel hud-panel-luxora px-5 py-2.5 rounded-2xl border-2 border-[#D4AF37] shadow-[0_0_35px_rgba(212,175,55,0.6)] animate-bounce"
                       >
-                        <span className="font-extrabold text-[#D4AF37] block text-xs tracking-wider">⚜️ APEX SPIRE: /vfs/mempalace/*</span>
-                        <span className="text-[9px] text-amber-200 block">PORT 6379 • 0.18ms LATENCY</span>
+                        <span className="font-extrabold text-[#D4AF37] block text-xs tracking-wider">
+                          ⚜️ APEX SPIRE: /vfs/mempalace/*
+                        </span>
+                        <span className="text-[9px] text-amber-200 block">
+                          PORT 6379 • 0.18ms LATENCY
+                        </span>
                       </div>
                     )}
 
                     {/* Hotspot 2: TWIN BRAINS */}
                     {currentStratum.id === 'brains' && (
-                      <div 
+                      <div
                         onClick={() => {
                           audioEngine.playBrainSync();
                           setActiveModal('twin_brains');
                         }}
                         className="pointer-events-auto cursor-pointer hud-panel hud-panel-royal px-5 py-2.5 rounded-2xl border-2 border-purple-400 shadow-[0_0_35px_rgba(192,132,252,0.6)] animate-pulse"
                       >
-                        <span className="font-extrabold text-purple-200 block text-xs tracking-wider">🧠 OPEN-NOTEBOOK ⟷ NOTEBOOKLM</span>
-                        <span className="text-[9px] text-cyan-300 block">PORT 8502 • COGNITIVE SYNAPSE</span>
+                        <span className="font-extrabold text-purple-200 block text-xs tracking-wider">
+                          🧠 OPEN-NOTEBOOK ⟷ NOTEBOOKLM
+                        </span>
+                        <span className="text-[9px] text-cyan-300 block">
+                          PORT 8502 • COGNITIVE SYNAPSE
+                        </span>
                       </div>
                     )}
 
                     {/* Hotspot 3: OUROBOROS SSM */}
                     {currentStratum.id === 'ouroboros' && (
-                      <div 
+                      <div
                         onClick={handleOuroborosTrigger}
                         className="pointer-events-auto cursor-pointer hud-panel hud-panel-amber px-5 py-2.5 rounded-2xl border-2 border-amber-400 shadow-[0_0_35px_rgba(245,158,11,0.6)] animate-pulse"
                       >
-                        <span className="font-extrabold text-amber-300 block text-xs tracking-wider">⚡ 1.58-BIT OUROBOROS SSM</span>
-                        <span className="text-[9px] text-slate-200 block">O(1) RECURRENT STATE COMPRESSION</span>
+                        <span className="font-extrabold text-amber-300 block text-xs tracking-wider">
+                          ⚡ 1.58-BIT OUROBOROS SSM
+                        </span>
+                        <span className="text-[9px] text-slate-200 block">
+                          O(1) RECURRENT STATE COMPRESSION
+                        </span>
                       </div>
                     )}
 
                     {/* Hotspot 4: EMERALD DATA RIVERS */}
                     {currentStratum.id === 'rivers' && (
-                      <div 
+                      <div
                         onClick={() => {
                           audioEngine.playClick();
                           setActiveModal('viking');
                         }}
                         className="pointer-events-auto cursor-pointer hud-panel hud-panel-emerald px-5 py-2.5 rounded-2xl border-2 border-emerald-400 shadow-[0_0_35px_rgba(52,211,153,0.6)] animate-bounce"
                       >
-                        <span className="font-extrabold text-emerald-300 block text-xs tracking-wider">⚓ VIKING DRAKKAR // EMERALD RIVERS</span>
-                        <span className="text-[9px] text-cyan-200 block">/vfs/refractions/* • DMA RING BUFFERS</span>
+                        <span className="font-extrabold text-emerald-300 block text-xs tracking-wider">
+                          ⚓ VIKING DRAKKAR // EMERALD RIVERS
+                        </span>
+                        <span className="text-[9px] text-cyan-200 block">
+                          /vfs/refractions/* • DMA RING BUFFERS
+                        </span>
                       </div>
                     )}
                   </div>
@@ -1737,16 +1971,24 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                     <div className="hud-panel hud-panel-luxora px-4 py-2 rounded-2xl flex items-center justify-between gap-3 text-[10px] backdrop-blur-xl border border-[#D4AF37]/50 shadow-xl">
                       <div className="flex items-center gap-2">
                         <span className="text-slate-400">CONTINUITY:</span>
-                        <span className="text-cyan-300 font-bold font-mono">{(2.0 + dimensionBlend).toFixed(2)}D</span>
+                        <span className="text-cyan-300 font-bold font-mono">
+                          {(2.0 + dimensionBlend).toFixed(2)}D
+                        </span>
                         <span className="text-slate-600">|</span>
                         <span className="text-slate-400">PITCH:</span>
-                        <span className="text-[#D4AF37] font-bold font-mono">{finalRotX.toFixed(1)}°</span>
+                        <span className="text-[#D4AF37] font-bold font-mono">
+                          {finalRotX.toFixed(1)}°
+                        </span>
                         <span className="text-slate-600">|</span>
                         <span className="text-slate-400">YAW:</span>
-                        <span className="text-cyan-300 font-bold font-mono">{finalRotY.toFixed(1)}°</span>
+                        <span className="text-cyan-300 font-bold font-mono">
+                          {finalRotY.toFixed(1)}°
+                        </span>
                         <span className="text-slate-600">|</span>
                         <span className="text-slate-400">PULSE:</span>
-                        <span className="text-emerald-400 font-bold font-mono">{breatheDurationCss}</span>
+                        <span className="text-emerald-400 font-bold font-mono">
+                          {breatheDurationCss}
+                        </span>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -1758,24 +2000,26 @@ export const MasterWorldTreeDeck: React.FC<MasterWorldTreeDeckProps> = ({
                       </div>
                     </div>
                   </div>
-
                 </div>
               )}
-
             </div>
           </div>
         </div>
       )}
 
       {/* ================= MODAL OVERLAYS ================= */}
-      <Suspense fallback={
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md">
-          <div className="flex flex-col items-center gap-4 text-cyan-400 font-mono">
-            <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
-            <div className="text-xs uppercase tracking-widest font-bold">Dynamically Loading Matrix...</div>
+      <Suspense
+        fallback={
+          <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md">
+            <div className="flex flex-col items-center gap-4 text-cyan-400 font-mono">
+              <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
+              <div className="text-xs uppercase tracking-widest font-bold">
+                Dynamically Loading Matrix...
+              </div>
+            </div>
           </div>
-        </div>
-      }>
+        }
+      >
         {activeModal === 'memcastle' && (
           <MemcastleModal isOpen={true} onClose={() => setActiveModal(null)} />
         )}

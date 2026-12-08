@@ -3,7 +3,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Interactive B2B Proposal | Invisioned Marketing Inc.',
-  description: 'Cryptographically signed agency agreements, ROI modeling, and performance retainers.',
+  description:
+    'Cryptographically signed agency agreements, ROI modeling, and performance retainers.',
 };
 
 export const dynamic = 'force-dynamic';

@@ -17,7 +17,9 @@ export function HolographicClientOracle() {
   const [isMicActive, setIsMicActive] = useState<boolean>(false);
   const [isOracleSpeaking, setIsOracleSpeaking] = useState<boolean>(false);
   const [audioLatencyMs, setAudioLatencyMs] = useState<number>(18);
-  const [waveformBars, setWaveformBars] = useState<number[]>([20, 45, 75, 30, 90, 60, 40, 85, 55, 30, 65, 40]);
+  const [waveformBars, setWaveformBars] = useState<number[]>([
+    20, 45, 75, 30, 90, 60, 40, 85, 55, 30, 65, 40,
+  ]);
   const [inputText, setInputText] = useState<string>('');
 
   const [messages, setMessages] = useState<OracleMessage[]>([
@@ -72,7 +74,11 @@ export function HolographicClientOracle() {
       let replyText = `Confirmed. Routing your query regarding "${query}" through the Round Table DAG. All telemetry checks are passing with zero drift.`;
       if (query.toLowerCase().includes('energy') || query.toLowerCase().includes('rates')) {
         replyText = `Understood. Analyzing regional electricity tariffs across Ohio and Pennsylvania. Current savings projection stands at $18,450/month. Rate lock request prepared.`;
-      } else if (query.toLowerCase().includes('marketing') || query.toLowerCase().includes('seo') || query.toLowerCase().includes('ad')) {
+      } else if (
+        query.toLowerCase().includes('marketing') ||
+        query.toLowerCase().includes('seo') ||
+        query.toLowerCase().includes('ad')
+      ) {
         replyText = `Swarm telemetry active. Sir Visage has compiled 12 conversion hooks with a predicted +24% CTR. Deployed live to A2UI staging.`;
       }
 
@@ -170,15 +176,15 @@ export function HolographicClientOracle() {
                 isOracleSpeaking
                   ? 'scale-110 shadow-[0_0_60px_rgba(255,215,0,0.8)]'
                   : isMicActive
-                  ? 'scale-105 shadow-[0_0_60px_rgba(0,229,255,0.8)]'
-                  : 'hover:scale-105'
+                    ? 'scale-105 shadow-[0_0_60px_rgba(0,229,255,0.8)]'
+                    : 'hover:scale-105'
               }`}
               style={{
                 background: isOracleSpeaking
                   ? 'radial-gradient(circle at 35% 30%, #FFD700, #D4AF37 55%, #050508 85%)'
                   : isMicActive
-                  ? 'radial-gradient(circle at 35% 30%, #00E5FF, #0088AA 55%, #050508 85%)'
-                  : 'radial-gradient(circle at 35% 30%, #D4AF37, #8A6D1C 55%, #050508 85%)',
+                    ? 'radial-gradient(circle at 35% 30%, #00E5FF, #0088AA 55%, #050508 85%)'
+                    : 'radial-gradient(circle at 35% 30%, #D4AF37, #8A6D1C 55%, #050508 85%)',
               }}
             >
               <span className="text-4xl select-none filter drop-shadow-md">🐝</span>
@@ -197,8 +203,8 @@ export function HolographicClientOracle() {
                     backgroundColor: isOracleSpeaking
                       ? '#FFD700'
                       : isMicActive
-                      ? '#00E5FF'
-                      : '#D4AF37',
+                        ? '#00E5FF'
+                        : '#D4AF37',
                     opacity: isOracleSpeaking || isMicActive ? 0.9 : 0.4,
                   }}
                 />
@@ -248,7 +254,13 @@ export function HolographicClientOracle() {
                 }`}
               >
                 <div className="flex justify-between items-center mb-1 text-[10px]">
-                  <span className={m.role === 'oracle' ? 'text-camelot-gold font-bold' : 'text-camelot-cyan font-bold'}>
+                  <span
+                    className={
+                      m.role === 'oracle'
+                        ? 'text-camelot-gold font-bold'
+                        : 'text-camelot-cyan font-bold'
+                    }
+                  >
                     {m.sender.toUpperCase()}
                   </span>
                   <span className="text-slate-500">{m.timestamp}</span>
@@ -283,7 +295,10 @@ export function HolographicClientOracle() {
             </button>
           </div>
 
-          <form onSubmit={handleSendMessage} className="mt-3 pt-3 border-t border-slate-800 flex gap-2">
+          <form
+            onSubmit={handleSendMessage}
+            className="mt-3 pt-3 border-t border-slate-800 flex gap-2"
+          >
             <input
               type="text"
               value={inputText}

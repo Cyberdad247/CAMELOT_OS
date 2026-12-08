@@ -15,9 +15,9 @@ async function testConnection() {
     await getDocFromServer(doc(db, '_connection_test_', 'check'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('permission-denied')) {
-      console.log("Firebase connection verified (Permission Denied as expected).");
+      console.log('Firebase connection verified (Permission Denied as expected).');
     } else if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error("Firebase is offline. Check configuration.");
+      console.error('Firebase is offline. Check configuration.');
     }
   }
 }

@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { 
-  Network, 
-  Radio, 
-  ShieldCheck, 
-  Cpu, 
-  Server, 
-  Smartphone, 
-  Laptop, 
-  RefreshCw, 
-  Lock, 
+import {
+  Network,
+  Radio,
+  ShieldCheck,
+  Cpu,
+  Server,
+  Smartphone,
+  Laptop,
+  RefreshCw,
+  Lock,
   Activity,
   CheckCircle2,
-  Clock
+  Clock,
 } from 'lucide-react';
 
 export interface MeshNodeItem {
@@ -139,9 +139,11 @@ export default function MeshTelemetryGrid() {
           const jitter = Math.round((Math.random() * 6 - 3) * 10) / 10;
           return {
             ...n,
-            latencyRttMs: n.latencyRttMs ? Math.max(0.1, Math.round((n.latencyRttMs + jitter) * 10) / 10) : n.latencyRttMs,
+            latencyRttMs: n.latencyRttMs
+              ? Math.max(0.1, Math.round((n.latencyRttMs + jitter) * 10) / 10)
+              : n.latencyRttMs,
           };
-        })
+        }),
       );
       setIsProbing(false);
       setLastProbed(new Date().toLocaleTimeString());
@@ -177,7 +179,8 @@ export default function MeshTelemetryGrid() {
               </span>
             </div>
             <p className="text-xs text-gray-400 font-mono">
-              Tailscale WireGuard Mesh • Global Law 03 Enforced • Updated: <span className="text-camelot-cyan">{lastProbed}</span>
+              Tailscale WireGuard Mesh • Global Law 03 Enforced • Updated:{' '}
+              <span className="text-camelot-cyan">{lastProbed}</span>
             </p>
           </div>
         </div>
@@ -208,7 +211,10 @@ export default function MeshTelemetryGrid() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {getNodeIcon(node.hostname, node.tier)}
-                <span className="font-bold text-gray-200 truncate max-w-[130px]" title={node.hostname}>
+                <span
+                  className="font-bold text-gray-200 truncate max-w-[130px]"
+                  title={node.hostname}
+                >
                   {node.hostname}
                 </span>
               </div>
@@ -219,7 +225,9 @@ export default function MeshTelemetryGrid() {
                     : 'bg-gray-900 text-gray-500 border border-gray-700'
                 }`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${node.online ? 'bg-emerald-400 animate-pulse' : 'bg-gray-600'}`} />
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${node.online ? 'bg-emerald-400 animate-pulse' : 'bg-gray-600'}`}
+                />
                 {node.online ? 'ONLINE' : 'STANDBY'}
               </span>
             </div>
@@ -234,13 +242,17 @@ export default function MeshTelemetryGrid() {
             <div className="grid grid-cols-2 gap-2 text-[10px]">
               <div>
                 <span className="text-gray-500 block text-[9px]">RTT LATENCY</span>
-                <span className={`font-bold ${node.latencyRttMs !== null ? 'text-green-400' : 'text-gray-600'}`}>
+                <span
+                  className={`font-bold ${node.latencyRttMs !== null ? 'text-green-400' : 'text-gray-600'}`}
+                >
                   {node.latencyRttMs !== null ? `${node.latencyRttMs} ms` : '—'}
                 </span>
               </div>
               <div>
                 <span className="text-gray-500 block text-[9px]">WARP KEYPASS</span>
-                <span className={`font-bold flex items-center gap-1 ${node.warpKeypass === 'ACTIVE' ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <span
+                  className={`font-bold flex items-center gap-1 ${node.warpKeypass === 'ACTIVE' ? 'text-emerald-400' : 'text-amber-400'}`}
+                >
                   <Lock className="h-2.5 w-2.5" />
                   {node.warpKeypass}
                 </span>

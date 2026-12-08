@@ -159,16 +159,15 @@ describe('OmniVoice Router - Sovereign VPS Hub Integration', () => {
 
   it('verifies MediaPipe TTS integration and multi-persona streaming capabilities', async () => {
     const { LOCAL_ENGINES } = await import('./omnivoice-router');
-    const {
-      MediaPipeMultiPersonaEngine,
-      splitIntoClauses,
-      convertFloat32ToPcm16,
-    } = await import('./mediapipe-tts-adapter');
+    const { MediaPipeMultiPersonaEngine, splitIntoClauses, convertFloat32ToPcm16 } = await import(
+      './mediapipe-tts-adapter'
+    );
 
     expect(LOCAL_ENGINES).toContain('mediapipe_tts');
 
     // Clause splitting test
-    const text = 'Greetings Round Table. Initiating neural TTS pass! Are all nodes calibrated? Yes.';
+    const text =
+      'Greetings Round Table. Initiating neural TTS pass! Are all nodes calibrated? Yes.';
     const clauses = splitIntoClauses(text);
     expect(clauses.length).toBe(4);
     expect(clauses[0]).toBe('Greetings Round Table.');
@@ -192,10 +191,13 @@ describe('OmniVoice Router - Sovereign VPS Hub Integration', () => {
 
     // Streaming synthesis test
     const chunks: any[] = [];
-    const result = await engine.synthesizeStreaming('Sir Boris reporting. Infrastructure nominal.', {
-      speakerId: 'sir_boris',
-      onChunk: (c) => chunks.push(c),
-    });
+    const result = await engine.synthesizeStreaming(
+      'Sir Boris reporting. Infrastructure nominal.',
+      {
+        speakerId: 'sir_boris',
+        onChunk: (c) => chunks.push(c),
+      },
+    );
 
     expect(result.status).toBe('COMPLETED');
     expect(chunks.length).toBeGreaterThan(0);

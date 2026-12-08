@@ -30,22 +30,20 @@ const nextConfig = {
     ];
   },
   webpack: (config, { isServer }) => {
-
-
     config.plugins.push(
       new webpack.IgnorePlugin({
         resourceRegExp: /^virtual:/,
-      })
+      }),
     );
 
     config.resolve.alias['@agent-native/core'] = path.resolve(
       __dirname,
-      'src/lib/agent-native-mock.ts'
+      'src/lib/agent-native-mock.ts',
     );
 
     config.resolve.alias['@camelot/voice-first-runtime'] = path.resolve(
       __dirname,
-      'src/lib/voice-first-runtime/index.ts'
+      'src/lib/voice-first-runtime/index.ts',
     );
 
     if (!isServer) {
@@ -64,7 +62,7 @@ const nextConfig = {
       config.resolve.alias = {
         ...config.resolve.alias,
         'better-sqlite3': false,
-        'bindings': false,
+        bindings: false,
       };
     }
 

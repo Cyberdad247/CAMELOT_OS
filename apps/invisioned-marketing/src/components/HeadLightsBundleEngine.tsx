@@ -2,7 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 
-export type VesselFinish = 'Matte Obsidian Ceramic' | 'Brushed Titanium Alloy' | 'Luxora Gold Relic';
+export type VesselFinish =
+  | 'Matte Obsidian Ceramic'
+  | 'Brushed Titanium Alloy'
+  | 'Luxora Gold Relic';
 
 interface VesselOption {
   id: VesselFinish;
@@ -139,7 +142,9 @@ export const HeadLightsBundleEngine: React.FC<HeadLightsBundleEngineProps> = ({
               The Head Lights Edit
             </h2>
             <p className="text-xs sm:text-sm font-light text-[#F8F7F4]/75 max-w-2xl leading-relaxed">
-              Complete atmospheric installation for your private sanctuary: hand-poured 12oz Midwestern soy candle in architectural vessel, 3.4oz Royal Oud & Bergamot botanical mist, and 24 sealed raw charcoal midnight incense cones.
+              Complete atmospheric installation for your private sanctuary: hand-poured 12oz
+              Midwestern soy candle in architectural vessel, 3.4oz Royal Oud & Bergamot botanical
+              mist, and 24 sealed raw charcoal midnight incense cones.
             </p>
           </div>
 
@@ -179,9 +184,12 @@ export const HeadLightsBundleEngine: React.FC<HeadLightsBundleEngineProps> = ({
         <div className="pt-2 space-y-2">
           <div className="flex justify-between items-center text-xs font-mono">
             <span className="text-[#F8F7F4]/75">
-              Batch Allocation: <strong className="text-[#D4AF37]">{remainingUnits}</strong> of {totalUnits} Vessels Remaining in Studio Curing Racks
+              Batch Allocation: <strong className="text-[#D4AF37]">{remainingUnits}</strong> of{' '}
+              {totalUnits} Vessels Remaining in Studio Curing Racks
             </span>
-            <span className="text-[#C86446] font-semibold tracking-wider">{percentageRemaining}% Available</span>
+            <span className="text-[#C86446] font-semibold tracking-wider">
+              {percentageRemaining}% Available
+            </span>
           </div>
           <div className="w-full h-2 bg-[#141419] border border-[#D4AF37]/30 overflow-hidden">
             <div
@@ -211,7 +219,8 @@ export const HeadLightsBundleEngine: React.FC<HeadLightsBundleEngineProps> = ({
                     12oz Artisan Soy Candle in Chosen Vessel Finish
                   </h4>
                   <p className="text-[11px] font-mono text-[#F8F7F4]/70">
-                    100% Non-GMO Midwest Soy Wax · 65+ Hr Burn Time · Hand-Centered Lead-Free Cotton Wick
+                    100% Non-GMO Midwest Soy Wax · 65+ Hr Burn Time · Hand-Centered Lead-Free Cotton
+                    Wick
                   </p>
                 </div>
               </div>
@@ -225,7 +234,8 @@ export const HeadLightsBundleEngine: React.FC<HeadLightsBundleEngineProps> = ({
                     3.4oz Royal Oud & Bergamot Atmospheric Body Mist
                   </h4>
                   <p className="text-[11px] font-mono text-[#F8F7F4]/70">
-                    Italian Bergamot Rind · Wild Damask Rose · Dark Atlas Cedar · Heavyweight Glass Flacon
+                    Italian Bergamot Rind · Wild Damask Rose · Dark Atlas Cedar · Heavyweight Glass
+                    Flacon
                   </p>
                 </div>
               </div>
@@ -239,7 +249,8 @@ export const HeadLightsBundleEngine: React.FC<HeadLightsBundleEngineProps> = ({
                     24-Count Sealed Tin Midnight Raw Charcoal Incense Cones
                   </h4>
                   <p className="text-[11px] font-mono text-[#F8F7F4]/70">
-                    Somalian Frankincense Resin · Pure Myrrh Gum · Zero Petrochemical DPG or Synthetic Fixatives
+                    Somalian Frankincense Resin · Pure Myrrh Gum · Zero Petrochemical DPG or
+                    Synthetic Fixatives
                   </p>
                 </div>
               </div>
@@ -309,9 +320,7 @@ export const HeadLightsBundleEngine: React.FC<HeadLightsBundleEngineProps> = ({
               <span className="text-4xl font-serif text-[#D4AF37] font-semibold tracking-tight">
                 $78.00 USD
               </span>
-              <span className="text-base font-mono text-[#F8F7F4]/40 line-through">
-                $92.00
-              </span>
+              <span className="text-base font-mono text-[#F8F7F4]/40 line-through">$92.00</span>
             </div>
             <span className="text-[11px] font-mono text-[#C86446] block font-medium">
               Auto-Applied Coupon: TRIAD_BUNDLE_15 (Atomic Mutation)

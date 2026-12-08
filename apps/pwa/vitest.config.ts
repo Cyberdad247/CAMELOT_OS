@@ -10,7 +10,7 @@ const srcDir = fileURLToPath(new URL('./src', import.meta.url));
 // resolved by path alias rather than node_modules resolution. Mirrors the
 // tsconfig `paths` entry and the webpack alias in next.config.js.
 const voiceFirstRuntime = fileURLToPath(
-  new URL('../../02_FORGE/packages/voice-first-runtime/src/index.ts', import.meta.url)
+  new URL('../../02_FORGE/packages/voice-first-runtime/src/index.ts', import.meta.url),
 );
 
 export default defineConfig({

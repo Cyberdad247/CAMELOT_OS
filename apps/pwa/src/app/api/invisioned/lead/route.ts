@@ -14,7 +14,14 @@ interface InvisionedLeadPayload {
 }
 
 function getLeadsLedgerPath(): string {
-  return path.join(process.cwd(), '..', '..', '03_VAULT', 'runtime_state', 'invisioned_leads.jsonl');
+  return path.join(
+    process.cwd(),
+    '..',
+    '..',
+    '03_VAULT',
+    'runtime_state',
+    'invisioned_leads.jsonl',
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -22,10 +29,7 @@ export async function POST(req: NextRequest) {
     const body = (await req.json()) as Partial<InvisionedLeadPayload>;
 
     if (!body.email || typeof body.email !== 'string' || !body.email.includes('@')) {
-      return NextResponse.json(
-        { error: 'Valid business email is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Valid business email is required' }, { status: 400 });
     }
 
     const leadId = `lead_${crypto.randomBytes(6).toString('hex')}`;
@@ -59,7 +63,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to persist lead record', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -78,7 +82,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to read leads ledger', detail: String(error) },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

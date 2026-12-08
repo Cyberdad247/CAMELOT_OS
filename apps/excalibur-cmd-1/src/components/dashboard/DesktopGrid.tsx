@@ -8,7 +8,15 @@ import { ReceiptWidget } from './Widgets/ReceiptWidget';
 import { CommandBar } from './CommandBar';
 import { GlassPanel } from '../ui/GlassPanel';
 import { MicroTelemetryStrip } from '../telemetry';
-import { HardDrive, ShoppingBag, Scroll, Users, LayoutDashboard, Smartphone, Monitor } from 'lucide-react';
+import {
+  HardDrive,
+  ShoppingBag,
+  Scroll,
+  Users,
+  LayoutDashboard,
+  Smartphone,
+  Monitor,
+} from 'lucide-react';
 
 export const DesktopGrid = () => {
   const { activeView, setActiveView, deviceMode, setDeviceMode } = useEcosystemStore();
@@ -86,9 +94,7 @@ export const DesktopGrid = () => {
 
         {/* S26 Ultra Edge Aspect Ratio Switcher */}
         <div className="flex items-center gap-2 self-end sm:self-auto">
-          <div className="text-[10px] font-mono text-[#F1EFF4]/50 hidden sm:inline">
-            VIEWPORT:
-          </div>
+          <div className="text-[10px] font-mono text-[#F1EFF4]/50 hidden sm:inline">VIEWPORT:</div>
           <button
             type="button"
             onClick={() => setDeviceMode(deviceMode === 'desktop' ? 'mobile_s26' : 'desktop')}
@@ -133,8 +139,12 @@ export const DesktopGrid = () => {
                   <HardDrive className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-['Cinzel'] font-bold text-sm text-[#F1EFF4]">Cartridge Vault</h4>
-                  <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">Hotswap memory slabs</p>
+                  <h4 className="font-['Cinzel'] font-bold text-sm text-[#F1EFF4]">
+                    Cartridge Vault
+                  </h4>
+                  <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">
+                    Hotswap memory slabs
+                  </p>
                 </div>
               </div>
             </GlassPanel>
@@ -150,7 +160,9 @@ export const DesktopGrid = () => {
                 </div>
                 <div>
                   <h4 className="font-['Cinzel'] font-bold text-sm text-[#F1EFF4]">Marketplace</h4>
-                  <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">Acquire extensions</p>
+                  <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">
+                    Acquire extensions
+                  </p>
                 </div>
               </div>
             </GlassPanel>
@@ -166,7 +178,9 @@ export const DesktopGrid = () => {
                 </div>
                 <div>
                   <h4 className="font-['Cinzel'] font-bold text-sm text-[#F1EFF4]">Guild Board</h4>
-                  <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">Mercenary task DAGs</p>
+                  <p className="text-[11px] font-['Spectral'] text-[#F1EFF4]/60">
+                    Mercenary task DAGs
+                  </p>
                 </div>
               </div>
             </GlassPanel>

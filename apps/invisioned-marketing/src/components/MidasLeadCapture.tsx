@@ -16,12 +16,7 @@ export interface LeadCapturePayload {
   optInTelemetry: boolean;
 }
 
-const REVENUE_BRACKETS = [
-  '<$25k / mo',
-  '$25k - $100k / mo',
-  '$100k - $500k / mo',
-  '$500k+ / mo',
-];
+const REVENUE_BRACKETS = ['<$25k / mo', '$25k - $100k / mo', '$100k - $500k / mo', '$500k+ / mo'];
 
 const OBJECTIVES = [
   'Autonomous AI Agent Infrastructure',
@@ -50,7 +45,7 @@ export function MidasLeadCapture() {
 
   // Recommendation 2: Live Social Proof Ticker
   const [recentWinTicker, setRecentWinTicker] = useState<string>(
-    '⚡ 4 minutes ago: +142% ROAS surge in Multi-Channel Paid Ads Funnel'
+    '⚡ 4 minutes ago: +142% ROAS surge in Multi-Channel Paid Ads Funnel',
   );
 
   useEffect(() => {
@@ -143,7 +138,9 @@ export function MidasLeadCapture() {
       {/* Live Social Proof Ticker */}
       <div className="mb-4 py-1.5 px-3 bg-[#121217] border border-[#D4AF37]/20 flex items-center gap-2 text-[10px] text-slate-300 overflow-hidden">
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-        <span className="font-bold text-[#D4AF37] uppercase tracking-wider shrink-0">SWARM YIELD:</span>
+        <span className="font-bold text-[#D4AF37] uppercase tracking-wider shrink-0">
+          SWARM YIELD:
+        </span>
         <span className="truncate">{recentWinTicker}</span>
       </div>
 
@@ -179,7 +176,12 @@ export function MidasLeadCapture() {
         <div className="py-8 text-center space-y-6">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#D4AF37]/10 text-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.3)]">
             <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2.5}
+                d="M5 13l4 4L19 7"
+              />
             </svg>
           </div>
           <div className="space-y-1">
@@ -193,9 +195,18 @@ export function MidasLeadCapture() {
           </div>
 
           <div className="p-3 bg-[#121217] border border-[#D4AF37]/30 max-w-md mx-auto text-[11px] text-slate-400 text-left space-y-1">
-            <div><span className="text-[#D4AF37] font-bold">RECEIPT ID:</span> <code>{leadReceiptId}</code></div>
-            <div><span className="text-[#D4AF37] font-bold">CLIENT NODE:</span> {formData.fullName} ({formData.businessEmail})</div>
-            <div><span className="text-[#9D4EDD] font-bold">OBJECTIVE:</span> {formData.targetObjective}</div>
+            <div>
+              <span className="text-[#D4AF37] font-bold">RECEIPT ID:</span>{' '}
+              <code>{leadReceiptId}</code>
+            </div>
+            <div>
+              <span className="text-[#D4AF37] font-bold">CLIENT NODE:</span> {formData.fullName} (
+              {formData.businessEmail})
+            </div>
+            <div>
+              <span className="text-[#9D4EDD] font-bold">OBJECTIVE:</span>{' '}
+              {formData.targetObjective}
+            </div>
           </div>
 
           {/* Cal.com Instant Schedule Embed */}
@@ -208,7 +219,8 @@ export function MidasLeadCapture() {
               <span className="text-[10px] text-slate-400">15-MIN ZOOM</span>
             </div>
             <p className="text-xs text-slate-300">
-              Skip the email delay. Book your live 1-on-1 Swarm Onboarding session directly with the engineering lead:
+              Skip the email delay. Book your live 1-on-1 Swarm Onboarding session directly with the
+              engineering lead:
             </p>
             <div className="grid grid-cols-2 gap-2 pt-1">
               <a
@@ -243,7 +255,12 @@ export function MidasLeadCapture() {
         <form onSubmit={handleSubmit} className="mt-6 space-y-6">
           {errorMessage && (
             <div className="p-3 bg-red-950/60 border border-red-500/50 text-red-300 text-xs flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <svg
+                className="w-4 h-4 shrink-0 text-red-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
                 <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -254,11 +271,15 @@ export function MidasLeadCapture() {
 
           {/* Stepper Dots */}
           <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
-            <span className={`px-2 py-0.5 border ${activeStep === 1 ? 'border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/10' : 'border-slate-800'}`}>
+            <span
+              className={`px-2 py-0.5 border ${activeStep === 1 ? 'border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/10' : 'border-slate-800'}`}
+            >
               01 // IDENTITY
             </span>
             <span className="text-slate-600">&rarr;</span>
-            <span className={`px-2 py-0.5 border ${activeStep === 2 ? 'border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/10' : 'border-slate-800'}`}>
+            <span
+              className={`px-2 py-0.5 border ${activeStep === 2 ? 'border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/10' : 'border-slate-800'}`}
+            >
               02 // METRICS
             </span>
           </div>
@@ -364,7 +385,9 @@ export function MidasLeadCapture() {
                   disabled={status === 'transmitting'}
                   className="w-2/3 py-3.5 bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-black text-xs uppercase tracking-widest shadow-[3px_3px_0px_#000] active:translate-y-0.5 transition-all"
                 >
-                  {status === 'transmitting' ? 'COMMITTING TO VAULT...' : 'TRANSMIT INTENT VECTOR &rarr;'}
+                  {status === 'transmitting'
+                    ? 'COMMITTING TO VAULT...'
+                    : 'TRANSMIT INTENT VECTOR &rarr;'}
                 </button>
               </div>
             </div>
@@ -389,7 +412,8 @@ export function MidasLeadCapture() {
               Claim Your Free 60-Second AI Paid Media & Funnel Audit
             </h3>
             <p className="text-xs text-slate-300">
-              Before you leave, let our Round Table Swarm scan your Meta/Google ads and conversion funnels for hidden 25–40% ROAS improvement vectors.
+              Before you leave, let our Round Table Swarm scan your Meta/Google ads and conversion
+              funnels for hidden 25–40% ROAS improvement vectors.
             </p>
             <div className="pt-2 flex gap-2">
               <button

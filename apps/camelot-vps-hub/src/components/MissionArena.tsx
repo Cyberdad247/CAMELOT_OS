@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { SentinelPolicyEngine, ILease, ITaskExecutionRequest } from './SentinelPolicyEngine';
-import { 
-  Flame, 
-  ShieldCheck, 
-  Lock, 
-  KeyRound, 
-  Sparkles, 
-  CheckCircle2, 
-  AlertOctagon, 
-  Cpu, 
-  ScrollText, 
-  CornerDownRight, 
+import {
+  Flame,
+  ShieldCheck,
+  Lock,
+  KeyRound,
+  Sparkles,
+  CheckCircle2,
+  AlertOctagon,
+  Cpu,
+  ScrollText,
+  CornerDownRight,
   Play,
   RotateCcw,
   Minus,
@@ -18,7 +18,7 @@ import {
   Crown,
   Key,
   Zap,
-  Layers
+  Layers,
 } from 'lucide-react';
 import { SAMPLE_AGENTS } from '../data/bootstrapData';
 import { AgentMission, LedgerReceipt, SystemVitals } from '../types';
@@ -35,7 +35,7 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
   onDispatchMission,
   missions = [],
   receipts = [],
-  vitals
+  vitals,
 }) => {
   const [selectedAgentId, setSelectedAgentId] = useState<string>('sir_codex');
   const [customPrompt, setCustomPrompt] = useState<string>(SAMPLE_AGENTS[0]?.defaultPrompt || '');
@@ -50,8 +50,8 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
       leaseId: 'LEASE_SENTINEL_0x1a2b3c',
       agentId: 'sir_codex',
       expiresAt: Date.now() + 1000 * 60 * 60, // Valid for 1 hour
-      allowedEffects: ['read_file', 'write_file', 'execute_wasm']
-    }
+      allowedEffects: ['read_file', 'write_file', 'execute_wasm'],
+    },
   ]);
   const [currentRequest, setCurrentRequest] = useState<ITaskExecutionRequest | null>(null);
   const [minimizedReceipts, setMinimizedReceipts] = useState(false);
@@ -72,15 +72,15 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
 
   const handleRun = () => {
     if (!customPrompt.trim()) return;
-    
+
     // Create execution request
     const request: ITaskExecutionRequest = {
       taskId: `TASK-${Math.floor(Math.random() * 90000)}`,
       agentId: selectedAgent.id,
       requestedEffect: 'execute_wasm', // hardcoded effect for demo
-      missionPrompt: customPrompt
+      missionPrompt: customPrompt,
     };
-    
+
     setCurrentRequest(request);
     setShowSentinel(true);
   };
@@ -95,13 +95,15 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
       agentName: selectedAgent.name,
       agentTitle: selectedAgent.title,
       prompt: customPrompt,
-      leaseId: requireValidLease ? `LEASE_SENTINEL_0x${Math.floor(Math.random() * 0xffffff).toString(16)}` : 'INVALID_LEASE_0x0000',
+      leaseId: requireValidLease
+        ? `LEASE_SENTINEL_0x${Math.floor(Math.random() * 0xffffff).toString(16)}`
+        : 'INVALID_LEASE_0x0000',
       leaseGranted: true,
       status: 'receipted',
       wal2ReceiptHash: `0x${Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('')}`,
       executionMs: Number((4 + Math.random() * 12).toFixed(1)),
       resultOutput: `Execution complete under WASI sandbox. Memory bounded strictly to 64MB. Invariants proved SAT.`,
-      z3ProofStatus: 'PROVED'
+      z3ProofStatus: 'PROVED',
     };
 
     setTimeout(() => {
@@ -114,7 +116,7 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
 
   const handleReject = (reason: string) => {
     setShowSentinel(false);
-    
+
     const failedMission: AgentMission = {
       id: `MSN-${Math.floor(1000 + Math.random() * 9000)}`,
       agentId: selectedAgent.id,
@@ -127,9 +129,9 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
       wal2ReceiptHash: `0x${Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('')}`,
       executionMs: 0,
       resultOutput: `EXECUTION BLOCKED: ${reason}`,
-      z3ProofStatus: 'UNSAT'
+      z3ProofStatus: 'UNSAT',
     };
-    
+
     onDispatchMission?.(failedMission);
     setCustomPrompt('');
   };
@@ -151,7 +153,7 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
           onReject={handleReject}
         />
       )}
-      
+
       {/* Top Banner */}
       <div className="bg-[#0e131f] border border-amber-950/80 rounded-xl p-4 sm:p-5 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -163,7 +165,8 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
               </h2>
             </div>
             <p className="text-xs text-slate-400 font-terminal mt-1">
-              Execute sovereign knight tasks with cryptographic Sentinel token leases, WASI runtime sandboxing, and monotonic SQLite WAL2 ledger receipting.
+              Execute sovereign knight tasks with cryptographic Sentinel token leases, WASI runtime
+              sandboxing, and monotonic SQLite WAL2 ledger receipting.
             </p>
           </div>
 
@@ -177,7 +180,9 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
             }`}
           >
             <Crown className="w-3.5 h-3.5 text-amber-400" />
-            <span>{ragnarokActive ? 'PROTOCOL RAGNAROK ACTIVE' : '[CLASSIFIED: PROTOCOL RAGNAROK]'}</span>
+            <span>
+              {ragnarokActive ? 'PROTOCOL RAGNAROK ACTIVE' : '[CLASSIFIED: PROTOCOL RAGNAROK]'}
+            </span>
           </button>
         </div>
       </div>
@@ -209,11 +214,14 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
             <div className="p-3 bg-black/80 border border-amber-500/40 rounded-lg space-y-1.5">
               <span className="text-amber-400 font-bold">SUPREME SOVEREIGN LEASE</span>
               <p className="text-[11px] text-slate-300">
-                Grants unrestricted DMA bus arbitration across all 28 baremetal services with zero queue wait.
+                Grants unrestricted DMA bus arbitration across all 28 baremetal services with zero
+                queue wait.
               </p>
               <button
                 onClick={() => {
-                  setCustomPrompt('ARTHUR_PENDRAGON: Flush all stale ASTs, sync WAL2 checkpoint, and prove constitutional convergence.');
+                  setCustomPrompt(
+                    'ARTHUR_PENDRAGON: Flush all stale ASTs, sync WAL2 checkpoint, and prove constitutional convergence.',
+                  );
                   setSelectedAgentId('sir_codex');
                   setLegendarySealActive(true);
                   confetti({ particleCount: 30, spread: 70, origin: { y: 0.6 } });
@@ -244,10 +252,8 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
 
       {/* Main Arena 2-Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        
         {/* Left Column: Agent Selector & Prompt Formulation */}
         <div className="lg:col-span-6 space-y-4">
-          
           {/* Agent Selection Card (Collapsible) */}
           <div className="bg-[#0e131f] border border-cyan-950/80 rounded-xl p-4 shadow-lg space-y-3">
             <div className="flex items-center justify-between">
@@ -258,9 +264,13 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
               <button
                 onClick={() => setMinimizedAgents(!minimizedAgents)}
                 className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedAgents ? "Expand agents" : "Minimize agents"}
+                title={minimizedAgents ? 'Expand agents' : 'Minimize agents'}
               >
-                {minimizedAgents ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                {minimizedAgents ? (
+                  <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  <Minus className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
@@ -279,7 +289,9 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
                       }`}
                     >
                       <div className="font-bold text-xs">{agent.name}</div>
-                      <div className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">{agent.title}</div>
+                      <div className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
+                        {agent.title}
+                      </div>
                     </button>
                   );
                 })}
@@ -336,7 +348,6 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
               </button>
             </div>
           </div>
-
         </div>
 
         {/* Right Column: Ledger Receipts & Recent Dispatches */}
@@ -350,9 +361,13 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
               <button
                 onClick={() => setMinimizedReceipts(!minimizedReceipts)}
                 className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
-                title={minimizedReceipts ? "Expand receipts" : "Minimize receipts"}
+                title={minimizedReceipts ? 'Expand receipts' : 'Minimize receipts'}
               >
-                {minimizedReceipts ? <Plus className="w-3.5 h-3.5" /> : <Minus className="w-3.5 h-3.5" />}
+                {minimizedReceipts ? (
+                  <Plus className="w-3.5 h-3.5" />
+                ) : (
+                  <Minus className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
@@ -387,9 +402,7 @@ export const MissionArena: React.FC<MissionArenaProps> = ({
             )}
           </div>
         </div>
-
       </div>
-
     </div>
   );
 };

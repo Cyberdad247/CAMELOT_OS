@@ -4,7 +4,7 @@ let content = fs.readFileSync('src/components/MasterWorldTreeDeck.tsx', 'utf-8')
 // 1. Add Import
 content = content.replace(
   "import { VikingRefractionsModal } from './VikingRefractionsModal';",
-  "import { VikingRefractionsModal } from './VikingRefractionsModal';\nimport { OuroborosModal } from './OuroborosModal';"
+  "import { VikingRefractionsModal } from './VikingRefractionsModal';\nimport { OuroborosModal } from './OuroborosModal';",
 );
 
 // 2. Change active modal string check inside handleOuroborosTrigger

@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { 
-  Network, 
-  Smartphone, 
-  Laptop, 
-  Server, 
-  Radio, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Activity, 
+import {
+  Network,
+  Smartphone,
+  Laptop,
+  Server,
+  Radio,
+  ShieldCheck,
+  CheckCircle2,
+  Activity,
   ExternalLink,
   Crown,
   Zap,
-  RefreshCw
+  RefreshCw,
 } from 'lucide-react';
 
 export interface MeshNode {
@@ -35,7 +35,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'Windows 11 Pro / AMD64',
     status: 'ONLINE',
     latencyMs: 1.2,
-    icon: 'laptop'
+    icon: 'laptop',
   },
   {
     id: 'vashawns-s26-ultra',
@@ -45,7 +45,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'Android 16 / ARM64',
     status: 'COCKPIT',
     latencyMs: 14.8,
-    icon: 'phone'
+    icon: 'phone',
   },
   {
     id: 'vps3573819',
@@ -56,7 +56,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'Ubuntu 24.04 LTS / x86_64',
     status: 'ACTIVE_HUB',
     latencyMs: 8.4,
-    icon: 'server'
+    icon: 'server',
   },
   {
     id: 'fothers-camelot',
@@ -66,7 +66,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'Windows 11 / x86_64',
     status: 'ONLINE',
     latencyMs: 18.2,
-    icon: 'laptop'
+    icon: 'laptop',
   },
   {
     id: 'lakesha',
@@ -76,7 +76,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'Windows 11 / x86_64',
     status: 'ONLINE',
     latencyMs: 16.5,
-    icon: 'laptop'
+    icon: 'laptop',
   },
   // `camelot-relay-modal` and `kba-services` were listed here and are absent from
   // the tailnet; the operator console was advertising nodes that cannot answer.
@@ -89,7 +89,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'macOS / arm64',
     status: 'ONLINE',
     latencyMs: 21.0,
-    icon: 'laptop'
+    icon: 'laptop',
   },
   {
     id: 'motorola-moto-g-power',
@@ -99,8 +99,8 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     os: 'Android 14 / ARM64',
     status: 'ONLINE',
     latencyMs: 32.7,
-    icon: 'phone'
-  }
+    icon: 'phone',
+  },
 ];
 
 export const TailscaleMeshPanel: React.FC = () => {
@@ -113,8 +113,8 @@ export const TailscaleMeshPanel: React.FC = () => {
       setNodes((prev) =>
         prev.map((n) => ({
           ...n,
-          latencyMs: Number((n.latencyMs + (Math.random() * 2 - 1)).toFixed(1))
-        }))
+          latencyMs: Number((n.latencyMs + (Math.random() * 2 - 1)).toFixed(1)),
+        })),
       );
       setIsRefreshing(false);
     }, 600);
@@ -212,9 +212,7 @@ export const TailscaleMeshPanel: React.FC = () => {
               {getStatusBadge(node.status)}
             </div>
 
-            <div className="text-[10px] text-slate-400 line-clamp-1">
-              {node.role}
-            </div>
+            <div className="text-[10px] text-slate-400 line-clamp-1">{node.role}</div>
 
             <div className="flex items-center justify-between text-[9px] text-slate-500 font-mono pt-1 border-t border-slate-900">
               <span className="text-cyan-400 font-semibold">{node.tailscaleIp}</span>

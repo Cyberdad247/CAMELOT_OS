@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  Terminal, 
-  Copy, 
-  Check, 
-  Code2, 
-  Download, 
-  Play, 
-  Layers, 
-  CheckCircle2, 
+import {
+  Terminal,
+  Copy,
+  Check,
+  Code2,
+  Download,
+  Play,
+  Layers,
+  CheckCircle2,
   Flame,
   FileCode,
   Minus,
@@ -15,7 +15,7 @@ import {
   Crown,
   Key,
   Binary,
-  Code
+  Code,
 } from 'lucide-react';
 import { RAW_BOOTSTRAP_PROMPT, BOOTSTRAP_PHASES } from '../data/bootstrapData';
 import confetti from 'canvas-confetti';
@@ -31,7 +31,7 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
   scriptText = RAW_BOOTSTRAP_PROMPT,
   onCopy,
   copied = false,
-  onRunPhaseInTerminal
+  onRunPhaseInTerminal,
 }) => {
   const [copiedAll, setCopiedAll] = useState(false);
   const [copiedPhaseIndex, setCopiedPhaseIndex] = useState<number | null>(null);
@@ -42,8 +42,12 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
 
   // Hidden Aspect: Binary Hex Injector & Kernel Assembly Disassembler
   const [showHexInjector, setShowHexInjector] = useState(false);
-  const [injectedOpcode, setInjectedOpcode] = useState('0x48 0x89 0xE5 0x48 0x83 0xEC 0x20 0xE8 0x00 0x00');
-  const [asmOutput, setAsmOutput] = useState('mov rbp, rsp\nsub rsp, 32\ncall camelot_vfs_mempalace_init\nret');
+  const [injectedOpcode, setInjectedOpcode] = useState(
+    '0x48 0x89 0xE5 0x48 0x83 0xEC 0x20 0xE8 0x00 0x00',
+  );
+  const [asmOutput, setAsmOutput] = useState(
+    'mov rbp, rsp\nsub rsp, 32\ncall camelot_vfs_mempalace_init\nret',
+  );
 
   const handleCopyAll = () => {
     if (onCopy) {
@@ -70,7 +74,6 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto p-2 sm:p-4 space-y-4 font-mono">
-      
       {/* Top Banner */}
       <div className="bg-[#0e131f] border border-amber-950/80 rounded-xl p-4 sm:p-5 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -84,7 +87,8 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
               MASTER BAREMETAL HUB BOOTSTRAP SCRIPT
             </h2>
             <p className="text-xs text-slate-400 font-terminal mt-1">
-              Complete single-pass bootstrap prompt for initialization of native processes, systemd units, storage nodes, and Arthur R5/R6 zero-trust verification.
+              Complete single-pass bootstrap prompt for initialization of native processes, systemd
+              units, storage nodes, and Arthur R5/R6 zero-trust verification.
             </p>
           </div>
 
@@ -99,7 +103,9 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
               }`}
             >
               <Binary className="w-3.5 h-3.5 text-amber-400" />
-              <span>{showHexInjector ? 'HEX INJECTOR: OPEN' : '[CLASSIFIED: KERNEL ASM & HEX INJECTOR]'}</span>
+              <span>
+                {showHexInjector ? 'HEX INJECTOR: OPEN' : '[CLASSIFIED: KERNEL ASM & HEX INJECTOR]'}
+              </span>
             </button>
 
             <button
@@ -160,7 +166,9 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
               />
               <button
                 onClick={() => {
-                  setAsmOutput('mov rax, 0x3b\nsyscall ; Execve Arthur R6 binary\njmp 0x7FFF8A49B000');
+                  setAsmOutput(
+                    'mov rax, 0x3b\nsyscall ; Execve Arthur R6 binary\njmp 0x7FFF8A49B000',
+                  );
                   confetti({ particleCount: 20, spread: 50, origin: { y: 0.7 } });
                 }}
                 className="w-full py-1.5 rounded bg-amber-950 border border-amber-500 text-amber-200 text-xs font-bold hover:bg-amber-900"
@@ -210,7 +218,7 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
         <button
           onClick={() => setMinimizedScript(!minimizedScript)}
           className="p-1 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300"
-          title={minimizedScript ? "Expand Script View" : "Minimize Script View"}
+          title={minimizedScript ? 'Expand Script View' : 'Minimize Script View'}
         >
           {minimizedScript ? <Plus className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
         </button>
@@ -235,7 +243,10 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
         ) : (
           <div className="space-y-3">
             {BOOTSTRAP_PHASES.map((phase, idx) => (
-              <div key={phase.id} className="bg-[#0e131f] border border-slate-800 rounded-xl p-4 space-y-2">
+              <div
+                key={phase.id}
+                className="bg-[#0e131f] border border-slate-800 rounded-xl p-4 space-y-2"
+              >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-amber-300 text-xs">{phase.title}</span>
                   <button
@@ -261,7 +272,6 @@ export const MasterBootstrapScript: React.FC<MasterBootstrapScriptProps> = ({
           </button>
         </div>
       )}
-
     </div>
   );
 };
