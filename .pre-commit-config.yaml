@@ -140,11 +140,12 @@ repos:
             | extensions/camelot-vscode/(src/.*\.ts|out/.*\.js|tsconfig\.json)
           )$
       - id: provenance-mirror-sync
-        name: Automatically sync all 4 PROVENANCE_LEDGER.md mirrors
+        name: Automatically sync all 6 PROVENANCE_LEDGER.md mirrors
         description: >-
           Enforces that any modification to root PROVENANCE_LEDGER.md
-          immediately cascades to 03_VAULT, docs, and 03_VAULT/training/configs
-          with updated cryptographic hash receipts and defense grid sync status.
+          immediately cascades to all 6 canonical mirrors (03_VAULT, docs,
+          docs/architecture, control_plane, 03_VAULT/training/configs, and
+          03_VAULT/knowledge_vault) with SHA-256 parity checks.
         entry: python scripts/sync_provenance.py
         language: system
         pass_filenames: false
