@@ -8937,3 +8937,11 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `doc_check.py run-all: 4/4 PASS; aligned with AGENTS.md, pre-flight.md (v10001-CYBERTRONIA), harness.md, No-Docker Law, and modular runic_router`
 - **Tag**: FORGE_DOCS
+---
+## [2026-12-08] Inscribe Titan-OS Polymorphic DAG Bootstrap Prompt (Gemini Chat Edition)
+- **Actor**: SIR_HELIOS
+- **Scope**:
+  - docs/prompts/TITAN_OS_DAG_BOOTSTRAP_GEMINI.md, 03_VAULT/runtime_state/open_notebook/titan_os_dag_bootstrap_gemini.json, MemCastle(SIR_HELIOS), Graphiti(SIR_HELIOS)
+- **Verification performed**:
+  - `doc_check.py run-all: 4/4 PASS; MemCastle + Graphiti inscribed; bare-metal No-Docker Law enforced`
+- **Tag**: TITAN_BOOTSTRAP
