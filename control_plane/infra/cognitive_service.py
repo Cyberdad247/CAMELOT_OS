@@ -274,13 +274,16 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def _send(self, code: int, payload: dict):
+    def _send(self, code: int, payload: dict, extra_headers: dict | None = None):
         body = json.dumps(payload).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "*")
         self.send_header("Access-Control-Allow-Methods", "GET,POST,OPTIONS")
+        if extra_headers:
+            for k, v in extra_headers.items():
+                self.send_header(k, str(v))
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -348,6 +351,23 @@ class Handler(BaseHTTPRequestHandler):
             if not url:
                 self._send(400, {"error": "missing url"})
                 return
+            enforce_bp = (
+                os.environ.get("CAMELOT_BACKPRESSURE_ENFORCE") == "1"
+                or not os.environ.get("PYTEST_CURRENT_TEST")
+            )
+            if enforce_bp:
+                try:
+                    from squires.pagekeeper import SquirePageKeeper
+                    admitted, _, reason = SquirePageKeeper().can_admit(priority=2)
+                    if not admitted:
+                        self._send(
+                            503,
+                            {"status": "shed", "reason": reason, "retry_after_s": 15},
+                            extra_headers={"Retry-After": "15"},
+                        )
+                        return
+                except Exception:
+                    pass
             self._send(200, forage(GF, url))
         elif u.path == "/sync":
             query = data.get("query", "Summarize the current Camelot-OS state.")

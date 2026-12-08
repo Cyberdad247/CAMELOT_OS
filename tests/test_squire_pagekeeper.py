@@ -53,3 +53,46 @@ def test_pagekeeper_govern_cycle():
     # Govern with force_trim=True should execute trim
     forced_status = keeper.govern(force_trim=True)
     assert "TRIM_EXECUTED" in forced_status.action_taken
+
+
+@pytest.mark.parametrize(
+    "pct,priority,max_concurrency,expected",
+    [
+        # Tier 1: < 80.0% (OK)
+        (50.0, 2, 4, (True, 4, "OK")),
+        (79.9, 3, 6, (True, 6, "OK")),
+        (60.0, 0, 0, (True, 1, "OK")),
+        (60.0, 4, -2, (True, 1, "OK")),
+        # Tier 2: 80.0% <= pct < 90.0% (Throttled)
+        (80.0, 0, 4, (True, 1, "THROTTLED_CONCURRENCY_1")),
+        (85.0, 1, 4, (True, 1, "THROTTLED_CONCURRENCY_1")),
+        (89.9, 2, 4, (True, 1, "THROTTLED_CONCURRENCY_1")),
+        (80.0, 3, 4, (False, 1, "THROTTLED_DEFER_LOW_PRIORITY")),
+        (89.9, 4, 4, (False, 1, "THROTTLED_DEFER_LOW_PRIORITY")),
+        # Tier 3: >= 90.0% (Shed / Critical Override)
+        (90.0, 0, 4, (True, 1, "CRITICAL_OVERRIDE")),
+        (95.5, 1, 4, (True, 1, "CRITICAL_OVERRIDE")),
+        (90.0, 2, 4, (False, 0, "SHED_RAM_PRESSURE")),
+        (95.5, 3, 4, (False, 0, "SHED_RAM_PRESSURE")),
+    ],
+)
+def test_pagekeeper_can_admit_tiers(
+    monkeypatch, pct, priority, max_concurrency, expected
+):
+    monkeypatch.setattr(
+        SquirePageKeeper,
+        "get_system_memory",
+        staticmethod(lambda: (16384.0, 16384.0 * (1.0 - pct / 100.0), 16384.0 * (pct / 100.0), pct)),
+    )
+    keeper = SquirePageKeeper()
+    assert keeper.can_admit(priority=priority, max_concurrency=max_concurrency) == expected
+
+
+def test_pagekeeper_can_admit_defaults(monkeypatch):
+    monkeypatch.setattr(
+        SquirePageKeeper,
+        "get_system_memory",
+        staticmethod(lambda: (16384.0, 4096.0, 12288.0, 75.0)),
+    )
+    keeper = SquirePageKeeper()
+    assert keeper.can_admit() == (True, 4, "OK")

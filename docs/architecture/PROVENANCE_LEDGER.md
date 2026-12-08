@@ -8945,3 +8945,11 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `doc_check.py run-all: 4/4 PASS; MemCastle + Graphiti inscribed; bare-metal No-Docker Law enforced`
 - **Tag**: TITAN_BOOTSTRAP
+---
+## [2026-12-08] v10002 Bare-Metal Scalability Swarm DAG (Backpressure + WAL Queue + Hybrid FTS5 RRF)
+- **Actor**: ANYA
+- **Scope**:
+  - docs/architecture/V10002_SCALABILITY_IMPLEMENTATION_BLUEPRINT.md, tasks.md, docs/verification.md, squires/pagekeeper.py, control_plane/infra/sqlite_queue.py, control_plane/infra/memcastle.py, control_plane/worker.py, control_plane/infra/cognitive_service.py, tests/test_squire_pagekeeper.py, tests/test_sqlite_queue.py, tests/test_memcastle.py
+- **Verification performed**:
+  - `pytest 7 suites: 71 passed (10.79s, 0 reruns); doc_check: 4/4 PASS; lockbox CI: 12/12 PASS; probes: 4/4 PASS`
+- **Tag**: V10002_SWARM

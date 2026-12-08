@@ -1310,6 +1310,37 @@ def run_once_parallel(dry_run: bool, auto_approve: bool,
     return processed
 
 
+def _admit_batch(
+    tasks: list[QueueTask], max_concurrency: int
+) -> tuple[list[QueueTask], list[QueueTask], int]:
+    """Filter tasks through SquirePageKeeper Law 03 backpressure gate.
+
+    Returns (admitted, deferred, effective_concurrency).
+    """
+    if not tasks:
+        return [], [], max(1, max_concurrency)
+    try:
+        from squires.pagekeeper import SquirePageKeeper
+        keeper = SquirePageKeeper()
+    except Exception:
+        return tasks, [], max(1, max_concurrency)
+
+    admitted: list[QueueTask] = []
+    deferred: list[QueueTask] = []
+    eff_conc = max(1, max_concurrency)
+    for task in tasks:
+        ok, rec_conc, reason = keeper.can_admit(
+            priority=task.priority, max_concurrency=max_concurrency
+        )
+        if ok:
+            admitted.append(task)
+            eff_conc = min(eff_conc, max(1, rec_conc))
+        else:
+            deferred.append(task)
+            _log(f"[WORKER] BACKPRESSURE defer {task.id} (P{task.priority}): {reason}")
+    return admitted, deferred, eff_conc
+
+
 def run_watch(dry_run: bool, auto_approve: bool, poll_s: float = 3.0,
               limit: int = 0, parallel: bool = False, concurrency: int = 4) -> None:
     mode = f"parallel(concurrency={concurrency})" if parallel else "sequential"
@@ -1324,12 +1355,15 @@ def run_watch(dry_run: bool, auto_approve: bool, poll_s: float = 3.0,
                 pending.extend(new_tasks)
                 pending.sort(key=lambda t: t.priority)
             if limit > 0:
-                tasks, pending = pending[:limit], pending[limit:]
+                candidate, pending = pending[:limit], pending[limit:]
             else:
-                tasks, pending = pending, []
+                candidate, pending = pending, []
+            tasks, deferred, eff_conc = _admit_batch(candidate, concurrency)
+            if deferred:
+                pending = sorted(deferred + pending, key=lambda t: t.priority)
             if tasks and parallel:
                 async def _gather_batch(batch: list[QueueTask]) -> list[tuple[str, str]]:
-                    sem = asyncio.Semaphore(max(1, concurrency))
+                    sem = asyncio.Semaphore(max(1, eff_conc))
                     return list(await asyncio.gather(
                         *[_dispatch_async(t, dry_run, auto_approve, sem) for t in batch]
                     ))

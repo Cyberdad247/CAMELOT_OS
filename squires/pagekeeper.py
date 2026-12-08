@@ -365,3 +365,24 @@ class SquirePageKeeper:
         final_status.action_taken = action
         final_status.reclaimed_mb = reclaimed
         return final_status
+
+    def can_admit(
+        self, priority: int = 2, max_concurrency: int = 4
+    ) -> tuple[bool, int, str]:
+        """Adaptive RAM backpressure admission gate based on system memory utilization.
+
+        Returns (admitted, allowed_concurrency, reason):
+          - < 80.0%: admit up to max(1, max_concurrency) ("OK")
+          - 80.0% <= pct < 90.0%: defer priority >= 3, else throttle to concurrency 1
+          - >= 90.0%: allow only P0/P1 (priority <= 1) at concurrency 1, else shed
+        """
+        _, _, _, pct = self.get_system_memory()
+        if pct < 80.0:
+            return True, max(1, max_concurrency), "OK"
+        if pct < 90.0:
+            if priority >= 3:
+                return False, 1, "THROTTLED_DEFER_LOW_PRIORITY"
+            return True, 1, "THROTTLED_CONCURRENCY_1"
+        if priority <= 1:
+            return True, 1, "CRITICAL_OVERRIDE"
+        return False, 0, "SHED_RAM_PRESSURE"

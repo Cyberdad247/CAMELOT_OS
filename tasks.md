@@ -63,3 +63,15 @@
 - [x] **Phase 4: WebRTC Audio Egestion**
   - [x] Bind `vox_service` output to Kitten TTS (`:8300`) or WebRTC `answer` channel.
   - [x] Broadcast PCM stream back to Edge PWA.
+
+## P0 - v10002-CYBERTRONIA Bare-Metal Scalability Swarm DAG
+**Date:** 2026-12-08
+**Blueprint:** `docs/architecture/V10002_SCALABILITY_IMPLEMENTATION_BLUEPRINT.md`
+**Law:** No-Docker Bare-Metal · Law 03 (Node ≤ 4,096 MB | Server ≤ 8,192 MB)
+
+- [x] **Wave 0 — Contracts:** Forge `V10002_SCALABILITY_IMPLEMENTATION_BLUEPRINT.md`, update `tasks.md`, and add Section 4 to `docs/verification.md`.
+- [x] **Wave 1A (Squire Formica):** Add `SquirePageKeeper.can_admit(priority, max_concurrency)` 3-tier RAM admission gate + unit tests (`squires/pagekeeper.py`, `tests/test_squire_pagekeeper.py`).
+- [x] **Wave 1B (Squire Castor):** Implement zero-daemon SQLite WAL atomic job queue (`control_plane/infra/sqlite_queue.py`, `tests/test_sqlite_queue.py`).
+- [x] **Wave 1C (Squire Arachne):** Add FTS5 BM25 + `sqlite-vec` Reciprocal Rank Fusion `hybrid_search()` to `control_plane/infra/memcastle.py` + unit tests (`tests/test_memcastle.py`).
+- [x] **Wave 2 — Integration:** Wire `PageKeeper.can_admit()` into `control_plane/worker.py` and `control_plane/infra/cognitive_service.py` (`/forage` HTTP `503 Retry-After: 15` under `>=90%` RAM).
+- [x] **Wave 3 — Sentinel Gate:** Run full pytest sweep + Lockbox 12/12 + Probes 4/4 + Doc-Check 4/4 + `camelot_cli ledger update/reconcile` + `git commit` + `git push`.

@@ -49,3 +49,21 @@ Cybertronia operates strictly bare-metal (no Docker daemon) under Global Law 03 
   - `python scripts/sync_ecosystem.py` → `alignment_status: SYNCHRONIZED`, `scarcity_protocol: PASS`
   - `python -m control_plane.camelot_cli ledger reconcile` → `mirrors_aligned: true`
 
+---
+
+## 4. v10002 SCALABILITY & BACKPRESSURE VERIFICATION GATES
+
+- **Adaptive RAM Backpressure (`SquirePageKeeper.can_admit`):**
+  ```powershell
+  .venv\Scripts\python.exe -m pytest tests/test_squire_pagekeeper.py -q --reruns=0
+  ```
+- **SQLite WAL Atomic Job Queue (`control_plane/infra/sqlite_queue.py`):**
+  ```powershell
+  .venv\Scripts\python.exe -m pytest tests/test_sqlite_queue.py -q --reruns=0
+  ```
+- **MemCastle Hybrid FTS5 + Vector RRF (`control_plane/infra/memcastle.py`):**
+  ```powershell
+  .venv\Scripts\python.exe -m pytest tests/test_memcastle.py tests/test_cognitive_service.py -q --reruns=0
+  ```
+
+
