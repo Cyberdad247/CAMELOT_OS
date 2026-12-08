@@ -379,3 +379,6 @@ hive-core/telemetry/telemetry_buffer.json
 # Quarantined secrets / HITL artifacts
 CAMELOT_DefenseGrid_Quarantine/
 
+# Live Warp Gate keypasses (Zero-Trust Law 04 — never version runtime keypasses)
+03_VAULT/security/warp_gates/keypasses.json
+
