@@ -704,6 +704,61 @@ def boot_excalibur_mobile_sentinel(home: Path) -> tuple[bool, str]:
         return False, f"Excalibur Sentinel offline: {exc}"
 
 
+def _detect_tailscale_ipv4(default_ip: str = "100.118.224.52") -> str:
+    """Return local Tailscale IPv4 for S26 Ultra remote cockpit access."""
+    try:
+        res = subprocess.run(
+            ["tailscale", "ip", "-4"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+            check=False,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip().splitlines()[0].strip()
+    except Exception:
+        pass
+    return os.environ.get("CYBERTRONIA_TAILSCALE_IP", default_ip)
+
+
+def boot_excalibur_command_center(home: Path) -> tuple[bool, str]:
+    """Phase: Excalibur Command Center (apps/excalibur-cmd-1) for S26 Ultra over Tailscale."""
+    port = int(os.environ.get("EXCALIBUR_CMD_PORT", "3010"))
+    ts_ip = _detect_tailscale_ipv4()
+    s26_url = f"http://{ts_ip}:{port}"
+
+    if _probe_port("127.0.0.1", port):
+        return True, f"Excalibur Command Center online on :{port} (S26 URL: {s26_url})"
+
+    app_dir = home / "apps" / "excalibur-cmd-1"
+    server_bundle = app_dir / "dist" / "server.cjs"
+    if not server_bundle.exists():
+        return False, f"dist/server.cjs not found in {app_dir} — run: npm run build"
+
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return False, "node binary not found on PATH"
+
+    env = os.environ.copy()
+    env["NODE_ENV"] = "production"
+    env["EXCALIBUR_CMD_PORT"] = str(port)
+    env["PORT"] = str(port)
+
+    kwargs = _child_spawn_kwargs(cwd=str(app_dir))
+    kwargs["env"] = env
+    try:
+        proc = subprocess.Popen([node_bin, str(server_bundle)], **kwargs)
+        for _ in range(12):
+            if proc.poll() is not None:
+                return False, f"exited immediately (code {proc.returncode})"
+            if _probe_port("127.0.0.1", port):
+                return True, f"PID {proc.pid} - Excalibur Command Center Online on :{port} (S26 URL: {s26_url})"
+            time.sleep(0.25)
+        return False, f"spawned PID {proc.pid} but :{port} not reachable yet"
+    except Exception as exc:
+        return False, f"launch failed: {exc}"
+
+
 def boot_always_on_tailscale(home: Path) -> tuple[bool, str]:
     """Phase: Always-On Tailscale Mesh Sentinel probe (dual-path failover)."""
     try:
@@ -1441,6 +1496,7 @@ def run_boot(
          "fn": lambda: _boot_vfs_preflight_stage0(home)},
         {"name": "EXCALIBUR Pre-Flight", "required": False, "fn": lambda: boot_excalibur_preflight(home)},
         {"name": "Excalibur Sentinel", "required": False, "fn": lambda: boot_excalibur_mobile_sentinel(home)},
+        {"name": "Excalibur Cmd :3010", "required": False, "fn": lambda: boot_excalibur_command_center(home)},
         {"name": "Tailscale Sentinel", "required": False, "fn": lambda: boot_always_on_tailscale(home)},
         {"name": "CLIProxyAPI   :8080", "required": True,  "fn": hud._boot_cliproxy},
         {"name": "OpenCodex    :10100", "required": False, "fn": lambda: boot_opencodex(home)},
