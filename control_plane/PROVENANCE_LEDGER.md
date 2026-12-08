@@ -8901,3 +8901,23 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `87/87 baseline rune tests passing (incl. 22/22 test_hermes_prime_runes.py); runic_router CLI and camelot_cli verified`
 - **Tag**: REFACTOR_RUNES
+| 2026-12-08T10:16:54.648462+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//FORGE_UI_DAG' to Cloud Brain] | HYDRATED |
+| 2026-12-08T10:16:54.649046+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //FORGE_UI_DAG] | HYDRATED |
+| 2026-12-08T10:16:57.581920+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //FORGE_UI_DAG, Complexity: 9] | HYDRATED |
+| 2026-12-08T10:16:57.582569+00:00 | HYDRATION_MGR | HYDRATE [Intent: //FORGE_UI_DAG, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-08T10:16:58.510460+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: //CONTEXT runic_router] | HYDRATED |
+| 2026-12-08T10:16:58.547593+00:00 | HYDRATION_MGR | HYDRATE [Intent: //CONTEXT runic_router, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL] | HYDRATED |
+| 2026-12-08T10:16:58.949786+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//FORGE_SOURCE Phase_1' to Cloud Brain] | HYDRATED |
+| 2026-12-08T10:16:58.950268+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //FORGE_SOURCE Phase_1] | HYDRATED |
+| 2026-12-08T10:17:00.241665+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: //SWARM audit] | HYDRATED |
+| 2026-12-08T10:17:00.251984+00:00 | HYDRATION_MGR | HYDRATE [Intent: //SWARM audit, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL] | HYDRATED |
+| 2026-12-08T10:17:01.749327+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //FORGE_SOURCE Phase_1, Complexity: 9] | HYDRATED |
+| 2026-12-08T10:17:01.750051+00:00 | HYDRATION_MGR | HYDRATE [Intent: //FORGE_SOURCE Phase_1, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+---
+## [2026-12-08] Complete runic_router.py Split (-77.4%: 3,575 -> 809 lines)
+- **Actor**: ANYA
+- **Scope**:
+  - control_plane/runes/runic_router.py, control_plane/runes/handlers/core_rune_handlers.py
+- **Verification performed**:
+  - `pytest 8 rune suites: 80 passed (11.71s, 0 reruns); CLI //CONTEXT and //SWARM dispatch verified`
+- **Tag**: REFACTOR_RUNES_P2
