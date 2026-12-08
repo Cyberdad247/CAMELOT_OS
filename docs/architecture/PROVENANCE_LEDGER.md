@@ -8953,3 +8953,12 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `pytest 7 suites: 71 passed (10.79s, 0 reruns); doc_check: 4/4 PASS; lockbox CI: 12/12 PASS; probes: 4/4 PASS`
 - **Tag**: V10002_SWARM
+| 2026-12-08T13:38:56.390854+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+---
+## [2026-12-08] Titan-OS Polymorphic DAG Wave 2 Hardening (Sir Helios + Anya)
+- **Actor**: ANYA_OMEGA + SIR_HELIOS
+- **Scope**:
+  - control_plane/camelot_cli.py, tests/test_runic_router_cli.py, control_plane/runes/router_cli.py, .gitmodules, 99_ARCHIVE/docker_legacy/, scripts/ops/
+- **Verification performed**:
+  - `pytest 8 passed (test_runic_router_cli + ledger suites); OpenBLAS Law 03 guard verified; .venv dangling dist-info purged; keypasses.json HITL alert raised`
+- **Tag**: TITAN_WAVE2_HARDEN
