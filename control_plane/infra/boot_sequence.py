@@ -721,6 +721,29 @@ def _detect_tailscale_ipv4(default_ip: str = "100.118.224.52") -> str:
     return os.environ.get("CYBERTRONIA_TAILSCALE_IP", default_ip)
 
 
+def _ensure_tailscale_https_serve(port: int) -> str | None:
+    """Ensure Tailscale HTTPS Serve proxies 127.0.0.1:<port> for S26 Ultra TLS/PWA access."""
+    ts_bin = shutil.which("tailscale")
+    if not ts_bin:
+        return None
+    try:
+        res = subprocess.run(
+            [ts_bin, "serve", "--bg", f"--https={port}", f"http://127.0.0.1:{port}"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        out = (res.stdout or "") + "\n" + (res.stderr or "")
+        for line in out.splitlines():
+            line = line.strip()
+            if line.startswith("https://") and f":{port}" in line:
+                return line.rstrip("/")
+    except Exception:
+        pass
+    return None
+
+
 def boot_excalibur_command_center(home: Path) -> tuple[bool, str]:
     """Phase: Excalibur Command Center (apps/excalibur-cmd-1) for S26 Ultra over Tailscale."""
     port = int(os.environ.get("EXCALIBUR_CMD_PORT", "3010"))
@@ -728,7 +751,9 @@ def boot_excalibur_command_center(home: Path) -> tuple[bool, str]:
     s26_url = f"http://{ts_ip}:{port}"
 
     if _probe_port("127.0.0.1", port):
-        return True, f"Excalibur Command Center online on :{port} (S26 URL: {s26_url})"
+        https_url = _ensure_tailscale_https_serve(port)
+        display_url = https_url or s26_url
+        return True, f"Excalibur Command Center online on :{port} (S26 URL: {display_url})"
 
     app_dir = home / "apps" / "excalibur-cmd-1"
     server_bundle = app_dir / "dist" / "server.cjs"
@@ -752,7 +777,9 @@ def boot_excalibur_command_center(home: Path) -> tuple[bool, str]:
             if proc.poll() is not None:
                 return False, f"exited immediately (code {proc.returncode})"
             if _probe_port("127.0.0.1", port):
-                return True, f"PID {proc.pid} - Excalibur Command Center Online on :{port} (S26 URL: {s26_url})"
+                https_url = _ensure_tailscale_https_serve(port)
+                display_url = https_url or s26_url
+                return True, f"PID {proc.pid} - Excalibur Command Center Online on :{port} (S26 URL: {display_url})"
             time.sleep(0.25)
         return False, f"spawned PID {proc.pid} but :{port} not reachable yet"
     except Exception as exc:

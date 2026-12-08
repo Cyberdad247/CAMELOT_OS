@@ -12,11 +12,12 @@ def test_boot_excalibur_command_center_already_running(monkeypatch, tmp_path: Pa
     monkeypatch.setenv("EXCALIBUR_CMD_PORT", "3010")
     monkeypatch.setattr(boot_sequence, "_probe_port", lambda host, port: True)
     monkeypatch.setattr(boot_sequence, "_detect_tailscale_ipv4", lambda default_ip="100.118.224.52": "100.118.224.52")
+    monkeypatch.setattr(boot_sequence, "_ensure_tailscale_https_serve", lambda port: f"https://cybertronia.tailcd0c29.ts.net:{port}")
 
     ok, msg = boot_sequence.boot_excalibur_command_center(tmp_path)
     assert ok is True
     assert ":3010" in msg
-    assert "http://100.118.224.52:3010" in msg
+    assert "https://cybertronia.tailcd0c29.ts.net:3010" in msg
 
 
 def test_boot_excalibur_command_center_missing_bundle(monkeypatch, tmp_path: Path) -> None:
@@ -36,6 +37,7 @@ def test_boot_excalibur_command_center_spawns_and_probes(monkeypatch, tmp_path: 
 
     monkeypatch.setenv("EXCALIBUR_CMD_PORT", "3010")
     monkeypatch.setattr(boot_sequence, "_detect_tailscale_ipv4", lambda default_ip="100.118.224.52": "100.118.224.52")
+    monkeypatch.setattr(boot_sequence, "_ensure_tailscale_https_serve", lambda port: None)
     monkeypatch.setattr(boot_sequence.shutil, "which", lambda name: "node")
 
     probe_calls = {"n": 0}
