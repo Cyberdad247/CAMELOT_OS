@@ -375,3 +375,7 @@ hive-core/telemetry/telemetry_buffer.json
 *.err
 *.out
 
+
+# Quarantined secrets / HITL artifacts
+CAMELOT_DefenseGrid_Quarantine/
+

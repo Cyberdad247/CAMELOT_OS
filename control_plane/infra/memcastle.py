@@ -68,10 +68,14 @@ class MemCastle:
         self.dim = dim
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        # check_same_thread=False lets the connection back a single-threaded HTTP
-        # service (cognitive_service) whose handler runs in a different thread than
-        # construction. Requests are serialized, so there is no concurrent access.
-        self.db = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        # check_same_thread=False lets the connection back the threaded HTTP
+        # service (cognitive_service); callers serialize writes via _LOCK while
+        # WAL + busy_timeout prevent SQLITE_BUSY under concurrent access.
+        self.db = sqlite3.connect(str(self.db_path), timeout=5.0, check_same_thread=False)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=NORMAL")
+        self.db.execute("PRAGMA busy_timeout=5000")
+        self.db.execute("PRAGMA temp_store=MEMORY")
         self.db.enable_load_extension(True)
         sqlite_vec.load(self.db)
         self.db.enable_load_extension(False)

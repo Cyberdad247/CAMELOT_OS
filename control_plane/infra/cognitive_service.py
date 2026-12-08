@@ -36,11 +36,13 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -64,6 +66,79 @@ cybertronia_compile = _load("cybertronia_compile")
 GF = graphify.Graphify()
 BRIDGE = mcsync._DEFAULT_BRIDGE          # patchable in tests
 _LOCK = threading.Lock()                  # serializes all SQLite access
+
+# --- Config surface (persisted to disk so settings survive a restart) ---
+CONFIG_PATH = Path(os.environ.get(
+    "COGNITIVE_CONFIG_PATH",
+    str(_CP.parent.parent / "03_VAULT" / "runtime_state" / "cognitive_config.json"),
+))
+DEFAULT_CONFIG = {"sync_interval": 0.0, "sync_query": "Periodic Camelot-OS state sync."}
+_CONFIG_LOCK = threading.Lock()
+
+
+def load_config() -> dict:
+    with _CONFIG_LOCK:
+        try:
+            return {**DEFAULT_CONFIG, **json.loads(CONFIG_PATH.read_text(encoding="utf-8"))}
+        except Exception:
+            return dict(DEFAULT_CONFIG)
+
+
+def save_config(updates: dict) -> dict:
+    with _CONFIG_LOCK:
+        try:
+            current = {**DEFAULT_CONFIG, **json.loads(CONFIG_PATH.read_text(encoding="utf-8"))}
+        except Exception:
+            current = dict(DEFAULT_CONFIG)
+        current.update({k: v for k, v in updates.items() if k in DEFAULT_CONFIG})
+        CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CONFIG_PATH.write_text(json.dumps(current, indent=2), encoding="utf-8")
+        return current
+
+
+# --- Fleet status (the Bifrost-bridge process view feeding the 3D UI) ---
+DAEMONS = [
+    {"name": "go_router", "url": "http://127.0.0.1:8077/healthz", "role": "SSE rune router (Go)"},
+    {"name": "bifrost_sidecar", "url": "http://127.0.0.1:8011/", "role": "Bifrost bridge (Go)"},
+    {"name": "cognitive_service", "url": None, "role": "Graphify/MemCastle/sync (Python)"},
+]
+
+
+def _probe(url, timeout: float = 2.0) -> bool:
+    if url is None:
+        return True
+    try:
+        urllib.request.urlopen(url, timeout=timeout)
+        return True
+    except urllib.error.HTTPError:
+        return True
+    except Exception:
+        return False
+
+
+def fleet_daemons() -> list[dict]:
+    return [{"name": d["name"], "role": d["role"], "up": _probe(d["url"])} for d in DAEMONS]
+
+
+def tailnet_nodes() -> dict:
+    try:
+        raw = subprocess.run(["tailscale", "status", "--json"],
+                             capture_output=True, text=True, timeout=6).stdout
+        data = json.loads(raw)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}", "nodes": []}
+
+    def fmt(n: dict, is_self: bool) -> dict:
+        host = n.get("HostName") or (n.get("DNSName", "") or "").split(".")[0]
+        return {"name": host, "ip": (n.get("TailscaleIPs") or [None])[0],
+                "os": n.get("OS"), "online": bool(n.get("Online", is_self)), "self": is_self}
+
+    nodes = []
+    if data.get("Self"):
+        nodes.append(fmt(data["Self"], True))
+    for peer in (data.get("Peer") or {}).values():
+        nodes.append(fmt(peer, False))
+    return {"tailnet": data.get("MagicDNSSuffix"), "nodes": nodes}
 
 # ── Cybertronia 3D Graph Sync Forge — Phase 4 SSE stub (additive) ─────────────
 # When Phase 1 audit is green (35/35 PASS, FIX-1..FIX-4 reviewer-approved) but
@@ -231,6 +306,12 @@ class Handler(BaseHTTPRequestHandler):
                 items = GF.mc.count()
             self._send(200, {"status": "ok", "vault_items": items,
                              "cloud_reachable": ok, "cloud": reason})
+        elif u.path == "/fleet":
+            with _LOCK:
+                items = GF.mc.count()
+            ok, reason = mcsync._cloud_ok(BRIDGE)
+            self._send(200, {"daemons": fleet_daemons(), "tailnet": tailnet_nodes(),
+                             "vault_items": items, "cloud_reachable": ok, "cloud": reason})
         elif u.path == "/search":
             query = (q.get("q") or [""])[0]
             k = int((q.get("k") or ["5"])[0])
@@ -240,6 +321,8 @@ class Handler(BaseHTTPRequestHandler):
             with _LOCK:
                 results = GF.mc.search(query, k=k)
             self._send(200, {"query": query, "results": results})
+        elif u.path == "/config":
+            self._send(200, load_config())
         elif self._dispatch_cybertronia_graph(u.path):
             return
         else:
@@ -271,6 +354,23 @@ class Handler(BaseHTTPRequestHandler):
             with _LOCK:
                 result = mcsync.sync(GF.mc, query, bridge=BRIDGE)
             self._send(200, result)
+        elif u.path == "/config":
+            if "sync_interval" in data:
+                try:
+                    if isinstance(data["sync_interval"], bool):
+                        raise TypeError
+                    data["sync_interval"] = float(data["sync_interval"])
+                except (TypeError, ValueError):
+                    self._send(400, {"error": "sync_interval must be a number"})
+                    return
+                if data["sync_interval"] < 0:
+                    self._send(400, {"error": "sync_interval must be >= 0"})
+                    return
+            if "sync_query" in data:
+                if not isinstance(data["sync_query"], str) or not data["sync_query"].strip():
+                    self._send(400, {"error": "sync_query must be a non-empty string"})
+                    return
+            self._send(200, save_config(data))
         else:
             self._send(404, {"error": "not found"})
 
@@ -386,8 +486,15 @@ def _scheduler_loop(interval: float):
             pass  # never let the scheduler crash the service
 
 
+class _ThreadedCognitiveServer(ThreadingHTTPServer):
+    """Concurrent HTTP server so slow /forage or /sync calls never block /healthz or /search."""
+
+    daemon_threads = True
+    allow_reuse_address = True
+
+
 def serve(addr: str = "127.0.0.1", port: int = 8090) -> HTTPServer:
-    return HTTPServer((addr, port), Handler)
+    return _ThreadedCognitiveServer((addr, port), Handler)
 
 
 def main():

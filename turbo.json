@@ -8,6 +8,14 @@
     "typecheck": {
       "dependsOn": ["^build"]
     },
+    "lint": {
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**", "tests/**", "package.json", "tsconfig.json", "vitest.config.*"],
+      "outputs": []
+    },
     "dev": {
       "cache": false,
       "persistent": true

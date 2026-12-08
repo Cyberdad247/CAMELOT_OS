@@ -232,7 +232,11 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--producer-path",
-        default=str(base / "control_plane" / "cybertronia_compile.py"),
+        default=str(
+            base / "control_plane" / "infra" / "cybertronia_compile.py"
+            if (base / "control_plane" / "infra" / "cybertronia_compile.py").exists()
+            else base / "control_plane" / "cybertronia_compile.py"
+        ),
         help="Path to the Python producer (default: %(default)s)",
     )
     p.add_argument(

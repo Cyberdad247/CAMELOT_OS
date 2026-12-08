@@ -10,6 +10,7 @@ gates, or the root `AGENTS.md` constitution.
 ## Runtime Charter
 
 - Read `AGENTS.md` first, then this file, before Codex-led Camelot work.
+- For Cybertronia bare-metal node work (No-Docker Law), align with `control_plane/cybertronia.node.env`, `docs/plans/2026-06-10-cybertron-dawning-harness.md`, and `docs/architecture/CYBERTRONIA_APEX_MAX_LIVING_ARCHITECTURE.md`.
 - Prefer live Camelot surfaces over narrative claims: `awaken`, `//STATUS`,
   `control_plane.harness`, runtime manifests, tests, and logs.
 - Execute concrete changes through scoped patches and verified commands.

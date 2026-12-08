@@ -51,14 +51,16 @@ unused_mut = "warn"
 [profile.dev]
 opt-level = 0
 debug = 0
-codegen-units = 1
+# Use default parallel codegen-units so 32-crate dev builds scale across CPU cores.
 
 # Release: smaller kinetic binaries for mesh distribution (cribo/rotel ship to edge nodes)
+# Thin LTO cuts peak linker RAM on 8 GB hosts while preserving near-fat-LTO binary size.
 [profile.release]
-lto = true
+lto = "thin"
+strip = "symbols"
 codegen-units = 1
 
 [profile.test]
 opt-level = 1
 debug = 0
-codegen-units = 1
+# Use default parallel codegen-units for fast multi-core test compilation.

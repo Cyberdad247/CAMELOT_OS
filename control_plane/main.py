@@ -10,6 +10,7 @@ No direct filesystem, subprocess, or network I/O permitted here.
 from __future__ import annotations
 
 import asyncio
+from collections import deque
 import importlib.util
 import json
 import os
@@ -110,13 +111,28 @@ class ToolResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 class MCPClient:
-    """HTTP client for Kinetic Edge MCP servers. No local execution."""
+    """Pooled HTTP client for Kinetic Edge MCP servers. No local execution."""
 
-    def __init__(self, base_url: str = "http://127.0.0.1:3001"):
+    def __init__(self, base_url: str = "http://127.0.0.1:3001", timeout: float = 30.0):
         self.base_url = base_url
+        self.timeout = timeout
+        self._client: Optional[httpx.AsyncClient] = None
+
+    def _get_client(self) -> httpx.AsyncClient:
+        if self._client is None or self._client.is_closed:
+            self._client = httpx.AsyncClient(
+                timeout=self.timeout,
+                limits=httpx.Limits(max_connections=50, max_keepalive_connections=20),
+            )
+        return self._client
+
+    async def aclose(self) -> None:
+        if self._client is not None and not self._client.is_closed:
+            await self._client.aclose()
+        self._client = None
 
     async def call_tool(self, request: ToolRequest) -> ToolResponse:
-        """Send a tool request to the Kinetic Edge MCP server."""
+        """Send a tool request to the Kinetic Edge MCP server over a pooled connection."""
         msg = A2AMessage(
             type=MessageType.TOOL_REQUEST,
             source="control_plane",
@@ -124,25 +140,25 @@ class MCPClient:
             payload=request.model_dump(),
         )
         try:
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                resp = await client.post(
-                    f"{self.base_url}/tool/{request.tool_name}",
-                    json=msg.model_dump(),
-                )
-                data = resp.json()
-                # Handle PDG blocks (HTTP 403)
-                if resp.status_code == 403:
-                    return ToolResponse(
-                        tool_name=request.tool_name,
-                        success=False,
-                        error=data.get("error", "PDG BLOCKED"),
-                    )
-                resp.raise_for_status()
+            client = self._get_client()
+            resp = await client.post(
+                f"{self.base_url}/tool/{request.tool_name}",
+                json=msg.model_dump(),
+            )
+            data = resp.json()
+            # Handle PDG blocks (HTTP 403)
+            if resp.status_code == 403:
                 return ToolResponse(
                     tool_name=request.tool_name,
-                    success=True,
-                    result=data.get("result"),
+                    success=False,
+                    error=data.get("error", "PDG BLOCKED"),
                 )
+            resp.raise_for_status()
+            return ToolResponse(
+                tool_name=request.tool_name,
+                success=True,
+                result=data.get("result"),
+            )
         except Exception as e:
             return ToolResponse(
                 tool_name=request.tool_name,
@@ -172,7 +188,9 @@ class ControlPlane:
             soul_router=self.soul_router,
             deerflow=self.deerflow,
         )
-        self.message_log: list[A2AMessage] = []
+        max_log = int(os.environ.get("CAMELOT_MAX_MESSAGE_LOG", "1000"))
+        self.message_log: deque[A2AMessage] = deque(maxlen=max(1, max_log))
+        self._cartridge_cache: dict[str, tuple[float, str]] = {}
 
         # Titanium Law: verify weight lock on boot
         assert self.soul_router.verify_weight_lock(), (
@@ -189,22 +207,36 @@ class ControlPlane:
                     privacy = 0.0
         return privacy
 
-    def _load_active_cartridge(self) -> str:
-        active_path = Path(".camelot/active_cartridge.txt")
-        if not active_path.exists():
-            return ""
+    def _read_cached_text(self, path: Path) -> Optional[str]:
+        """Read UTF-8 text with an mtime-keyed cache to avoid redundant disk I/O."""
         try:
-            active_name = active_path.read_text(encoding="utf-8").strip().upper()
-        except Exception:
-            return ""
-        if not active_name:
-            return ""
-        path = Path(f".camelot/cartridges/{active_name}.md")
-        if not path.exists():
-            return ""
+            mtime = path.stat().st_mtime
+        except OSError:
+            return None
+        key = str(path)
+        cached = self._cartridge_cache.get(key)
+        if cached is not None and cached[0] == mtime:
+            return cached[1]
         try:
             content = path.read_text(encoding="utf-8")
         except Exception:
+            return None
+        if len(self._cartridge_cache) >= 64:
+            self._cartridge_cache.clear()
+        self._cartridge_cache[key] = (mtime, content)
+        return content
+
+    def _load_active_cartridge(self) -> str:
+        active_path = Path(".camelot/active_cartridge.txt")
+        active_raw = self._read_cached_text(active_path)
+        if not active_raw:
+            return ""
+        active_name = active_raw.strip().upper()
+        if not active_name:
+            return ""
+        path = Path(f".camelot/cartridges/{active_name}.md")
+        content = self._read_cached_text(path)
+        if content is None:
             return ""
         logger.info("ACTIVE_CARTRIDGE_LOADED", name=active_name)
         return f"\n--- ACTIVE CARTRIDGE: {active_name} ---\n{content}\n"
@@ -215,13 +247,12 @@ class ControlPlane:
         cartridge_context = "" if matches else self._load_active_cartridge()
         for name in matches:
             path = Path(f".camelot/cartridges/{name}.md")
-            if path.exists():
-                try:
-                    content = path.read_text(encoding="utf-8")
-                    cartridge_context += f"\n--- CARTRIDGE: {name} ---\n{content}\n"
-                    logger.info("CARTRIDGE_LOADED", name=name)
-                except Exception as exc:
-                    logger.info("CARTRIDGE_LOAD_FAILED", name=name, error=str(exc))
+            content = self._read_cached_text(path)
+            if content is not None:
+                cartridge_context += f"\n--- CARTRIDGE: {name} ---\n{content}\n"
+                logger.info("CARTRIDGE_LOADED", name=name)
+            elif path.exists():
+                logger.info("CARTRIDGE_LOAD_FAILED", name=name, error="read_failed")
         return cartridge_context
 
     def _cloud_policy_check(

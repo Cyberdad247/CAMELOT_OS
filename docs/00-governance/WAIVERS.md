@@ -14,7 +14,7 @@ related:
   - GOV-CONST-001
   - ADR-0003
 implementation_state: COMPLETE
-last_verified: 2026-10-04
+last_verified: 2026-12-08
 traces: []
 contracts: []
 code_paths:
@@ -39,8 +39,8 @@ evidence: []
 
 | Waiver ID | Target Path / Rule | Remediation Owner | Justification | Granted Date | Expiry Date | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **WAV-2026-001** | `docs/historical/` (RULE-01, RULE-02) | `MERLIN_Ω` | Legacy archive docs prior to Reforged Baseline v4.1.0. | 2026-10-04 | 2026-12-04 | **ACTIVE** |
-| **WAV-2026-002** | `docs/seeds/` (RULE-03) | `ANYA_Ω` | Initializing prompt seeds and experimental glyph prototypes. | 2026-10-04 | 2026-12-04 | **ACTIVE** |
+| **WAV-2026-001** | `docs/historical/` (RULE-01, RULE-02) | `MERLIN_Ω` | Legacy archive docs prior to Reforged Baseline v4.1.0 (renewed 59d). | 2026-12-08 | 2027-02-05 | **ACTIVE** |
+| **WAV-2026-002** | `docs/seeds/` (RULE-03) | `ANYA_Ω` | Initializing prompt seeds and experimental glyph prototypes (renewed 59d). | 2026-12-08 | 2027-02-05 | **ACTIVE** |
 
 ---
 

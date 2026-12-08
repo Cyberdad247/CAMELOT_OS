@@ -1,0 +1,28 @@
+# CAMELOT-OS Graft Context Graph Ignore Rules
+# Excludes archives, vendored mirrors, runtime state, and build artifacts
+# so graft build/map stay fast and low-RAM on 8 GB bare-metal hosts.
+
+99_ARCHIVE/
+99_HISTORY/
+02_FORGE/KINETIC_ARMORY/
+02_FORGE/generated/
+03_VAULT/runtime_state/
+03_VAULT/KINETIC_REFERENCES/
+KINETIC_REFERENCES/
+LLM-Apps-Ref/
+omniroute_sandbox/
+data/
+logs/
+dist/
+build/
+target/
+node_modules/
+.venv/
+.worktrees/
+.colony/
+.cache/
+.pytest_cache/
+.pytest_temp/
+.ruff_cache/
+.turbo/
+CAMELOT_DefenseGrid_Quarantine/

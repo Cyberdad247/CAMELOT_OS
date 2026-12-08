@@ -26,3 +26,26 @@ Run the following test execution scripts inside the CI/CD pipeline on every comm
 ### D. Voice Action Execution (`npm run test:voice`)
 - **Test:** Emit a JSON payload resembling `{ type: "VOICE_COMMAND", payload: "add transaction 15000" }` via a test client.
 - **Assertion:** Verify that the global portfolio valuation state changes from `$14.2M` to `$14,215,000` inside the next broadcast frame.
+
+---
+
+## 3. CYBERTRONIA BARE-METAL & WORLDTREE VERIFICATION GATES (NO-DOCKER LAW)
+
+Cybertronia operates strictly bare-metal (no Docker daemon) under Global Law 03 (Node ≤ 4,096 MB / Server ≤ 8,192 MB). Verify before promoting Cybertronia or WorldTree changes:
+
+- **MemCastle WAL & Threaded Cognitive Service:**
+  ```powershell
+  .venv\Scripts\python.exe -m pytest tests/test_memcastle.py tests/test_memcastle_sync.py tests/test_cognitive_service.py tests/test_cognitive_mcp.py -q
+  ```
+- **PageKeeper Process-Tree RAM Governance & Colony CLI:**
+  ```powershell
+  .venv\Scripts\python.exe -m pytest tests/test_squire_pagekeeper.py tests/test_squires_colony_cli.py -q
+  ```
+- **Cybertronia Lockbox & Probes:**
+  - `scripts/cybertronia_lockbox_ci.py` (lockbox integrity & secret hygiene)
+  - `scripts/cybertronia_cyber_probes.py` (live endpoint & daemon probes)
+  - `control_plane/infra/cybertronia_audit.py` (node baseline & drift audit)
+- **WorldTree & Ecosystem Sync:**
+  - `python scripts/sync_ecosystem.py` → `alignment_status: SYNCHRONIZED`, `scarcity_protocol: PASS`
+  - `python -m control_plane.camelot_cli ledger reconcile` → `mirrors_aligned: true`
+

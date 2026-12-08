@@ -229,6 +229,10 @@ class ProbeServerInProcess:
             self.httpd.server_close()
         except Exception:
             pass
+        try:
+            self.svc.GF.mc.close()
+        except Exception:
+            pass
         self._scratch_dir.cleanup()
 
     def base(self) -> str:

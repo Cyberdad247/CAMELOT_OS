@@ -202,14 +202,8 @@ def _mark_done(task_id: str) -> None:
     with open(DONE_FILE, "a", encoding="utf-8") as f:
         f.write(task_id + "\n")
 
-def _read_queue(done: set[str]) -> list[QueueTask]:
-    if not QUEUE_FILE.exists():
-        return []
+def _parse_queue_lines(lines: list[str], done: set[str]) -> list[QueueTask]:
     tasks: list[QueueTask] = []
-    try:
-        lines = QUEUE_FILE.read_text(encoding="utf-8").splitlines()
-    except Exception:
-        return []
     for line in lines:
         line = line.strip()
         if not line:
@@ -232,6 +226,46 @@ def _read_queue(done: set[str]) -> list[QueueTask]:
         except Exception:
             pass
     return sorted(tasks, key=lambda t: t.priority)
+
+
+def _read_queue(done: set[str]) -> list[QueueTask]:
+    if not QUEUE_FILE.exists():
+        return []
+    try:
+        lines = QUEUE_FILE.read_text(encoding="utf-8").splitlines()
+    except Exception:
+        return []
+    return _parse_queue_lines(lines, done)
+
+
+def _read_queue_since(done: set[str], offset: int) -> tuple[list[QueueTask], int]:
+    """Incrementally read newly appended complete JSONL lines from byte `offset`."""
+    try:
+        size = QUEUE_FILE.stat().st_size
+    except OSError:
+        return [], 0
+    if size < offset:
+        offset = 0  # queue file was rotated or truncated
+    if size == offset:
+        return [], offset
+    try:
+        with open(QUEUE_FILE, "rb") as f:
+            f.seek(offset)
+            chunk = f.read(size - offset)
+    except OSError:
+        return [], offset
+    last_nl = chunk.rfind(b"\n")
+    if last_nl == -1:
+        # Handle single trailing line without newline only when starting at EOF?
+        # Keep offset conservative if mid-write, or parse complete lines on next tick.
+        if offset == 0 and chunk.strip():
+            text = chunk.decode("utf-8", errors="replace")
+            return _parse_queue_lines([text], done), offset + len(chunk)
+        return [], offset
+    complete = chunk[: last_nl + 1]
+    new_offset = offset + len(complete)
+    lines = complete.decode("utf-8", errors="replace").splitlines()
+    return _parse_queue_lines(lines, done), new_offset
 
 
 def _queue_depth() -> tuple[int, int]:
@@ -883,11 +917,40 @@ def _probe_ollama() -> bool:
         return False
 
 
+_LEAN_HOST_DOWNSHIFT: dict[str, str] = {
+    "qwen2.5-coder:7b": "qwen2.5-coder:3b",
+    "qwen2.5:7b": "qwen2.5:3b",
+}
+_LEAN_HOST_CACHE: Optional[bool] = None
+
+
+def _is_lean_ram_host() -> bool:
+    """Return True on <= 8 GB bare-metal hosts (or CAMELOT_RAM_TIER=lean) to respect Law 03."""
+    global _LEAN_HOST_CACHE
+    tier = os.environ.get("CAMELOT_RAM_TIER", "").strip().lower()
+    if tier == "lean":
+        return True
+    if tier in ("server", "full", "apex"):
+        return False
+    if _LEAN_HOST_CACHE is not None:
+        return _LEAN_HOST_CACHE
+    try:
+        from squires.pagekeeper import SquirePageKeeper
+        total_mb, _, _, _ = SquirePageKeeper.get_system_memory()
+        _LEAN_HOST_CACHE = total_mb <= 8500.0
+    except Exception:
+        _LEAN_HOST_CACHE = False
+    return _LEAN_HOST_CACHE
+
+
 def _ollama_model_for(knight: str) -> str:
     override = os.environ.get("OLLAMA_MODEL", "")
     if override:
         return override
-    return _KNIGHT_OLLAMA_MODEL.get(knight.lower(), _DEFAULT_OLLAMA_MODEL)
+    model = _KNIGHT_OLLAMA_MODEL.get(knight.lower(), _DEFAULT_OLLAMA_MODEL)
+    if _is_lean_ram_host():
+        return _LEAN_HOST_DOWNSHIFT.get(model, model)
+    return model
 
 
 def _exec_ollama(task: QueueTask, dry_run: bool, auto_approve: bool = False) -> str:
@@ -1247,20 +1310,40 @@ def run_once_parallel(dry_run: bool, auto_approve: bool,
     return processed
 
 
-def run_watch(dry_run: bool, auto_approve: bool, poll_s: float = 3.0, limit: int = 0) -> None:
-    _log(f"[WORKER] Watching {QUEUE_FILE} (poll={poll_s}s) — Ctrl+C to stop")
+def run_watch(dry_run: bool, auto_approve: bool, poll_s: float = 3.0,
+              limit: int = 0, parallel: bool = False, concurrency: int = 4) -> None:
+    mode = f"parallel(concurrency={concurrency})" if parallel else "sequential"
+    _log(f"[WORKER] Watching {QUEUE_FILE} (poll={poll_s}s, mode={mode}) — Ctrl+C to stop")
     done = _load_done()
+    offset = 0
+    pending: list[QueueTask] = []
     try:
         while True:
-            tasks = _read_queue(done)
+            new_tasks, offset = _read_queue_since(done, offset)
+            if new_tasks:
+                pending.extend(new_tasks)
+                pending.sort(key=lambda t: t.priority)
             if limit > 0:
-                tasks = tasks[:limit]
-            for task in tasks:
-                _log(f"[WORKER] -> {task.id} | {task.knight} | {task.directive[:50]}")
-                result = _dispatch(task, dry_run=dry_run, auto_approve=auto_approve)
-                _log(f"[WORKER] OK {task.id} result={result}")
-                _mark_done(task.id)
-                done.add(task.id)
+                tasks, pending = pending[:limit], pending[limit:]
+            else:
+                tasks, pending = pending, []
+            if tasks and parallel:
+                async def _gather_batch(batch: list[QueueTask]) -> list[tuple[str, str]]:
+                    sem = asyncio.Semaphore(max(1, concurrency))
+                    return list(await asyncio.gather(
+                        *[_dispatch_async(t, dry_run, auto_approve, sem) for t in batch]
+                    ))
+                for task_id, result in asyncio.run(_gather_batch(tasks)):
+                    _log(f"[WORKER] OK {task_id} result={result}")
+                    _mark_done(task_id)
+                    done.add(task_id)
+            else:
+                for task in tasks:
+                    _log(f"[WORKER] -> {task.id} | {task.knight} | {task.directive[:50]}")
+                    result = _dispatch(task, dry_run=dry_run, auto_approve=auto_approve)
+                    _log(f"[WORKER] OK {task.id} result={result}")
+                    _mark_done(task.id)
+                    done.add(task.id)
             time.sleep(poll_s)
     except KeyboardInterrupt:
         _log("[WORKER] Stopped by user")
@@ -1321,7 +1404,14 @@ def main() -> None:
             run_once(dry_run=args.dry_run, auto_approve=args.auto_approve, limit=args.limit)
         return
 
-    run_watch(dry_run=args.dry_run, auto_approve=args.auto_approve, poll_s=args.poll, limit=args.limit)
+    run_watch(
+        dry_run=args.dry_run,
+        auto_approve=args.auto_approve,
+        poll_s=args.poll,
+        limit=args.limit,
+        parallel=args.parallel,
+        concurrency=args.concurrency,
+    )
 
 
 if __name__ == "__main__":

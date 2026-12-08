@@ -7,6 +7,8 @@ status: live
 
 # [KOA REALM]: ISOMORPHIC MULTIPLAYER ARCHITECTURE (v2.0)
 
+> **Scope Note (Cybertronia Cross-Reference):** This document covers the **KOA Realm v2.0** frontend/PWA architecture. For the canonical **Cybertronia Bare-Metal / WorldTree** blueprint, see [`docs/architecture/CYBERTRONIA_APEX_MAX_LIVING_ARCHITECTURE.md`](architecture/CYBERTRONIA_APEX_MAX_LIVING_ARCHITECTURE.md) and the 17 Web5 Department Cartridge blueprints under `03_VAULT/runtime_state/open_notebook/cartridges/`.
+
 ## 1. The Isomorphic Action Layer
 
 - Framework target: `@agent-native/core`.

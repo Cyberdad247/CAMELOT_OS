@@ -45,6 +45,8 @@ class MemoryAuditStatus:
     pressure_detected: bool
     action_taken: str
     reclaimed_mb: float = 0.0
+    node_tree_working_set_mb: float = 0.0
+    node_tree_process_count: int = 1
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -57,9 +59,12 @@ class SquirePageKeeper:
         self,
         node_ceiling_mb: float = NODE_MAX_RAM_MB,
         pressure_threshold_pct: float = DEFAULT_PRESSURE_THRESHOLD_PCT,
+        trim_cooldown_s: float = 15.0,
     ) -> None:
         self.node_ceiling_mb = node_ceiling_mb
         self.pressure_threshold_pct = pressure_threshold_pct
+        self.trim_cooldown_s = trim_cooldown_s
+        self._last_trim_monotonic: float = 0.0
 
     @staticmethod
     def get_system_memory() -> Tuple[float, float, float, float]:
@@ -174,8 +179,93 @@ class SquirePageKeeper:
         reclaimed = max(0.0, round(before - after, 2))
         return reclaimed
 
-    def trim_system_working_sets(self, max_procs: int = 150) -> Tuple[int, float]:
-        """Iterates accessible user processes and empties stale working sets."""
+    @staticmethod
+    def get_descendant_pids(root_pid: Optional[int] = None) -> List[int]:
+        """Returns all descendant PIDs of `root_pid` (excluding `root_pid` itself)."""
+        root = root_pid or os.getpid()
+        children_by_parent: Dict[int, List[int]] = {}
+
+        if platform.system() == "Windows":
+            TH32CS_SNAPPROCESS = 0x00000002
+
+            class PROCESSENTRY32W(ctypes.Structure):
+                _fields_ = [
+                    ("dwSize", ctypes.c_ulong),
+                    ("cntUsage", ctypes.c_ulong),
+                    ("th32ProcessID", ctypes.c_ulong),
+                    ("th32DefaultHeapID", ctypes.POINTER(ctypes.c_ulong)),
+                    ("th32ModuleID", ctypes.c_ulong),
+                    ("cntThreads", ctypes.c_ulong),
+                    ("th32ParentProcessID", ctypes.c_ulong),
+                    ("pcPriClassBase", ctypes.c_long),
+                    ("dwFlags", ctypes.c_ulong),
+                    ("szExeFile", ctypes.c_wchar * 260),
+                ]
+
+            kernel32 = ctypes.windll.kernel32
+            snap = kernel32.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
+            if snap and snap != ctypes.c_void_p(-1).value:
+                try:
+                    entry = PROCESSENTRY32W()
+                    entry.dwSize = ctypes.sizeof(PROCESSENTRY32W)
+                    if kernel32.Process32FirstW(snap, ctypes.byref(entry)):
+                        while True:
+                            children_by_parent.setdefault(entry.th32ParentProcessID, []).append(
+                                entry.th32ProcessID
+                            )
+                            if not kernel32.Process32NextW(snap, ctypes.byref(entry)):
+                                break
+                finally:
+                    kernel32.CloseHandle(snap)
+        elif platform.system() == "Linux":
+            proc_root = Path("/proc")
+            try:
+                for p in proc_root.iterdir():
+                    if not p.name.isdigit():
+                        continue
+                    try:
+                        stat_txt = (p / "stat").read_text(encoding="utf-8")
+                        rparen = stat_txt.rfind(")")
+                        if rparen != -1:
+                            fields = stat_txt[rparen + 2 :].split()
+                            ppid = int(fields[1])
+                            children_by_parent.setdefault(ppid, []).append(int(p.name))
+                    except Exception:
+                        continue
+            except Exception:
+                pass
+
+        descendants: List[int] = []
+        stack = list(children_by_parent.get(root, ()))
+        seen = {root}
+        while stack:
+            pid = stack.pop()
+            if pid in seen:
+                continue
+            seen.add(pid)
+            descendants.append(pid)
+            stack.extend(children_by_parent.get(pid, ()))
+        return descendants
+
+    def get_process_tree_memory(self, root_pid: Optional[int] = None) -> Tuple[float, List[int]]:
+        """Returns (aggregate_working_set_mb, [root_pid, *descendant_pids])."""
+        root = root_pid or os.getpid()
+        pids = [root] + self.get_descendant_pids(root)
+        total_mb = 0.0
+        for pid in pids:
+            total_mb += self.get_process_memory(pid)
+        return round(total_mb, 2), pids
+
+    def trim_system_working_sets(
+        self, max_procs: int = 150, scope: str = "camelot"
+    ) -> Tuple[int, float]:
+        """Trims working sets safely.
+
+        Default `scope='camelot'` trims only descendant Camelot-OS worker processes
+        instead of indiscriminately emptying 150 unrelated host processes (which
+        causes page-fault storms under RAM pressure). Pass `scope='all'` to opt in
+        to host-wide trimming.
+        """
         if platform.system() != "Windows":
             return 0, 0.0
 
@@ -185,39 +275,47 @@ class SquirePageKeeper:
         PROCESS_SET_QUOTA = 0x0100
         PROCESS_QUERY_INFORMATION = 0x0400
 
-        # Enumerate PIDs
-        a_pids = (ctypes.c_ulong * 1024)()
-        cb_needed = ctypes.c_ulong()
         trimmed_count = 0
         current_pid = os.getpid()
+        target_pids: List[int] = []
 
-        if psapi.EnumProcesses(ctypes.byref(a_pids), ctypes.sizeof(a_pids), ctypes.byref(cb_needed)):
-            n_pids = cb_needed.value // ctypes.sizeof(ctypes.c_ulong)
-            for i in range(min(n_pids, max_procs)):
-                pid = a_pids[i]
-                if pid in (0, 4, current_pid):
-                    continue
-                h_proc = kernel32.OpenProcess(PROCESS_SET_QUOTA | PROCESS_QUERY_INFORMATION, False, pid)
-                if h_proc:
-                    try:
-                        if psapi.EmptyWorkingSet(h_proc):
-                            trimmed_count += 1
-                    except Exception:
-                        pass
-                    finally:
-                        kernel32.CloseHandle(h_proc)
+        if scope == "all":
+            a_pids = (ctypes.c_ulong * 1024)()
+            cb_needed = ctypes.c_ulong()
+            if psapi.EnumProcesses(ctypes.byref(a_pids), ctypes.sizeof(a_pids), ctypes.byref(cb_needed)):
+                n_pids = cb_needed.value // ctypes.sizeof(ctypes.c_ulong)
+                target_pids = [
+                    a_pids[i]
+                    for i in range(min(n_pids, max_procs))
+                    if a_pids[i] not in (0, 4, current_pid)
+                ]
+        else:
+            target_pids = self.get_descendant_pids(current_pid)[:max_procs]
 
-        time.sleep(0.2)
+        for pid in target_pids:
+            h_proc = kernel32.OpenProcess(PROCESS_SET_QUOTA | PROCESS_QUERY_INFORMATION, False, pid)
+            if h_proc:
+                try:
+                    if psapi.EmptyWorkingSet(h_proc):
+                        trimmed_count += 1
+                except Exception:
+                    pass
+                finally:
+                    kernel32.CloseHandle(h_proc)
+
+        if trimmed_count > 0:
+            time.sleep(0.05)
         _, after_free, _, _ = self.get_system_memory()
         reclaimed = max(0.0, round(after_free - before_free, 2))
         return trimmed_count, reclaimed
 
     def audit(self) -> MemoryAuditStatus:
-        """Takes a point-in-time audit of system and process memory against Global Law 03."""
+        """Takes a point-in-time audit of system and process-tree memory against Global Law 03."""
         total_mb, free_mb, used_mb, pct = self.get_system_memory()
         proc_mb = self.get_process_memory()
+        tree_mb, tree_pids = self.get_process_tree_memory()
 
-        node_compliant = proc_mb <= self.node_ceiling_mb
+        node_compliant = tree_mb <= self.node_ceiling_mb
         pressure = pct >= self.pressure_threshold_pct
 
         return MemoryAuditStatus(
@@ -232,6 +330,8 @@ class SquirePageKeeper:
             pressure_detected=pressure,
             action_taken="AUDIT_ONLY",
             reclaimed_mb=0.0,
+            node_tree_working_set_mb=tree_mb,
+            node_tree_process_count=len(tree_pids),
         )
 
     def govern(self, force_trim: bool = False) -> MemoryAuditStatus:
@@ -240,16 +340,25 @@ class SquirePageKeeper:
 
         action = "NO_ACTION_REQUIRED"
         reclaimed = 0.0
+        now = time.monotonic()
+        cooldown_active = (
+            not force_trim
+            and self._last_trim_monotonic > 0.0
+            and (now - self._last_trim_monotonic) < self.trim_cooldown_s
+        )
 
-        if force_trim or status.pressure_detected or not status.node_compliant:
+        if (force_trim or status.pressure_detected or not status.node_compliant) and not cooldown_active:
             # 1. Trim own process
             reclaimed_self = self.trim_self()
 
-            # 2. Trim system working sets if system is under pressure or force requested
-            trimmed_procs, reclaimed_sys = self.trim_system_working_sets()
+            # 2. Trim Camelot descendant working sets only (no host-wide page-fault storm)
+            trimmed_procs, reclaimed_sys = self.trim_system_working_sets(scope="camelot")
             reclaimed = round(reclaimed_self + reclaimed_sys, 2)
+            self._last_trim_monotonic = now
 
-            action = f"TRIM_EXECUTED (self: {reclaimed_self}MB, {trimmed_procs} procs: {reclaimed_sys}MB)"
+            action = f"TRIM_EXECUTED (self: {reclaimed_self}MB, {trimmed_procs} child procs: {reclaimed_sys}MB)"
+        elif cooldown_active:
+            action = "COOLDOWN_SKIPPED"
 
         # Re-evaluate
         final_status = self.audit()
