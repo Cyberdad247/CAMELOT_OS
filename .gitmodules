@@ -1,0 +1,6 @@
+[submodule ".agent/cartridges/omni-forge"]
+	path = .agent/cartridges/omni-forge
+	url = https://github.com/Cyberdad247/arthurian-omni-forge.git
+[submodule "Velocity"]
+	path = Velocity
+	url = https://github.com/Cyberdad247/Velocity.git
