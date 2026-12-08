@@ -8929,3 +8929,11 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `pytest test_sir_kay_dkesi_runes.py: 8 passed (88/88 across all 9 rune suites); doc_check.py run-all: 4/4 PASS`
 - **Tag**: SSOT_FIX
+---
+## [2026-12-08] Forge CLAUDE.md & CODEX.md with Bare-Metal Preflight Architecture
+- **Actor**: ANYA
+- **Scope**:
+  - CLAUDE.md, CODEX.md
+- **Verification performed**:
+  - `doc_check.py run-all: 4/4 PASS; aligned with AGENTS.md, pre-flight.md (v10001-CYBERTRONIA), harness.md, No-Docker Law, and modular runic_router`
+- **Tag**: FORGE_DOCS
