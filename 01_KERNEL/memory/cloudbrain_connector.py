@@ -712,13 +712,28 @@ class HermesCloudBrainSystem:
             (hermes_prime_path, "HERMES_PRIME", "28f89cb6-5048-4b5d-9e94-376082d24744", "0x28F89CB650484B5D9E94376082D24744"),
             (sir_hermes_path, "SIR_HERMES", "5dc31b8d-169d-4d4d-ab90-d12724fca720", "0x5DC31B8D169D4D4DAB90D12724FCA720"),
         ]:
-            existing = []
+            rows: List[Dict[str, Any]] = []
             if tissue_path.exists():
                 try:
-                    existing = json.loads(tissue_path.read_text(encoding="utf-8"))
+                    loaded = json.loads(tissue_path.read_text(encoding="utf-8"))
+                    if isinstance(loaded, list):
+                        rows = [row for row in loaded if isinstance(row, dict)]
+                    elif isinstance(loaded, dict):
+                        rows = [loaded]
                 except Exception:
-                    existing = []
-            base_entry = existing[0] if (isinstance(existing, list) and existing) else {}
+                    rows = []
+
+            # A living tissue is an append-log, not a snapshot: the cohort sync
+            # owns only its summary row, while registry artifacts written by the
+            # integration syncs (honcho_memory_engine, multivoice_router_engine,
+            # ...) must survive instead of being replaced wholesale.
+            base_entry = next(
+                (row for row in rows if row.get("knight_id") == kid and not row.get("artifact_type")),
+                None,
+            )
+            if base_entry is None:
+                base_entry = {}
+                rows.insert(0, base_entry)
             base_entry["knight_id"] = kid
             base_entry["cloudbrain_uuid"] = uuid
             base_entry["spark_id"] = spark
@@ -726,9 +741,9 @@ class HermesCloudBrainSystem:
             base_entry["cloudbrain_cohort"] = self.hermes_cohort
             base_entry["skill_cohort"] = self.skill_cohort
             base_entry["sync_status"] = "CLOUDBRAIN_COHORT_SYNCHRONIZED"
-            base_entry["evolution_generation"] = base_entry.get("evolution_generation", 1) + 1
+            base_entry["evolution_generation"] = int(base_entry.get("evolution_generation", 1)) + 1
             base_entry["updated_at"] = timestamp
-            tissue_path.write_text(json.dumps([base_entry], indent=2), encoding="utf-8")
+            tissue_path.write_text(json.dumps(rows[:200], indent=2), encoding="utf-8")
 
         # Write skills living tissue
         skills_entry = {

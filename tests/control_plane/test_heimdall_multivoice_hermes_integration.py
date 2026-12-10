@@ -98,7 +98,13 @@ def test_open_notebook_tissues_integrity():
     # 3. VPS Hub tissue
     vps_tissue = json.loads((state_dir / "vps_hub_kvm563_tissue.json").read_text(encoding="utf-8"))
     assert vps_tissue[0].get("co_guardian") == "SIR_HEIMDALL"
-    assert vps_tissue[0].get("services", {}).get("multivoice_router") == 7680
+    # The router is guarded by SIR_HEIMDALL but is NOT deployed on KVM563:
+    # verified on-box 2026-09-23 (no unit, no listener, no container), which is
+    # why the fabricated :7680 entry was removed. Pin the truthful map so it
+    # cannot regress into claiming a port that isn't listening.
+    services = vps_tissue[0].get("services", {})
+    assert "multivoice_router" not in services
+    assert services.get("bifrost_gateway") == 3001
 
 
 def test_multivoice_status_and_route_dispatch():

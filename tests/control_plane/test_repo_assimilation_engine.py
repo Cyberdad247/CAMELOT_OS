@@ -16,6 +16,7 @@ Validates:
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 from control_plane.infra.repo_assimilation_engine import (
@@ -169,13 +170,48 @@ def test_runic_commands_assimilation_dispatch():
     assert meta.get("schema_compliant") is True
 
 
-def test_purge_merged_branches_functionality():
+def _git(cwd: Path, *args: str) -> str:
+    res = subprocess.run(["git", *args], cwd=str(cwd), capture_output=True, text=True, check=True)
+    return res.stdout.strip()
+
+
+def _seed_hub_checkout(root: Path) -> Path:
+    """Build a throwaway hub checkout: `main`, one merged `feature/*`, and a bare origin.
+
+    `apps/camelot-vps-hub` is a vendored artifact drop with no `.git`, so the purge
+    engine (which is pure git plumbing) can only be exercised against a real
+    repository. Seeding one keeps the test offline and independent of any clone.
+    """
+    remote = root / "origin.git"
+    repo = root / "camelot-vps"
+    subprocess.run(["git", "init", "--bare", str(remote)], capture_output=True, check=True)
+    subprocess.run(["git", "init", "-b", "main", str(repo)], capture_output=True, check=True)
+    _git(repo, "config", "user.email", "crucible@camelot.local")
+    _git(repo, "config", "user.name", "Merlin Crucible")
+    _git(repo, "remote", "add", "origin", str(remote))
+
+    (repo / "README.md").write_text("# Camelot VPS hub\n", encoding="utf-8")
+    _git(repo, "add", "README.md")
+    _git(repo, "commit", "-m", "seed main")
+    _git(repo, "push", "-u", "origin", "main")
+
+    _git(repo, "checkout", "-b", "feature/merged-cartridge")
+    (repo / "cartridge.txt").write_text("merged payload\n", encoding="utf-8")
+    _git(repo, "add", "cartridge.txt")
+    _git(repo, "commit", "-m", "feature work")
+    _git(repo, "push", "-u", "origin", "feature/merged-cartridge")
+    _git(repo, "checkout", "main")
+    _git(repo, "merge", "--no-ff", "-m", "merge feature", "feature/merged-cartridge")
+    _git(repo, "push", "origin", "main")
+    return repo
+
+
+def test_purge_merged_branches_functionality(tmp_path: Path):
     """Verify branch purge engine correctly detects merged branches and respects protected lists."""
     engine = RepoAssimilationEngine()
-    staging_path = REPO_ROOT / ".camelot" / "staging" / "repos" / "Camelot-VPS"
-    target = staging_path if staging_path.exists() else HUB_DIR
+    target = _seed_hub_checkout(tmp_path)
 
-    # Dry run purge
+    # Dry run purge: detects the merged feature branch, deletes nothing.
     res = engine.purge_merged_branches(
         local_path=target,
         base_branch="main",
@@ -188,9 +224,13 @@ def test_purge_merged_branches_functionality():
     assert "main" in res["protected"]
     assert "HEAD" in res["protected"]
     assert "origin/main" in res["protected"]
+    assert res["purged_remote"] == ["feature/merged-cartridge"]
     # All identified remote branches should be feature branches
     for b in res["purged_remote"]:
         assert b.startswith("feature/")
+    # A dry run must not touch the repository.
+    assert "feature/merged-cartridge" in _git(target, "branch", "--list", "feature/merged-cartridge")
+    assert "feature/merged-cartridge" in _git(target, "branch", "-r", "--list", "origin/feature/merged-cartridge")
 
 
 def test_purge_branches_runic_dispatch():
