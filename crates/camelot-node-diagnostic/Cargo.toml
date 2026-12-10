@@ -1,0 +1,13 @@
+[package]
+name = "camelot-node-diagnostic"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native decision core for the Lukas Omega Cybertronia node boot diagnostic: Pantheon parsing, knight post evaluation, architecture digest and boot-over-boot diff."
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+
+[lints]
+workspace = true

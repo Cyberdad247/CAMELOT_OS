@@ -1,0 +1,12 @@
+[package]
+name = "camelot-edge-mcp"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native guard and JSON-RPC core for the Hermes edge hardware MCP server: Tailscale CGNAT guard, action allowlist, SIR_GHOST secret scan and tool catalog."
+
+[dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

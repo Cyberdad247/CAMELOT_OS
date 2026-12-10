@@ -11,10 +11,12 @@ keeps serving an older stdin/stdout contract and the shim dies with a confusing
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
 
 def newest_source_mtime(crate_dir: Path) -> float:
@@ -37,6 +39,17 @@ def _is_fresh(binary: Path, newest_source: float) -> bool:
         return binary.stat().st_mtime >= newest_source
     except OSError:
         return False
+
+
+def call_native(repo_root: Path, crate: str, env_var: str, op: str, **payload: Any) -> dict[str, Any]:
+    """Run one native crate operation over its JSON stdin/stdout contract."""
+    proc = subprocess.run(
+        [str(resolve_native(repo_root, crate, env_var))],
+        input=json.dumps({"op": op, **payload}), capture_output=True, text=True,
+        encoding="utf-8", errors="replace")
+    if proc.returncode != 0 or not proc.stdout.strip():
+        raise RuntimeError(f"{crate} core {op} failed (rc={proc.returncode}): {proc.stderr.strip()}")
+    return json.loads(proc.stdout)
 
 
 def resolve_native(repo_root: Path, crate: str, env_var: str) -> Path:

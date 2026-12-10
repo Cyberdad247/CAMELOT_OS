@@ -1,0 +1,13 @@
+[package]
+name = "camelot-reforge"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native reconciliation core for the Cybertronia reforge sync: Merlin Crucible gates, provenance digest, delta diff and outbox parse."
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+
+[lints]
+workspace = true

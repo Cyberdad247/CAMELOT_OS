@@ -390,6 +390,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "camelot-edge-mcp"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "camelot-grimoire-dag"
 version = "0.1.0"
 
@@ -476,6 +483,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "camelot-node-diagnostic"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "camelot-pqcrypto"
 version = "400.1.0"
 dependencies = [
@@ -486,6 +501,14 @@ dependencies = [
  "ml-kem",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "camelot-reforge"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
