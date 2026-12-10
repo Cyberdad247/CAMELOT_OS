@@ -30,6 +30,7 @@ members = [
     "crates/camelot-layerfs",
     "crates/camelot-worldtree-watcher",
     "crates/camelot-lang-gate",
+    "crates/camelot-mnemosyne-sort",
     "crates/camelot-supervisor",
     "crates/camelot-journal",
     "crates/camelot-karen",

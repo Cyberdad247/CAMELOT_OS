@@ -1,0 +1,12 @@
+[package]
+name = "camelot-mnemosyne-sort"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Lady Mnemosyne deterministic multi-notebook relevance scorer (WorldTree Arch-Librarian core)."
+
+[dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

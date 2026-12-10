@@ -460,6 +460,13 @@ name = "camelot-merlin-harness"
 version = "0.1.0"
 
 [[package]]
+name = "camelot-mnemosyne-sort"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "camelot-pqcrypto"
 version = "400.1.0"
 dependencies = [
