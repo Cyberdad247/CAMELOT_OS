@@ -33,6 +33,32 @@ def test_mesh_bridge_rejects_blank_environment_tokens(monkeypatch):
     assert is_mesh_request_authorized({"x-camelot-token": "any-token"}) is False
 
 
+def test_per_node_tokens_are_accepted_alongside_the_shared_token(monkeypatch):
+    """`MESH_BRIDGE_NODE_TOKENS` lets one node be rotated without moving every caller."""
+    monkeypatch.setenv("MESH_BRIDGE_TOKEN", "shared-token")
+    monkeypatch.setenv("MESH_BRIDGE_NODE_TOKENS", "cybertronia=node-secret, ,broken,=x")
+
+    assert is_mesh_request_authorized({"x-camelot-token": "node-secret"}) is True
+    assert is_mesh_request_authorized({"x-camelot-token": "shared-token"}) is True
+    assert is_mesh_request_authorized({"x-camelot-token": "node-secre"}) is False
+    assert is_mesh_request_authorized({"x-camelot-token": ""}) is False
+
+
+def test_malformed_node_token_entries_do_not_grant_a_blank_token(monkeypatch):
+    monkeypatch.delenv("MESH_BRIDGE_TOKEN", raising=False)
+    monkeypatch.setenv("MESH_BRIDGE_NODE_TOKENS", " , = ,cybertronia= ")
+
+    assert is_mesh_request_authorized({"x-camelot-token": ""}) is False
+    assert is_mesh_request_authorized({"x-camelot-token": " "}) is False
+
+
+def test_a_non_ascii_token_header_is_rejected_not_raised(monkeypatch):
+    """compare_digest raises TypeError on non-ASCII str; a header must not fault the route."""
+    monkeypatch.setenv("MESH_BRIDGE_TOKEN", "shared-token")
+
+    assert is_mesh_request_authorized({"x-camelot-token": "ключ"}) is False
+
+
 def test_edge_endpoint_rejects_missing_signed_envelope(monkeypatch):
     monkeypatch.delenv("CAMELOT_EDGE_PUBLIC_KEYS_JSON", raising=False)
 

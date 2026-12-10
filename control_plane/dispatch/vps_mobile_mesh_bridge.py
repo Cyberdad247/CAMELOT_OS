@@ -231,6 +231,25 @@ def load_mesh_topology() -> dict:
     }
     return attach_vps_hermes_links(topology)
 
+def _mesh_tokens() -> tuple[str, ...]:
+    """Tokens the mesh bridge accepts.
+
+    `MESH_BRIDGE_TOKEN` is the shared secret every caller has historically used.
+    `MESH_BRIDGE_NODE_TOKENS` adds per-node tokens (`name=<token>,name=<token>`) so
+    one node can be rotated or revoked without disturbing the others or the shared
+    token. Malformed entries are ignored rather than rejecting the whole list.
+    """
+    tokens: list[str] = []
+    legacy = os.getenv("MESH_BRIDGE_TOKEN", "").strip()
+    if legacy:
+        tokens.append(legacy)
+    for entry in os.getenv("MESH_BRIDGE_NODE_TOKENS", "").split(","):
+        name, separator, value = entry.partition("=")
+        if separator and name.strip() and value.strip():
+            tokens.append(value.strip())
+    return tuple(tokens)
+
+
 def is_mesh_request_authorized(headers: dict, client_addr: str = "127.0.0.1") -> bool:
     """Require runtime mesh token OR valid Warp Gate Forever Keypass (Lady Alexandria / Heimdall)."""
     # 1. Warp Gate Forever Keypass check
@@ -245,12 +264,14 @@ def is_mesh_request_authorized(headers: dict, client_addr: str = "127.0.0.1") ->
         except Exception:
             pass
 
-    # 2. Legacy mesh token check
-    expected = os.getenv("MESH_BRIDGE_TOKEN", "").strip()
+    # 2. Mesh token check: the shared token plus any per-node token
     provided = headers.get("x-camelot-token", "").strip()
-    if expected and provided and hmac.compare_digest(provided, expected):
-        return True
-    return False
+    if not provided:
+        return False
+    # Compared as bytes: compare_digest raises TypeError on non-ASCII str, so a
+    # request carrying a non-ASCII header would fault instead of returning 401.
+    candidate = provided.encode("utf-8")
+    return any(hmac.compare_digest(candidate, token.encode("utf-8")) for token in _mesh_tokens())
 
 
 def is_tailnet_bind_host(host: str) -> bool:

@@ -27,11 +27,29 @@ DEFAULT_HUB_BIFROST_URL = "http://100.110.180.18:3001"
 DEFAULT_HUB_MESH_URL = "http://100.110.180.18:8095"
 
 
+def _node_token_path() -> Path:
+    """Node-local Hub credential, alongside the other `~/.camelot/` secrets."""
+    home = os.environ.get("CAMELOT_HOME") or str(Path.home() / ".camelot")
+    return Path(home) / "hub.token"
+
+
+def _credential_token() -> str:
+    """Read this node's Hub token from disk; empty when absent or unreadable.
+
+    Env still wins, so a rotation can be exercised without rewriting the file and a
+    unit that injects the token keeps working unchanged.
+    """
+    try:
+        return _node_token_path().read_text(encoding="ascii").strip()
+    except (FileNotFoundError, PermissionError, UnicodeDecodeError, IsADirectoryError):
+        return ""
+
+
 def auth_headers() -> dict[str, str]:
-    """Build the Hub auth header set from the environment token ladder."""
+    """Build the Hub auth header set from the environment token ladder or the node file."""
     headers = {"Accept": "application/json"}
     token = (os.environ.get("CAMELOT_HUB_TOKEN") or os.environ.get("MESH_BRIDGE_TOKEN")
-             or os.environ.get("BIFROST_API_TOKEN") or "").strip()
+             or os.environ.get("BIFROST_API_TOKEN") or "").strip() or _credential_token()
     if token:
         headers["x-camelot-token"] = token
     if lease := (os.environ.get("CAMELOT_LEASE_ID") or "").strip():
