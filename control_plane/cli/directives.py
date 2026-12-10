@@ -16,7 +16,6 @@ from control_plane.cli.constants import (
 from control_plane.cli.renderer import _progress
 from control_plane.cli.tasks import _run_sarda, _run_task, _stream_sarda_progress
 
-
 # ---------------------------------------------------------------------------
 # Bare swarm directive
 # ---------------------------------------------------------------------------

@@ -58,8 +58,9 @@ _NO_COMMIT: bool = False
 # ── Paths ─────────────────────────────────────────────────────────────────────
 
 HOME       = Path(os.environ.get("CAMELOT_OS_HOME", Path.home() / "CAMELOT_OS")).resolve()
-QUEUE_FILE = HOME / "logs" / "harness_queue.jsonl"
-DONE_FILE  = HOME / "logs" / "worker_done.txt"
+QUEUE_FILE      = HOME / "logs" / "harness_queue.jsonl"
+SQLITE_QUEUE_DB = HOME / "logs" / "harness_queue.db"
+DONE_FILE       = HOME / "logs" / "worker_done.txt"
 LOG_FILE   = HOME / "logs" / "worker.log"
 PYTHON     = HOME / ".venv" / "Scripts" / "python.exe"
 if not PYTHON.exists():
@@ -1272,6 +1273,75 @@ def run_once(dry_run: bool, auto_approve: bool, limit: int = 0) -> int:
     return processed
 
 
+def run_once_sqlite(
+    dry_run: bool,
+    auto_approve: bool,
+    limit: int = 0,
+    db_path: Path | None = None,
+    worker_id: str = "worker-1",
+) -> int:
+    """Drain eligible jobs from SQLiteJobQueue once, atomically claiming each job."""
+    from control_plane.infra.sqlite_queue import SQLiteJobQueue
+
+    target_db = db_path or SQLITE_QUEUE_DB
+    queue = SQLiteJobQueue(target_db)
+    keeper = None
+    try:
+        from squires.pagekeeper import SquirePageKeeper
+        keeper = SquirePageKeeper()
+    except Exception:
+        keeper = None
+
+    processed = 0
+    try:
+        while True:
+            if limit > 0 and processed >= limit:
+                break
+            job = queue.claim(worker_id)
+            if job is None:
+                break
+
+            priority = int(job.get("priority", 2))
+            if keeper is not None:
+                admitted, _rec_conc, reason = keeper.can_admit(priority=priority)
+                if not admitted:
+                    _log(
+                        f"[WORKER][SQLITE] BACKPRESSURE shed {job['id']} "
+                        f"(P{priority}): {reason}"
+                    )
+                    queue.fail(job["id"], f"backpressure:{reason}")
+                    break
+
+            raw_payload = job.get("payload")
+            payload = raw_payload if isinstance(raw_payload, dict) else {}
+            task = QueueTask(
+                id=job["id"],
+                knight=job["knight"],
+                directive=job["directive"],
+                priority=priority,
+                submitted=str(job.get("created_at", "")),
+                retries=max(0, int(job.get("attempts", 1)) - 1),
+                source=str(payload.get("source", "")),
+                type=str(payload.get("type", "")),
+                payload=payload,
+            )
+
+            _log(f"[WORKER][SQLITE] -> {task.id} | {task.knight} | {task.directive[:50]}")
+            try:
+                result = _dispatch(task, dry_run=dry_run, auto_approve=auto_approve)
+                queue.complete(job["id"])
+                _log(f"[WORKER][SQLITE] OK {task.id} result={result}")
+                processed += 1
+            except Exception as exc:
+                status = queue.fail(job["id"], str(exc))
+                _log(f"[WORKER][SQLITE] FAIL {task.id} status={status} err={exc}")
+    finally:
+        queue.close()
+
+    _log(f"[WORKER][SQLITE] Done — processed {processed} task(s)")
+    return processed
+
+
 async def _dispatch_async(task: QueueTask, dry_run: bool, auto_approve: bool,
                           sem: asyncio.Semaphore) -> tuple[str, str]:
     """Wrap synchronous _dispatch in a thread pool slot for parallel execution."""
@@ -1401,8 +1471,10 @@ def main() -> None:
                     help="LLM backend: auto (Anthropic->Ollama->dry), anthropic, ollama (default: auto)")
     ap.add_argument("--no-commit",    action="store_true", help="Skip git commit after file-apply")
     ap.add_argument("--parallel",     action="store_true", help="Dispatch tasks concurrently via asyncio")
-    ap.add_argument("--concurrency",  type=int, default=4, metavar="N",
+    ap.add_argument("--concurrency",   type=int, default=4, metavar="N",
                     help="Max concurrent tasks when --parallel is set (default 4)")
+    ap.add_argument("--queue-backend", choices=["jsonl", "sqlite"], default="jsonl",
+                    help="Queue storage backend: jsonl (default) or sqlite")
     args = ap.parse_args()
 
     global _BACKEND, _NO_COMMIT
@@ -1431,7 +1503,13 @@ def main() -> None:
         return
 
     if args.once:
-        if args.parallel:
+        if args.queue_backend == "sqlite":
+            run_once_sqlite(
+                dry_run=args.dry_run,
+                auto_approve=args.auto_approve,
+                limit=args.limit,
+            )
+        elif args.parallel:
             run_once_parallel(dry_run=args.dry_run, auto_approve=args.auto_approve,
                               limit=args.limit, concurrency=args.concurrency)
         else:

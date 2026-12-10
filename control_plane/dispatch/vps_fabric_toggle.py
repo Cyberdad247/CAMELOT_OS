@@ -20,12 +20,17 @@ Includes:
 
 from __future__ import annotations
 
+import ctypes
 import enum
+import http.client
 import json
 import logging
 import os
+import random
 import socket
+import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,6 +40,51 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _STATE_PATH = _REPO_ROOT / "03_VAULT" / "runtime_state" / "vps_fabric_toggle_state.json"
 _TISSUE_PATH = _REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook" / "vps_hub_kvm563_tissue.json"
 _BIFROST_GATEWAY_URL = os.environ.get("BIFROST_GATEWAY_URL", "http://127.0.0.1:3001")
+_WATCHDOG_PIDFILE = _REPO_ROOT / "logs" / "vps_fabric_watchdog.pid"
+
+
+def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    if sys.platform.startswith("win"):
+        try:
+            handle = ctypes.windll.kernel32.OpenProcess(0x1000, 0, pid)
+        except Exception:
+            return False
+        if handle:
+            ctypes.windll.kernel32.CloseHandle(handle)
+            return True
+        return False
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def _health_probe(host: str, port: int, timeout_sec: float, token: str) -> Optional[float]:
+    """GET /health; any non-5xx HTTP answer proves the service is alive."""
+    t0 = time.perf_counter()
+    try:
+        conn = http.client.HTTPConnection(host, port, timeout=timeout_sec)
+        headers = {"X-Camelot-Token": token} if token else {}
+        conn.request("GET", "/health", headers=headers)
+        resp = conn.getresponse()
+        resp.read()
+        conn.close()
+        if resp.status < 500:
+            return round((time.perf_counter() - t0) * 1000, 2)
+    except (OSError, http.client.HTTPException):
+        return None
+    return None
+
+
+def _tcp_probe(host: str, port: int, timeout_sec: float) -> bool:
+    try:
+        with socket.create_connection((host, port), timeout=timeout_sec):
+            return True
+    except (socket.timeout, OSError, ConnectionRefusedError):
+        return False
 
 
 class TopologyMode(str, enum.Enum):
@@ -70,6 +120,8 @@ class TopologyConfig:
     telephony_alpn_port: int = 443
     audiosocket_port: int = 8791
     cellular_sms_gateway_url: str = "http://100.106.246.126:8080"
+    restore_success_threshold: int = 2
+    restore_success_streak: int = 0
 
 
 class DynamicTopologyManager:
@@ -155,6 +207,8 @@ class DynamicTopologyManager:
                     telephony_alpn_port=data.get("telephony_alpn_port", 443),
                     audiosocket_port=data.get("audiosocket_port", 8791),
                     cellular_sms_gateway_url=data.get("cellular_sms_gateway_url", "http://100.106.246.126:8080"),
+                    restore_success_threshold=data.get("restore_success_threshold", 2),
+                    restore_success_streak=data.get("restore_success_streak", 0),
                 )
             except Exception as e:
                 logging.warning(f"Error loading topology config: {e}. Generating default.")
@@ -173,6 +227,8 @@ class DynamicTopologyManager:
             telephony_alpn_port=443,
             audiosocket_port=8791,
             cellular_sms_gateway_url="http://100.106.246.126:8080",
+            restore_success_threshold=2,
+            restore_success_streak=0,
         )
         self._save(cfg)
         return cfg
@@ -181,7 +237,9 @@ class DynamicTopologyManager:
         if cfg:
             self.config = cfg
         data = asdict(self.config)
-        self.state_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        tmp = self.state_file.with_suffix(f".json.tmp.{os.getpid()}")
+        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        os.replace(tmp, self.state_file)
 
     def set_topology_mode(self, mode: TopologyMode | str) -> Dict[str, Any]:
         """Toggle active topology mode between VPS_FOREFRONT, LOCAL_FOREFRONT, or HYBRID."""
@@ -207,6 +265,7 @@ class DynamicTopologyManager:
     def trigger_local_fallback(self, reason: str = "BIFROST_UNREACHABLE") -> Dict[str, Any]:
         """Automatically engage local fallback on Cybertronia if VPS becomes unreachable."""
         self.config.local_fallback_engaged = True
+        self.config.restore_success_streak = 0
         self.config.bifrost_bridge_active = False
         self.config.active_mode = TopologyMode.LOCAL_FOREFRONT
         self.config.forefront_node = "cybertronia"
@@ -224,6 +283,7 @@ class DynamicTopologyManager:
     def restore_vps_forefront(self) -> Dict[str, Any]:
         """Restore VPS forefront architecture once Bifrost Bridge health is confirmed."""
         self.config.local_fallback_engaged = False
+        self.config.restore_success_streak = 0
         self.config.bifrost_bridge_active = True
         return self.set_topology_mode(TopologyMode.VPS_FOREFRONT)
 
@@ -303,27 +363,44 @@ class DynamicTopologyManager:
         timeout_sec: float = 2.0,
     ) -> Dict[str, Any]:
         """
-        Actively probes reachability to VPS Hub via Tailscale IP or public IP fallback.
-        Checks Bifrost gateway (:3001), Mesh Bridge (:8095), or Edge Bus (:8096).
+        Probe VPS reachability in parallel: authenticated HTTP /health
+        handshake first (proves the service is alive, not just a port),
+        raw TCP connect as fallback. All candidates race under one timeout
+        budget instead of serial worst-case stacking.
         """
         if ports is None:
             ports = [3001, 8095, 8096]
 
         candidates = [(tailscale_ip, p) for p in ports] + [(public_ip, p) for p in ports]
+        token = os.environ.get("CAMELOT_VPS_HEALTH_TOKEN", "")
         reachable_endpoint = None
+        probe_kind = None
         latencies_ms: Dict[str, float] = {}
 
-        for host, port in candidates:
-            endpoint_str = f"{host}:{port}"
+        def _probe(host_port: Tuple[str, int]) -> Tuple[str, Optional[str], float]:
+            host, port = host_port
             t0 = time.perf_counter()
-            try:
-                with socket.create_connection((host, port), timeout=timeout_sec):
-                    elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
-                    latencies_ms[endpoint_str] = elapsed_ms
-                    reachable_endpoint = endpoint_str
+            http_ms = _health_probe(host, port, timeout_sec, token)
+            if http_ms is not None:
+                return f"{host}:{port}", "http", http_ms
+            if _tcp_probe(host, port, timeout_sec):
+                return f"{host}:{port}", "tcp", round((time.perf_counter() - t0) * 1000, 2)
+            return f"{host}:{port}", None, -1.0
+
+        executor = ThreadPoolExecutor(max_workers=min(6, len(candidates)))
+        try:
+            futures = [executor.submit(_probe, c) for c in candidates]
+            for fut in as_completed(futures, timeout=timeout_sec + 1.0):
+                endpoint, kind, ms = fut.result()
+                if kind is not None:
+                    reachable_endpoint = endpoint
+                    probe_kind = kind
+                    latencies_ms[endpoint] = ms
                     break
-            except (socket.timeout, OSError, ConnectionRefusedError):
-                continue
+        except TimeoutError:
+            pass
+        finally:
+            executor.shutdown(wait=False)
 
         is_reachable = reachable_endpoint is not None
         now_str = datetime.now(timezone.utc).isoformat()
@@ -334,6 +411,7 @@ class DynamicTopologyManager:
         return {
             "reachable": is_reachable,
             "connected_endpoint": reachable_endpoint,
+            "probe_kind": probe_kind,
             "latencies_ms": latencies_ms,
             "timestamp": now_str,
         }
@@ -343,6 +421,7 @@ class DynamicTopologyManager:
         consecutive_failures: int = 0,
         max_failures: int = 3,
         probe_timeout_sec: float = 2.0,
+        restore_threshold: Optional[int] = None,
     ) -> Tuple[Dict[str, Any], int]:
         """
         Single-step watchdog probe and state reconciliation:
@@ -356,6 +435,21 @@ class DynamicTopologyManager:
         if is_reachable:
             new_failures = 0
             if self.config.local_fallback_engaged:
+                # Restore hysteresis: one lucky probe must not flip the
+                # forefront (flapping protection).
+                self.config.restore_success_streak += 1
+                threshold = max(
+                    1,
+                    restore_threshold if restore_threshold is not None else self.config.restore_success_threshold,
+                )
+                if self.config.restore_success_streak < threshold:
+                    self._save()
+                    return {
+                        "action": "RESTORE_WARMING",
+                        "probe": probe,
+                        "successes": self.config.restore_success_streak,
+                        "threshold": threshold,
+                    }, new_failures
                 restoration = self.restore_vps_forefront()
                 return {
                     "action": "AUTO_RESTORED_VPS_FOREFRONT",
@@ -363,6 +457,7 @@ class DynamicTopologyManager:
                     "topology": restoration,
                 }, new_failures
             else:
+                self.config.restore_success_streak = 0
                 self._save()
                 return {
                     "action": "HEARTBEAT_NOMINAL",
@@ -370,6 +465,7 @@ class DynamicTopologyManager:
                     "mode": self.config.active_mode.value,
                 }, new_failures
         else:
+            self.config.restore_success_streak = 0
             new_failures = consecutive_failures + 1
             if new_failures >= max_failures and not self.config.local_fallback_engaged:
                 fallback = self.trigger_local_fallback(
@@ -396,7 +492,21 @@ class DynamicTopologyManager:
         max_failures: int = 3,
         max_ticks: Optional[int] = None,
     ) -> None:
-        """Runs the continuous automated watchdog loop."""
+        """Runs the continuous automated watchdog loop (singleton-guarded)."""
+        pidfile = _WATCHDOG_PIDFILE
+        if pidfile.exists():
+            try:
+                existing = int(pidfile.read_text(encoding="ascii").strip())
+                if _pid_alive(existing):
+                    logging.info(
+                        f"[DynamicTopologyManager] VPS watchdog already running PID={existing}; refusing duplicate."
+                    )
+                    return
+            except (OSError, ValueError):
+                pass
+        pidfile.parent.mkdir(parents=True, exist_ok=True)
+        pidfile.write_text(str(os.getpid()), encoding="ascii")
+
         consecutive_failures = 0
         ticks = 0
         logging.info(
@@ -415,9 +525,12 @@ class DynamicTopologyManager:
                 ticks += 1
                 if max_ticks is not None and ticks >= max_ticks:
                     break
-                time.sleep(interval_sec)
+                jitter = random.uniform(0.0, min(1.0, interval_sec * 0.25))
+                time.sleep(interval_sec + jitter)
         except KeyboardInterrupt:
             print("[DynamicTopologyManager] Watchdog loop stopped by user.")
+        finally:
+            pidfile.unlink(missing_ok=True)
 
     def get_status(self) -> Dict[str, Any]:
         return asdict(self.config)

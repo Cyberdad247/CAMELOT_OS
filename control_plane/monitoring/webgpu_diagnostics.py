@@ -19,9 +19,8 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
-
 
 MAX_NODE_VRAM_SLICE_MB: float = 256.0
 TARGET_FRAME_TIME_MS: float = 16.667  # 60 FPS

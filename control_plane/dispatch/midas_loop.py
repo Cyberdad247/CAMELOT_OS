@@ -77,8 +77,8 @@ class MidasLoopDispatcher:
 
         simulated_futures = {
             "Aggressive": f"Immediate Omnichannel AI blitz for {company} — sub-100ms voice receptionist capture + daily programmatic AEO saturation.",
-            "Balanced": f"Living orbit Next.js web engine + high-intent search citation indexing + 24/7 calendar booking via Tasha Prime.",
-            "Guerrilla": f"High-density niche authority cluster + automated email sequence targeting high-LTV decision makers.",
+            "Balanced": "Living orbit Next.js web engine + high-intent search citation indexing + 24/7 calendar booking via Tasha Prime.",
+            "Guerrilla": "High-density niche authority cluster + automated email sequence targeting high-LTV decision makers.",
         }
 
         premortem_risks = [

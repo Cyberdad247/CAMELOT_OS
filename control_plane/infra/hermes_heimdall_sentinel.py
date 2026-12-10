@@ -14,22 +14,22 @@ Tailscale mTLS Perimeter, WebRTC Audio Signaling, Z3 Formal Verification).
 
 from __future__ import annotations
 
-import os
-import sys
-import time
 import json
 import logging
+import os
 import subprocess
+import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 # Try importing Z3 verification engine
 try:
-    from control_plane.infra.z3_verify import PatchIntent, verify_patch, Z3Verdict
+    from control_plane.infra.z3_verify import PatchIntent, Z3Verdict, verify_patch
 except ImportError:
     # Standalone fallback when executed in remote VPS directory
     try:
-        from z3_verify import PatchIntent, verify_patch, Z3Verdict  # type: ignore
+        from z3_verify import PatchIntent, Z3Verdict, verify_patch  # type: ignore
     except ImportError:
         verify_patch = None  # type: ignore
 
@@ -53,11 +53,15 @@ LOG = logging.getLogger("HermesHeimdallSentinel")
 try:
     from control_plane.infra.mesh_topology import (
         ABSENT_MESH_NODES as _ABSENT_NODES,
+    )
+    from control_plane.infra.mesh_topology import (
         as_sentinel_inventory,
     )
 except ImportError:  # standalone fallback when executed in remote VPS directory
     from mesh_topology import (  # type: ignore
         ABSENT_MESH_NODES as _ABSENT_NODES,
+    )
+    from mesh_topology import (
         as_sentinel_inventory,
     )
 

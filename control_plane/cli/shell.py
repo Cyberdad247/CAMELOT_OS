@@ -29,8 +29,8 @@ from control_plane.cli.renderer import (
     _identity_lines,
     _model_label,
     _print_json,
-    _provider_label,
     _prompt_text,
+    _provider_label,
     _stream_print,
 )
 from control_plane.cli.session_log import (

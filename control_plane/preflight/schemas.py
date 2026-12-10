@@ -7,14 +7,14 @@ Per docs/architecture/VFS_PREFLIGHT_DESIGN.md §5.3 (per-check JSON) and §5.4
 expected_evidence_class value is rejected pre-execution.
 """
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+
+import hashlib
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
-import hashlib
 
 import yaml
-
 
 EvidenceClass = Literal["CONFIRMED", "REJECTED"]
 CommandType = Literal["python_module", "shell"]

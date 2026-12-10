@@ -2,6 +2,11 @@
 // Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 // Camelot Apex OS — World Tree Watcher CLI & HTTP Telemetry Daemon
 
+// DEPRECATED (2026-12-10): superseded by crates/camelot-worldtree-watcher (Rust).
+// This daemon wrote graph_deltas.jsonl inside a watched root, creating a
+// self-observation amplification loop. Daemon mode exits unless
+// CAMELOT_GO_WATCHER_FORCE=1. --test remains available for reference.
+
 package main
 
 import (
@@ -123,6 +128,12 @@ func main() {
 
 	if *testFlag {
 		os.Exit(runSelfTest())
+	}
+
+	if os.Getenv("CAMELOT_GO_WATCHER_FORCE") != "1" {
+		fmt.Println("[DEPRECATED] Go WorldTreeWatcher superseded by crates/camelot-worldtree-watcher (Rust).")
+		fmt.Println("[DEPRECATED] Set CAMELOT_GO_WATCHER_FORCE=1 to run anyway (not recommended).")
+		return
 	}
 
 	root := findProjectRoot()

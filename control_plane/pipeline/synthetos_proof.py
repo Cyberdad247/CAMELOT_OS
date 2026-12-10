@@ -23,18 +23,14 @@ Guarantees:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import datetime
-from datetime import timezone
 import hashlib
 import json
 import time
+from dataclasses import dataclass, field
+from datetime import timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from control_plane.security.sir_gideon import (
-    GideonVerdict,
-    GideonVerifier,
-)
 from control_plane.security.arthur_resolution import (
     ArthurResolution,
     ArthurResolutionGovernor,
@@ -42,6 +38,10 @@ from control_plane.security.arthur_resolution import (
 from control_plane.security.receipt_chain import (
     Receipt,
     TenantReceiptChain,
+)
+from control_plane.security.sir_gideon import (
+    GideonVerdict,
+    GideonVerifier,
 )
 
 

@@ -16,7 +16,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 LERNDATEI_PATH = REPO_ROOT / ".hive" / "skills" / "lukas_lerndatei.md"

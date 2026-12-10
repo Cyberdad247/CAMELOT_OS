@@ -75,7 +75,7 @@ class HonchoBridge:
         data["updated_at"] = datetime.now(timezone.utc).isoformat()
         _CACHE_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
-    def _http_request(self, method: str, endpoint: str, payload: Optional[dict] = None) -> Tuple[bool, Any]:
+    def _http_request(self, method: str, endpoint: str, payload: Optional[dict] = None) -> tuple[bool, Any]:
         """Perform HTTP request to Honcho server with graceful fallback to local cache."""
         url = f"{self.base_url}/{endpoint.lstrip('/')}"
         data_bytes = json.dumps(payload).encode("utf-8") if payload else None

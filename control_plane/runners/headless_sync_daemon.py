@@ -21,7 +21,6 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
 
 # Optional fcntl import for POSIX (Linux/VPS/Termux) single-instance locking
 try:

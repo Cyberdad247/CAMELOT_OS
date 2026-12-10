@@ -35,8 +35,9 @@ sys.path.insert(0, str(CAMELOT_ROOT))
 sys.path.insert(0, str(CAMELOT_ROOT / "01_KERNEL"))
 sys.path.insert(0, str(CAMELOT_ROOT / "vfs"))
 
-from vfs.notebooklm_client import _open_client
 from memory.cloudbrain_connector import KNIGHT_NOTEBOOKS
+
+from vfs.notebooklm_client import _open_client
 
 LOG = logging.getLogger("AutonomousNotebookArchitect")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -380,13 +381,13 @@ Every response generated within this CloudBrain workspace must conform to zero-t
 This compendium unifies all verified sources of `{title}` into an authoritative, zero-drift technical backplane.
 
 ## Core Pillars
-""" + "\n".join(f"- {p}" for p in profile["core_pillars"]) + f"""
+""" + "\n".join(f"- {p}" for p in profile["core_pillars"]) + """
 
 ## Key Authenticated Foundations (Grade A)
-""" + "\n".join(f"- **{s['title']}** (`{s['id']}`)" for s in audit["grade_a"][:20]) + f"""
+""" + "\n".join(f"- **{s['title']}** (`{s['id']}`)" for s in audit["grade_a"][:20]) + """
 
 ## Technical Frameworks (Grade B)
-""" + "\n".join(f"- **{s['title']}** (`{s['id']}`)" for s in audit["grade_b"][:15]) + f"""
+""" + "\n".join(f"- **{s['title']}** (`{s['id']}`)" for s in audit["grade_b"][:15]) + """
 
 ---
 *Crystallized into VFS and Open-Notebook by Merlin Omega. ⚜️_SOVEREIGN_TRUTH*

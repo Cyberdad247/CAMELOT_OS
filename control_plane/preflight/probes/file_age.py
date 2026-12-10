@@ -7,6 +7,7 @@ Per VFS_PREFLIGHT_DESIGN.md §4 check `northstar_brief_currency`
 this too). Surfaced via probes.file_age_run.py in Task 6.
 """
 from __future__ import annotations
+
 from datetime import datetime, timezone
 from pathlib import Path
 

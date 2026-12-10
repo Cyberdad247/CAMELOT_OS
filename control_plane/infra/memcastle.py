@@ -36,7 +36,7 @@ DEFAULT_DIM = 256
 DEFAULT_DB = Path(
     os.environ.get(
         "MEMCASTLE_DB",
-        str(Path(__file__).resolve().parent.parent / "03_VAULT" / "memory" / "memcastle.db"),
+        str(Path(__file__).resolve().parent.parent.parent / "03_VAULT" / "memory" / "memcastle.db"),
     )
 )
 

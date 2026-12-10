@@ -10,6 +10,7 @@ Per docs/architecture/VFS_PREFLIGHT_DESIGN.md §3.2 and §6.2:
 Rollback path: filesystem-level deletion of the flag (this is intentional).
 """
 from __future__ import annotations
+
 from pathlib import Path
 
 FLAG_FILENAME = "_graduated.flag"

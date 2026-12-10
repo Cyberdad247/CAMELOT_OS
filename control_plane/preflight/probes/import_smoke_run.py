@@ -5,6 +5,7 @@
 --modules takes comma-separated module names.
 """
 from __future__ import annotations
+
 import json
 import sys
 

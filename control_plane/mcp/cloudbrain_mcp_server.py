@@ -6,7 +6,12 @@ Exposes Camelot OS Worldtree Cloudbrain nodes (NotebookLM) to Antigravity CLI,
 Claude Code, and any MCP-compliant agent harness.
 """
 
+import ipaddress
+import json
+import logging
+import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 CAMELOT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -14,22 +19,80 @@ sys.path.insert(0, str(CAMELOT_ROOT))
 sys.path.insert(0, str(CAMELOT_ROOT / "01_KERNEL"))
 sys.path.insert(0, str(CAMELOT_ROOT / "vfs"))
 
+logger = logging.getLogger("camelot.cloudbrain_mcp")
+SYNC_QUEUE_PATH = CAMELOT_ROOT / "03_VAULT" / "runtime_state" / "cloudbrain_sync_queue.jsonl"
+GRAPHITI_VAULT_DIR = CAMELOT_ROOT / "03_VAULT" / "memory" / "graphiti"
+_TAILSCALE_NET = ipaddress.ip_network("100.64.0.0/10")
+
+_KNIGHT_IDENTITY_ALIASES: dict[str, str] = {
+    "SIR_HELIO": "SIR_HELIOS",
+    "HELIOS": "SIR_HELIOS",
+    "HELIO": "SIR_HELIOS",
+    "ANTIGRAVITY": "SIR_HELIOS",
+    "LADY_MNEMOSYNE_\u03a9": "LADY_MNEMOSYNE",
+    "LADY_MNEMOSYNE_OMEGA": "LADY_MNEMOSYNE",
+    "MNEMOSYNE": "LADY_MNEMOSYNE",
+}
+
+
+def _canonical_knight_id(knight_id: str) -> str:
+    norm = str(knight_id or "").strip().upper()
+    return _KNIGHT_IDENTITY_ALIASES.get(norm, norm)
+
+
+def _enqueue_sync_failure(
+    knight_id: str,
+    artifact_type: str,
+    title: str,
+    content: str,
+    error: str,
+) -> None:
+    """Append failed remote CloudBrain write to Mnemosyne's durable JSONL sync queue."""
+    try:
+        SYNC_QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        event = {
+            "event_type": f"cloudbrain_push_{artifact_type}",
+            "knight_id": knight_id,
+            "artifact_type": artifact_type,
+            "title": title,
+            "content": content,
+            "last_error": error,
+            "queued_at": datetime.now(timezone.utc).isoformat(),
+        }
+        with SYNC_QUEUE_PATH.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.warning("Failed to append to cloudbrain_sync_queue.jsonl: %s", exc)
+
+
+def _validate_tailscale_device(device_ip: str) -> tuple[bool, str]:
+    """Enforce Tailscale CGNAT (100.64.0.0/10) allowlist for ADB targets."""
+    host = str(device_ip or "").strip().split(":")[0]
+    try:
+        addr = ipaddress.ip_address(host)
+    except ValueError:
+        return False, f"Invalid IP address: {device_ip!r}"
+    if addr not in _TAILSCALE_NET:
+        return False, f"Target {host} is outside Tailscale CGNAT allowlist (100.64.0.0/10)"
+    return True, host
+
 from mcp.server.fastmcp import FastMCP
 from memory.cloudbrain_connector import (
-    CloudBrainConnector,
     KNIGHT_NOTEBOOKS,
+    CloudBrainConnector,
     list_all_notebooks,
     route_by_domain,
 )
+from memory.graphiti_engine import KnightGraphitiEngine
+
+from control_plane.graphify import extract_triplets
+from control_plane.memcastle import MemCastle
 from vfs.notebooklm_client import (
     NOTEBOOKLM_AVAILABLE,
-    query_notebook_async,
     push_note_async,
     push_source_async,
+    query_notebook_async,
 )
-from control_plane.memcastle import MemCastle
-from control_plane.graphify import extract_triplets
-from memory.graphiti_engine import KnightGraphitiEngine
 
 mcp_server = FastMCP("camelot-cloudbrain")
 
@@ -49,14 +112,14 @@ def route_cloudbrain_by_domain(keywords: list[str]) -> list[str]:
 @mcp_server.tool()
 async def query_cloudbrain(knight_id: str, question: str) -> str:
     """Query a specific Knight Cloudbrain node (eg SIR_BORIS, HERMES_PRIME, BIO_KINETIC_SWARM, ANYA_OMEGA)."""
-    kid = knight_id.upper()
+    kid = _canonical_knight_id(knight_id)
     if NOTEBOOKLM_AVAILABLE:
         try:
             answer = await query_notebook_async(kid, question)
             if answer:
                 return answer
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Async NotebookLM query failed for %s: %s", kid, exc)
     connector = CloudBrainConnector(knight_id=kid)
     answer = connector.query_notebook(question)
     if answer:
@@ -67,39 +130,57 @@ async def query_cloudbrain(knight_id: str, question: str) -> str:
 @mcp_server.tool()
 async def push_cloudbrain_note(knight_id: str, title: str, content: str) -> str:
     """Push an artifact or operational note to a Knight Cloudbrain node and local Open-Notebook tissue."""
-    kid = knight_id.upper()
+    kid = _canonical_knight_id(knight_id)
     connector = CloudBrainConnector(knight_id=kid)
     connector._sync_open_notebook_local("note", title, content)
     ok = False
+    last_error = ""
     if NOTEBOOKLM_AVAILABLE:
         try:
             ok = await push_note_async(kid, title, content)
-        except Exception:
-            pass
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            logger.warning("Async NotebookLM note push failed for %s: %s", kid, last_error)
     if not ok:
-        ok = connector.push_to_notebook(artifact_type="note", content=content, title=title)
+        try:
+            ok = connector.push_to_notebook(
+                artifact_type="note", content=content, title=title, skip_local_sync=True
+            )
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            logger.warning("Fallback NotebookLM note push failed for %s: %s", kid, last_error)
     if ok:
         return f"Successfully pushed note '{title}' to {kid} Cloudbrain."
-    return f"Local tissue mirrored, but remote NotebookLM push skipped/failed for {kid}."
+    _enqueue_sync_failure(kid, "note", title, content, last_error or "remote_notebooklm_push_failed")
+    return f"Local tissue mirrored and queued for retry, but remote NotebookLM push failed for {kid}."
 
 
 @mcp_server.tool()
 async def push_cloudbrain_source(knight_id: str, title: str, content: str) -> str:
     """Push a full text source or code artifact to a Knight Cloudbrain notebook."""
-    kid = knight_id.upper()
+    kid = _canonical_knight_id(knight_id)
     connector = CloudBrainConnector(knight_id=kid)
     connector._sync_open_notebook_local("source", title, content)
     ok = False
+    last_error = ""
     if NOTEBOOKLM_AVAILABLE:
         try:
             ok = await push_source_async(kid, title, content)
-        except Exception:
-            pass
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            logger.warning("Async NotebookLM source push failed for %s: %s", kid, last_error)
     if not ok:
-        ok = connector.push_to_notebook(artifact_type="source", content=content, title=title)
+        try:
+            ok = connector.push_to_notebook(
+                artifact_type="source", content=content, title=title, skip_local_sync=True
+            )
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            logger.warning("Fallback NotebookLM source push failed for %s: %s", kid, last_error)
     if ok:
         return f"Successfully pushed source '{title}' to {kid} Cloudbrain."
-    return f"Local tissue mirrored, but remote NotebookLM source upload skipped/failed for {kid}."
+    _enqueue_sync_failure(kid, "source", title, content, last_error or "remote_notebooklm_push_failed")
+    return f"Local tissue mirrored and queued for retry, but remote NotebookLM source upload failed for {kid}."
 
 
 @mcp_server.tool()
@@ -133,28 +214,36 @@ def graphify_extract(text: str) -> list[dict]:
 
 @mcp_server.tool()
 def assimilation_status() -> dict:
-    """Return status of assimilated intelligence, memory layers, and CloudBrain integrations."""
+    """Return live status of assimilated intelligence, memory layers, and CloudBrain integrations."""
+    mc_count = None
+    mc_status = "OFFLINE"
+    try:
+        mc = MemCastle()
+        try:
+            mc_count = mc.count()
+            mc_status = "ONLINE"
+        finally:
+            mc.close()
+    except Exception as exc:
+        mc_status = f"ERROR: {type(exc).__name__}"
+
+    open_nb_dir = CAMELOT_ROOT / "03_VAULT" / "runtime_state" / "open_notebook"
+    tissue_count = len(list(open_nb_dir.glob("*_tissue.json"))) if open_nb_dir.exists() else 0
     return {
-        "tier_1_context": "Ouroboros WAL / In-Memory Session",
-        "tier_2_vector": "MemCastle sqlite-vec + Graphify NLP Triplet Extractor",
-        "tier_3_cloudbrain": "WorldTree VFS (open_viking://) + NotebookLM CloudBrain",
-        "assimilated_components": [
-            "Understand-Anything (Codebase Knowledge Graph & AST Flow)",
-            "book-to-skill (Procedural Technical Document to Agent Skill)",
-            "codebase-memory-mcp (Photographic AST & Dependency Graph)",
-            "notebooklm-py (Async NotebookLM Client Substrate)",
-            "anything-to-notebooklm (Multi-Source Document & Media Preprocessor)",
-            "notebooklm-mcp (FastMCP CloudBrain Citation & Query Server)"
-        ],
-        "qdrant_rest_cluster": "https://2b135578-55c5-43d0-b82a-f5061f4ff6ee.us-east4-0.gcp.cloud.qdrant.io",
-        "status": "ASSIMILATED_ACTIVE",
+        "tier_1_context": "Redis / Bounded LRU In-Memory Cache (<=64MB)",
+        "tier_2_vector": f"MemCastle sqlite-vec + FTS5 ({mc_status}, items={mc_count})",
+        "tier_3_local_tissue": f"Open-Notebook VFS ({tissue_count} tissues)",
+        "tier_4_cloudbrain": "NotebookLM CloudBrain" + (" (SDK READY)" if NOTEBOOKLM_AVAILABLE else " (SDK OFFLINE)"),
+        "qdrant_url": os.environ.get("QDRANT_URL", "http://127.0.0.1:6333"),
+        "status": "ONLINE" if mc_status == "ONLINE" else "DEGRADED",
     }
 
 
 @mcp_server.tool()
 def graphiti_query(knight_id: str, entity_name: str, limit: int = 25) -> dict:
     """Query a Knight's Graphiti temporal knowledge graph for targeted entity subgraphs, reducing token consumption."""
-    engine = KnightGraphitiEngine(knight_id=knight_id)
+    canonical = _canonical_knight_id(knight_id)
+    engine = KnightGraphitiEngine(knight_id=canonical)
     return engine.query_subgraph(entity_name=entity_name, limit=limit)
 
 
@@ -167,34 +256,41 @@ def graphiti_add_fact(
     source: str = "mcp",
 ) -> str:
     """Add a temporal fact triplet to a Knight's Graphiti knowledge graph."""
-    engine = KnightGraphitiEngine(knight_id=knight_id)
+    canonical = _canonical_knight_id(knight_id)
+    engine = KnightGraphitiEngine(knight_id=canonical)
     fact_id = engine.add_fact(subject=subject, predicate=predicate, object_=object_, source=source)
-    return f"Fact {fact_id} added to {knight_id.upper()} Graphiti knowledge graph."
+    return f"Fact {fact_id} added to {canonical} Graphiti knowledge graph."
 
 
 @mcp_server.tool()
 def graphiti_stats(knight_id: str) -> dict:
     """Get entity, fact count, and database size for a Knight's Graphiti knowledge graph."""
-    engine = KnightGraphitiEngine(knight_id=knight_id)
+    canonical = _canonical_knight_id(knight_id)
+    engine = KnightGraphitiEngine(knight_id=canonical)
     return engine.stats()
 
 
 @mcp_server.tool()
 def cloudbrain_status() -> dict:
-    """Check the health and integration status of NotebookLM and Worldtree Cloudbrain."""
+    """Check the live health and integration status of NotebookLM and Worldtree Cloudbrain."""
     possible_auth_paths = [
         Path.home() / ".notebooklm" / "profiles" / "default" / "storage_state.json",
         Path.home() / ".notebooklm" / "storage_state.json",
-        Path(r"C:\Users\vizio\.notebooklm\profiles\default\storage_state.json"),
-        Path(r"C:\Users\vizio\.notebooklm\storage_state.json"),
     ]
     auth_exists = any(p.exists() for p in possible_auth_paths)
+    graphiti_dbs = list(GRAPHITI_VAULT_DIR.glob("*_graphiti.db")) if GRAPHITI_VAULT_DIR.exists() else []
+    queue_pending = 0
+    if SYNC_QUEUE_PATH.exists():
+        queue_pending = sum(
+            1 for ln in SYNC_QUEUE_PATH.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()
+        )
     return {
         "notebooklm_library_available": NOTEBOOKLM_AVAILABLE,
         "registered_nodes_count": len(KNIGHT_NOTEBOOKS),
         "active_uuid_nodes_count": len(list_all_notebooks()),
         "auth_state_exists": auth_exists,
-        "graphiti_engine_partitioned_knights": len(KNIGHT_NOTEBOOKS),
+        "graphiti_db_files_count": len(graphiti_dbs),
+        "sync_queue_pending": queue_pending,
     }
 
 
@@ -205,15 +301,25 @@ def excalibur_mobile_scrcpy_command(
     audio_opus: bool = True,
 ) -> str:
     """Generate the native scrcpy low-latency command for Excalibur Command Center (S26 Ultra)."""
+    ok, msg = _validate_tailscale_device(device_ip)
+    if not ok:
+        return f"Refused: {msg}"
     audio_flag = "--audio-codec=opus" if audio_opus else "--no-audio"
     return f"scrcpy -s {device_ip} --video-bit-rate {bitrate_mbps}M --max-fps 60 {audio_flag}"
 
 
 @mcp_server.tool()
 def excalibur_adb_tap(x: int, y: int, device_ip: str = "100.106.246.126:5555") -> str:
-    """Inject a tap touch action into the Excalibur mobile sentinel via ADB over Tailscale."""
+    """Inject a tap touch action into the Excalibur mobile sentinel via ADB over Tailscale (gated)."""
+    if os.environ.get("CAMELOT_ALLOW_EXCALIBUR_ADB") != "1":
+        return "Refused: ADB kinetic input requires CAMELOT_ALLOW_EXCALIBUR_ADB=1 (HITL gate)."
+    ok, msg = _validate_tailscale_device(device_ip)
+    if not ok:
+        return f"Refused: {msg}"
+    if not (0 <= int(x) <= 4096 and 0 <= int(y) <= 4096):
+        return f"Refused: coordinates ({x}, {y}) out of valid screen bounds (0..4096)."
     import subprocess
-    cmd = ["adb", "-s", device_ip, "shell", "input", "tap", str(x), str(y)]
+    cmd = ["adb", "-s", device_ip, "shell", "input", "tap", str(int(x)), str(int(y))]
     try:
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
         return f"Tap at ({x}, {y}) dispatched to {device_ip}. Exit: {res.returncode}"
@@ -267,7 +373,7 @@ def crystallize_infinite_context(
     try:
         from merlin.context.merlin_infinite_context import merlin_context
         cat = category if category else None
-        kid = target_knight.upper() if target_knight else None
+        kid = _canonical_knight_id(target_knight) if target_knight else None
         crystal = merlin_context.crystallize(
             raw_text=raw_text,
             title=title,

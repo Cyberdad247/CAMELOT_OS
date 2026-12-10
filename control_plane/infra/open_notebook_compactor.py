@@ -12,14 +12,14 @@ Functions:
 
 from __future__ import annotations
 
+import hashlib
+import json
+import logging
 import os
+import sqlite3
 import sys
 import time
-import json
-import sqlite3
-import hashlib
-import logging
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):

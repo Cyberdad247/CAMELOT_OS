@@ -5,6 +5,7 @@
 Pattern: thin CLI wrapper. --path, --max-age-days; returns JSON.
 """
 from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path

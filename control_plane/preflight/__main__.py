@@ -20,6 +20,7 @@ explicit message to stderr explaining the design rationale per
 ADR 0006 (drop the sovereign escape hatch).
 """
 from __future__ import annotations
+
 import argparse
 import os
 import sys
@@ -28,7 +29,6 @@ from pathlib import Path
 
 from .runner import CatalogError, execute_catalog, load_catalog
 from .state import GraduationFlag
-
 
 FORBIDDEN_ENVS = ("CAMELOT_SKIP_PREFLIGHT", "CAMELOT_BYPASS_PREFLIGHT")
 FORBIDDEN_FLAGS = (

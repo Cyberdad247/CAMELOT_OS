@@ -6,6 +6,7 @@ Pattern: thin CLI wrapper. --roots takes positional roots; calls
 probes.license_header.scan; returns JSON line.
 """
 from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path

@@ -35,6 +35,7 @@ import json
 import os
 import sys
 import time
+
 if sys.platform == "win32":
     try:
         from ctypes import wintypes
@@ -51,6 +52,7 @@ else:
     wintypes = None
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Iterable
 
 # ── Config ────────────────────────────────────────────────────────────────────
@@ -101,7 +103,19 @@ _last_working_set_trim = 0.0
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 
-_state: dict[str, Any] = {"level": None, "findings": ()}
+_state: dict[str, Any] = {"level": None, "findings": (), "last_dashboard_ts": 0.0}
+_probe_cache: dict[str, tuple[float, Any]] = {}
+
+
+def _cached_probe(key: str, ttl_s: float, fn: Any) -> Any:
+    """TTL-cached probe: remote calls must not run on every tick."""
+    now = time.time()
+    hit = _probe_cache.get(key)
+    if hit is not None and (now - hit[0]) < ttl_s:
+        return hit[1]
+    value = fn()
+    _probe_cache[key] = (now, value)
+    return value
 
 
 def _log(msg: str) -> None:
@@ -460,7 +474,7 @@ def ensure_mesh_socket_tunnel(
 def vps_watchtower_probe(
     vps_ip: str = "100.110.180.18",
     port: int = 8095,
-    token: str = "bb2a1f366ba2e057b90de299de6525033bbd988e121222e0a5cd623600fa3f40",
+    token: str = "",
     timeout_s: float = 1.5,
     tunnel_port: int = 18095,
 ) -> dict[str, Any]:
@@ -471,8 +485,8 @@ def vps_watchtower_probe(
     2. Direct Tailscale mesh HTTP (100.110.180.18:8095).
     3. SSH remote command execution fallback.
     """
-    import urllib.request
     import urllib.error
+    import urllib.request
 
     # If running directly on the VPS host, sample locally
     if os.environ.get("CAMELOT_NODE_ROLE") == "VPS_HUB" or not Path("C:/").exists():
@@ -497,7 +511,7 @@ def vps_watchtower_probe(
             "timestamp": _utcnow(),
         }
 
-    token = os.environ.get("MESH_BRIDGE_TOKEN", token)
+    token = token or os.environ.get("CAMELOT_WATCHTOWER_TOKEN") or os.environ.get("MESH_BRIDGE_TOKEN", "")
     probe_headers = {"x-camelot-token": token}
     try:
         from control_plane.security.warp_gate import AlexandriaKeypassVault
@@ -737,6 +751,30 @@ def pagekeeper_rs_probe(home: Path | None = None) -> dict[str, Any]:
     }
 
 
+def glass_fabric_probe(home: Path | None = None) -> dict[str, Any]:
+    """Glass Fabric KAREN status (Capture-Ingest-Audit bridge) for telemetry."""
+    try:
+        from .glass_fabric_karen import load_karen_artifact
+
+        data = load_karen_artifact(home)
+    except Exception as exc:  # noqa: BLE001 -- probe must never raise into tick
+        return {"status": "DEGRADED", "detail": f"{type(exc).__name__}: {exc}"}
+    watchdog = data.get("watchdog", {}) if isinstance(data.get("watchdog"), dict) else {}
+    fold = data.get("fold", {}) if isinstance(data.get("fold"), dict) else {}
+    return {
+        "status": data.get("status", "UNKNOWN"),
+        "mode": data.get("mode", "CIA_CAPTURE_INGEST_AUDIT"),
+        "events_in_batch": data.get("events_in_batch", 0),
+        "total_events": data.get("total_events", 0),
+        "last_sync_utc": data.get("last_sync_utc"),
+        "seq_cursor": data.get("seq_cursor", 0),
+        "lag": data.get("lag", 0),
+        "watcher_alive": watchdog.get("watcher_alive", False),
+        "fold_pending": fold.get("pending", 0),
+        "folded_delta_seq": fold.get("folded_delta_seq", 0),
+    }
+
+
 def _gauge_bar(pct: float, width: int = 20) -> str:
     filled = int(round(width * max(0.0, min(100.0, pct)) / 100.0))
     empty = width - filled
@@ -776,6 +814,9 @@ def render_watchtower_visual(telemetry: dict[str, Any]) -> str:
 
     conform = telemetry.get("conform", {})
     nul_count = len(telemetry.get("nul_findings", []))
+    gf = telemetry.get("glass_fabric", {})
+    gf_status = str(gf.get("status", "STANDBY"))
+    gf_color = "\033[38;2;0;230;118m" if gf_status in ("SYNCED", "IDLE") else ("\033[38;2;255;23;68m" if gf_status == "DEGRADED" else "\033[38;2;255;214;0m")
 
     lines = [
         f"{GOLD}{BOLD}╔════════════════════════════════════════════════════════════════════════════════════════╗{RESET}",
@@ -816,6 +857,12 @@ def render_watchtower_visual(telemetry: dict[str, Any]) -> str:
         f"│  {BOLD}Conform Merkle:{RESET} {GREEN if conform.get('status') == 'CONVERGED' else YELLOW}[● {conform.get('status', 'STANDBY'):<9}]{RESET} Files: {conform.get('file_count', 0):<6} Total: {round(conform.get('total_bytes', 0) / (1024*1024), 1)} MB              │",
         f"│  {BOLD}Alexandria Pass:{RESET}[● GUARDED] 8 Sovereign Forever Keypasses Active (Law 04)                 │",
         f"{GRAY}└────────────────────────────────────────────────────────────────────────────────────────┘{RESET}",
+        "",
+        f"{GRAY}{BOLD}??? [6] GLASS FABRIC KAREN (CAPTURE?INGEST?AUDIT) ????????????????????????????????????{RESET}",
+        f"?  {BOLD}KAREN State:{RESET}    {gf_color}[? {gf_status:<9}]{RESET}  Events(last): {gf.get('events_in_batch', 0):<6} Total: {gf.get('total_events', 0):<8} ?",
+        f"?  {BOLD}Watcher Link:{RESET}   {'ALIVE' if gf.get('watcher_alive') else 'DOWN'}  Lag: {gf.get('lag', 0):<6} Fold-Pending: {gf.get('fold_pending', 0):<4} ?",
+        f"?  {BOLD}Last Ledger Sync:{RESET} {str(gf.get('last_sync_utc') or 'never')[:19]:<19}  Delta Seq: {gf.get('seq_cursor', 0)} ?",
+        f"{GRAY}??????????????????????????????????????????????????????????????????????????????????????????{RESET}",
     ]
     return "\n".join(lines)
 
@@ -1120,6 +1167,26 @@ def export_html_dashboard(telemetry: dict[str, Any], output_path: Path | None = 
     return target
 
 
+class WatchtowerHUD:
+    """HUD sampler used by the HTMX Glass Fabric cockpit (attribute snapshot)."""
+
+    def sample_all(self) -> Any:
+        snap = resource_snapshot(cpu_sample_s=0.2)
+        level = assess(snap, list(_state.get("findings") or []))
+        avail = float(snap.get("physical_available_bytes") or 0)
+        commit_pct = float(snap.get("commit_pct") or 0.0)
+        total = avail / max(0.01, 1.0 - commit_pct / 100.0) if avail > 0 else 0.0
+        return SimpleNamespace(
+            process_ws_mb=float(snap.get("process_working_set_mb") or 0.0),
+            cpu_percent=float(snap.get("cpu_pct") or 0.0),
+            ram_used_mb=round(max(0.0, total - avail) / (1024 * 1024), 1),
+            ram_total_mb=round(total / (1024 * 1024), 1) if total > 0 else 0.0,
+            commit_pct=commit_pct,
+            alert_level=SimpleNamespace(value=level),
+            raw=snap,
+        )
+
+
 def tick(
     cycle: int,
     *,
@@ -1140,7 +1207,7 @@ def tick(
         _state["findings"] = tuple(findings)
 
     level = assess(snapshot, findings)
-    vps_probe = vps_watchtower_probe(timeout_s=1.5)
+    vps_probe = _cached_probe("mesh_vps", 30.0, lambda: vps_watchtower_probe(timeout_s=1.5))
     knights_state = knight_governance_probe(vps_probe)
     rs_governor = pagekeeper_rs_probe(home=base)
 
@@ -1161,6 +1228,7 @@ def tick(
         "knights": knights_state,
         "excalibur_mobile": excalibur_mobile_probe(),
         "memory_governor_rs": rs_governor,
+        "glass_fabric": glass_fabric_probe(home=base),
         "warp_gate": {
             "status": "GUARDED",
             "trinity": ["MERLIN_OMEGA", "LADY_ALEXANDRIA", "SIR_HEIMDALL"],
@@ -1170,7 +1238,9 @@ def tick(
     }
 
     try:
-        export_html_dashboard(telemetry, home=base)
+        if time.time() - float(_state.get("last_dashboard_ts") or 0) >= 30.0:
+            export_html_dashboard(telemetry, home=base)
+            _state["last_dashboard_ts"] = time.time()
     except Exception:
         pass
 
@@ -1319,7 +1389,93 @@ def _selftest() -> int:
     return failures
 
 
+_QUARTERLY_GATE_LEAD_KNIGHTS: dict[str, str] = {
+    "offline_bootstrap_bundle": "LUKAS_OMEGA",
+    "pytest_regression_suite": "SIR_CODEX",
+    "live_excalibur_hybrid_qr": "SIR_HEIMDALL",
+    "hybrid_js_syntax": "SIR_FORGE",
+    "live_vercel_prod": "SIR_FORGE",
+    "static_architecture_guards": "SIR_SENTINEL",
+    "cloudbrain_parity_and_spark_seal": "LADY_MNEMOSYNE",
+    "native_pentad_and_lukas": "MERLIN_OMEGA",
+}
+
+
+def check_quarterly_stability(
+    home: Path | None = None,
+    *,
+    max_age_hours: float = 7.0,
+) -> dict[str, Any]:
+    """Ingest 6-hour (quarterly-in-24h) stability receipt for Watchtower & Watchdog."""
+    base = Path(home) if home is not None else CAMELOT_HOME
+    receipt_path = base / "03_VAULT" / "runtime_state" / "continuous_stability_latest.json"
+    if not receipt_path.is_file():
+        return {
+            "status": "MISSING",
+            "ok": False,
+            "age_hours": None,
+            "degraded_lead_knights": ["MERLIN_OMEGA", "LUKAS_OMEGA"],
+            "failed_gates": ["receipt_missing"],
+        }
+
+    try:
+        data = json.loads(receipt_path.read_text(encoding="utf-8", errors="replace"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {
+            "status": "CORRUPT",
+            "ok": False,
+            "age_hours": None,
+            "error": str(exc),
+            "degraded_lead_knights": ["MERLIN_OMEGA", "SIR_SENTINEL"],
+            "failed_gates": ["receipt_corrupt"],
+        }
+
+    ts_raw = str(data.get("timestamp_utc") or "")
+    age_hours: float | None = None
+    try:
+        dt = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+        age_hours = round((datetime.now(timezone.utc) - dt).total_seconds() / 3600.0, 3)
+    except ValueError:
+        age_hours = None
+
+    gates = data.get("gates") if isinstance(data.get("gates"), dict) else {}
+    failed_gates = sorted(
+        name for name, val in gates.items()
+        if not (isinstance(val, dict) and bool(val.get("ok")))
+    )
+    degraded_knights = sorted({
+        _QUARTERLY_GATE_LEAD_KNIGHTS.get(g, "MERLIN_OMEGA") for g in failed_gates
+    })
+
+    if age_hours is None or age_hours > max_age_hours:
+        status = "STALE_CRON"
+        ok = False
+        if "LUKAS_OMEGA" not in degraded_knights:
+            degraded_knights = sorted([*degraded_knights, "LUKAS_OMEGA"])
+    elif failed_gates or not bool(data.get("ok")):
+        status = "DEGRADED_FAIL"
+        ok = False
+    else:
+        status = "STABLE_PASS"
+        ok = True
+
+    return {
+        "status": status,
+        "ok": ok,
+        "age_hours": age_hours,
+        "max_age_hours": max_age_hours,
+        "gates_total": len(gates),
+        "failed_gates": failed_gates,
+        "degraded_lead_knights": degraded_knights,
+        "timestamp_utc": ts_raw,
+    }
+
+
 if __name__ == "__main__":
+    if "--quarterly" in sys.argv:
+        report = check_quarterly_stability()
+        print(json.dumps(report, indent=2))
+        raise SystemExit(0 if report["ok"] else 1)
     if "--test" in sys.argv:
         raise SystemExit(1 if _selftest() else 0)
     if "--nul" in sys.argv:

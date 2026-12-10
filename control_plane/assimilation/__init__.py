@@ -8,17 +8,17 @@ vMAX 3.1 & CloudBrain Sovereign Assimilation Suite:
 - MasterCompendiumMutator: Enforces the O(1) slot-economy in-place mutation protocol.
 """
 
+from control_plane.assimilation.compendium_mutator import (
+    CompendiumMutationResult,
+    MasterCompendiumMutator,
+)
 from control_plane.assimilation.vmax_plane_router import (
+    DL_TO_VKG_MAPPING,
+    KNIGHT_PLANE_AFFINITY,
     DocumentationLayer,
     PlaneRoutingVerdict,
     RuntimePlane,
     VMAXPlaneRouter,
-    DL_TO_VKG_MAPPING,
-    KNIGHT_PLANE_AFFINITY,
-)
-from control_plane.assimilation.compendium_mutator import (
-    CompendiumMutationResult,
-    MasterCompendiumMutator,
 )
 
 __all__ = [

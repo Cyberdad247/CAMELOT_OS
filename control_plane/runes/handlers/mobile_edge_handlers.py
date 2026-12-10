@@ -14,8 +14,8 @@ from control_plane.runes.handlers import get_hub_tailnet_ip as _hub_tailnet_ip
 
 def _handle_moto_edge_bus(param: Any, context: dict) -> dict:
     """//MOTO_EDGE_BUS — Sir Heimdall Moto edge bus probe, drain, and signed dispatch (:8096)."""
-    import urllib.request
     import urllib.error
+    import urllib.request
 
     cmd = (str(param).strip() if param and not isinstance(param, dict) else "") or "health_probe"
     edge_bus_ip = _hub_tailnet_ip()

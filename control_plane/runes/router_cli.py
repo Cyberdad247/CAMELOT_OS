@@ -7,12 +7,12 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timezone
-from typing import Any
 
 
 def _cli_main() -> None:
     import argparse
     import sys
+
     from control_plane.runes.runic_router import (
         CAMELOT_HOME,
         OMEGA_RUNES,

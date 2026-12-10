@@ -13,6 +13,7 @@ Substrate references verified 2026-08-13:
 - PEER_ARCHITECTURE.md §2 (PEER roles for each entity)
 """
 from __future__ import annotations
+
 import json
 import os
 import sys
@@ -21,10 +22,13 @@ import time
 from pathlib import Path
 from typing import Callable, List
 
-from .state import GraduationFlag
 from .schemas import (
-    CheckSpec, CheckResult, RunManifest, utc_now_iso,
+    CheckResult,
+    CheckSpec,
+    RunManifest,
+    utc_now_iso,
 )
+from .state import GraduationFlag
 
 
 class CatalogError(ValueError):

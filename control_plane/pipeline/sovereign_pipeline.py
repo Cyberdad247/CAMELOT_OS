@@ -21,7 +21,6 @@ Coordinates the full 6-stage lifecycle orchestrator:
 from __future__ import annotations
 
 import datetime
-from datetime import timezone
 import enum
 import hashlib
 import logging
@@ -29,6 +28,7 @@ import re
 import time
 import uuid
 from dataclasses import dataclass, field
+from datetime import timezone
 from typing import Any, Callable, Dict, List, Optional, Sequence, Union
 
 from control_plane.dispatch.idempotency_guardian import (
@@ -63,7 +63,8 @@ from control_plane.security.sir_gideon import (
     GideonVerifier,
     sha256_canonical,
 )
-from security.warden import SecurityDecision, SecurityWarden, warden as default_warden
+from security.warden import SecurityDecision, SecurityWarden
+from security.warden import warden as default_warden
 
 LOG = logging.getLogger("camelot.sovereign_pipeline")
 

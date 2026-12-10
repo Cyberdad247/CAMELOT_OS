@@ -2,8 +2,14 @@
 # SPDX-License-Identifier: MIT
 r"""Gemini Live Multimodal WebSocket Gateway"""
 
-import asyncio, base64, json, logging, os, sys, websockets
+import asyncio
+import base64
+import json
+import logging
+import os
+import sys
 
+import websockets
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] [%(name)s] %(message)s')
 LOG = logging.getLogger('GeminiLiveGateway')

@@ -174,7 +174,7 @@ def append_verification_entry(
 
 def reconcile_verification_ledgers() -> dict[str, Any]:
     """Ensure root and control_plane verification ledgers are aligned and cryptographically valid."""
-    from scripts.repair_verification_ledger_chain import repair, _walk
+    from scripts.repair_verification_ledger_chain import _walk, repair
 
     paths = [VERIFICATION_LEDGER_PATH, CP_VERIFICATION_LEDGER_PATH]
     best_path = None

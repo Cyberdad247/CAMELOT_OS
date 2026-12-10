@@ -6,6 +6,7 @@ Per VFS_PREFLIGHT_DESIGN.md §4 `tool_registry_presence` (sequence 060).
 Surfaced via probes.import_smoke_run.py in Task 6.
 """
 from __future__ import annotations
+
 import importlib
 
 

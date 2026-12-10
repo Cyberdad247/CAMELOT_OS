@@ -73,7 +73,6 @@ from control_plane.runes.registry import (  # noqa: E402
     RUNIC_COMMANDS,
 )
 
-
 # ---------------------------------------------------------------------------
 # Result type
 # ---------------------------------------------------------------------------
@@ -279,107 +278,105 @@ def _queue_task(knight: str, directive: str, priority: int = 2, extra: Optional[
 # Core execution, Graft & Bio-Fauna handlers (modularized into handlers/core_rune_handlers.py)
 # ---------------------------------------------------------------------------
 from control_plane.runes.handlers.core_rune_handlers import (  # noqa: E402
-    _handle_boot,
-    _handle_dawning,
-    _handle_forge,
-    _handle_tri_core_forge,
-    _handle_mrp_verification,
-    _handle_codex,
-    _handle_contract,
-    _handle_claw,
-    _handle_swarm,
-    _handle_plan,
-    _handle_heal,
-    _handle_fleet,
-    _handle_sync_ecosystem,
-    _handle_forge_bifrost,
-    _handle_audit_scarcity,
-    _handle_worldtree_watcher,
-    _handle_worldtree_watcher_go,
-    _handle_worldtree_watcher_rs,
-    _handle_genesis,
-    _handle_assimilate,
-    _handle_scavenge,
-    _handle_defense_init,
-    _handle_vocal,
-    _handle_scan,
     _GRAFT_FLAGLESS,
     _GRAFT_QUOTED,
     _GRAFT_SPACED,
-    _handle_context,
-    _handle_status,
-    _handle_triage,
-    _handle_sentinel_audit,
-    _handle_think,
-    _handle_bifrost_lock,
-    _handle_scan_vectors,
-    _handle_evolve_and_forge,
-    _handle_purge_memory,
-    _handle_bio_swarm,
-    _handle_octavian,
-    _handle_sandbox_dispatch,
-    _handle_dub_link_dispatch,
-    _handle_openmuse_dispatch,
-    _handle_octop_team_dispatch,
-    _handle_spatial_dispatch,
-    _handle_rea_forensics_dispatch,
     _handle_apis,
+    _handle_assimilate,
+    _handle_audit_scarcity,
+    _handle_batch_create,
+    _handle_bifrost_lock,
+    _handle_bio_swarm,
+    _handle_boot,
     _handle_chimera,
-    _handle_fauna_generic,
-    _handle_fauna_formica,
-    _handle_fauna_beaver,
-    _handle_fauna_gorilla,
+    _handle_claw,
+    _handle_codex,
+    _handle_context,
+    _handle_contract,
+    _handle_dawning,
+    _handle_defense_init,
+    _handle_dub_link_dispatch,
+    _handle_evolve_and_forge,
+    _handle_fauna_alchemist,
     _handle_fauna_arachne,
-    _handle_fauna_simian,
-    _handle_fauna_owl,
-    _handle_fauna_octopus,
-    _handle_fauna_mantis,
-    _handle_fauna_falcon,
+    _handle_fauna_beaver,
     _handle_fauna_chameleon,
-    _handle_fauna_elephant,
-    _handle_fauna_lobo,
-    _handle_fauna_vulpis,
-    _handle_fauna_phoenix,
     _handle_fauna_corvus,
     _handle_fauna_delphinus,
+    _handle_fauna_elephant,
+    _handle_fauna_falcon,
+    _handle_fauna_formica,
+    _handle_fauna_generic,
+    _handle_fauna_gorilla,
+    _handle_fauna_lobo,
+    _handle_fauna_mantis,
+    _handle_fauna_octopus,
+    _handle_fauna_owl,
+    _handle_fauna_phoenix,
     _handle_fauna_scorpio,
-    _handle_fauna_alchemist,
+    _handle_fauna_simian,
+    _handle_fauna_vulpis,
+    _handle_fleet,
+    _handle_forge,
+    _handle_forge_bifrost,
+    _handle_genesis,
     _handle_ghost,
+    _handle_heal,
     _handle_horde,
+    _handle_mrp_verification,
+    _handle_octavian,
+    _handle_octop_team_dispatch,
+    _handle_openmuse_dispatch,
+    _handle_plan,
+    _handle_purge_memory,
+    _handle_rea_forensics_dispatch,
     _handle_reverse_engineer,
-    _handle_batch_create,
     _handle_rezero,
+    _handle_sandbox_dispatch,
+    _handle_scan,
+    _handle_scan_vectors,
+    _handle_scavenge,
+    _handle_sentinel_audit,
+    _handle_spatial_dispatch,
+    _handle_status,
+    _handle_swarm,
+    _handle_sync_ecosystem,
+    _handle_think,
+    _handle_tri_core_forge,
+    _handle_triage,
+    _handle_vocal,
+    _handle_worldtree_watcher,
+    _handle_worldtree_watcher_go,
+    _handle_worldtree_watcher_rs,
 )
-
 
 # ---------------------------------------------------------------------------
 # Forge, Swarm & Hermes Prime handlers (modularized into handlers/forge_swarm_handlers.py)
 # ---------------------------------------------------------------------------
 from control_plane.runes.handlers.forge_swarm_handlers import (  # noqa: E402
     _HP_ENGINE_CACHE,
-    _load_hermes_prime_engine,
-    _handle_sync_vfs_workspace,
-    _handle_forge_hermes_prime_files,
-    _handle_ignite_self_evolution_loop,
-    _handle_execute_prompt,
-    _handle_nano_swarm_expand,
-    _handle_omx_workflow,
-    _handle_harness_emulator,
-    _handle_go_live,
-    _handle_marketing_assimilate,
     _handle_adhd,
-    _handle_diagram,
     _handle_chamber,
-    _handle_forge_ui_dag,
-    _handle_forge_source,
     _handle_crawl,
+    _handle_diagram,
+    _handle_execute_prompt,
     _handle_forge_harness,
-    _handle_notebook_evolve,
-    _handle_notebook_audit,
-    _handle_sync_omni_forge_databases,
+    _handle_forge_hermes_prime_files,
+    _handle_forge_source,
+    _handle_forge_ui_dag,
+    _handle_go_live,
+    _handle_harness_emulator,
+    _handle_ignite_self_evolution_loop,
     _handle_ignite_speech_avatar_ui,
+    _handle_marketing_assimilate,
+    _handle_nano_swarm_expand,
+    _handle_notebook_audit,
+    _handle_notebook_evolve,
+    _handle_omx_workflow,
+    _handle_sync_omni_forge_databases,
+    _handle_sync_vfs_workspace,
+    _load_hermes_prime_engine,
 )
-
 
 
 def _hub_tailnet_ip() -> str:
@@ -399,44 +396,6 @@ def _hub_tailnet_ip() -> str:
 # ---------------------------------------------------------------------------
 # Ops, Telemetry, Governance & Mesh handlers (modularized into handlers/ops_governance_handlers.py)
 # ---------------------------------------------------------------------------
-from control_plane.runes.handlers.ops_governance_handlers import (  # noqa: E402
-    _handle_lock_bifrost_mtls,
-    _handle_multivoice_status,
-    _handle_multivoice_route,
-    _handle_omni_voice_dag,
-    _handle_render_3d_adaptive_workspace,
-    _handle_forge_squire,
-    _handle_scarcity_gov,
-    _handle_knight_governance,
-    _handle_arthur_contract_enforce,
-    _handle_hermes,
-    _handle_engineering_sprint,
-    _handle_direct_build,
-    _handle_regression_audit,
-    _handle_hotpath_verify,
-    _handle_honcho_sync,
-    _handle_honcho_query,
-    _handle_lucas_telemetry,
-    _handle_lucas_hud,
-    _handle_lucas_anomaly,
-    _handle_lucas_report,
-    _handle_assimilate_repo,
-    _handle_cartridge_branch,
-    _handle_cartridge_verify,
-    _handle_mesh_status,
-    _handle_cloudbrain_sync,
-    _handle_vulkan,
-    _handle_purge_branches,
-    _handle_init_vps_environment,
-    _handle_lock_network_ingress,
-    _handle_wake_24_7_swarm_daemon,
-    _handle_summon,
-    _handle_symbolect_dispatch,
-    _handle_bifrost_dispatch,
-    _handle_cliproxyapi_dispatch,
-    _handle_validate_spec,
-)
-
 # ---------------------------------------------------------------------------
 # OMNI_FORGE factory rune handlers (modularized into handlers/factory_handlers.py)
 # ---------------------------------------------------------------------------
@@ -452,7 +411,6 @@ from control_plane.runes.handlers.factory_handlers import (  # noqa: E402
     _seed_or_keep_blueprint,
 )
 
-
 # ---------------------------------------------------------------------------
 # Mobile Edge / Excalibur handlers (modularized into handlers/mobile_edge_handlers.py)
 # ---------------------------------------------------------------------------
@@ -461,7 +419,43 @@ from control_plane.runes.handlers.mobile_edge_handlers import (  # noqa: E402
     _handle_moto_edge_bus,
     _handle_qtscrcpy,
 )
-
+from control_plane.runes.handlers.ops_governance_handlers import (  # noqa: E402
+    _handle_arthur_contract_enforce,
+    _handle_assimilate_repo,
+    _handle_bifrost_dispatch,
+    _handle_cartridge_branch,
+    _handle_cartridge_verify,
+    _handle_cliproxyapi_dispatch,
+    _handle_cloudbrain_sync,
+    _handle_direct_build,
+    _handle_engineering_sprint,
+    _handle_forge_squire,
+    _handle_hermes,
+    _handle_honcho_query,
+    _handle_honcho_sync,
+    _handle_hotpath_verify,
+    _handle_init_vps_environment,
+    _handle_knight_governance,
+    _handle_lock_bifrost_mtls,
+    _handle_lock_network_ingress,
+    _handle_lucas_anomaly,
+    _handle_lucas_hud,
+    _handle_lucas_report,
+    _handle_lucas_telemetry,
+    _handle_mesh_status,
+    _handle_multivoice_route,
+    _handle_multivoice_status,
+    _handle_omni_voice_dag,
+    _handle_purge_branches,
+    _handle_regression_audit,
+    _handle_render_3d_adaptive_workspace,
+    _handle_scarcity_gov,
+    _handle_summon,
+    _handle_symbolect_dispatch,
+    _handle_validate_spec,
+    _handle_vulkan,
+    _handle_wake_24_7_swarm_daemon,
+)
 
 # ---------------------------------------------------------------------------
 # Reya OS & CUA handlers (modularized into handlers/reya_handlers.py)
@@ -477,7 +471,6 @@ from control_plane.runes.handlers.reya_handlers import (  # noqa: E402
     _handle_reya_handshake,
     _handle_sandbox_python_dependencies,
 )
-
 
 # Handler lookup table (Runic Commands)
 _HANDLERS = {
@@ -589,7 +582,6 @@ _HANDLERS = {
 _RUNE_RE = re.compile(r"^(//[\w-]+|\$[\w-]+|Omega_\w+)\s*(.*)?$", re.IGNORECASE)
 
 from control_plane.runes.aliases import _RUNE_ALIASES  # noqa: E402
-
 
 
 def normalize_rune(rune: str) -> str:
@@ -776,7 +768,27 @@ def detect_and_route(text: str, context: Optional[dict] = None) -> Optional[Rune
     if parsed is None:
         return None
     rune, param = parsed
-    return route_rune(rune, param, context)
+    zig_meta: Optional[dict[str, Any]] = None
+    scrub_enabled = os.environ.get("CAMELOT_ZIG_SCRUB") == "1" or bool(
+        (context or {}).get("zig_scrub")
+    )
+    if scrub_enabled and len(param) >= 40:
+        try:
+            from control_plane.infra.vulkan_engine import scrub_with_zig_nullclaw
+
+            scrubbed = scrub_with_zig_nullclaw(param, home=CAMELOT_HOME)
+            if scrubbed.get("ok") and scrubbed.get("symbolect"):
+                zig_meta = {
+                    "engine": scrubbed.get("engine"),
+                    "reduction_pct": scrubbed.get("reduction_pct"),
+                    "symbolect": scrubbed.get("symbolect"),
+                }
+        except Exception:
+            pass
+    res = route_rune(rune, param, context)
+    if zig_meta and res is not None:
+        res.metadata["zig_scrub"] = zig_meta
+    return res
 
 
 def list_runes() -> dict[str, list[str]]:
@@ -802,8 +814,6 @@ def list_runes() -> dict[str, list[str]]:
 
 
 from control_plane.runes.router_cli import _cli_main  # noqa: E402
-
-
 
 if __name__ == "__main__":
     _cli_main()

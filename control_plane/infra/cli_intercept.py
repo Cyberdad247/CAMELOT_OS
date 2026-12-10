@@ -26,8 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from control_plane.main import ControlPlane, TaskPayload
 from control_plane.core.soul_router import PRIVACY_KEYWORDS, RouteDecision, SoulRouter
+from control_plane.main import ControlPlane, TaskPayload
 
 CAMELOT_OS = Path(os.environ.get("CAMELOT_OS", Path.home() / "CAMELOT_OS"))
 OMNIROUTE_CONFIG = CAMELOT_OS / "03_VAULT" / "training" / "configs" / "config" / "omniroute.json"

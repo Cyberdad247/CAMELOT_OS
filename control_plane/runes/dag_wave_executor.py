@@ -26,13 +26,13 @@ import time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LOG = logging.getLogger("DAGWaveExecutor")
 
 try:
-    from control_plane.infra.z3_verify import PatchIntent, verify_patch, Z3Verdict
+    from control_plane.infra.z3_verify import PatchIntent, Z3Verdict, verify_patch
 except ImportError:
     PatchIntent = None
     verify_patch = None
@@ -46,9 +46,9 @@ except ImportError:
 try:
     from control_plane.security.stc_circuit_breaker import (
         GLOBAL_STC_CIRCUIT_BREAKER,
-        STCCircuitBreaker,
-        HeimdallNodeState,
         BreakerState,
+        HeimdallNodeState,
+        STCCircuitBreaker,
     )
 except ImportError:
     GLOBAL_STC_CIRCUIT_BREAKER = None
@@ -56,10 +56,10 @@ except ImportError:
 
 try:
     from control_plane.departments.dept3_social_saas import (
+        CustomerReview,
         Department3SocialEngine,
         ProductInput,
         ProductMaterial,
-        CustomerReview,
     )
 except ImportError:
     Department3SocialEngine = None
@@ -80,8 +80,8 @@ except ImportError:
 
 try:
     from control_plane.security.wasm_crucible_verifier import (
-        WasmCrucibleVerifier,
         SandboxConstraints,
+        WasmCrucibleVerifier,
     )
 except ImportError:
     WasmCrucibleVerifier = None

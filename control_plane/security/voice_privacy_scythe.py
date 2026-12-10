@@ -21,7 +21,7 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AUDIT_LOG_PATH = REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook" / "privacy_scrub_audit.jsonl"

@@ -25,7 +25,7 @@ import subprocess
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from control_plane.infra.mesh_topology import ip_of
 
@@ -200,8 +200,8 @@ class MuseTailscaleTransport:
         timeout_sec: float = 3.0,
     ) -> Dict[str, Any]:
         """Sends an HTTP RPC request over the Tailscale WireGuard mesh to OpenMuse on 100.80.15.18."""
-        import urllib.request
         import urllib.error
+        import urllib.request
 
         url = f"http://{self.target_ip}:{self.target_port}{endpoint}"
         body = json.dumps(payload).encode("utf-8")

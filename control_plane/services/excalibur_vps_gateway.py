@@ -8,11 +8,12 @@ Integrates:
 - excalibur-failover-orch: health check chain and DR failover coordination
 """
 
-import os
-import json
-import time
 import hashlib
-from typing import Dict, Any, List
+import json
+import os
+import time
+from typing import Any, Dict, List
+
 
 class ExcaliburVPSGateway:
     def __init__(self, ledger_path: str = "03_VAULT/runtime_state/excalibur_vps_audit.jsonl"):

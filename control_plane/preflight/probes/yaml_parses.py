@@ -6,7 +6,9 @@ Per VFS_PREFLIGHT_DESIGN.md §4 `lattice_yaml_consistency` (sequence 080).
 Surfaced via probes.lattice_run.py in Task 6.
 """
 from __future__ import annotations
+
 from pathlib import Path
+
 import yaml
 
 

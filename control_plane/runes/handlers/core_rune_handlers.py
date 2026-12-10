@@ -8,11 +8,11 @@ import hashlib
 import json
 import shlex
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from control_plane.runes.handlers import get_camelot_home
+
 
 def _handle_boot(param: str, context: dict) -> dict:
     return {
@@ -263,9 +263,10 @@ def _handle_genesis(param: str, context: dict) -> dict:
 
 def _handle_assimilate(param: str, context: dict) -> dict:
     try:
-        from control_plane.assimilation.vmax_plane_router import VMAXPlaneRouter
-        from control_plane.assimilation.compendium_mutator import MasterCompendiumMutator
         from datetime import datetime, timezone
+
+        from control_plane.assimilation.compendium_mutator import MasterCompendiumMutator
+        from control_plane.assimilation.vmax_plane_router import VMAXPlaneRouter
 
         task_id = f"TASK_ASSIM_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}"
         verdict = VMAXPlaneRouter.classify_task(

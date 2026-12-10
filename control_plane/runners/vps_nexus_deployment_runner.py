@@ -87,7 +87,7 @@ class VpsNexusDeploymentCommander:
         manifest = VpsNexusDeploymentManifest(
             manifest_id=f"nexus_vps_deploy_{int(time.time())}",
         )
-        LOG.info(f"Initiating Ω_CAMELOT_VPS_NEXUS Kinetic DAG under Merlin_Ω leadership...")
+        LOG.info("Initiating Ω_CAMELOT_VPS_NEXUS Kinetic DAG under Merlin_Ω leadership...")
 
         # Step 1: Environment Prep
         s1 = self.step_1_environment_prep()

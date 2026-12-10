@@ -26,7 +26,6 @@ from control_plane.cli.parser import _build_parser
 from control_plane.cli.renderer import _emit, _stream_print
 from control_plane.cli.tasks import _run_task, _stream_task_progress
 
-
 # ---------------------------------------------------------------------------
 # Provenance / sync helpers
 # ---------------------------------------------------------------------------
@@ -38,8 +37,8 @@ def _log_run(
     prov_mgr: Any,
     argv: list[str],
 ) -> None:
-    from control_plane.infra.provenance import VerificationRun
     from control_plane.infra.cloudbrain_sync import sync_after_event
+    from control_plane.infra.provenance import VerificationRun
 
     operator = getattr(args, "profile", "default") or "default"
     run = VerificationRun(

@@ -11,6 +11,7 @@ from typing import Any, Optional
 
 from control_plane.runes.handlers import get_camelot_home, get_hub_tailnet_ip
 
+
 def _handle_lock_bifrost_mtls(param: Any, context: dict) -> dict:
     """Lock down Bifrost Bridge perimeter with zero-trust mTLS, capability leases, and port-isolation."""
     return {
@@ -135,6 +136,7 @@ def _handle_render_3d_adaptive_workspace(param: Any, context: dict) -> dict:
 def _handle_forge_squire(param: Any, context: dict) -> dict:
     """Merlin Omega //FORGE runic symbolect workflow for distributed nano-squires."""
     from dataclasses import asdict
+
     from control_plane.infra.nano_squire_forge import nano_squire_forge
     from scripts.symbolect_transpiler import TripleQFTTranspiler
 
@@ -177,11 +179,12 @@ def _handle_forge_squire(param: Any, context: dict) -> dict:
 def _handle_scarcity_gov(param: Any, context: dict) -> dict:
     """Sir Arthur VPS Scarcity Governor — evaluate node scarcity boundaries."""
     from dataclasses import asdict
+
     from control_plane.dispatch.vps_fallback_governing_law import (
-        VPSFallbackGovernor,
         GOVERNING_KNIGHT,
         GOVERNOR_TITLE,
         MAX_RSS_BYTES,
+        VPSFallbackGovernor,
     )
     from control_plane.infra.nano_squire_forge import nano_squire_forge
 
@@ -447,7 +450,7 @@ def _handle_lucas_telemetry(param: Any, context: dict) -> dict:
     """Render verified knight/router/ledger telemetry surface (probe-then-render)."""
     scope = (str(param).strip() if param and not isinstance(param, dict) else "") or "FULL_FLEET"
     try:
-        from control_plane.cli.knight_hud import KNIGHT_REGISTRY, load_xp_ledger, get_router_status_summary
+        from control_plane.cli.knight_hud import KNIGHT_REGISTRY, get_router_status_summary, load_xp_ledger
 
         ledger = load_xp_ledger()
         knights = {}
@@ -496,7 +499,7 @@ def _handle_lucas_hud(param: Any, context: dict) -> dict:
     """Render round-trip-verified Knight HUD for a target knight."""
     target = (str(param).strip() if param and not isinstance(param, dict) else "") or "SIR_LUCAS"
     try:
-        from control_plane.cli.knight_hud import render_knight_hud, KNIGHT_REGISTRY
+        from control_plane.cli.knight_hud import KNIGHT_REGISTRY, render_knight_hud
 
         kid = target.upper()
         if kid not in KNIGHT_REGISTRY:
@@ -594,8 +597,8 @@ def _handle_assimilate_repo(param: Any, context: dict) -> dict:
     try:
         from control_plane.infra.repo_assimilation_engine import (
             RepoAssimilationEngine,
-            build_vps_hub_default_cartridge,
             build_omarchy_default_cartridge,
+            build_vps_hub_default_cartridge,
         )
         engine = RepoAssimilationEngine()
         repo_root = Path(__file__).resolve().parent.parent.parent

@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import ipaddress
 import socket
-from typing import List, Optional, Sequence, Set, Tuple
+from typing import List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
 

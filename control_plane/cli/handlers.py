@@ -32,7 +32,6 @@ from control_plane.cli.tasks import (
     _stream_task_progress,
 )
 
-
 # ---------------------------------------------------------------------------
 # Handler type alias
 # ---------------------------------------------------------------------------
@@ -152,14 +151,14 @@ def _handle_contracts(args: Any, config_mgr: Any, prov_mgr: Any, argv: list[str]
 # ---------------------------------------------------------------------------
 
 def _handle_ledger(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
+    from control_plane.cli.dispatch import _log_run
+    from control_plane.infra.cloudbrain_sync import sync_after_event
     from control_plane.infra.ledger_sync import (
         append_provenance_entry,
         ledger_status,
         reconcile_ledger_mirrors,
         sync_to_kernel,
     )
-    from control_plane.infra.cloudbrain_sync import sync_after_event
-    from control_plane.cli.dispatch import _log_run
 
     if args.ledger_command == "status":
         output = ledger_status()
@@ -203,8 +202,12 @@ def _handle_ledger(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
 # ---------------------------------------------------------------------------
 
 def _handle_toon(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
-    from control_plane.cli.toon_manifest import default_manifest_paths, write_compiled_manifest, write_scarcity_core_artifacts
     from control_plane.cli.dispatch import _log_run
+    from control_plane.cli.toon_manifest import (
+        default_manifest_paths,
+        write_compiled_manifest,
+        write_scarcity_core_artifacts,
+    )
 
     if args.toon_command == "sample":
         output = write_scarcity_core_artifacts(CAMELOT_HOME)
@@ -229,7 +232,11 @@ def _handle_glyph(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
 
     try:
         from control_plane.runes.glyph_registry import (
-            list_glyphs, load_stack, expand_atom, audit_atom, execute_atom,
+            audit_atom,
+            execute_atom,
+            expand_atom,
+            list_glyphs,
+            load_stack,
         )
     except ImportError:
         list_glyphs = load_stack = expand_atom = audit_atom = execute_atom = None
@@ -307,7 +314,10 @@ def _handle_forge_unify(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> 
 
     try:
         from control_plane.runes.forge_unify import (
-            activate_forge_unify, forge_unify_status, select_topology, sentinel_forensic_check,
+            activate_forge_unify,
+            forge_unify_status,
+            select_topology,
+            sentinel_forensic_check,
         )
     except ImportError:
         activate_forge_unify = forge_unify_status = select_topology = sentinel_forensic_check = None
@@ -398,9 +408,9 @@ def _cloudbrain_progress(args: Any) -> None:
 
 
 def _handle_cloudbrain(args: Any, config_mgr: Any, prov_mgr: Any, argv: list[str]) -> int:
-    from control_plane.cli.notebooklm import _cmd_camelot_notebooklm_login
-    from control_plane.cli.dispatch import _log_run
     import control_plane.camelot_cli as _cli_mod
+    from control_plane.cli.dispatch import _log_run
+    from control_plane.cli.notebooklm import _cmd_camelot_notebooklm_login
 
     if args.cloudbrain_command == "notebooklm":
         return _cmd_camelot_notebooklm_login(args)
@@ -666,10 +676,10 @@ def _handle_cockpit(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
 # ---------------------------------------------------------------------------
 
 def _handle_codex(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
+    from control_plane.cli.dispatch import _log_run
+    from control_plane.infra.cloudbrain_sync import sync_after_event
     from control_plane.infra.codex_integration import read_codex_status, write_codex_integration
     from control_plane.infra.ledger_sync import append_provenance_entry
-    from control_plane.infra.cloudbrain_sync import sync_after_event
-    from control_plane.cli.dispatch import _log_run
 
     if args.codex_command == "status":
         output = read_codex_status(CAMELOT_HOME)
@@ -729,7 +739,9 @@ def _handle_shadow(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
 
 def _handle_bio_swarm(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
     from control_plane.infra.bio_swarm_runtime import (
-        preflight_bio_swarm, run_bio_swarm_once, write_bio_swarm_runtime_status,
+        preflight_bio_swarm,
+        run_bio_swarm_once,
+        write_bio_swarm_runtime_status,
     )
 
     bio_json_mode = args.json or getattr(args, "json_output", False)
@@ -754,6 +766,8 @@ def _handle_bio_swarm(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
 def _handle_nano_swarm(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
     from control_plane.infra.nano_swarm_runtime import (
         supervise_nodes as supervise_nano_swarm_nodes,
+    )
+    from control_plane.infra.nano_swarm_runtime import (
         write_runtime_status as write_nano_swarm_runtime_status,
     )
 
@@ -772,12 +786,17 @@ def _handle_nano_swarm(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
 # ---------------------------------------------------------------------------
 
 def _handle_microcubed(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
+    from control_plane.cli.dispatch import _log_run
+    from control_plane.infra.ledger_sync import append_provenance_entry
     from control_plane.infra.microcubed import (
-        MicrocubedRequest, execute_house, forge_house, inspect_house, plan_house, teardown_house,
+        MicrocubedRequest,
+        execute_house,
+        forge_house,
+        inspect_house,
+        plan_house,
+        teardown_house,
     )
     from control_plane.infra.microcubed import status as microcubed_status
-    from control_plane.infra.ledger_sync import append_provenance_entry
-    from control_plane.cli.dispatch import _log_run
 
     if args.microcubed_command == "status":
         output = microcubed_status()
@@ -832,7 +851,9 @@ def _handle_microcubed(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> i
 
 def _handle_gemini_ext(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
     from control_plane.infra.gemini_extension_registry import (
-        inspect_gemini_extension, list_gemini_extensions, summarize_gemini_extensions,
+        inspect_gemini_extension,
+        list_gemini_extensions,
+        summarize_gemini_extensions,
     )
 
     if args.gemini_ext_command == "status":
@@ -850,8 +871,8 @@ def _handle_gemini_ext(args: Any, _cm: Any, _pm: Any, _argv: list[str]) -> int:
 # ---------------------------------------------------------------------------
 
 def _handle_evolve(args: Any, _cm: Any, prov_mgr: Any, argv: list[str]) -> int:
-    from control_plane.infra.hyper_evolve import append_learning, promote_mutation
     from control_plane.cli.dispatch import _log_run
+    from control_plane.infra.hyper_evolve import append_learning, promote_mutation
 
     if not args.json:
         _stream_task_progress("hyper evolve", objective=args.objective,
@@ -917,7 +938,7 @@ def _handle_pipeline(args: Any, config_mgr: Any, prov_mgr: Any, argv: list[str])
 
 def _handle_health(args: Any, config_mgr: Any, prov_mgr: Any, argv: list[str]) -> int:
     """Handle the 'camelot health' command (Track B5)."""
-    from control_plane.infra.cloud_services import CloudServiceRequest, CloudServiceName, CloudServiceRouter
+    from control_plane.infra.cloud_services import CloudServiceName, CloudServiceRequest, CloudServiceRouter
 
     router = CloudServiceRouter()
     probe_remote = getattr(args, "probe_remote", True)
@@ -978,11 +999,11 @@ def _handle_health(args: Any, config_mgr: Any, prov_mgr: Any, argv: list[str]) -
 
 
 def _handle_templates(args: Any, _config_mgr: Any, prov_mgr: Any, argv: list[str]) -> int:
-    from control_plane.infra.mission_templates import (
-        list_mission_templates,
-        get_mission_template,
-    )
     from control_plane.cli.dispatch import _log_run
+    from control_plane.infra.mission_templates import (
+        get_mission_template,
+        list_mission_templates,
+    )
 
     name = getattr(args, "name", None)
     if name:

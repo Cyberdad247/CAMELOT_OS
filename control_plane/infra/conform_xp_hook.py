@@ -17,7 +17,7 @@ import sqlite3
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import List, Tuple
 
 CAMELOT_HOME = Path(os.environ.get("CAMELOT_OS_HOME", Path(__file__).resolve().parent.parent.parent))
 LEARNINGS_FILE = CAMELOT_HOME / "03_VAULT" / "Knights" / "learnings.md"

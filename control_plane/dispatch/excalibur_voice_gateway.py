@@ -1,5 +1,10 @@
 # SPDX-License-Identifier: MIT
-import json, os, urllib.request, urllib.error, logging, argparse
+import argparse
+import json
+import logging
+import os
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] [%(name)s] %(message)s')

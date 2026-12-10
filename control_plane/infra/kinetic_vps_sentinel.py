@@ -12,10 +12,10 @@ from __future__ import annotations
 import socket
 from typing import Any
 
-from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP, HUB_PUBLIC_IP, HUB_NODE_ID
+from control_plane.infra.cribo_bundle_validator import CriboBundleValidator
+from control_plane.infra.mesh_topology import HUB_NODE_ID, HUB_PUBLIC_IP, HUB_TAILSCALE_IP
 from control_plane.infra.rotel_vps_forwarder import RotelVPSForwarder
 from control_plane.infra.saltare_hub_adapter import SaltareHubAdapter
-from control_plane.infra.cribo_bundle_validator import CriboBundleValidator
 
 
 class KineticVPSSentinel:

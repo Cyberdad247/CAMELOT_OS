@@ -28,8 +28,8 @@ async def _run_task(
     extra_parameters: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     from control_plane.core.anya_gate import AnyaCompiler
-    from control_plane.main import ControlPlane, TaskPayload
     from control_plane.infra.orchestration_state import route_persona
+    from control_plane.main import ControlPlane, TaskPayload
 
     # Phase 1: Anya's Ethereal Compilation (Triple-QFT)
     compiler = AnyaCompiler()

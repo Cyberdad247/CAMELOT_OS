@@ -8,12 +8,11 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
-
-import sys
 
 CAMELOT_HOME = Path(os.environ.get("CAMELOT_HOME", Path(__file__).resolve().parents[3]))
 

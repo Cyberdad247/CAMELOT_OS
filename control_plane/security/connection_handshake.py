@@ -18,7 +18,6 @@ import contextlib
 import re
 from typing import Any, Generator, Optional
 
-
 TENANT_ID_PATTERN = re.compile(r"^tenant_[A-Za-z0-9_-]+$")
 ALLOWED_RISK_TIERS = frozenset({"T0", "T1", "T2", "T3", "T4"})
 

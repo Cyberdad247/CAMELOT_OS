@@ -17,8 +17,8 @@ import argparse
 import math
 import re
 import sys
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 
 # Acoustic hesitation markers & Babylonian static tokens
 HESITATION_REGEX = re.compile(

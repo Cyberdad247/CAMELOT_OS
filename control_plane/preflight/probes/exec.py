@@ -8,6 +8,7 @@ surfaces that as REJECTED with subclass MISSING_TOOL per
 VFS_PREFLIGHT_DESIGN.md §5.3).
 """
 from __future__ import annotations
+
 import subprocess
 import time
 from dataclasses import dataclass

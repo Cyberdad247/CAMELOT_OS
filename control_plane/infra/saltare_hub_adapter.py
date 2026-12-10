@@ -10,6 +10,7 @@ by arbitrating through local Saltare gateway (:8090).
 from __future__ import annotations
 
 from typing import Any
+
 import requests
 
 

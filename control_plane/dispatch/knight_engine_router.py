@@ -10,12 +10,17 @@ from typing import Any, Dict
 
 KNIGHT_ENGINE_MAP: Dict[str, Dict[str, Any]] = {
     "MERLIN_OMEGA": {
-        "role": "High Sorcerer / Deep Reasoning & System-2 Logic",
+        "role": "High Sorcerer / Deep Reasoning, Forging & System-2 Logic",
         "grade": "FRONTIER_TIER_1",
         "llm": {
-            "primary": "gemini-3-pro-preview",
-            "fallbacks": ["claude-opus-4-6", "gpt-5.3", "qwen2.5-coder:32b"],
-            "route_policy": "FREE_FRONTIER_FIRST"
+            "primary": "codex-chatgpt-plus/gpt-5.3-codex",
+            "fallbacks": ["claude-opus-4-6", "gemini-3-pro-preview", "qwen2.5-coder:32b"],
+            "route_policy": "FABLE5_10_80_10_CODEX_PLUS",
+            "fable5_effort_default": "high",
+            "fable5_notebook_uuid": "af680369-825c-4b50-9ed9-c9c3b29af0b9",
+            "harness_crate": "crates/camelot-merlin-harness",
+            "control_authority": "KNIGHT_RIDER_LEADS",
+            "knight_immutable": True
         },
         "tts": {
             "voice_id": "merlin-arcane-sage",

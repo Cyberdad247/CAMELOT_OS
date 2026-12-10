@@ -15,14 +15,14 @@ Governing Knights: MERLIN_OMEGA, PALADIN_OCTEM, PALADIN_HEIMDALL
 
 from __future__ import annotations
 
+import hashlib
+import json
+import logging
 import os
 import sys
 import time
-import json
-import hashlib
 import uuid
-import logging
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):

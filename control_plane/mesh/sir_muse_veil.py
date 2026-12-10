@@ -25,12 +25,12 @@ Capabilities:
 from __future__ import annotations
 
 import json
-import os
 import logging
+import os
 import re
 import secrets
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -55,7 +55,8 @@ MIRROR_LOG_FILE = RUNTIME_DIR / "knight_mirror_stream.jsonl"
 CHIMERA_CRYSTALS_DIR = RUNTIME_DIR / "chimera_crystals"
 CHIMERA_CRYSTALS_DIR.mkdir(parents=True, exist_ok=True)
 
-CHIMERA_CLOUDBRAIN_UUID = "ba87d454-9335-4f2f-bf9f-f3845a8c6948"
+CHIMERA_CLOUDBRAIN_UUID = "17e08fe2-5db4-4d93-b34c-f4f6c61f1fce"
+SKILLS_CLOUDBRAIN_UUID = "052fee28-9137-4c65-884c-9cab6a55e4be"
 WORLDTREE_ROOT_UUID = "a0a4bfb9-e847-4c38-be39-7aee398f0795"
 OPERATOR_PHONE = os.environ.get("CAMELOT_OPERATOR_SMS", "+12165864607")
 

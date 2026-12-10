@@ -48,9 +48,10 @@ except Exception:
         def info(self, *args, **kwargs): pass
     logger = DummyLogger()
 
+from control_plane.core.soul_router import SoulRouter
+
 from .deerflow_sandbox import DeerFlowSandbox
 from .omc_team import OMCTeam
-from control_plane.core.soul_router import SoulRouter
 
 # ---------------------------------------------------------------------------
 # SARDA Phase Definitions

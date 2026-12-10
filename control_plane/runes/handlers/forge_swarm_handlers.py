@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import shlex
 import sys
 from datetime import datetime, timezone
@@ -12,6 +13,8 @@ from pathlib import Path
 from typing import Any
 
 from control_plane.runes.handlers import get_camelot_home
+
+logger = logging.getLogger(__name__)
 
 # Lazy PhialEngine loader (importlib — mirrors _handle_fleet / _handle_nano_swarm_expand
 # so the 01_KERNEL module is only touched when a Hermes_Prime rune actually fires).
@@ -602,9 +605,10 @@ def _handle_notebook_evolve(param: str, context: dict) -> dict:
 def _handle_notebook_audit(param: str, context: dict) -> dict:
     """Invoke Lady M & Lady A to audit and categorize a notebook's sources."""
     target = param.strip() or "anya_omega"
+    import asyncio
+
     from control_plane.cloudbrain.autonomous_notebook_architect import AutonomousNotebookArchitect, LadyMAuditor
     from vfs.notebooklm_client import _get_client
-    import asyncio
     async def _audit():
         nb_id = AutonomousNotebookArchitect.resolve_notebook_id(target)
         client = await _get_client()

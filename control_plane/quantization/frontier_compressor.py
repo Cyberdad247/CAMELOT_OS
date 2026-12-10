@@ -22,11 +22,10 @@ Complies strictly with:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from typing import List, Optional, Tuple
 
 import numpy as np
-
 
 # ==============================================================================
 # 1. BitNet b1.58 Ternary Weight Quantizer & Packer

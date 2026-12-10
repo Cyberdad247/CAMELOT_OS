@@ -31,13 +31,13 @@ import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from control_plane.mesh.android_sms_transceiver import AndroidSmsTransceiver
-from control_plane.security.hitl_sms_gate import HitlSmsGate
 from control_plane.mesh.muse_frontier_bridge import MuseFrontierBridge
-from control_plane.mesh.sir_muse_veil import SirMuseVeil
 from control_plane.mesh.muse_tailscale_transport import MuseTailscaleTransport
+from control_plane.mesh.sir_muse_veil import SirMuseVeil
+from control_plane.security.hitl_sms_gate import HitlSmsGate
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INBOX_DIR = REPO_ROOT / "03_VAULT" / "runtime_state" / "sms_inbox"
@@ -360,7 +360,7 @@ class InboundSmsRouter:
                 else:
                     reply_text = f"[SIR-MUSE VEIL] Proxied to {veil_res.get('target_knight')}: {veil_res.get('output')}"
             else:
-                reply_text = f"[SIR-MUSE VEIL] Standing as dynamic frontier twin between phone and knights. Directives: //VEIL STATUS | //VEIL CHIMERA | //VEIL @knight <cmd>"
+                reply_text = "[SIR-MUSE VEIL] Standing as dynamic frontier twin between phone and knights. Directives: //VEIL STATUS | //VEIL CHIMERA | //VEIL @knight <cmd>"
 
         # 7. Match //TAILSCALE [MUSE]
         elif re.match(r"^//(TAILSCALE|MESH)\b", text_clean, re.IGNORECASE):

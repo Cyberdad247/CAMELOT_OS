@@ -22,15 +22,15 @@ import os
 import socket
 import sys
 import time
-from dataclasses import asdict, dataclass, field
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-import urllib.request
-import urllib.error
 
 try:
-    from control_plane.infra.z3_verify import PatchIntent, verify_patch, Z3Verdict
+    from control_plane.infra.z3_verify import PatchIntent, Z3Verdict, verify_patch
 except ImportError:
     PatchIntent = None
     verify_patch = None

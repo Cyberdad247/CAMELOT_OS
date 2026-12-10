@@ -30,7 +30,6 @@ if str(REPO_ROOT) not in sys.path:
 
 from packages.contracts.canonicalize import sha256_canonical
 
-
 GENESIS_PARENT_HASH = "sha256:" + "0" * 64
 DEFAULT_ANCHOR_INTERVAL = 1000
 

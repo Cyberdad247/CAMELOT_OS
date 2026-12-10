@@ -1,5 +1,6 @@
-import time
 import threading
+import time
+
 
 class TokenBucket:
     def __init__(self, capacity, fill_rate):

@@ -19,9 +19,9 @@ import os
 import re
 import time
 import wave
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Dict, Iterator, Optional
 
 import numpy as np
 
@@ -129,7 +129,7 @@ class SanoTTSProvider:
         for i in range(0, len(raw_pcm), chunk_size):
             yield raw_pcm[i:i + chunk_size]
 
-    def _synthesize_neural(self, text: str, voice: str) -> Tuple[np.ndarray, int]:
+    def _synthesize_neural(self, text: str, voice: str) -> tuple[np.ndarray, int]:
         """Run inference using the loaded sanoTTS model."""
         import sanotts  # type: ignore
         sentences = [s.strip() for s in re.split(r"[.!?।\n]+", text) if s.strip()]
@@ -149,7 +149,7 @@ class SanoTTSProvider:
         combined = np.concatenate(chunks)
         return combined, sr
 
-    def _synthesize_fallback(self, text: str) -> Tuple[np.ndarray, int]:
+    def _synthesize_fallback(self, text: str, voice: str) -> tuple[np.ndarray, int]:
         """
         Harmonic native waveform generator for zero-dependency offline testing.
         Produces pleasant harmonic speech-envelope tones proportional to phoneme length.

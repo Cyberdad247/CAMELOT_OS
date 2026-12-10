@@ -1,6 +1,8 @@
 import json
 import os
+
 from token_bucket import TokenBucket
+
 
 class FallbackRouter:
     def __init__(self, config_path):

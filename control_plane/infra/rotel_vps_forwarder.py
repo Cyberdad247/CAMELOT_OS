@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime
 from typing import Any
+
 import requests
 
 from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP

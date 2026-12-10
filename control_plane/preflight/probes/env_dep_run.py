@@ -6,10 +6,11 @@ Pattern: thin CLI wrapper. Args parsed from sys.argv; reads --pipeline/extras;
 returns JSON line on stdout with `{"all_ok": bool, ...details}`. Exit 0 iff all_ok.
 """
 from __future__ import annotations
+
 import json
-import sys
-import shutil
 import platform
+import shutil
+import sys
 
 EXPECTED_KEYS = ("python_ok", "rust_cargo_ok", "node_ok", "ollama_ok")
 

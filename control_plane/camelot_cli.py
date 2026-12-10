@@ -28,6 +28,8 @@ if str(REPO_ROOT) not in sys.path:
 from control_plane.cli.dispatch import main as main
 from control_plane.cli.iron_gate import (
     _check_iron_gate as _check_iron_gate,
+)
+from control_plane.cli.iron_gate import (
     set_non_interactive as set_non_interactive,
 )
 from control_plane.runes.camelot_cli import *  # noqa: F401, F403

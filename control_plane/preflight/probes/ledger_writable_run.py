@@ -6,6 +6,7 @@ Verifies PROVENANCE_LEDGER.md is present and writable. Does NOT modify
 the ledger. Honors AGENTS.md rule: the post-write hook owns the file.
 """
 from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path

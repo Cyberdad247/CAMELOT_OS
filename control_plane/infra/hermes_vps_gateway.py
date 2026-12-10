@@ -23,9 +23,10 @@ from typing import Any, Dict, List
 
 from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP
 
-VPS_HOST = os.environ.get("CAMELOT_VPS_HOST", "162.35.107.134")
-VPS_TAILSCALE_IP = os.environ.get("CAMELOT_VPS_TS_IP", HUB_TAILSCALE_IP)
-VPS_USER = "root"
+VPS_TAILSCALE_IP = os.environ.get("CAMELOT_VPS_TS_IP", HUB_TAILSCALE_IP).strip()
+# Tailnet first: the hub's public IP is opt-in, never the default egress path.
+VPS_HOST = os.environ.get("CAMELOT_VPS_HOST", "").strip() or VPS_TAILSCALE_IP
+VPS_USER = os.environ.get("CAMELOT_VPS_USER", "camelot").strip() or "camelot"
 
 # Native install paths on the hub. Keep in sync with infra/systemd/hermes-agent.service.
 HERMES_BIN = "/usr/local/bin/hermes"
@@ -64,9 +65,12 @@ def run_hermes_cli(args: List[str] | str, timeout: int = 30) -> Dict[str, Any]:
     otherwise be broken into several arguments.
     """
     if isinstance(args, list):
-        cmd_str = " ".join(shlex.quote(str(a)) for a in args)
+        tokens = [str(a) for a in args]
     else:
-        cmd_str = str(args).strip()
+        # A string is re-parsed by the remote shell; split then quote each token
+        # so metacharacters (; | $() ) cannot escape the Hermes CLI argv.
+        tokens = shlex.split(str(args))
+    cmd_str = " ".join(shlex.quote(t) for t in tokens)
 
     remote_cmd = f"{HERMES_BIN} {cmd_str}".strip()
     ssh_cmd = [

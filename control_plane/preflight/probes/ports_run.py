@@ -5,6 +5,7 @@
 Pattern: --ports comma-separated list of ints.
 """
 from __future__ import annotations
+
 import json
 import sys
 

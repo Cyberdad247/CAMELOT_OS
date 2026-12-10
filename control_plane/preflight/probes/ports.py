@@ -6,6 +6,7 @@ Per VFS_PREFLIGHT_DESIGN.md §4 check `port_readiness_scan` (sequence 040).
 Surfaced via probes.ports_run.py in Task 6.
 """
 from __future__ import annotations
+
 import socket
 from typing import Iterable
 

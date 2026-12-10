@@ -316,7 +316,7 @@ class AlexandriaKeypassVault:
                 keypass_id="KP-MASTER-SOVEREIGN",
                 knight_id="ANYA_OMEGA",
                 spark_id=MASTER_SOVEREIGN_SPARK_ID,
-                forever_access_key=forever_key,
+                forever_access_key=forever_access_key,
                 secret_salt="SOVEREIGN_ROOT",
                 issued_at=_utcnow(),
             )
@@ -610,7 +610,7 @@ class AgenticWarpGateBarrier:
                 "verdict": "DENIED",
             })
             raise AgenticIngressDeniedError(
-                f"[WARP_GATE] Agentic ingress blocked: Provided Keypass is forged, revoked, or untrusted."
+                "[WARP_GATE] Agentic ingress blocked: Provided Keypass is forged, revoked, or untrusted."
             )
 
         if kp.knight_id != k_upper:

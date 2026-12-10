@@ -1,6 +1,6 @@
-import time
 import json
 import logging
+import time
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s | OUROBOROS_LOOP | %(message)s')
 

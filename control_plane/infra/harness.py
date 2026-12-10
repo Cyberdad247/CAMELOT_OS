@@ -110,7 +110,7 @@ class HarnessTask:
     priority:  int   = 1   # lower = higher priority
     submitted: str   = field(default_factory=lambda: _utcnow())
     retries:   int   = 0
-    approval_grant: Optional[dict[str, Any]] = None
+    approval_grant: dict[str, Any] | None = None
 
 
 @dataclass

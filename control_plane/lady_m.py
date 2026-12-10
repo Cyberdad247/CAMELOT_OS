@@ -13,6 +13,7 @@ import os
 import re
 import smtplib
 import subprocess
+import sys
 import textwrap
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -20,7 +21,6 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 from typing import Any
-import sys
 
 # Connect to KERNEL for Cloudbrain
 CAMELOT_ROOT = Path(__file__).resolve().parent.parent
@@ -287,7 +287,8 @@ class LadyM:
     Lady Mnemosyne — Sovereign Swarm Commander.
     Dispatches TRIAGE → PURGE → MERGE → BRIEF in sequence.
     """
-    def __init__(self):
+    def __init__(self, rune_router: Any | None = None):
+        self.rune_router = rune_router
         self.triage = SquireTriage()
         self.purge  = SquirePurge()
         self.merge  = SquireMerge()
@@ -314,9 +315,9 @@ class LadyM:
         sent    = self.brief.send(body)
 
         # 5. Rune Router dispatch — route brief to best-fit Worldtree notebooks
-        if _rune_router:
+        if self.rune_router is not None:
             LOG.info("[LADY_M] ᛟ Engaging Rune Router for SQUIRE_BRIEF dispatch...")
-            _rune_router.route(
+            self.rune_router.route(
                 task="sovereign daily brief triage memory sweep",
                 content=body,
                 artifact_type="note",

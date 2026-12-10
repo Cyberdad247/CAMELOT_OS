@@ -10,12 +10,12 @@ No direct filesystem, subprocess, or network I/O permitted here.
 from __future__ import annotations
 
 import asyncio
-from collections import deque
 import importlib.util
 import json
 import os
 import re
 import sys
+from collections import deque
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
@@ -46,11 +46,11 @@ except Exception:
         def info(self, *args, **kwargs): pass
     logger = DummyLogger()
 
+from control_plane.core.soul_router import RouteDecision, SoulRouter
 from control_plane.infra.cloud_services import CloudServiceName, CloudServiceRequest, CloudServiceRouter
 from control_plane.infra.deerflow_sandbox import DeerFlowSandbox
 from control_plane.infra.omc_team import OMCTeam
 from control_plane.infra.sarda_engine import SARDAEngine, SARDAResult
-from control_plane.core.soul_router import RouteDecision, SoulRouter
 
 # Phase H: Metrics collection
 try:

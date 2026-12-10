@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from control_plane.security.receipt_chain import TenantReceiptChain, Receipt, ReceiptActor, ReceiptProof
+from control_plane.security.receipt_chain import Receipt, ReceiptActor, ReceiptProof, TenantReceiptChain
 from control_plane.security.sir_gideon import GideonVerdict
 
 

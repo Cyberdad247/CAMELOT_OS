@@ -20,12 +20,11 @@ import json
 import os
 import secrets
 import time
+import urllib.error
+import urllib.request
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
-import urllib.request
-import urllib.error
 
 try:
     from control_plane.infra.z3_verify import PatchIntent, verify_patch

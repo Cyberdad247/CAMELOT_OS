@@ -14,10 +14,11 @@ Submodule / nested-repo boundaries are detected two ways:
 Each repository owns its own licensing; foreign trees are never scanned.
 """
 from __future__ import annotations
+
 import os
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 SPDX_PATTERNS = [
     re.compile(r"\bSPDX-License-Identifier:\s*([A-Za-z0-9\-\.\+]+)"),

@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from control_plane.mesh.android_sms_transceiver import AndroidSmsTransceiver
-from control_plane.mesh.sir_muse_veil import SirMuseVeil, SOVEREIGN_SIR_MUSE_VEIL
+from control_plane.mesh.sir_muse_veil import SOVEREIGN_SIR_MUSE_VEIL, SirMuseVeil
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RUNTIME_DIR = REPO_ROOT / "03_VAULT" / "runtime_state" / "handshakes"

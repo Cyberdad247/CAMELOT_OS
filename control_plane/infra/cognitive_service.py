@@ -318,12 +318,20 @@ class Handler(BaseHTTPRequestHandler):
         elif u.path == "/search":
             query = (q.get("q") or [""])[0]
             k = int((q.get("k") or ["5"])[0])
+            mode = (q.get("mode") or ["vector"])[0].strip().lower()
             if not query:
                 self._send(400, {"error": "missing q"})
                 return
+            use_hybrid = mode == "hybrid" and hasattr(GF.mc, "hybrid_search")
             with _LOCK:
-                results = GF.mc.search(query, k=k)
-            self._send(200, {"query": query, "results": results})
+                if use_hybrid:
+                    results = GF.mc.hybrid_search(query, k=k)
+                else:
+                    results = GF.mc.search(query, k=k)
+            payload = {"query": query, "results": results}
+            if use_hybrid:
+                payload["mode"] = "hybrid"
+            self._send(200, payload)
         elif u.path == "/config":
             self._send(200, load_config())
         elif self._dispatch_cybertronia_graph(u.path):
