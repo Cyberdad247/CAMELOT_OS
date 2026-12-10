@@ -1,25 +1,10 @@
 // SPDX-License-Identifier: MIT
-// Excalibur Live Tailscale Fleet Discovery & Direct Reachability Prober
-import { execFile } from 'child_process';
-import net from 'net';
+// Excalibur Live Tailscale Fleet — presentation only.
+// All tailnet reads (peers, serve routes, probe ports) come from ./tailnet so the
+// HTML, the JSON API, and the reachability probe can never disagree.
 import express from 'express';
-
-export interface TailscalePeerInfo {
-  id: string;
-  hostname: string;
-  dns_name: string;
-  ip: string;
-  os: string;
-  online: boolean;
-  is_self: boolean;
-  exit_node_option: boolean;
-  last_seen: string | null;
-  platform_hint: 'termux' | 'linux' | 'windows';
-}
-
-const CACHE_TTL_MS = 15_000;
-let cachedPeers: TailscalePeerInfo[] | null = null;
-let cacheAtMs = 0;
+import { fetchTailscalePeers, fleetProbePorts } from './tailnet';
+import { probeTcpPort } from './vpsHermes';
 
 function esc(value: unknown): string {
   return String(value ?? '')
@@ -27,106 +12,6 @@ function esc(value: unknown): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function inferPlatform(osName: string): 'termux' | 'linux' | 'windows' {
-  const low = (osName || '').toLowerCase();
-  if (low.includes('android')) return 'termux';
-  if (low.includes('win')) return 'windows';
-  return 'linux';
-}
-
-function probeTcpPort(
-  host: string,
-  port: number,
-  timeoutMs = 1200,
-): Promise<{ port: number; open: boolean; rtt_ms: number | null }> {
-  return new Promise((resolve) => {
-    const start = Date.now();
-    const sock = new net.Socket();
-    let settled = false;
-    const finish = (open: boolean) => {
-      if (settled) return;
-      settled = true;
-      sock.destroy();
-      resolve({ port, open, rtt_ms: open ? Date.now() - start : null });
-    };
-    sock.setTimeout(timeoutMs);
-    sock.once('connect', () => finish(true));
-    sock.once('timeout', () => finish(false));
-    sock.once('error', () => finish(false));
-    sock.connect(port, host);
-  });
-}
-
-export function fetchTailscalePeers(forceRefresh = false): Promise<TailscalePeerInfo[]> {
-  if (!forceRefresh && cachedPeers && Date.now() - cacheAtMs < CACHE_TTL_MS) {
-    return Promise.resolve(cachedPeers);
-  }
-  return new Promise((resolve) => {
-    execFile(
-      'tailscale',
-      ['status', '--json'],
-      { timeout: 5000, maxBuffer: 2 * 1024 * 1024 },
-      (err, stdout) => {
-        if (err || !stdout) {
-          resolve(cachedPeers || []);
-          return;
-        }
-        try {
-          const data = JSON.parse(stdout);
-          const list: TailscalePeerInfo[] = [];
-
-          if (data.Self) {
-            const s = data.Self;
-            const ip = (s.TailscaleIPs || [])[0] || '';
-            const host = s.HostName || 'cybertronia';
-            list.push({
-              id: host.toLowerCase(),
-              hostname: host,
-              dns_name: (s.DNSName || '').replace(/\.$/, ''),
-              ip,
-              os: s.OS || 'windows',
-              online: true,
-              is_self: true,
-              exit_node_option: Boolean(s.ExitNodeOption),
-              last_seen: null,
-              platform_hint: inferPlatform(s.OS || 'windows'),
-            });
-          }
-
-          const peers = data.Peer || {};
-          for (const key of Object.keys(peers)) {
-            const p = peers[key];
-            const ip = (p.TailscaleIPs || [])[0] || '';
-            if (!ip) continue;
-            const host = p.HostName || key;
-            list.push({
-              id: host.toLowerCase(),
-              hostname: host,
-              dns_name: (p.DNSName || '').replace(/\.$/, ''),
-              ip,
-              os: p.OS || 'unknown',
-              online: Boolean(p.Online),
-              is_self: false,
-              exit_node_option: Boolean(p.ExitNodeOption),
-              last_seen: p.LastSeen || null,
-              platform_hint: inferPlatform(p.OS || ''),
-            });
-          }
-
-          list.sort(
-            (a, b) => Number(b.online) - Number(a.online) || a.hostname.localeCompare(b.hostname),
-          );
-          cachedPeers = list;
-          cacheAtMs = Date.now();
-          resolve(list);
-        } catch {
-          resolve(cachedPeers || []);
-        }
-      },
-    );
-  });
 }
 
 export const tailscaleFleetRouter = express.Router();
@@ -161,7 +46,7 @@ tailscaleFleetRouter.get('/fleet', async (req, res) => {
         <span class="dot ${dotCls}"></span>
         <div>
           <strong>${esc(d.hostname)}</strong> <span class="dim">(${esc(d.os || 'mesh')})</span>
-          <div class="dim">${esc(d.ip)}${d.dns_name ? ' · ' + esc(d.dns_name) : ''}</div>
+          <div class="dim">${esc(d.ip)}${d.dns_name ? ` · ${esc(d.dns_name)}` : ''}</div>
         </div>
         <span class="tier-state ${dotCls}" id="probe-${esc(safeId)}">${stateLabel}</span>
         <div style="display:flex;gap:4px">
@@ -187,9 +72,10 @@ tailscaleFleetRouter.post('/probe', async (req, res) => {
     res.status(400).send('<span class="warn">INVALID IP</span>');
     return;
   }
-  const ports = [3010, 3001, 8095, 8022, 22];
+  // Ports come from the fabric legs (see tailnet.ts), not a local literal.
+  const ports = fleetProbePorts();
   const results = await Promise.all(ports.map((p) => probeTcpPort(ip, p, 1200)));
-  const open = results.filter((r) => r.open);
+  const open = results.filter((r) => r.reachable);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   if (open.length > 0) {
     const summary = open.map((r) => `:${r.port}(${r.rtt_ms}ms)`).join(' ');

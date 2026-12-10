@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { readAppState, updateAppState } from './appState';
 import { getBifrostStatus } from './bifrostBridge';
 import { mintOnboardingPill } from './qrPill';
-import { fetchTailscalePeers } from './tailscaleFleet';
+import { fetchTailscalePeers } from './tailnet';
 
 export interface ExcaliburActionDef<TInput = any, TOutput = any> {
   name: string;

@@ -22,6 +22,7 @@ import { registryRouter } from './registry';
 import { runeHttpRouter } from './runeHttpAdapter';
 import { sirMuseBridgeRouter } from './sirMuseBridge';
 import { t3codeBridgeRouter } from './t3codeBridge';
+import { tailnetRouter } from './tailnet';
 import { tailscaleFleetRouter } from './tailscaleFleet';
 import { telemetryRouter } from './telemetry';
 import { type VpsHermesOptions, createVpsHermesRouter } from './vpsHermes';
@@ -87,6 +88,7 @@ export function createExcaliburApiApp(options: ExcaliburApiAppOptions = {}): Exp
   app.use('/api/fabric', hubFabricRouter);
   app.use('/api/pill', qrPillRouter);
   app.use('/api/tailscale', tailscaleFleetRouter);
+  app.use('/api/tailnet', tailnetRouter);
   app.use('/api/bifrost', bifrostBridgeRouter);
   app.use('/api/t3code', t3codeBridgeRouter);
   app.use('/api/plannotator', plannotatorBridgeRouter);
