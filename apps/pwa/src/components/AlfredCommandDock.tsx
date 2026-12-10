@@ -36,7 +36,7 @@ export function AlfredCommandDock() {
   };
 
   return (
-    <div className="fixed bottom-0 inset-x-0 bg-smoke-950/90 border-t border-gold/40 backdrop-blur-md px-6 py-3 z-40 flex items-center justify-between text-white shadow-2xl">
+    <div className="fixed bottom-0 inset-x-0 bg-smoke-950/90 border-t border-gold/40 backdrop-blur-md px-6 py-3 z-40 flex items-center justify-between text-white shadow-2xl pointer-events-none">
       {/* Alfred Golden Wireframe Sprite */}
       <div className="flex items-center gap-4">
         <div className="relative">
@@ -98,7 +98,7 @@ export function AlfredCommandDock() {
         <button
           type="button"
           onClick={toggleListening}
-          className={`px-4 py-2 rounded font-semibold text-xs transition-all flex items-center gap-2 tracking-wider ${
+          className={`pointer-events-auto px-4 py-2 rounded font-semibold text-xs transition-all flex items-center gap-2 tracking-wider ${
             isListening
               ? 'bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/30'
               : 'bg-gold/20 hover:bg-gold/30 text-gold border border-gold/40 shadow-gold/20'
