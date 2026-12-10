@@ -35,6 +35,8 @@ fn run_self_test() -> i32 {
         root_dirs: vec![test_root.clone()],
         deltas_log_path: Some(test_root.join("deltas.jsonl")),
         debounce_duration: Duration::from_millis(50),
+        ignore_paths: vec![],
+        max_hash_bytes: 8 * 1024 * 1024,
     };
 
     let watcher_inst = WorldTreeWatcher::new(cfg);
@@ -85,12 +87,19 @@ fn main() {
     let open_notebook = root.join("03_VAULT/runtime_state/open_notebook");
     let ukg_nodes = root.join("03_VAULT/UKG/nodes");
     let vfs_dir = root.join("vfs");
-    let deltas_log = open_notebook.join("graph_deltas.jsonl");
+    // Delta log lives OUTSIDE every watched root (self-observation guard);
+    // CAMELOT_GRAPH_DELTAS_PATH overrides for ops/testing.
+    let deltas_log = std::env::var_os("CAMELOT_GRAPH_DELTAS_PATH")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("03_VAULT/runtime_state/telemetry/graph_deltas.jsonl"));
+    let _ = fs::create_dir_all(deltas_log.parent().unwrap_or(&root));
 
     let cfg = WatcherConfig {
         root_dirs: vec![target_dir.clone(), open_notebook, ukg_nodes, vfs_dir],
         deltas_log_path: Some(deltas_log.clone()),
         debounce_duration: Duration::from_millis(150),
+        ignore_paths: vec![deltas_log.clone()],
+        max_hash_bytes: 8 * 1024 * 1024,
     };
 
     println!("╔════════════════════════════════════════════════════════════════════════════╗");

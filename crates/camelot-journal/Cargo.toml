@@ -1,0 +1,7 @@
+[package]
+name = "camelot-journal"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Fsynced append-only journal with atomic checkpointing and segment compaction for Camelot-OS"
+

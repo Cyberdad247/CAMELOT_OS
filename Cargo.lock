@@ -351,11 +351,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ae3f5d315924270530207e2a68396c3cc547f6dca3fbdca317cfb1a51edb593"
 
 [[package]]
+name = "camelot-arthur-ia"
+version = "0.1.0"
+
+[[package]]
 name = "camelot-audio-dsp"
 version = "1.0.0"
 dependencies = [
  "wasm-bindgen",
 ]
+
+[[package]]
+name = "camelot-cmd-guard"
+version = "0.1.0"
 
 [[package]]
 name = "camelot-crawler"
@@ -382,6 +390,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "camelot-grimoire-dag"
+version = "0.1.0"
+
+[[package]]
 name = "camelot-harness-forge"
 version = "0.1.0"
 dependencies = [
@@ -390,6 +402,22 @@ dependencies = [
  "sha2",
  "thiserror 1.0.69",
  "tokio",
+]
+
+[[package]]
+name = "camelot-journal"
+version = "0.1.0"
+
+[[package]]
+name = "camelot-karen"
+version = "1.0.0"
+dependencies = [
+ "camelot-journal",
+ "chrono",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -412,6 +440,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "camelot-lang-gate"
+version = "0.1.0"
+
+[[package]]
 name = "camelot-layerfs"
 version = "1.0.0"
 dependencies = [
@@ -422,6 +454,10 @@ dependencies = [
  "tempfile",
  "tokio",
 ]
+
+[[package]]
+name = "camelot-merlin-harness"
+version = "0.1.0"
 
 [[package]]
 name = "camelot-pqcrypto"
@@ -470,6 +506,10 @@ dependencies = [
  "tracing-subscriber",
  "uuid",
 ]
+
+[[package]]
+name = "camelot-supervisor"
+version = "0.1.0"
 
 [[package]]
 name = "camelot-transport"

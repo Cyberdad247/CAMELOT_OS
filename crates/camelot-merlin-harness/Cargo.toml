@@ -1,0 +1,6 @@
+[package]
+name = "camelot-merlin-harness"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Specification-adjustable Fable5 Knight-to-Engine Audit & Dynamic Weight-Tuning Harness for Merlin Omega (Codex ChatGPT Plus)."

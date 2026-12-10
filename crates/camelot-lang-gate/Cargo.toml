@@ -1,0 +1,9 @@
+[package]
+name = "camelot-lang-gate"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native Pentad Language Law (Mojo, C++, Zig, Go, Rust) & Python Expulsion pre-commit/CI gate."
+
+[lints]
+workspace = true

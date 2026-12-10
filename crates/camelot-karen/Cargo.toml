@@ -1,0 +1,22 @@
+[package]
+name = "camelot-karen"
+version = "1.0.0"
+edition = "2021"
+description = "Glass Fabric KAREN (Capture-Ingest-Audit): seq-cursor delta auditor writing durable journal batches for Camelot-OS"
+license = "MIT"
+
+[[bin]]
+name = "camelot-karen"
+path = "src/main.rs"
+
+[dependencies]
+camelot-journal = { path = "../camelot-journal" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[dev-dependencies]
+tempfile = "3.8"

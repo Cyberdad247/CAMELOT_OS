@@ -1,0 +1,15 @@
+[package]
+name = "camelot-grimoire-dag"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Grimoire-OS + Titan-OS Polymorphic Prompt & Bootstrap DAG, MoR Adaptive Recursion Router, Active-Token Symbolect Folding, and Anya-Last Egress Gate (Pure Rust stdlib)"
+
+
+[lib]
+name = "camelot_grimoire_dag"
+path = "src/lib.rs"
+
+[[bin]]
+name = "camelot-grimoire-dag"
+path = "src/main.rs"
