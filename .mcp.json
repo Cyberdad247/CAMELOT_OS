@@ -7,6 +7,14 @@
         "@nanonets/graft",
         "mcp"
       ]
+    },
+    "ui-ux-pro-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "ui-ux-pro-mcp",
+        "--stdio"
+      ]
     }
   }
 }

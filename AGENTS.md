@@ -171,3 +171,12 @@ Whenever unstructured text, deep research notes, or mission syntheses are finali
    - Generates immutable UKG node `.json` and `.toon` in `03_VAULT/UKG/nodes/VKG_<CID>`.
    - Updates the position-addressed WorldTree navigation index (`vkg_nav_index.json`).
 
+### 6. The Native Pentad Language Law (Mojo, C++, Zig, Go, Rust — Python Expulsion Mandate)
+All new Camelot-OS runtime systems, daemons, supervisors, security gates, and compute kernels MUST be implemented in the **Native Pentad**:
+- **Rust:** Core supervisors, journals, security/command guards, MCP servers, and CLI gates (`crates/`, `01_KERNEL/`, `02_FORGE/kinetic/`).
+- **Go:** Bifrost gateways, Tailscale mesh sidecars, and cross-node session teleportation (`01_KERNEL/senses/bifrost_go_sidecar/`).
+- **Zig:** Ultra-low-RSS (`<4 MB`) OS daemons, disk/OOM guards, and cross-compilation (`04_KINETIC/`, plus `zig c++` for C++20 builds).
+- **C++20:** Native OS diagnostics, SIMD fallbacks, and real-time audio/DSP hot paths (`04_KINETIC/`, `01_KERNEL/`).
+- **Mojo:** High-density SIMD tensor, vector similarity, and 24D Leech Lattice kernels on Linux/WSL2 (`01_KERNEL/mojo_simd/`).
+- **Python Expulsion Rule:** Strict **0% new `.py` files** in hot-path zones (`01_KERNEL/`, `04_KINETIC/`, `kinetic_edge/`, `crates/`). Legacy Python in `control_plane/` is restricted to thin orchestration glue (`<=200 LOC` for any new shim) and is progressively migrated to native binaries. Enforced by `crates/camelot-lang-gate` in pre-commit and CI.
+

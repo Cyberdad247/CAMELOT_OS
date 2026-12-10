@@ -37,6 +37,7 @@
       "docs/reports/**",
       "tools/secret-photo-viewer/**",
       "graft/**",
+      "data/**",
       ".worktrees/**",
       "HELIO_PATCH.json",
       "UKG_MEMORY.jsonld",
