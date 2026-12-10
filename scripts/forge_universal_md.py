@@ -30,6 +30,8 @@ ADAPTERS = {
     ".windsurf/rules/camelot_universal.md": "{body}\n",
     ".kiro/steering/camelot_universal.md": "---\ninclusion: always\n---\n\n{body}\n",
     ".agents/rules/universal.md": "{body}\n",
+    ".gemini/antigravity/workflows/camelot_universal.md": "{body}\n",
+    ".warp/rules/camelot_universal.md": "{body}\n",
 }
 
 

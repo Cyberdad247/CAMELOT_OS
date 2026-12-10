@@ -150,6 +150,37 @@ repos:
         language: system
         pass_filenames: false
         files: ^PROVENANCE_LEDGER\.md$
+      - id: native-pentad-language-gate
+        name: Native Pentad Language Law Gate (Mojo, C++, Zig, Go, Rust)
+        description: >-
+          Enforces Global Law 6 via native Rust binary camelot-lang-gate:
+          blocks new Python files in hot-path zones (01_KERNEL, 04_KINETIC,
+          kinetic_edge, crates) and caps new control_plane/squires shims at 200 LOC.
+        entry: cargo run --quiet -p camelot-lang-gate -- --check
+        language: system
+        pass_filenames: false
+        files: \.py$
+      - id: universal-md-parity
+        name: Verify universal instruction adapter parity (UNIVERSAL.md)
+        description: >-
+          Enforces that the platform-specific instruction adapters (Cursor,
+          Windsurf, Kiro, .agents) stay in sync with the canonical
+          UNIVERSAL.md source. Regenerates and compares; mirrors the
+          generated-artifact-parity gate.
+        entry: python scripts/forge_universal_md.py --check
+        language: system
+        pass_filenames: false
+        files: |
+          (?x)^(
+              UNIVERSAL\.md
+            | scripts/forge_universal_md\.py
+            | \.cursor/rules/camelot_universal\.mdc
+            | \.windsurf/rules/camelot_universal\.md
+            | \.kiro/steering/camelot_universal\.md
+            | \.agents/rules/universal\.md
+            | \.gemini/antigravity/workflows/camelot_universal\.md
+            | \.warp/rules/camelot_universal\.md
+          )$
       - id: graft-graph-freshness
         name: Graft context-graph freshness (advisory)
         description: >-

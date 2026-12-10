@@ -3,7 +3,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { CAMELOT_HUB_WS_URL } from '../lib/camelotHub';
+import { CAMELOT_HUB_WS_URL, checkHubHealth } from '../lib/camelotHub';
 
 // Mirrors the Bifrost gateway's unified state payload.
 export interface SovereignState {
@@ -77,6 +77,7 @@ function buildPlan(raw: string): PendingPlan | null {
 
 interface BifrostContextValue {
   connected: boolean;
+  hubHealthy: boolean;
   state: SovereignState | null;
   sendVoiceCommand: (payload: string) => void;
   pendingPlan: PendingPlan | null;
@@ -90,6 +91,7 @@ const BIFROST_URL = CAMELOT_HUB_WS_URL;
 
 export function BifrostProvider({ children }: { children: React.ReactNode }) {
   const [connected, setConnected] = useState(false);
+  const [hubHealthy, setHubHealthy] = useState(false);
   const [state, setState] = useState<SovereignState | null>(null);
   const [pendingPlan, setPendingPlan] = useState<PendingPlan | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
@@ -126,6 +128,21 @@ export function BifrostProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // Periodic Hub health probe (30s) — surfaces reachability beyond WS state.
+  useEffect(() => {
+    let active = true;
+    const probe = async () => {
+      const ok = await checkHubHealth();
+      if (active) setHubHealthy(ok);
+    };
+    probe();
+    const id = setInterval(probe, 30000);
+    return () => {
+      active = false;
+      clearInterval(id);
+    };
+  }, []);
+
   const rawSend = useCallback((payload: string) => {
     const ws = wsRef.current;
     if (ws && ws.readyState === WebSocket.OPEN) {
@@ -157,7 +174,7 @@ export function BifrostProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <BifrostContext.Provider
-      value={{ connected, state, sendVoiceCommand, pendingPlan, approvePlan, rejectPlan }}
+      value={{ connected, hubHealthy, state, sendVoiceCommand, pendingPlan, approvePlan, rejectPlan }}
     >
       {children}
     </BifrostContext.Provider>

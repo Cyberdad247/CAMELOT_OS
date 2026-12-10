@@ -3,7 +3,7 @@
 
 declare const self: ServiceWorkerGlobalScope;
 
-const CACHE_NAME = 'sovereign-pwa-v1';
+const CACHE_NAME = 'sovereign-pwa-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/?tab=voice',
