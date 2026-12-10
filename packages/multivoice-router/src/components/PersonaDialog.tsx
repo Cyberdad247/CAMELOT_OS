@@ -1,5 +1,8 @@
+import { Book, Brain, Cloud, Loader2, Monitor, Network, Plus, Trash2, X } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
-import { Persona } from '../types/persona';
+import { toast } from 'sonner';
+import type { Persona } from '../types/persona';
+import { Button } from './ui/button';
 import {
   Dialog,
   DialogContent,
@@ -8,15 +11,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from './ui/dialog';
-import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { Textarea } from './ui/textarea';
 import { ScrollArea } from './ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { X, Plus, Trash2, Network, Monitor, Book, Cloud, Brain, Loader2 } from 'lucide-react';
 import { Switch } from './ui/switch';
-import { toast } from 'sonner';
+import { Textarea } from './ui/textarea';
 
 interface PersonaDialogProps {
   persona: Persona | null;
@@ -361,7 +361,7 @@ export function PersonaDialog({ persona, isOpen, onClose, onSave, mode }: Person
                           ...formData,
                           bridgeConfig: {
                             ...formData.bridgeConfig!,
-                            port: parseInt(e.target.value) || 80,
+                            port: Number.parseInt(e.target.value) || 80,
                           },
                         })
                       }

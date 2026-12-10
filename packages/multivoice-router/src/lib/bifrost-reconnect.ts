@@ -125,7 +125,7 @@ export class BifrostReconnectManager {
 
     this.retryCount++;
     // Full jitter exponential backoff: sleep = rand(0, min(maxDelay, base * 2^attempt))
-    const expDelay = Math.min(this.maxDelayMs, this.baseDelayMs * Math.pow(2, this.retryCount - 1));
+    const expDelay = Math.min(this.maxDelayMs, this.baseDelayMs * 2 ** (this.retryCount - 1));
     const jitterDelay = Math.floor(Math.random() * expDelay);
 
     this.reconnectTimer = setTimeout(() => {

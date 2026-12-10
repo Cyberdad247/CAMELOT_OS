@@ -90,7 +90,7 @@ export function convertFloat32ToPcm16(float32Array: Float32Array): Int16Array {
 export class MediaPipeMultiPersonaEngine {
   private activeModelPath: string | null = null;
   private activeDelegate: 'GPU' | 'CPU' = 'GPU';
-  private isLoaded: boolean = false;
+  private isLoaded = false;
   private currentSpeakerId: string | number = 0;
   private cancellationTokens: Set<() => void> = new Set();
 
@@ -127,9 +127,7 @@ export class MediaPipeMultiPersonaEngine {
   /**
    * Initializes or binds to the MediaPipe Audio Tasks WASM/WebGPU runtime.
    */
-  public async initialize(
-    modelPath: string = '/models/tts/camelot_knights.litertlm',
-  ): Promise<void> {
+  public async initialize(modelPath = '/models/tts/camelot_knights.litertlm'): Promise<void> {
     this.activeModelPath = modelPath;
     // Simulates or binds to @mediapipe/tasks-audio FilesetResolver & TextToSpeech
     this.isLoaded = true;

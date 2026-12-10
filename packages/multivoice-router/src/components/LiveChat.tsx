@@ -1,7 +1,7 @@
-import { ScrollArea } from './ui/scroll-area';
-import { Badge } from './ui/badge';
+import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '../lib/utils';
-import { motion, AnimatePresence } from 'motion/react';
+import { Badge } from './ui/badge';
+import { ScrollArea } from './ui/scroll-area';
 
 interface LiveChatProps {
   messages: { role: 'user' | 'model'; text: string }[];

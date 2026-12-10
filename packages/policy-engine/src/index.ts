@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import yaml from 'js-yaml';
 
 export interface ApprovalStateGuard {
@@ -131,7 +131,7 @@ function defaultAstSyntaxValidator(diff: string): boolean {
 
 export class KBAPolicyEngine {
   private schema: ApprovalStateMachineSchema;
-  private currentState: string = 'IDLE';
+  private currentState = 'IDLE';
 
   constructor(schemaPath?: string) {
     const defaultPath = schemaPath || path.join(__dirname, '../schemas/approval-states.yaml');

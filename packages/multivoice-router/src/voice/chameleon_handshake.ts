@@ -126,10 +126,10 @@ export function parseSpeechMD(content: string): SpeechMDSchema {
       if (!val) continue;
 
       if (key === 'base_pitch') {
-        const num = parseFloat(val);
+        const num = Number.parseFloat(val);
         if (!isNaN(num)) result.basePitch = num;
       } else if (key === 'modulation_range') {
-        const num = parseFloat(val);
+        const num = Number.parseFloat(val);
         if (!isNaN(num)) result.modulationRange = num;
       } else if (key === 'pacing_rules') {
         result.pacingRules = val;
@@ -305,7 +305,7 @@ export function routePersonaByIntent(
 
   // Compute unnormalized logit = (vHat · W_i) / tau
   const logits: { profile: PersonaAcousticProfile; logit: number }[] = [];
-  let maxLogit = -Infinity;
+  let maxLogit = Number.NEGATIVE_INFINITY;
 
   for (const profile of profiles) {
     const wNormalized = normalizeVector(profile.specializationVector24d);

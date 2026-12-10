@@ -1,20 +1,20 @@
+import { GoogleGenAI } from '@google/genai';
+import {
+  AlertCircle,
+  Brain,
+  CheckCircle2,
+  FileSearch,
+  Loader2,
+  MessageSquareQuote,
+  Podcast,
+  Sparkles,
+} from 'lucide-react';
 import React, { useState } from 'react';
-import { Persona, Source } from '../types/persona';
+import { toast } from 'sonner';
+import type { Persona, Source } from '../types/persona';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { ScrollArea } from './ui/scroll-area';
-import {
-  Sparkles,
-  FileSearch,
-  Podcast,
-  CheckCircle2,
-  Loader2,
-  AlertCircle,
-  Brain,
-  MessageSquareQuote,
-} from 'lucide-react';
-import { toast } from 'sonner';
-import { GoogleGenAI } from '@google/genai';
 
 interface NotebookLMLabProps {
   persona: Persona;

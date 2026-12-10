@@ -8,7 +8,7 @@ const NODE_NAME = process.env.NODE_NAME || 'vashawns-s26-ultra';
 const NODE_IP = process.env.NODE_IP || '100.106.246.126';
 
 // Biometric & Offline Queue State
-let voiceAuthState = {
+const voiceAuthState = {
   authenticated: true,
   lastAuthTimestamp: new Date().toISOString(),
   confidence: 0.98,

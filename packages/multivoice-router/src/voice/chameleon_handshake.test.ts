@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 import { describe, expect, it } from 'vitest';
 import {
+  KNIGHT_ACOUSTIC_PROFILES,
   getPromptFrameworkForKnight,
   parseSpeechMD,
   routePersonaByIntent,
-  KNIGHT_ACOUSTIC_PROFILES,
 } from './chameleon_handshake';
 
 describe('Chameleon Handshake & Persona Framework Mapping', () => {

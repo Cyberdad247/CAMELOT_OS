@@ -1,19 +1,19 @@
 import {
+  addDoc,
   collection,
+  deleteDoc,
   doc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  serverTimestamp,
   setDoc,
   updateDoc,
-  deleteDoc,
-  getDocs,
-  query,
   where,
-  serverTimestamp,
-  orderBy,
-  limit,
-  addDoc,
 } from 'firebase/firestore';
-import { db, auth } from './firebase';
-import { Persona } from '../types/persona';
+import type { Persona } from '../types/persona';
+import { auth, db } from './firebase';
 
 export interface FirestoreErrorInfo {
   error: string;

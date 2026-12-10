@@ -1,25 +1,25 @@
+import {
+  AlertCircle,
+  CheckCircle2,
+  ExternalLink,
+  Loader2,
+  RefreshCw,
+  ShieldAlert,
+  XCircle,
+} from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import React, { useState, useEffect } from 'react';
+import { runDiagnostics } from '../services/diagnosticService';
+import type { DiagnosticResult } from '../types/diagnostics';
+import { Button } from './ui/button';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from './ui/dialog';
-import { Button } from './ui/button';
-import {
-  CheckCircle2,
-  AlertCircle,
-  XCircle,
-  Loader2,
-  RefreshCw,
-  ExternalLink,
-  ShieldAlert,
-} from 'lucide-react';
-import { runDiagnostics } from '../services/diagnosticService';
-import { DiagnosticResult } from '../types/diagnostics';
-import { motion, AnimatePresence } from 'motion/react';
 
 interface DiagnosticDialogProps {
   isOpen: boolean;

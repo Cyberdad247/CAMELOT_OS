@@ -1,27 +1,28 @@
-import React, { useState } from 'react';
 import {
+  ArrowUpRight,
   Bot,
-  ExternalLink,
-  RefreshCw,
-  Maximize2,
-  Minimize2,
-  Copy,
   Check,
-  ShieldCheck,
-  Key,
-  User,
-  Terminal,
+  Copy,
   Cpu,
-  Zap,
-  Network,
-  Sparkles,
+  Database,
+  ExternalLink,
   Eye,
   EyeOff,
-  Server,
+  Key,
   Layers,
-  ArrowUpRight,
-  Database,
+  Maximize2,
+  Minimize2,
+  Network,
+  RefreshCw,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  User,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
 
 interface HermesDashboardProps {
   onExecuteCommand?: (cmd: string) => void;

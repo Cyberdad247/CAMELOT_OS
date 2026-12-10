@@ -1,9 +1,9 @@
-import { Persona } from '../types/persona';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Badge } from './ui/badge';
-import { Brain, Mic2, Sparkles, Edit2 } from 'lucide-react';
+import { Brain, Edit2, Mic2, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
+import type { Persona } from '../types/persona';
+import { Badge } from './ui/badge';
 import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 
 interface PersonaCardProps {
   persona: Persona;

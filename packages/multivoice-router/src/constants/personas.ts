@@ -1,4 +1,4 @@
-import { Persona } from '../types/persona';
+import type { Persona } from '../types/persona';
 
 export const PERSONAS: Persona[] = [
   {

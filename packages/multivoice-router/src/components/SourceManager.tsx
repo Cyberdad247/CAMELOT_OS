@@ -1,22 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { Source } from '../types/persona';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { ScrollArea } from './ui/scroll-area';
 import {
+  Cloud,
   FileText,
-  Link as LinkIcon,
-  Plus,
-  Trash2,
   FileUp,
   Globe,
-  Cloud,
-  LogOut,
+  Link as LinkIcon,
   Loader2,
+  LogOut,
+  Plus,
+  Trash2,
 } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import type { Source } from '../types/persona';
+import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { ScrollArea } from './ui/scroll-area';
 
 interface SourceManagerProps {
   sources: Source[];

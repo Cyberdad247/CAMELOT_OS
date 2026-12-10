@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-'use strict';
 
 /**
  * CAMELOT-OS SOVEREIGN BOOTSTRAP INSTALLER (Ephemeral Node Delivery Vehicle)

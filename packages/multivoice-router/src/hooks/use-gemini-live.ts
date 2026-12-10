@@ -1,13 +1,13 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { GoogleGenAI, Modality, LiveServerMessage, Type } from '@google/genai';
-import { Persona } from '../types/persona';
+import { GoogleGenAI, type LiveServerMessage, Modality, Type } from '@google/genai';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import {
-  float32ToInt16,
   arrayBufferToBase64,
   base64ToArrayBuffer,
+  float32ToInt16,
   int16ToFloat32,
 } from '../lib/audio-utils';
-import { toast } from 'sonner';
+import type { Persona } from '../types/persona';
 
 const SAMPLE_RATE = 16000;
 
@@ -73,8 +73,7 @@ export function useGeminiLive(persona: Persona) {
       let sourceContext = '';
       if (fileSources.length > 0) {
         sourceContext =
-          '\n\n### ATTACHED DOCUMENTS (NotebookLM Context):\n' +
-          fileSources.map((s) => `[Source: ${s.name}]\n${s.content}`).join('\n\n---\n\n');
+          `\n\n### ATTACHED DOCUMENTS (NotebookLM Context):\n${fileSources.map((s) => `[Source: ${s.name}]\n${s.content}`).join('\n\n---\n\n')}`;
       }
 
       sessionRef.current.sendRealtimeInput({
@@ -83,11 +82,7 @@ export function useGeminiLive(persona: Persona) {
             voiceConfig: { prebuiltVoiceConfig: { voiceName: newPersona.voice } },
           },
           systemInstruction:
-            newPersona.systemInstruction +
-            '\n\nYour memory includes: ' +
-            newPersona.memory.join('. ') +
-            sourceContext +
-            '\n\nPlease use the provided documents and URLs to ground your responses. If asked about specific details from the sources, refer to them accurately.',
+            `${newPersona.systemInstruction}\n\nYour memory includes: ${newPersona.memory.join('. ')}${sourceContext}\n\nPlease use the provided documents and URLs to ground your responses. If asked about specific details from the sources, refer to them accurately.`,
           tools: [
             ...(urlSources.length > 0 ? [{ urlContext: { urls: urlSources } }] : []),
             ...(newPersona.bridgeConfig?.enabled
@@ -161,8 +156,7 @@ export function useGeminiLive(persona: Persona) {
       let sourceContext = '';
       if (fileSources.length > 0) {
         sourceContext =
-          '\n\n### ATTACHED DOCUMENTS (NotebookLM Context):\n' +
-          fileSources.map((s) => `[Source: ${s.name}]\n${s.content}`).join('\n\n---\n\n');
+          `\n\n### ATTACHED DOCUMENTS (NotebookLM Context):\n${fileSources.map((s) => `[Source: ${s.name}]\n${s.content}`).join('\n\n---\n\n')}`;
       }
 
       const sessionPromise = ai.live.connect({
@@ -173,14 +167,9 @@ export function useGeminiLive(persona: Persona) {
             voiceConfig: { prebuiltVoiceConfig: { voiceName: persona.voice } },
           },
           systemInstruction:
-            persona.systemInstruction +
-            '\n\nYour memory includes: ' +
-            persona.memory.join('. ') +
-            sourceContext +
-            (persona.notebookConfig?.enabled
+            `${persona.systemInstruction}\n\nYour memory includes: ${persona.memory.join('. ')}${sourceContext}${persona.notebookConfig?.enabled
               ? `\n\nCLOUD BRAIN (Notebook): You are linked to a Google Doc (ID: ${persona.notebookConfig.id}). You can use 'query_cloud_brain' to retrieve long-term context and 'write_to_cloud_brain' to save important insights, user preferences, or mission logs during this session.`
-              : '') +
-            '\n\nPlease use the provided documents and URLs to ground your responses. If asked about specific details from the sources, refer to them accurately.',
+              : ''}\n\nPlease use the provided documents and URLs to ground your responses. If asked about specific details from the sources, refer to them accurately.`,
           inputAudioTranscription: {},
           outputAudioTranscription: {},
           tools: [
@@ -478,7 +467,7 @@ export function useGeminiLive(persona: Persona) {
             stopAudio();
             if (!manualDisconnectRef.current && retryCountRef.current < MAX_RECONNECT_RETRIES) {
               retryCountRef.current++;
-              const expDelay = Math.min(8000, 500 * Math.pow(2, retryCountRef.current - 1));
+              const expDelay = Math.min(8000, 500 * 2 ** (retryCountRef.current - 1));
               const jitterDelay = Math.floor(Math.random() * expDelay);
               toast.info(
                 `Bifrost connection dropped. Auto-reconnecting in ${(jitterDelay / 1000).toFixed(1)}s (${retryCountRef.current}/${MAX_RECONNECT_RETRIES})...`,
