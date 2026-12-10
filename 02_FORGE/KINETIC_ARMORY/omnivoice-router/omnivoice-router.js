@@ -61,6 +61,10 @@ const PCM_FRAME_BYTES = 3200;
 const HTTP_SESSION_TTL_MS = 60000;
 const MAX_HTTP_SESSIONS = 16;
 const AUDIO_RETENTION_MS = 5 * 60000;
+const HARU_VOICE_PORT = 8998;
+const STRATA_LOCAL_PORT = 8085;
+const HARU_VOICE_URL = process.env.HARU_VOICE_URL ?? `http://127.0.0.1:${HARU_VOICE_PORT}`;
+const STRATA_API_URL = process.env.STRATA_API_URL ?? `http://127.0.0.1:${STRATA_LOCAL_PORT}`;
 const peers = new Map();
 const httpPeers = new Map();
 function enqueue(task) {
@@ -256,7 +260,57 @@ function getHttpPeer(sessionId, remoteAddr) {
     return created;
 }
 // ── Server ────────────────────────────────────────────────────────────────────
+function probeLocalBackend(urlStr, timeoutMs = 1200) {
+    return new Promise((resolve) => {
+        try {
+            const req = http.get(urlStr, { timeout: timeoutMs }, (res) => {
+                res.resume();
+                const code = res.statusCode ?? 0;
+                resolve({ reachable: code > 0 && code < 500, status: code });
+            });
+            req.on("timeout", () => {
+                req.destroy();
+                resolve({ reachable: false, status: 0 });
+            });
+            req.on("error", () => resolve({ reachable: false, status: 0 }));
+        }
+        catch {
+            resolve({ reachable: false, status: 0 });
+        }
+    });
+}
 const server = http.createServer((req, res) => {
+    if (req.method === "GET" && req.url === "/omni_backends") {
+        Promise.all([
+            probeLocalBackend(`${HARU_VOICE_URL}/`),
+            probeLocalBackend(`${STRATA_API_URL}/v1/models`),
+        ]).then(([haru, strata]) => {
+            respondJson(res, 200, {
+                ok: true,
+                router: "omnivoice-router",
+                port: PORT,
+                haru_4b: {
+                    model: "higurashi-ai/Haru-4B",
+                    quantized: "sakasegawa/Haru-4B-GGUF",
+                    url: HARU_VOICE_URL,
+                    live: haru.reachable,
+                    http_status: haru.status,
+                    mode: "full_duplex_speech_to_speech",
+                },
+                strata_moe: {
+                    repo: "Decentralised-AI/Strata",
+                    url: STRATA_API_URL,
+                    live: strata.reachable,
+                    http_status: strata.status,
+                    api: "openai_and_anthropic_compatible",
+                    models: ["Qwen3.8-Flash-Next", "DeepSeek-V4.1-Flash", "Qwen4-35B-A3B-Strata"],
+                },
+                active_voice_lane: haru.reachable ? "HARU_4B_FULL_DUPLEX_8998" : "OMNIVOICE_VAD_3002",
+                active_local_llm_lane: strata.reachable ? "STRATA_LOCAL_MOE_8085" : "CLIPROXY_8080",
+            });
+        });
+        return;
+    }
     if (req.method === "POST" && req.url === "/ingest_pcm") {
         const remoteAddr = req.socket.remoteAddress ?? "";
         if (!isLoopback(remoteAddr)) {
