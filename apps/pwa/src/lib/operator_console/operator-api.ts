@@ -3,8 +3,9 @@
 'use client';
 
 import { OperatorTaskSnapshotSchema, type OperatorTaskSnapshot } from './schemas';
+import { CAMELOT_HUB_HTTP_URL } from '../camelotHub';
 
-const BFF_BASE = process.env.NEXT_PUBLIC_BIFROST_HTTP_URL ?? 'http://localhost:3001';
+const BFF_BASE = CAMELOT_HUB_HTTP_URL;
 
 export class OperatorApiError extends Error {
   constructor(

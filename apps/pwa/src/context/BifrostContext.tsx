@@ -3,6 +3,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { CAMELOT_HUB_WS_URL } from '../lib/camelotHub';
 
 // Mirrors the Bifrost gateway's unified state payload.
 export interface SovereignState {
@@ -85,7 +86,7 @@ interface BifrostContextValue {
 
 const BifrostContext = createContext<BifrostContextValue | null>(null);
 
-const BIFROST_URL = process.env.NEXT_PUBLIC_BIFROST_URL ?? 'ws://localhost:3001';
+const BIFROST_URL = CAMELOT_HUB_WS_URL;
 
 export function BifrostProvider({ children }: { children: React.ReactNode }) {
   const [connected, setConnected] = useState(false);

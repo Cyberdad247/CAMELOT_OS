@@ -8,8 +8,9 @@ import {
   type OperatorTaskSnapshot,
   type EvidenceEnvelope,
 } from './schemas';
+import { CAMELOT_HUB_HTTP_URL } from '../camelotHub';
 
-const BFF_BASE = process.env.NEXT_PUBLIC_BIFROST_HTTP_URL ?? 'http://localhost:3001';
+const BFF_BASE = CAMELOT_HUB_HTTP_URL;
 
 /**
  * SSE subscription to the operator BFF event stream. Returns an unsubscribe
