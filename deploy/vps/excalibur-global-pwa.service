@@ -1,0 +1,25 @@
+[Unit]
+Description=Camelot-OS Excalibur Global Sovereign PWA (:3010)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/camelot-excalibur-pwa
+Environment=NODE_ENV=production
+Environment=PORT=3010
+Environment=EXCALIBUR_CMD_PORT=3010
+# Tailscale Serve owns :3010 on the tailnet IP and proxies to loopback
+Environment=EXCALIBUR_BIND_HOST=127.0.0.1
+Environment=EXCALIBUR_GLOBAL_URL=https://camelot-host.tailcd0c29.ts.net:3010
+Environment=HERMES_VPS_HOST=127.0.0.1
+Environment=VPS_OPENCODEX_PORT=10100
+Environment=VPS_OPENCLAUDE_PORT=10200
+ExecStart=/usr/bin/node --max-old-space-size=384 /opt/camelot-excalibur-pwa/dist/server.cjs
+Restart=always
+RestartSec=3
+MemoryMax=512M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

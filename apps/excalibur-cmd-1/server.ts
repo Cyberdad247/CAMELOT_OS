@@ -1,6 +1,5 @@
 import path from 'path';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import { createExcaliburApiApp } from './src/server/apiApp';
 
 async function startServer() {
@@ -9,6 +8,8 @@ async function startServer() {
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== 'production') {
+    // Dev-only dependency: imported lazily so production bundles (--omit=dev) never require it
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -31,8 +32,11 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Camelot-OS Control Plane running on http://0.0.0.0:${PORT}`);
+  // Bind address is configurable: behind Tailscale Serve the proxy owns :3010 on the
+  // tailnet IP, so the app must stay on loopback (`EXCALIBUR_BIND_HOST=127.0.0.1`).
+  const HOST = process.env.EXCALIBUR_BIND_HOST || '0.0.0.0';
+  app.listen(PORT, HOST, () => {
+    console.log(`Camelot-OS Control Plane running on http://${HOST}:${PORT}`);
   });
 }
 
