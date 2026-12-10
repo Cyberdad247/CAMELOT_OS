@@ -3,11 +3,13 @@
 import base64
 import json
 
+import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from control_plane.dispatch.edge_protocol import canonical_envelope_bytes
 from control_plane.dispatch.vps_mobile_mesh_bridge import (
+    _resolve_bootstrap_file,
     edge_request_authorized,
     is_mesh_request_authorized,
     is_tailnet_bind_host,
@@ -68,6 +70,63 @@ def test_edge_listener_only_accepts_tailnet_bind_hosts():
     assert is_tailnet_bind_host("100.110.180.18")
     assert not is_tailnet_bind_host("0.0.0.0")
     assert not is_tailnet_bind_host("162.35.107.134")
+
+
+def _stage_symlinked_state(tmp_path, monkeypatch):
+    """Mirror the Hub layout: mutable state outside the release, symlinked in."""
+    home = tmp_path / "release"
+    state = tmp_path / "state"
+    payload_dir = state / "runtime_state"
+    payload_dir.mkdir(parents=True)
+    (home / "03_VAULT").mkdir(parents=True)
+    payload = payload_dir / "vps_hub_mesh_topology.json"
+    payload.write_text('{"topology_id": "LIVE"}', encoding="utf-8")
+    try:
+        (home / "03_VAULT" / "runtime_state").symlink_to(payload_dir, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation unavailable on this host")
+    monkeypatch.delenv("CAMELOT_STATE", raising=False)
+    return home, state, payload
+
+
+def test_bootstrap_file_serves_the_symlinked_state_root(tmp_path, monkeypatch):
+    """`deploy-hub.sh` symlinks 03_VAULT/runtime_state into /opt/camelot-state.
+
+    Regression: containment was checked against the resolved release root alone, so
+    16 of the Hub's own 17 manifest files 403'd and a Cybertronia delta could never
+    be pulled. The target resolves outside the release by design.
+    """
+    home, _, payload = _stage_symlinked_state(tmp_path, monkeypatch)
+    rel = "03_VAULT/runtime_state/vps_hub_mesh_topology.json"
+    manifest = {"files": {rel: {"sha256": "0" * 64, "bytes": payload.stat().st_size}}}
+
+    assert _resolve_bootstrap_file(home, rel, manifest) == payload.resolve()
+
+
+def test_bootstrap_file_rejects_a_symlink_outside_the_declared_roots(tmp_path, monkeypatch):
+    """Servable only from a declared root — a symlink to anywhere else stays closed."""
+    home, state, _ = _stage_symlinked_state(tmp_path, monkeypatch)
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    (elsewhere / "secret.json").write_text('{"x": 1}', encoding="utf-8")
+    (home / "03_VAULT" / "escaped").symlink_to(elsewhere, target_is_directory=True)
+    monkeypatch.setenv("CAMELOT_STATE", str(state))
+    manifest = {"files": {"03_VAULT/escaped/secret.json": {"sha256": "0" * 64}}}
+
+    assert _resolve_bootstrap_file(home, "03_VAULT/escaped/secret.json", manifest) is None
+
+
+def test_bootstrap_file_rejects_traversal_and_unlisted_paths(tmp_path, monkeypatch):
+    home, _, _ = _stage_symlinked_state(tmp_path, monkeypatch)
+    outside = tmp_path / "outside.txt"
+    outside.write_text("nope", encoding="utf-8")
+    permissive = {"files": {"../outside.txt": {"sha256": "0" * 64}, "03_VAULT/absent.json": {}}}
+
+    assert _resolve_bootstrap_file(home, "../outside.txt", permissive) is None
+    assert _resolve_bootstrap_file(home, "/etc/passwd", permissive) is None
+    listed = {"files": {"03_VAULT/runtime_state/absent.json": {"sha256": "0" * 64}}}
+    assert _resolve_bootstrap_file(home, "03_VAULT/runtime_state/absent.json", listed) is None
+    assert _resolve_bootstrap_file(home, "03_VAULT/runtime_state/x.json", {"files": {}}) is None
 
 
 def test_router_health_uses_socket_probe(tmp_path, monkeypatch):

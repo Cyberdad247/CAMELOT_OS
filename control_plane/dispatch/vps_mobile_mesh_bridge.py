@@ -329,6 +329,31 @@ def _load_or_build_bootstrap_manifest(home: Path) -> Optional[dict[str, Any]]:
     return None
 
 
+def _bootstrap_roots(home: Path) -> tuple[Path, ...]:
+    """Real paths a manifest-listed bootstrap file is allowed to resolve into.
+
+    `scripts/ops/deploy-hub.sh` carries mutable state into `$STATE` (default
+    `/opt/camelot-state`) and symlinks it under the immutable release:
+    `03_VAULT/runtime_state` and `logs` both point outside `home`. Containing the
+    resolved target to `home` alone therefore rejected most of the Hub's own
+    manifest — 16 of 17 files 403'd, so a Cybertronia delta could never be pulled.
+    The state root is a declared deployment value, never inferred from the tree.
+    """
+    roots = {home.resolve()}
+    state = os.getenv("CAMELOT_STATE", "/opt/camelot-state").strip()
+    if state:
+        state_path = Path(state)
+        if state_path.is_dir():
+            roots.add(state_path.resolve())
+    # Discovered from the tree too, so the contract holds even when the service is
+    # not given CAMELOT_STATE: these are exactly the links deploy-hub.sh creates.
+    for rel in ("03_VAULT/runtime_state", "logs"):
+        linked = home / rel
+        if linked.is_symlink():
+            roots.add(linked.resolve())
+    return tuple(roots)
+
+
 def _resolve_bootstrap_file(home: Path, rel_path: str, manifest: dict[str, Any]) -> Optional[Path]:
     norm = rel_path.replace("\\", "/").strip()
     if not norm or norm.startswith("/") or ":" in norm or ".." in Path(norm).parts:
@@ -337,11 +362,9 @@ def _resolve_bootstrap_file(home: Path, rel_path: str, manifest: dict[str, Any])
     if not isinstance(allowed, dict) or norm not in allowed:
         return None
     target = (home / norm).resolve()
-    try:
-        target.relative_to(home.resolve())
-    except ValueError:
+    if not target.is_file():
         return None
-    return target if target.is_file() else None
+    return target if any(target.is_relative_to(root) for root in _bootstrap_roots(home)) else None
 
 
 def _aggregate_fleet_heartbeats(home: Path, max_lines: int = 500) -> dict[str, Any]:
