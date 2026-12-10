@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 """
-CLARITY_CORE v1.0.0 — SQUIRE PAGEKEEPER
+CLARITY_CORE v1.0.0 â€” SQUIRE PAGEKEEPER
 =======================================
 Autonomous Working Set Balancer and Memory Governor for Camelot-OS nodes.
 Enforces Global Law 03:
@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import ctypes
 import gc
-import json
 import logging
 import os
 import platform

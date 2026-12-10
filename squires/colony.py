@@ -255,6 +255,14 @@ def cmd_triage(root: Path, args: argparse.Namespace) -> None:
         print(f"Risk: {verdict.risk_label} ({verdict.risk_score:.1f}/100)")
         print(f"Report: {out}")
 
+    try:
+        from .graphiti_ingest import ingest_colony_to_graphiti
+        ingest_colony_to_graphiti(
+            root, risk_score=verdict.risk_score, risk_label=verdict.risk_label
+        )
+    except Exception:
+        pass
+
 
 def cmd_status(root: Path, args: argparse.Namespace) -> None:
     base_dir = root if root.is_dir() else root.parent

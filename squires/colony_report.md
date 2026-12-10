@@ -1,5 +1,5 @@
 # CLARITY_CORE Colony Report
-**Generated:** 2026-05-16 06:15 UTC
+**Generated:** 2026-12-10 04:56 UTC
 **Root:** `C:\Users\vizio\CAMELOT_OS\squires`
 
 ---
@@ -8,16 +8,16 @@
 
 | Metric | Value |
 |--------|-------|
-| Files scanned | 11 |
-| Total lines | 1,178 |
-| Symbols indexed | 37 |
+| Files scanned | 19 |
+| Total lines | 3,413 |
+| Symbols indexed | 72 |
 | Risk Score | 0.0 / 100 |
 | Risk Label | **LOW** |
 | HITL Required | No ✅ |
 
 ## Findings
 
-- 1 TODO/FIXME markers
+- No significant issues detected
 
 ## GHOST Triage
 
@@ -25,57 +25,56 @@
 |----------|-------|
 | Secrets (critical) | 0 |
 | Warnings | 0 |
-| Info | 1 |
+| Info | 0 |
 
 ## SWEEP Report
 
 | Category | Count |
 |----------|-------|
-| Unused Import | 1 |
 
 ## Language Breakdown
 
 | Extension | Files |
 |-----------|-------|
-| `.py` | 10 |
+| `.py` | 18 |
 | `.md` | 1 |
 
 ## Symbol Index (Top 30)
 
 | Symbol | Kind | File | Line |
 |--------|------|------|------|
-| `_console` | function | `colony.py` | 29 |
-| `_print` | function | `colony.py` | 34 |
-| `cmd_scan` | function | `colony.py` | 44 |
-| `cmd_index` | function | `colony.py` | 74 |
-| `cmd_ghost` | function | `colony.py` | 104 |
-| `cmd_vector` | function | `colony.py` | 141 |
-| `cmd_triage` | function | `colony.py` | 171 |
-| `cmd_status` | function | `colony.py` | 236 |
-| `main` | function | `colony.py` | 273 |
-| `_mask` | function | `ghost.py` | 56 |
-| `triage` | function | `ghost.py` | 62 |
-| `GhostFlag` | class | `ghost.py` | 27 |
-| `GhostReport` | class | `ghost.py` | 36 |
-| `_kind_from_pattern` | function | `index.py` | 68 |
-| `build_index` | function | `index.py` | 82 |
-| `SymbolEntry` | class | `index.py` | 40 |
-| `ColonyIndex` | class | `index.py` | 48 |
-| `_label` | function | `judge.py` | 30 |
-| `judge` | function | `judge.py` | 40 |
-| `Verdict` | class | `judge.py` | 13 |
-| `_ts` | function | `mason.py` | 15 |
-| `build_report` | function | `mason.py` | 19 |
-| `scan` | function | `scan.py` | 40 |
-| `FileRecord` | class | `scan.py` | 24 |
-| `gate` | function | `sentinel.py` | 13 |
-| `_print_verdict` | function | `sentinel.py` | 42 |
-| `soft_gate` | function | `sentinel.py` | 54 |
-| `HITLBlocked` | class | `sentinel.py` | 9 |
-| `sweep` | function | `sweep.py` | 34 |
-| `OrphanFlag` | class | `sweep.py` | 12 |
+| `DatabaseCompactionResult` | class | `coldvault.py` | 34 |
+| `ColdVaultReport` | class | `coldvault.py` | 48 |
+| `SquireColdVault` | class | `coldvault.py` | 62 |
+| `_console` | function | `colony.py` | 32 |
+| `_print` | function | `colony.py` | 37 |
+| `cmd_scan` | function | `colony.py` | 47 |
+| `cmd_index` | function | `colony.py` | 81 |
+| `cmd_ghost` | function | `colony.py` | 112 |
+| `cmd_vector` | function | `colony.py` | 164 |
+| `cmd_triage` | function | `colony.py` | 194 |
+| `cmd_status` | function | `colony.py` | 267 |
+| `cmd_graph` | function | `colony.py` | 328 |
+| `cmd_conform` | function | `colony.py` | 345 |
+| `cmd_pagekeeper` | function | `colony.py` | 374 |
+| `cmd_tokenpress` | function | `colony.py` | 417 |
+| `cmd_uma` | function | `colony.py` | 464 |
+| `cmd_coldvault` | function | `colony.py` | 513 |
+| `_parse_schedule` | function | `colony.py` | 548 |
+| `_inject_forge_directives` | function | `colony.py` | 558 |
+| `_cron_scan_and_inject` | function | `colony.py` | 589 |
+| `main` | function | `colony.py` | 614 |
+| `_is_readable_constant` | function | `ghost.py` | 37 |
+| `_mask` | function | `ghost.py` | 86 |
+| `triage` | function | `ghost.py` | 92 |
+| `GhostFlag` | class | `ghost.py` | 57 |
+| `GhostReport` | class | `ghost.py` | 66 |
+| `_utc_now` | function | `graphiti_ingest.py` | 18 |
+| `_detect_fact_table` | function | `graphiti_ingest.py` | 22 |
+| `_detect_entity_table` | function | `graphiti_ingest.py` | 38 |
+| `upsert_graphiti_fact` | function | `graphiti_ingest.py` | 51 |
 
-*...and 7 more symbols in full index.*
+*...and 42 more symbols in full index.*
 
 ---
 

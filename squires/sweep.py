@@ -38,24 +38,32 @@ def sweep(records: Iterable[FileRecord]) -> SweepReport:
     report = SweepReport()
     recs = list(records)
 
-    # 1. Duplicate content detection (header hash — fast, zero text decode)
-    header_seen: dict[str, str] = {}
+    # 1. Duplicate content detection (header hash, then full hash to confirm)
+    header_seen: dict[str, FileRecord] = {}
     for rec in recs:
         if rec.is_binary or rec.size < 64:
             continue
         try:
-            header = rec.path.read_bytes()[:_DUPLICATE_WINDOW]
+            data = rec.path.read_bytes()
         except OSError:
             continue
-        key = header.hex()
-        if key in header_seen:
+        key = data[:_DUPLICATE_WINDOW].hex()
+        other = header_seen.get(key)
+        if other is None:
+            header_seen[key] = rec
+            continue
+        if other.size != rec.size:
+            continue
+        try:
+            same = hashlib.sha256(data).hexdigest() == hashlib.sha256(other.path.read_bytes()).hexdigest()
+        except OSError:
+            same = False
+        if same:
             report.flags.append(OrphanFlag(
                 kind="duplicate_content",
                 file=rec.rel,
-                detail=f"same header as {header_seen[key]}",
+                detail=f"identical content as {other.rel}",
             ))
-        else:
-            header_seen[key] = rec.rel
 
     # 2. Target python module base names for unreferenced detection
     py_modules = {

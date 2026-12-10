@@ -40,6 +40,26 @@ def _banner():
     print("+------------------------------------------------------------+")
     print(_C["x"])
 
+def _boot_exit_code(results: dict) -> int:
+    """Exit 0 when required boot phases are GREEN; optional warnings stay non-fatal."""
+    summary = results.get("_summary")
+    if isinstance(summary, dict) and "status" in summary:
+        return 0 if summary["status"] == "GREEN" else 1
+    return 0 if all(v["ok"] for k, v in results.items() if not k.startswith("_")) else 1
+
+
+def _post_boot_memory_trim(quiet: bool) -> None:
+    """Post-Boot Working Set Trimming (Global Law 03: 4GB Node Ceiling)."""
+    try:
+        from squires.pagekeeper import SquirePageKeeper
+        pk = SquirePageKeeper(pressure_threshold_pct=50.0)
+        gov_status = pk.govern(force_trim=True)
+        if gov_status.reclaimed_mb > 0 and not quiet:
+            print(f"{_C['g']}[PAGEKEEPER] Post-boot memory trim: reclaimed +{gov_status.reclaimed_mb} MB (util: {gov_status.utilization_pct}%){_C['x']}")
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser(prog="awaken", description="Universal Camelot-OS bootstrap")
     ap.add_argument("--status", action="store_true", help="Run boot phases, print status, exit")
@@ -51,6 +71,10 @@ def main():
                     help="Snapshot freshness in seconds (default 900)")
     ap.add_argument("--skip", default="",
                     help="Comma-separated phase substrings to skip (also AWAKEN_SKIP)")
+    ap.add_argument("--profile", choices=["full", "living-node"], default="full",
+                    help="Boot profile: full (all 36 phases) or living-node (4GB offline-first node)")
+    ap.add_argument("--offline", action="store_true",
+                    help="Air-gapped offline mode: skip remote/cloud/Tailscale probes")
     ap.add_argument("--no-hud", action="store_true", help="Skip HUD, enter REPL")
     ap.add_argument("--no-venv-bootstrap", action="store_true",
                     help="Don't auto-create venv if missing")
@@ -79,6 +103,8 @@ def main():
         ("MKL_NUM_THREADS", "2"),
         ("NUMEXPR_NUM_THREADS", "2"),
         ("VECLIB_MAXIMUM_THREADS", "2"),
+        ("GOMAXPROCS", "2"),
+        ("GOMEMLIMIT", "384MiB"),
     ]:
         os.environ.setdefault(_k, _v)
 
@@ -116,38 +142,40 @@ def main():
             sys.exit(0)
 
     if args.json:
-        results = boot_sequence.run_boot(home, quick=True)
+        results = boot_sequence.run_boot(
+            home, quick=True, profile=args.profile, offline=args.offline
+        )
+        _post_boot_memory_trim(quiet=True)
         print(json.dumps(results, indent=2))
-        sys.exit(0 if all(v["ok"] for k, v in results.items() if not k.startswith("_")) else 1)
+        sys.exit(_boot_exit_code(results))
 
     if args.quick:
-        results = boot_sequence.run_boot(home, quick=True)
+        results = boot_sequence.run_boot(
+            home, quick=True, profile=args.profile, offline=args.offline
+        )
+        _post_boot_memory_trim(quiet=True)
         green = sum(1 for k, v in results.items() if not k.startswith("_") and v["ok"])
         total = sum(1 for k in results if not k.startswith("_"))
-        color = _C["g"] if green == total else _C["y"]
+        rc = _boot_exit_code(results)
+        color = _C["g"] if rc == 0 else _C["y"]
         print(f"{color}AWAKEN {green}/{total} phases in {results['_total_ms']}ms{_C['x']}")
-        sys.exit(0 if green == total else 1)
+        sys.exit(rc)
 
     _banner()
-    results = boot_sequence.run_boot(home)
+    results = boot_sequence.run_boot(
+        home, profile=args.profile, offline=args.offline
+    )
     total = sum(1 for k in results if not k.startswith("_"))
     green = sum(1 for k, v in results.items() if not k.startswith("_") and v["ok"])
+    rc = _boot_exit_code(results)
     print()
-    color = _C["g"] if green == total else _C["y"]
+    color = _C["g"] if rc == 0 else _C["y"]
     print(f"  {color}{_C['B']}{green}/{total} phases green in {results['_total_ms']}ms{_C['x']}")
 
-    # Post-Boot Working Set Trimming (Global Law 03: 4GB Node Ceiling)
-    try:
-        from squires.pagekeeper import SquirePageKeeper
-        pk = SquirePageKeeper(pressure_threshold_pct=50.0)
-        gov_status = pk.govern(force_trim=True)
-        if gov_status.reclaimed_mb > 0 and not args.quick and not args.json:
-            print(f"{_C['g']}[PAGEKEEPER] Post-boot memory trim: reclaimed +{gov_status.reclaimed_mb} MB (util: {gov_status.utilization_pct}%){_C['x']}")
-    except Exception:
-        pass
+    _post_boot_memory_trim(quiet=False)
 
     if args.status:
-        sys.exit(0 if green == total else 1)
+        sys.exit(rc)
 
     if not args.no_hud:
         hud_path = home / "03_VAULT" / "training" / "configs" / "hud.py"

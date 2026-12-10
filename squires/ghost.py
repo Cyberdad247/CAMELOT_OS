@@ -172,7 +172,7 @@ def triage(records: Iterable[FileRecord]) -> GhostReport:
                     severity="critical",
                 ))
 
-        # TODO/FIXME scan
+        # Scan for task-marker comments.
         for i, line in enumerate(lines, 1):
             m = _TODO_PATTERN.search(line)
             if m:

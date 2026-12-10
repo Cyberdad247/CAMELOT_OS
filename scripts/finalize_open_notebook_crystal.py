@@ -16,6 +16,7 @@ import json
 import logging
 import re
 import sys
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -31,7 +32,8 @@ logger = logging.getLogger("FinalizeVKGCrystal")
 VKG_CRYSTAL_DIR = REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook" / "vkg_crystals"
 UKG_NODES_DIR = REPO_ROOT / "03_VAULT" / "UKG" / "nodes"
 NAV_INDEX_PATH = REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook" / "vkg_nav_index.json"
-GRAPH_DELTAS_PATH = REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook" / "graph_deltas.jsonl"
+GRAPH_DELTAS_PATH = REPO_ROOT / "03_VAULT" / "runtime_state" / "volatile" / "graph_deltas.crystal.jsonl"
+_DELTA_LOCK = threading.Lock()
 
 VKG_CRYSTAL_DIR.mkdir(parents=True, exist_ok=True)
 UKG_NODES_DIR.mkdir(parents=True, exist_ok=True)
@@ -110,6 +112,21 @@ def _update_nav_index(entry: Dict[str, Any]) -> None:
         NAV_INDEX_PATH.write_text(json.dumps(index, indent=2), encoding="utf-8")
 
 
+def _append_graph_delta(path: Path, record: dict, *, max_bytes: int = 4 * 1024 * 1024,
+                        segments: int = 4) -> None:
+    """Fill bounded segments without overwriting history; full spools apply backpressure."""
+    line = (json.dumps(record) + "\n").encode("utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with _DELTA_LOCK:
+        for index in range(segments):
+            candidate = path if index == 0 else path.with_name(f"{path.stem}.{index}.jsonl")
+            with candidate.open("ab") as output:
+                if output.tell() + len(line) <= max_bytes:
+                    output.write(line)
+                    return
+        raise BufferError("graph delta capacity reached; archive segments before retrying")
+
+
 def _emit_graph_delta_event(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Emit an incremental graph delta event for live WebGPU canvas streaming."""
     cid = payload.get("crystal_id", "")
@@ -158,9 +175,7 @@ def _emit_graph_delta_event(payload: Dict[str, Any]) -> Dict[str, Any]:
     }
 
     try:
-        GRAPH_DELTAS_PATH.parent.mkdir(parents=True, exist_ok=True)
-        with open(GRAPH_DELTAS_PATH, "a", encoding="utf-8") as f:
-            f.write(json.dumps(delta_record) + "\n")
+        _append_graph_delta(GRAPH_DELTAS_PATH, delta_record)
     except Exception as e:
         logger.warning(f"Failed to append to graph_deltas.jsonl: {e}")
 

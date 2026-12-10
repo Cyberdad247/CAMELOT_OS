@@ -94,6 +94,10 @@ class QtScrcpyBridge:
         pass
 
     def get_adb_path(self) -> str:
+        import shutil
+        sys_adb = shutil.which("adb")
+        if sys_adb:
+            return sys_adb
         if self.adb_path.exists():
             return str(self.adb_path)
         return "adb"
