@@ -528,6 +528,14 @@ name = "camelot-supervisor"
 version = "0.1.0"
 
 [[package]]
+name = "camelot-tinyfish"
+version = "0.1.0"
+dependencies = [
+ "camelot-web-sanitize",
+ "serde_json",
+]
+
+[[package]]
 name = "camelot-transport"
 version = "10001.0.0"
 dependencies = [

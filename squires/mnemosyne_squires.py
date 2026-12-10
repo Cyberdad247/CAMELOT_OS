@@ -12,39 +12,23 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Callable
 
 from control_plane.infra.mnemosyne_sorting_engine import MnemosyneSortingEngine
+from control_plane.infra.native_core import resolve_native
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OPEN_NOTEBOOK_DIR = REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook"
 ROUTED_SOURCES_DIR = OPEN_NOTEBOOK_DIR / "routed_sources"
 ROUTING_LEDGER_PATH = OPEN_NOTEBOOK_DIR / "mnemosyne_routing_ledger.json"
 LEDGER_RING_LIMIT = 500
-_BINARY_NAME = "camelot-mnemosyne-squires.exe" if os.name == "nt" else "camelot-mnemosyne-squires"
-
 
 def resolve_binary() -> Path:
-    """Locate the native guild core, building the debug binary once if needed."""
-    override = os.environ.get("MNEMOSYNE_SQUIRES_BIN", "").strip()
-    candidates = [Path(override)] if override else []
-    candidates += [REPO_ROOT / "target" / p / _BINARY_NAME for p in ("release", "debug")]
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate
-    cargo = shutil.which("cargo")
-    if not cargo:
-        raise RuntimeError("camelot-mnemosyne-squires is not built and cargo is unavailable")
-    subprocess.run([cargo, "build", "-q", "-p", "camelot-mnemosyne-squires"], cwd=REPO_ROOT, check=True)
-    binary = REPO_ROOT / "target" / "debug" / _BINARY_NAME
-    if not binary.exists():
-        raise RuntimeError(f"cargo build produced no binary at {binary}")
-    return binary
+    """Locate the native guild core, rebuilding it whenever its sources changed."""
+    return resolve_native(REPO_ROOT, "camelot-mnemosyne-squires", "MNEMOSYNE_SQUIRES_BIN")
 
 
 def _core(op: str, **payload: Any) -> dict[str, Any]:

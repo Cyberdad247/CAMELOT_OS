@@ -14,21 +14,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import shutil
 import subprocess
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from control_plane.infra.native_core import resolve_native
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KERNEL_DIR = REPO_ROOT / "01_KERNEL"
 if str(KERNEL_DIR) not in sys.path:
     sys.path.insert(0, str(KERNEL_DIR))
-
-_BINARY_NAME = "camelot-mnemosyne-sort.exe" if os.name == "nt" else "camelot-mnemosyne-sort"
-_BINARY: Path | None = None
 
 
 @dataclass
@@ -47,26 +44,8 @@ class NotebookTarget:
 
 
 def resolve_binary() -> Path:
-    """Locate the native scorer, building the debug binary once if needed."""
-    global _BINARY
-    if _BINARY is not None and _BINARY.exists():
-        return _BINARY
-    override = os.environ.get("MNEMOSYNE_SORT_BIN", "").strip()
-    candidates = [Path(override)] if override else []
-    candidates += [REPO_ROOT / "target" / profile / _BINARY_NAME for profile in ("release", "debug")]
-    for candidate in candidates:
-        if candidate.exists():
-            _BINARY = candidate
-            return candidate
-    cargo = shutil.which("cargo")
-    if not cargo:
-        raise RuntimeError("camelot-mnemosyne-sort is not built and cargo is unavailable; "
-                           "run `cargo build -p camelot-mnemosyne-sort` or set MNEMOSYNE_SORT_BIN")
-    subprocess.run([cargo, "build", "-q", "-p", "camelot-mnemosyne-sort"], cwd=REPO_ROOT, check=True)
-    _BINARY = REPO_ROOT / "target" / "debug" / _BINARY_NAME
-    if not _BINARY.exists():
-        raise RuntimeError(f"cargo build produced no binary at {_BINARY}")
-    return _BINARY
+    """Locate the native scorer, rebuilding it whenever its sources changed."""
+    return resolve_native(REPO_ROOT, "camelot-mnemosyne-sort", "MNEMOSYNE_SORT_BIN")
 
 
 def load_all_notebook_targets() -> list[NotebookTarget]:

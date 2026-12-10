@@ -1,0 +1,13 @@
+[package]
+name = "camelot-tinyfish"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native decision core for the Camelot-OS TinyFish web adapter: SIR_GHOST guard, output_schema validation, error classification, and metered budget arithmetic."
+
+[dependencies]
+serde_json = "1"
+camelot-web-sanitize = { path = "../camelot-web-sanitize" }
+
+[lints]
+workspace = true
