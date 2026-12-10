@@ -1,3 +1,52 @@
+| 2055 | **[AUTO] InvisionedTailwindV4Fix: `... globals.css @import, package.json); typecheck OK, compile OK 103kB shared JS`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-10 05:16 UTC |
+| 2054 | **[AUTO] Unknown: `—`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-10 05:15 UTC |
+| 2053 | **[AUTO] SquireTriageFix: `...t; sweep dup confirm by SHA-256; triage squires LOW 0.0/100; pytest 27 passed`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-10 04:14 UTC |
+| 2052 | **[AUTO] SIR_HELIOS_BEAM_1M: `control_plane/infra/strata_omni_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 08:12 UTC |
+| 2051 | **[AUTO] SIR_HELIOS_BEAM_1M: `03_VAULT/runtime_state/bifrost_router_matrix.json`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 08:12 UTC |
+| 2050 | **[AUTO] SIR_HELIOS_BEAM_1M: `03_VAULT/training/configs/opencode_beam_free.json`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 08:12 UTC |
+| 2049 | **[AUTO] SIR_HELIOS_DESIGN_MD: `apps/excalibur-cmd-1/src/components/telemetry/MicroRadialGauge.tsx`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:53 UTC |
+| 2048 | **[AUTO] SIR_HELIOS_DESIGN_MD: `scripts/check_ui_antislop.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:53 UTC |
+| 2047 | **[AUTO] SIR_HELIOS_DESIGN_MD: `.agents/skills/camelot-anti-slop-vanguard/SKILL.md`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:53 UTC |
+| 2046 | **[AUTO] SIR_HELIOS_DESIGN_MD: `DESIGN.md`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:53 UTC |
+| 2045 | **[AUTO] SIR_HELIOS_ICM_AB: `tests/test_icm_architect_vanguard.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:47 UTC |
+| 2044 | **[AUTO] SIR_HELIOS_ICM_AB: `control_plane/infra/research_agency_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:47 UTC |
+| 2043 | **[AUTO] SIR_HELIOS_ICM_AB: `control_plane/infra/icm_folder_runner.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:47 UTC |
+| 2042 | **[AUTO] SIR_HELIOS_ICM_AB: `.agents/skills/icm-architect/SKILL.md`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:47 UTC |
+| 2041 | **[AUTO] SIR_HELIOS_PLANNOTATOR: `tests/test_t3code_excalibur_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:45 UTC |
+| 2040 | **[AUTO] SIR_HELIOS_PLANNOTATOR: `apps/excalibur-cmd-1/src/server/apiApp.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:45 UTC |
+| 2039 | **[AUTO] SIR_HELIOS_PLANNOTATOR: `apps/excalibur-cmd-1/src/server/plannotatorBridge.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:45 UTC |
+| 2038 | **[AUTO] SIR_HELIOS_T3CODE_ICM: `tests/test_t3code_excalibur_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:43 UTC |
+| 2037 | **[AUTO] SIR_HELIOS_T3CODE_ICM: `apps/excalibur-cmd-1/src/server/apiApp.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:43 UTC |
+| 2036 | **[AUTO] SIR_HELIOS_T3CODE_ICM: `apps/excalibur-cmd-1/src/server/t3codeBridge.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:43 UTC |
+| 2035 | **[AUTO] SIR_HELIOS_ANTISLOP_ABC: `tests/test_ui_antislop_vanguard.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:15 UTC |
+| 2034 | **[AUTO] SIR_HELIOS_ANTISLOP_ABC: `apps/excalibur-s26-orb/public/motion/excalibur-launch-reel.html`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:15 UTC |
+| 2033 | **[AUTO] SIR_HELIOS_ANTISLOP_ABC: `scripts/check_ui_antislop.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:15 UTC |
+| 2032 | **[AUTO] SIR_HELIOS_ANTISLOP_ABC: `.agents/skills/camelot-anti-slop-vanguard/SKILL.md`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 07:15 UTC |
+| 2031 | **[AUTO] SIR_HELIOS_HEIMDALL_HERMES_SYNC: `control_plane/dispatch/vps_mobile_mesh_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 06:09 UTC |
+| 2030 | **[AUTO] SIR_HELIOS_HEIMDALL_HERMES_SYNC: `apps/excalibur-cmd-1/src/server/bifrostBridge.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 06:09 UTC |
+| 2029 | **[AUTO] SIR_HELIOS_HEIMDALL_HERMES_SYNC: `03_VAULT/runtime_state/bifrost_router_matrix.json`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 06:09 UTC |
+| 2028 | **[AUTO] SIR_HELIOS_BIFROST_11LEG: `tests/test_strata_haru_omnirouter.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 06:04 UTC |
+| 2027 | **[AUTO] SIR_HELIOS_BIFROST_11LEG: `control_plane/infra/strata_omni_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 06:04 UTC |
+| 2026 | **[AUTO] SIR_HELIOS_BIFROST_11LEG: `apps/excalibur-cmd-1/src/server/bifrostBridge.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 06:04 UTC |
+| 2025 | **[AUTO] SIR_HELIOS_BIFROST_7LEG: `tests/test_strata_haru_omnirouter.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:44 UTC |
+| 2024 | **[AUTO] SIR_HELIOS_BIFROST_7LEG: `apps/excalibur-cmd-1/src/server/bifrostBridge.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:44 UTC |
+| 2023 | **[AUTO] SIR_HELIOS_OMNIROUTER: `control_plane/infra/strata_omni_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:41 UTC |
+| 2022 | **[AUTO] SIR_HELIOS_OMNIROUTER: `deploy/multivoice-router/src/voice/omnivoice-router.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:41 UTC |
+| 2021 | **[AUTO] SIR_HELIOS_OMNIROUTER: `02_FORGE/KINETIC_ARMORY/omnivoice-router/omnivoice-router.js`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:41 UTC |
+| 2020 | **[AUTO] SIR_HELIOS_OMNIROUTER: `02_FORGE/KINETIC_ARMORY/omnivoice-router/omnivoice-router.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:41 UTC |
+| 2019 | **[AUTO] SIR_HELIOS_BIFROST_HARU: `tests/test_haru_bifrost_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:33 UTC |
+| 2018 | **[AUTO] SIR_HELIOS_BIFROST_HARU: `control_plane/infra/haru_voice_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:33 UTC |
+| 2017 | **[AUTO] SIR_HELIOS_BIFROST_HARU: `apps/excalibur-cmd-1/src/server/bifrostBridge.ts`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:33 UTC |
+| 2016 | **[AUTO] SIR_HELIOS_EDGE: `scripts/register_cybertronia_services.ps1`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:24 UTC |
+| 2015 | **[AUTO] SIR_HELIOS_EDGE: `control_plane/mcp/hermes_edge_mcp_server.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:24 UTC |
+| 2014 | **[AUTO] SIR_HELIOS_HARDEN: `tests/test_production_hardening.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:19 UTC |
+| 2013 | **[AUTO] SIR_HELIOS_HARDEN: `control_plane/dispatch/vps_mobile_mesh_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:19 UTC |
+| 2012 | **[AUTO] SIR_HELIOS_HARDEN: `scripts/register_cybertronia_services.ps1`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:19 UTC |
+| 2011 | **[AUTO] SIR_HELIOS_FORGE: `squires/mnemosyne_squires.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:12 UTC |
+| 2010 | **[AUTO] SIR_HELIOS_FORGE: `control_plane/infra/mnemosyne_sorting_engine.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:12 UTC |
+| 2009 | **[AUTO] SIR_HELIOS_FORGE: `01_KERNEL/bio_kinetic/apis_conductor.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:12 UTC |
+| 2008 | **[AUTO] SIR_HELIOS_FORGE: `control_plane/infra/research_agency_bridge.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:12 UTC |
+| 2007 | **[AUTO] SIR_HELIOS_FORGE: `control_plane/infra/tinyfish_adapter.py`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-09 05:12 UTC |
 | 2006 | **Go Native VPS Hermes Bridge Engineered (deploy/vps/vps_hermes_bridge.go, :8095 HTTP Dispatch, Systemd Service & Rule 7 Zero-Python Enforcement)** | ANYA_Ω / MERLIN_Ω / HERMES_PRIME / LUKAS_Ω / ARTHUR_OMEGA | 🚀 ENGINEERED, VETTED, DEPLOYMENT-READY & SYNCHRONIZED | Engineered pure Go native command bridge for Camelot Hub VPS (KVM563 162.35.107.134:8095) in strict compliance with Rule 7 (Zero Python in hot paths): (1) Authored deploy/vps/vps_hermes_bridge.go implementing non-blocking Go HTTP multiplexer on port :8095 (/v1/hermes/dispatch and /v1/hermes/status) with Bifrost capability lease header authentication (expected token: Bearer CAMELOT_BIFROST_SECURE_TOKEN_SLAB_VAL or BIFROST_AUTH_TOKEN env), (2) Bound native hermes command execution (exec.Command hermes run --intent req.IntentVector --target req.ActionTarget) with structured JSON receipts and execution error trapping, (3) Engineered deploy/vps/vps-hermes-bridge.service with strict 256MB memory cap (MemoryMax=256M, MemoryHigh=192M, ProtectSystem=full), (4) Validated clean syntax and compilation via go vet with 0 errors, (5) Inscribed Milestone 2006 into authoritative root PROVENANCE_LEDGER.md, and (6) Synchronized all 6 PROVENANCE_LEDGER.md mirrors in exact byte-for-byte SHA-256 parity. — 2026-11-14 10:35 UTC |
 | 2005 | **Bifrost Bridge Gateway & Samsung S26 Ultra Interconnect Verified (Live Port :3001 Health 200 OK & Tailscale Mesh WireGuard Latency 78ms)** | SIR_HELIOS / ANYA_Ω / SIR_HELIO / HERMES_PRIME / ARTHUR_OMEGA | 🌐 ATTESTED, PROBED, CERTIFIED & SYNCHRONIZED | Executed live end-to-end interconnect verification across the Sovereign Bifrost Bridge and Samsung Galaxy S26 Ultra mobile sentinel: (1) Verified live central Bifrost Gateway on Camelot Hub VPS (100.110.180.18:3001) returning HTTP 200 {status: ok, clients: 0} with active TCP socket connectivity, (2) Attested live Samsung Galaxy S26 Ultra mobile sentinel (vashawns-s26-ultra at 100.106.246.126) via direct WireGuard peer ping across cellular IPv6 in 78ms round-trip latency, (3) Validated 100% green pass on all 11 telephony and cellular fabric tests (tests/test_telephony_and_cellular_fabric.py), (4) Certified Split-Topology zero-trust mesh routing between Cybertronia primary heavy host and mobile edge, (5) Inscribed Milestone 2005 into authoritative root PROVENANCE_LEDGER.md, and (6) Synchronized all 6 PROVENANCE_LEDGER.md mirrors in exact byte-for-byte SHA-256 parity. — 2026-11-14 09:58 UTC |
 | 2004 | **//WAKE_CYBERTRONIA Executed: Remote Telemetry Attested, 17 Cartridges Mirrored & VFS Backplane Synchronized** | SIR_HELIOS / ANYA_Ω / MERLIN_Ω / HERMES_PRIME / ARTHUR_OMEGA | ⚡ AWAKENED, ATTESTED, VFS-SYNCHRONIZED & SEALED | Executed //WAKE_CYBERTRONIA kinetic rune across primary orchestrator (Cybertronia 100.118.224.52): (1) Attested remote node telemetry and mesh interconnect across Cybertronia, Excalibur Sentinel (vashawns-s26-ultra 100.106.246.126), and Camelot Hub VPS (KVM563 162.35.107.134), (2) Mirrored 17 living cartridges directly into position-addressed VFS backplane (vfs/live_notebooks.json and vfs/notebooks/*), (3) Scaffolder converged volatile isolated workspace structures with 5-file governance contract verified (blueprint.md, tasks.md, verification.md, task.md, harness.md), (4) Executed WorldTree CloudBrain synchronization against root anchor a0a4bfb9-e847-4c38-be39-7aee398f0795 with 74/36 tethered knights verified, (5) Inscribed Milestone 2004 into authoritative root PROVENANCE_LEDGER.md, and (6) Synchronized all 6 PROVENANCE_LEDGER.md mirrors in exact byte-for-byte SHA-256 parity. — 2026-11-14 09:34 UTC |
@@ -8962,3 +9011,120 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `pytest 8 passed (test_runic_router_cli + ledger suites); OpenBLAS Law 03 guard verified; .venv dangling dist-info purged; keypasses.json HITL alert raised`
 - **Tag**: TITAN_WAVE2_HARDEN
+
+| 900 | **Harness State Transition** | SovereignHarness | ⚠️ DEGRADED | uptime=60s tasks=0 fail=0 probes=5/9 cells=0 |
+| 901 | **Harness State Transition** | SovereignHarness | ⚠️ DEGRADED | uptime=660s tasks=0 fail=0 probes=7/9 cells=0 || 2026-12-09T03:43:14.596744+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-09T04:18:51.569710+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T04:18:51.571106+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T04:18:54.433471+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T04:18:54.434232+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T04:33:04.021645+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T04:33:04.022658+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T04:33:06.660707+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T04:33:06.661853+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T08:12:12.886716+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T08:12:12.887884+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T08:12:15.549985+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T08:12:15.550694+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T08:25:29.076913+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T08:25:29.078096+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T08:25:31.582448+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T08:25:31.583198+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T11:29:45.121996+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T11:29:45.125383+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T11:29:47.812283+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T11:29:47.813048+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+
+| 900 | **Harness State Transition** | SovereignHarness | ⚠️ DEGRADED | uptime=60s tasks=1 fail=0 probes=7/9 cells=1 || 2026-12-09T13:40:11.583097+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-09T13:40:13.677454+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//BOOT' to Cloud Brain] | HYDRATED |
+| 2026-12-09T13:40:13.678104+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //BOOT] | HYDRATED |
+| 2026-12-09T13:40:16.352756+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //BOOT, Complexity: 9] | HYDRATED |
+| 2026-12-09T13:40:16.353268+00:00 | HYDRATION_MGR | HYDRATE [Intent: //BOOT, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T13:43:00.700799+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-09T13:43:02.689801+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//BOOT' to Cloud Brain] | HYDRATED |
+| 2026-12-09T13:43:02.690357+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //BOOT] | HYDRATED |
+| 2026-12-09T13:43:05.339113+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //BOOT, Complexity: 9] | HYDRATED |
+| 2026-12-09T13:43:05.339763+00:00 | HYDRATION_MGR | HYDRATE [Intent: //BOOT, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T13:45:46.178932+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-09T13:45:48.271636+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//BOOT' to Cloud Brain] | HYDRATED |
+| 2026-12-09T13:45:48.272259+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //BOOT] | HYDRATED |
+| 2026-12-09T13:45:50.928496+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //BOOT, Complexity: 9] | HYDRATED |
+| 2026-12-09T13:45:50.929161+00:00 | HYDRATION_MGR | HYDRATE [Intent: //BOOT, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T13:54:13.994200+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-09T13:54:15.991030+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//BOOT' to Cloud Brain] | HYDRATED |
+| 2026-12-09T13:54:15.991567+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //BOOT] | HYDRATED |
+| 2026-12-09T13:54:18.623127+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //BOOT, Complexity: 9] | HYDRATED |
+| 2026-12-09T13:54:18.623507+00:00 | HYDRATION_MGR | HYDRATE [Intent: //BOOT, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T15:39:56.264663+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T15:39:56.265904+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T15:40:53.279551+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T15:40:53.280353+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T15:41:21.361587+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T15:41:21.362306+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T17:29:50.927844+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T17:29:50.929918+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T17:30:17.869513+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T17:30:17.870649+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-09T23:29:54.550295+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-09T23:29:54.552791+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-09T23:29:55.920648+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-09T23:29:55.923295+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-10T03:12:51.960987+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//CHAMBER candidate_alpha_v2' to Cloud Brain] | HYDRATED |
+| 2026-12-10T03:12:51.963340+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //CHAMBER candidate_alpha_v2] | HYDRATED |
+| 2026-12-10T03:12:52.284246+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //CHAMBER candidate_alpha_v2, Complexity: 9] | HYDRATED |
+| 2026-12-10T03:12:52.285294+00:00 | HYDRATION_MGR | HYDRATE [Intent: //CHAMBER candidate_alpha_v2, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+
+| 900 | **Harness State Transition** | SovereignHarness | ⚠️ DEGRADED | uptime=60s tasks=6 fail=0 probes=5/9 cells=3 |
+| 901 | **Harness State Transition** | SovereignHarness | ⚠️ DEGRADED | uptime=660s tasks=6 fail=0 probes=7/9 cells=3 || 2026-12-10T04:45:55.533432+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//BOOT' to Cloud Brain] | HYDRATED |
+| 2026-12-10T04:45:55.534982+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //BOOT] | HYDRATED |
+| 2026-12-10T04:45:56.908115+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //BOOT, Complexity: 9] | HYDRATED |
+| 2026-12-10T04:45:56.908798+00:00 | HYDRATION_MGR | HYDRATE [Intent: //BOOT, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-10T04:54:58.107148+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//BOOT' to Cloud Brain] | HYDRATED |
+| 2026-12-10T04:54:58.109116+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //BOOT] | HYDRATED |
+| 2026-12-10T04:54:59.593678+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //BOOT, Complexity: 9] | HYDRATED |
+| 2026-12-10T04:54:59.594116+00:00 | HYDRATION_MGR | HYDRATE [Intent: //BOOT, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+---
+## [2026-12-10] Glass Fabric KAREN delta batch: 3 events {"CREATE": 1, "MODIFY": 1, "REMOVE": 1}
+- **Actor**: KAREN_GLASS_FABRIC
+- **Scope**:
+  - vfs://worldtree/tissue/karen_verify_probe.txt
+- **Verification performed**:
+  - `karen journal seq=1 ts=2026-12-10T05:20:52.456Z`
+  - `deltas seq 0->3`
+  - `events=3 malformed_skipped=0`
+  - `distinct_paths=1`
+- **Tag**: glass-fabric-karen
+---
+## [2026-12-10] Glass Fabric KAREN delta batch: 16 events {"CREATE": 1, "MODIFY": 15}
+- **Actor**: KAREN_GLASS_FABRIC
+- **Scope**:
+  - vfs://worldtree/__pycache__
+  - vfs://worldtree/__pycache__/cloudbrain_outbox.cpython-313.pyc
+  - vfs://worldtree/__pycache__/cloudbrain_outbox.cpython-313.pyc.2464791367728
+  - vfs://worldtree/crystals/VKG_626C71908972E035.json
+  - vfs://worldtree/crystals/VKG_626C71908972E035.toon
+  - vfs://worldtree/tissue/vkg_626c71908972e035.json
+- **Verification performed**:
+  - `karen journal seq=2 ts=2026-12-10T05:25:29.783Z`
+  - `deltas seq 3->19`
+  - `events=16 malformed_skipped=0`
+  - `distinct_paths=6`
+- **Tag**: glass-fabric-karen
+---
+## [2026-12-10] Glass Fabric KAREN CIA architecture deployed: native Rust delta auditor, watcher self-loop fix, watchdog/watchtower hardening
+- **Actor**: SIR_BORIS
+- **Scope**:
+  - crates/camelot-worldtree-watcher/src/lib.rs+main.rs (ignore guard, bounded rotated segments, seq events, streamed capped hashing)
+  - crates/camelot-karen (NEW native Capture-Ingest-Audit daemon, journal-backed batches)
+  - control_plane/infra/glass_fabric_karen.py (thin fold shim, 173 LOC) + delta_paths.py (canonical delta resolution)
+  - control_plane/dispatch/vps_fabric_toggle.py (parallel HTTP/TCP probe, restore hysteresis, atomic state, singleton)
+  - control_plane/infra/watchtower.py (WatchtowerHUD restored, token to env, TTL probe cache, KAREN section [6])
+  - control_plane/infra/htmx_server.py (KAREN cockpit card, merged watcher+crystal delta streams, Go sidecar deprecated)
+  - control_plane/infra/boot_sequence.py (Glass Fabric Karen phase, default-on CAMELOT_GLASS_KAREN=0 kill switch)
+  - 03_VAULT/runtime_state/telemetry/ (delta log relocated out of watched roots; 21MB legacy archived)
+- **Verification performed**:
+  - `cargo test -p camelot-worldtree-watcher -p camelot-karen: 12 passed (rotation, ignore filter, capped hash, seq cursor, rate-limit, dry-run)`
+  - `pytest tests/test_glass_fabric_karen.py+test_boot_stability.py+test_vps_fabric_toggle.py: 54 passed; tests/control_plane/test_htmx_webgpu_and_jev.py: 28 passed`
+  - `live: watcher 0 self-events in new telemetry log; KAREN daemon RSS 4.1MB; journal seq 2 folded to delta seq 19; watcher+karen daemons supervised by boot pidfiles`
+  - `legacy graph_deltas.jsonl measured 59,367/59,928 self-events (99.06%) pre-fix; archived to telemetry/archive/graph_deltas.legacy-20261210.jsonl and git rm --cached`
+- **Tag**: glass-fabric-karen
