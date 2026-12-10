@@ -1,0 +1,71 @@
+[
+  {
+    "knight_id": "SIR_HELIOS",
+    "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "artifact_type": "note",
+    "title": "Sir Helios Telemetry Verification",
+    "content": "[TEST NOTE] Emergence 5 Pillars, Alexandrian Father Camelot contracts, AegisShield, EXP and OCEAN models active.",
+    "vfs_path": "vfs://worldtree/knights/sir_helios/tether.json",
+    "mempalace_wing": "WING_WORLDTREE_SIR_HELIOS",
+    "open_viking_tether": "open_viking://worldtree/sir_helios",
+    "updated_at": "2026-11-09T11:23:17.475559+00:00"
+  },
+  {
+    "knight_id": "SIR_HELIOS",
+    "worldtree_home": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "artifact_type": "note",
+    "title": "Emergence Pentad Test Note",
+    "content": "Testing push note for Sir Helios Emergence Pentad Architecture",
+    "vfs_path": "vfs://worldtree/knights/sir_helios/tether.json",
+    "mempalace_wing": "WING_WORLDTREE_SIR_HELIOS",
+    "open_viking_tether": "open_viking://worldtree/sir_helios",
+    "updated_at": "2026-11-09T07:57:13.247045+00:00"
+  },
+  {
+    "knight_id": "SIR_HELIOS",
+    "cloudbrain_uuid": "ab8aa359-2b3b-4bc1-b41f-34979cdc184e",
+    "spark_id": "0xAB8AA3592B3B4BC1B41F34979CDC184E",
+    "role": "Sovereign Spire Sentinel, High Herald of Telemetry, AntiGravity CLI & CloudBrain Synergy Knight",
+    "model": "FastMCP / agy (Gemini 3.8 Flash / Pro)",
+    "summoning_rune": "Omega_SIR_HELIOS",
+    "vfs_mount": "vfs/notebooks/ab8aa359-2b3b-4bc1-b41f-34979cdc184e/",
+    "files": [
+      "soul.md",
+      "spark.md",
+      "phial-engine.md",
+      "Master_Compendium.md",
+      "system_instruction.md"
+    ],
+    "worldtree_root": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
+    "behavioral_contract": "FATHER_CAMELOT",
+    "provenance_signature": "HMAC-SHA256-SIR_HELIOS-SEAL",
+    "primary_language": "Python",
+    "languages": [
+      "Python",
+      "TypeScript"
+    ],
+    "mesh_nodes": [
+      "cybertronia",
+      "vashawns-s26-ultra",
+      "vps-camelot-hub",
+      "fothers-camelot",
+      "lakesha",
+      "macbook-pro-3",
+      "moto-g-power-5g---2024"
+    ],
+    "active_cartridges": [
+      "android_sms_gateway_carrier",
+      "cellular_oob_mesh",
+      "hitl_sms_gate",
+      "excalibur_cmd_1"
+    ],
+    "recent_vkg_crystals": [
+      "VKG_100DCB5173BBD542",
+      "VKG_3E97BBAE5D32BA1B",
+      "VKG_FB9EAC1F2B3CD08C",
+      "VKG_3B37493BEA90D902"
+    ],
+    "status": "LIVING_CLOUDBRAIN_EMBEDDED",
+    "updated_at": "2026-11-14T11:34:42.126851+00:00"
+  }
+]

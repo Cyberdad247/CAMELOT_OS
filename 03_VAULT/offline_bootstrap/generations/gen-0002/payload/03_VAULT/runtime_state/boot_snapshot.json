@@ -1,0 +1,511 @@
+{
+  "captured_at": 1796779713.7811532,
+  "total_ms": 7193,
+  "summary": {
+    "status": "GREEN",
+    "required_ok": 5,
+    "required_total": 5,
+    "optional_ok": 32,
+    "optional_total": 32,
+    "results": [
+      {
+        "name": "Offline Bootstrap",
+        "ok": true,
+        "required": true,
+        "detail": "Offline bundle gen-0001 verified (19 files, cap=4096MB, sha=14be84be1fb4)",
+        "ms": 19
+      },
+      {
+        "name": "VFS Preflight    :stage-0",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "EXCALIBUR Pre-Flight",
+        "ok": true,
+        "required": false,
+        "detail": "EXCALIBUR GO (cybertronia-win) \u2014 AMD64/12c \u00b7 RAM 900/7895MB \u00b7 disk 127585MB free",
+        "ms": 390
+      },
+      {
+        "name": "Excalibur Sentinel",
+        "ok": true,
+        "required": false,
+        "detail": "Excalibur Sentinel  \u2014 WarpGate KP-EXCALIBUR_MOBILE-56820318 (120Hz Adreno 840)",
+        "ms": 49
+      },
+      {
+        "name": "Excalibur Cmd :3010",
+        "ok": true,
+        "required": false,
+        "detail": "PID 36896 - Excalibur Command Center Online on :3010 (S26 URL: https://cybertronia.tailcd0c29.ts.net:3010)",
+        "ms": 2408
+      },
+      {
+        "name": "Tailscale Sentinel",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "CLIProxyAPI   :8080",
+        "ok": true,
+        "required": true,
+        "detail": "CLIProxyAPI already running on :8080 (auth-protected)",
+        "ms": 51
+      },
+      {
+        "name": "OpenCodex    :10100",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Defense Grid",
+        "ok": true,
+        "required": true,
+        "detail": "Defense Grid online (PID 49256)",
+        "ms": 8
+      },
+      {
+        "name": "Kinetic Edge  :3001",
+        "ok": true,
+        "required": true,
+        "detail": "Kinetic Edge stdio-MCP ready (pmcp-server.exe; tcp :3001 pending Phase 1 cut)",
+        "ms": 2658
+      },
+      {
+        "name": "Kinetic ADB Watchdog",
+        "ok": true,
+        "required": false,
+        "detail": "Kinetic ADB watchdog active (0 devices connected, status=IDLE)",
+        "ms": 524
+      },
+      {
+        "name": "OmniVoice     :3002",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Kitten TTS    :8300",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Titan Omega  [Omega]",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Sir Octavian  :8400",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Morgana Bridge :8001",
+        "ok": true,
+        "required": true,
+        "detail": "Morgana Bridge already running (health=200 protected=200 unauth=401)",
+        "ms": 66
+      },
+      {
+        "name": "Bifrost Sidecar:8011",
+        "ok": true,
+        "required": false,
+        "detail": "Bifrost Go Sidecar already running (health=200 protected=200 unauth=401)",
+        "ms": 33
+      },
+      {
+        "name": "WorldTree Watcher :rust",
+        "ok": true,
+        "required": false,
+        "detail": "Native Rust Watcher already running PID=45680 (<8.0MB RSS)",
+        "ms": 4
+      },
+      {
+        "name": "OmniRoute    :20128",
+        "ok": true,
+        "required": false,
+        "detail": "Node C Omni Router fallback PID=37600 on :20128",
+        "ms": 1524
+      },
+      {
+        "name": "Hermes OmniRoute",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "VPS Hermes_Prime",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Heimdall Bifrost Governance",
+        "ok": true,
+        "required": false,
+        "detail": "Heimdall governing Bifrost with 7 nano-knights",
+        "ms": 11
+      },
+      {
+        "name": "Local LT Memory:8200",
+        "ok": true,
+        "required": false,
+        "detail": "Local LT Memory shim present; spawn skipped in non-interactive shell",
+        "ms": 1011
+      },
+      {
+        "name": "Cloud Brain  Auth",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Cloud Brain   (RPC)",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Symbiotic Maintenance",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Codex Integration",
+        "ok": true,
+        "required": false,
+        "detail": "Codex integration artifact present",
+        "ms": 1
+      },
+      {
+        "name": "Nano Swarm Runtime",
+        "ok": true,
+        "required": false,
+        "detail": "PRODUCTION_READY nodes=4/4 verify=VERIFIED formal_gate=READY",
+        "ms": 11
+      },
+      {
+        "name": "Clawdbot  :18789",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Sir Pi   [PI_AGENT]",
+        "ok": true,
+        "required": false,
+        "detail": "Sir Pi v0.73.0 ready \u2014 camelot@http://127.0.0.1:8080/v1 (5 models) | CLIProxy :8080 LIVE",
+        "ms": 3
+      },
+      {
+        "name": "Knight Config Sync",
+        "ok": true,
+        "required": false,
+        "detail": "Knight config snapshot OK (10 active cartridges, 43 Excalibur agents, 0 terminals)",
+        "ms": 1151
+      },
+      {
+        "name": "Repo Context Graph",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Vizion Telemetry",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Sovereign Harness",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Bio-Swarm (Nano)",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Pydantic AI Knight",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Edge PWA      :3000",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      }
+    ]
+  },
+  "results": {
+    "VFS Preflight    :stage-0": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Tailscale Sentinel": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "OpenCodex    :10100": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "OmniVoice     :3002": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Kitten TTS    :8300": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Titan Omega  [Omega]": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Sir Octavian  :8400": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Hermes OmniRoute": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "VPS Hermes_Prime": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Cloud Brain  Auth": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Cloud Brain   (RPC)": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Symbiotic Maintenance": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Clawdbot  :18789": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Repo Context Graph": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Vizion Telemetry": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Sovereign Harness": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Bio-Swarm (Nano)": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Pydantic AI Knight": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Edge PWA      :3000": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "EXCALIBUR Pre-Flight": {
+      "ok": true,
+      "msg": "EXCALIBUR GO (cybertronia-win) \u2014 AMD64/12c \u00b7 RAM 900/7895MB \u00b7 disk 127585MB free",
+      "ms": 390
+    },
+    "Excalibur Sentinel": {
+      "ok": true,
+      "msg": "Excalibur Sentinel  \u2014 WarpGate KP-EXCALIBUR_MOBILE-56820318 (120Hz Adreno 840)",
+      "ms": 49
+    },
+    "Excalibur Cmd :3010": {
+      "ok": true,
+      "msg": "PID 36896 - Excalibur Command Center Online on :3010 (S26 URL: https://cybertronia.tailcd0c29.ts.net:3010)",
+      "ms": 2408
+    },
+    "CLIProxyAPI   :8080": {
+      "ok": true,
+      "msg": "CLIProxyAPI already running on :8080 (auth-protected)",
+      "ms": 51
+    },
+    "Defense Grid": {
+      "ok": true,
+      "msg": "Defense Grid online (PID 49256)",
+      "ms": 8
+    },
+    "Kinetic Edge  :3001": {
+      "ok": true,
+      "msg": "Kinetic Edge stdio-MCP ready (pmcp-server.exe; tcp :3001 pending Phase 1 cut)",
+      "ms": 2658
+    },
+    "Morgana Bridge :8001": {
+      "ok": true,
+      "msg": "Morgana Bridge already running (health=200 protected=200 unauth=401)",
+      "ms": 66
+    },
+    "Bifrost Sidecar:8011": {
+      "ok": true,
+      "msg": "Bifrost Go Sidecar already running (health=200 protected=200 unauth=401)",
+      "ms": 33
+    },
+    "Offline Bootstrap": {
+      "ok": true,
+      "msg": "Offline bundle gen-0001 verified (19 files, cap=4096MB, sha=14be84be1fb4)",
+      "ms": 19
+    },
+    "Kinetic ADB Watchdog": {
+      "ok": true,
+      "msg": "Kinetic ADB watchdog active (0 devices connected, status=IDLE)",
+      "ms": 524
+    },
+    "WorldTree Watcher :rust": {
+      "ok": true,
+      "msg": "Native Rust Watcher already running PID=45680 (<8.0MB RSS)",
+      "ms": 4
+    },
+    "OmniRoute    :20128": {
+      "ok": true,
+      "msg": "Node C Omni Router fallback PID=37600 on :20128",
+      "ms": 1524
+    },
+    "Heimdall Bifrost Governance": {
+      "ok": true,
+      "msg": "Heimdall governing Bifrost with 7 nano-knights",
+      "ms": 11
+    },
+    "Local LT Memory:8200": {
+      "ok": true,
+      "msg": "Local LT Memory shim present; spawn skipped in non-interactive shell",
+      "ms": 1011
+    },
+    "Codex Integration": {
+      "ok": true,
+      "msg": "Codex integration artifact present",
+      "ms": 1
+    },
+    "Nano Swarm Runtime": {
+      "ok": true,
+      "msg": "PRODUCTION_READY nodes=4/4 verify=VERIFIED formal_gate=READY",
+      "ms": 11
+    },
+    "Sir Pi   [PI_AGENT]": {
+      "ok": true,
+      "msg": "Sir Pi v0.73.0 ready \u2014 camelot@http://127.0.0.1:8080/v1 (5 models) | CLIProxy :8080 LIVE",
+      "ms": 3
+    },
+    "Knight Config Sync": {
+      "ok": true,
+      "msg": "Knight config snapshot OK (10 active cartridges, 43 Excalibur agents, 0 terminals)",
+      "ms": 1151
+    }
+  },
+  "ports": [
+    {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 3000,
+      "open": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 3002,
+      "open": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8001,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8011,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8200,
+      "open": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8300,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8400,
+      "open": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 10100,
+      "open": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 20128,
+      "open": true
+    }
+  ]
+}

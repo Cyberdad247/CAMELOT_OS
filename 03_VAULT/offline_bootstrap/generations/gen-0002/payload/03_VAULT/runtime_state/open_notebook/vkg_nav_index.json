@@ -1,0 +1,1009 @@
+{
+  "crystals": [
+    {
+      "crystal_id": "VKG_59887B07524C653A",
+      "knight": "SIR_BORIS",
+      "notebook_title": "Test Multi-Agent Platform Study",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "vfs_coord": "vfs://worldtree/knights/sir_boris/domain_nodes/48e475268a143741",
+      "added_at": "2026-09-19T12:34:15.627368+00:00"
+    },
+    {
+      "crystal_id": "VKG_FFE846B8DBE8A502",
+      "knight": "SIR_HELIO",
+      "notebook_title": "Voice OS Audio Pipeline Study",
+      "category": "VOICE_PIPELINE",
+      "vfs_coord": "vfs://worldtree/knights/sir_helio/domain_nodes/79cbec0fcb7e05f8",
+      "added_at": "2026-09-19T12:34:34.439504+00:00"
+    },
+    {
+      "crystal_id": "VKG_622E2A5F421058CE",
+      "knight": "SIR_FORGE",
+      "notebook_title": "Rust Forge Study",
+      "category": "INFRASTRUCTURE_BUILD",
+      "vfs_coord": "vfs://worldtree/knights/sir_forge/domain_nodes/b88abfbd0974bcc4",
+      "added_at": "2026-09-19T12:34:40.285508+00:00"
+    },
+    {
+      "crystal_id": "VKG_97AE66074D67F309",
+      "knight": "SIR_OCTAVIAN",
+      "notebook_title": "WorldTree Navigation Augmentation",
+      "category": "WORLDTREE_NAV",
+      "vfs_coord": "vfs://worldtree/knights/sir_octavian/domain_nodes/47c03ab7ad51d20d",
+      "added_at": "2026-09-19T12:35:12.731501+00:00"
+    },
+    {
+      "crystal_id": "VKG_F6E4B5C4B19AB714",
+      "knight": "SIR_HELIOS",
+      "title": "Multi-Tier Hybrid Brain Memory Architecture",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_f6e4b5c4b19ab714.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Multi-Tier|Hybrid|Brain|Memory|Architecture|Helios|routes|flash|telemetry|Redis|zero|token|cost|Qdrant|stores|semantic|vector|embeddings|OpenNotebook|maintains|local|living|knight|tissues|Cybertronia|NotebookLM|WorldTree|governs|deep|reasoning|across|nodes|Anya|Gate|validates|sovereign|transitions\u27e9",
+      "added_at": "2026-10-06T02:11:04.220489+00:00"
+    },
+    {
+      "crystal_id": "VKG_205C8BC117FE98FE",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 0",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_205c8bc117fe98fe.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.688376+00:00"
+    },
+    {
+      "crystal_id": "VKG_BA5314CD8F25273D",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 1",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ba5314cd8f25273d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.921395+00:00"
+    },
+    {
+      "crystal_id": "VKG_68E2B6B04D632C0F",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 2",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_68e2b6b04d632c0f.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.949566+00:00"
+    },
+    {
+      "crystal_id": "VKG_F537E88196B553A6",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 3",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_f537e88196b553a6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.966398+00:00"
+    },
+    {
+      "crystal_id": "VKG_5BDA6AF9CEAE19E5",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 4",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5bda6af9ceae19e5.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.988250+00:00"
+    },
+    {
+      "crystal_id": "VKG_49D083D20F58844B",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 5",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_49d083d20f58844b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.005126+00:00"
+    },
+    {
+      "crystal_id": "VKG_16FDCB58C063372A",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 6",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_16fdcb58c063372a.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.024734+00:00"
+    },
+    {
+      "crystal_id": "VKG_A3E6B56A5F7B0E12",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 7",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_a3e6b56a5f7b0e12.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.042232+00:00"
+    },
+    {
+      "crystal_id": "VKG_33C70CF003D66F81",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 8",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_33c70cf003d66f81.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.063918+00:00"
+    },
+    {
+      "crystal_id": "VKG_5F8638617C1A1984",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 9",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5f8638617c1a1984.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.086402+00:00"
+    },
+    {
+      "crystal_id": "VKG_30BB0938F9EA26A6",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 0",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_30bb0938f9ea26a6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.918579+00:00"
+    },
+    {
+      "crystal_id": "VKG_62BC6E2BB0BCE6C6",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 1",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_62bc6e2bb0bce6c6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.941552+00:00"
+    },
+    {
+      "crystal_id": "VKG_3382D78310B55A4C",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 2",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3382d78310b55a4c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.957042+00:00"
+    },
+    {
+      "crystal_id": "VKG_AFA2C26EA5520B9C",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 3",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_afa2c26ea5520b9c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.971763+00:00"
+    },
+    {
+      "crystal_id": "VKG_EC2E03679EFB0385",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 4",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ec2e03679efb0385.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.997606+00:00"
+    },
+    {
+      "crystal_id": "VKG_2EE4FA41CE71B8B2",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 5",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_2ee4fa41ce71b8b2.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.016433+00:00"
+    },
+    {
+      "crystal_id": "VKG_0570EBA75869DCAF",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 6",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0570eba75869dcaf.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.041224+00:00"
+    },
+    {
+      "crystal_id": "VKG_3192CB87ED649774",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 7",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3192cb87ed649774.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.067719+00:00"
+    },
+    {
+      "crystal_id": "VKG_EE4217E9AA8A5CA3",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 8",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ee4217e9aa8a5ca3.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.083489+00:00"
+    },
+    {
+      "crystal_id": "VKG_46AEEC8E6EE3EA31",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 9",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_46aeec8e6ee3ea31.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.108469+00:00"
+    },
+    {
+      "crystal_id": "VKG_23A0E713B2A448AA",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 10",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_23a0e713b2a448aa.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.126966+00:00"
+    },
+    {
+      "crystal_id": "VKG_2549CA18D92A3CAD",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 11",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_2549ca18d92a3cad.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.144075+00:00"
+    },
+    {
+      "crystal_id": "VKG_FEEECEBA15F6BD85",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 12",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_feeeceba15f6bd85.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.161900+00:00"
+    },
+    {
+      "crystal_id": "VKG_0B10E7903D379ADB",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 13",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0b10e7903d379adb.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.187663+00:00"
+    },
+    {
+      "crystal_id": "VKG_FF12C98F167309DE",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 14",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ff12c98f167309de.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.208329+00:00"
+    },
+    {
+      "crystal_id": "VKG_E08E5E1F57841820",
+      "knight": "SIR_HELIOS",
+      "title": "Full-Spectrum Compression VKG Crystal A_OS",
+      "category": "FULL_SPECTRUM_COMPRESSION",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_e08e5e1f57841820.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Full-Spectrum|Compression|Crystal|A_OS|name|full-spectrum-compression|description|Collapses|audits|entire|intellectual|trajectory\u2014from|intent|documentation|autonomous|agentic|systems\u2014into|high-density|Virtual|Knowledge|Graph|Crystal|formal|mathematical|topology|constraint|lattices|recursive|reflection|Full-Spectrum|Compression|Crystal|Architecture|**The|Sovereign|Law:**|Documentation|longer|passive|record|what|built|**system|constraints\u27e9",
+      "added_at": "2026-10-12T15:55:34.912570+00:00"
+    },
+    {
+      "crystal_id": "VKG_86966760DC8C7FE1",
+      "knight": "SIR_HELIOS",
+      "title": "Omega Enterprise Production Mesh",
+      "category": "ENTERPRISE_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_86966760dc8c7fe1.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Omega|Enterprise|Production|Mesh|Camelot-OS|Enterprise|vMAX|Production|Architecture|Unified|Fleet|Supervisor|orchestrates|Bifrost|Board|5173|Sonus|7680|Multivoice|Router|8090|Wasmtime|8400|under|103MB|total|footprint|Excalibur|Mobile|Bridge|streams|Samsung|Galaxy|Ultra|100.106.246.126|120Hz|native|touch|controls|Sonus|executes|full-duplex|16kHz|audio|sub-100ms|sub-60ms|barge-in|Arthurian|Omni-Forge|executes|7-stage|state|machine|Intent|Spec|Plan|Sandbox\u27e9",
+      "added_at": "2026-10-14T23:53:08.133945+00:00"
+    },
+    {
+      "crystal_id": "VKG_5BB18D058C279F76",
+      "knight": "SIR_HELIOS",
+      "title": "DAX_FULFILLMENT_ORACLE_ECOSYSTEM",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5bb18d058c279f76.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:DAX_FULFILLMENT_ORACLE_ECOSYSTEM|Camelot-OS|Invisioned|Marketing|Digital|Factory|comprises|primary|client|cartridges|MidasLeadCapture|SovereignCommandDashboard|InteractiveB2BProposal|TenantCartridgeManager|OmniFulfillmentCanvas|HolographicClientOracle|Scarcity|protocol|enforces|Node|ceiling|512MB|WASM|envelope\u27e9",
+      "added_at": "2026-10-15T15:38:04.333898+00:00"
+    },
+    {
+      "crystal_id": "VKG_3751A6586C893259",
+      "knight": "SIR_HELIOS",
+      "title": "Omega 4GB VPS Convergence Manifest",
+      "category": "architecture",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3751a6586c893259.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Omega|Convergence|Manifest|Omega|Convergence|Manifest|seals|hardware|ceiling|strict|boundary|cgroups|MemoryMax|3.6G|MemoryHigh|throttle|3.2G|memory|allocation|reserves|256MB|Redis|flash|memory|768MB|LanceDB|Qdrant|hybrid|vector|core|1.5GB|BitNet|1.58b|ternary|inference|core|1.0GB|microVM|swarm|pool|dynamic|shedding|io_uring|NVMe\u27e9",
+      "added_at": "2026-10-16T11:12:37.291054+00:00"
+    },
+    {
+      "crystal_id": "VKG_0B9FDD487FA9F60E",
+      "knight": "SIR_HELIOS",
+      "title": "Cybertronia Apex Max Living Architecture",
+      "category": "architecture",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0b9fdd487fa9f60e.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Cybertronia|Apex|Living|Architecture|<!--|Copyright|2026|Invisioned|Marketing|rights|reserved|CAMELOT-OS|APEX|ARCHITECTURE|LIVING|CYBERTRONIA|MASTER|BLUEPRINT|@context|camelot-os.dev/ukg/v10001/cybertronia_apex|@type|Living_Architecture_Manifest|id|\u03a9_CYBERTRONIA_APEX_MAX_V10001|Executive|North|Star|Zero-Entropy|Maximum|Output|Minimum|Footprint|**Camelot-OS|Apex|Architecture**|represents|unified|perpetually|self-evolving|operating|system|matrix|spanning|**Cybertronia**|Primary\u27e9",
+      "added_at": "2026-10-16T11:23:50.923681+00:00"
+    },
+    {
+      "crystal_id": "VKG_5CEA19EAC91BE2D7",
+      "knight": "SIR_HELIOS",
+      "title": "Alexandrian Humanistic Moralistic Embedding Contract v4",
+      "category": "governance",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5cea19eac91be2d7.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Alexandrian|Humanistic|Moralistic|Embedding|Contract|Alexandrian|Humanistic|Moralistic|Embedding|Contract|establishes|technology|serves|human|well-being|empathy|ethical|integrity|above|compute|core|philosophy|centers|human-helping|knights|shining|armor|wisdom|over|cleverness|zero-harm|moral|guardrails|air-gapped|privacy|protection|absolute|loyalty|King|Arthur|under|Father|Camelot|Compass\u27e9",
+      "added_at": "2026-10-16T11:37:07.738016+00:00"
+    },
+    {
+      "crystal_id": "VKG_B1656381C8B8D892",
+      "knight": "SIR_HELIOS",
+      "title": "The Eleventh Law of Camelot OS",
+      "category": "constitution",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b1656381c8b8d892.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Eleventh|Camelot|Eleventh|Camelot-OS|Absolute|Zero-Docker|Bare-Metal|Mandate|Docker|heavy|container|virtualization|runtimes|outlawed|across|sovereign|nodes|kinetic|execution|must|pure|native|bare-metal|systemd|services|Rust|WASM|microVM|sandboxes|within|boundary|eliminate|virtualization|overhead|socket|bloat|memory|thrashing\u27e9",
+      "added_at": "2026-10-16T11:42:19.428667+00:00"
+    },
+    {
+      "crystal_id": "VKG_87ECB4C6EA119F4B",
+      "knight": "SIR_HELIOS",
+      "title": "The Eleventh Law of Humanistic Sovereign Embedding",
+      "category": "constitution",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_87ecb4c6ea119f4b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Eleventh|Humanistic|Sovereign|Embedding|Eleventh|Camelot-OS|Humanistic|Sovereign|Embedding|under|King|Arthur|Father|Camelot|Compass|Every|calculation|tactical|maneuver|executed|Knight|Round|Table|must|serve|active|instrument|human|dignity|creative|liberty|sovereign|protection|Technology|without|empathy|cold|artificial|intelligence|without|moral|human|alignment|chaos|agent|prioritize|velocity|token|efficiency|over|emotional|well-being|moral|soverei\u27e9",
+      "added_at": "2026-10-16T11:42:58.299809+00:00"
+    },
+    {
+      "crystal_id": "VKG_BB4CF5D866E8D0F9",
+      "knight": "SIR_HELIOS",
+      "title": "Glass Fabric Monitoring Layer and HTMX Dual Source Invariant",
+      "category": "observability",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_bb4cf5d866e8d0f9.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Glass|Fabric|Monitoring|Layer|HTMX|Dual|Source|Invariant|Glass|Fabric|Monitoring|Layer|provides|total|transparent|omni-observability|across|Camelot-OS|nodes|unifying|Cybertronia|edge|telemetry|Watchtower|Tailscale|mesh|connectivity|Bifrost|Bridge|link|synchronizes|Canonical|HTMX|Dual|Source|interface|port|8096|serving|zero-JS|HTML|fragments|client-side|WebGPU|tensor|offload|under|strict|boundary|while|binding|Eleventh\u27e9",
+      "added_at": "2026-10-16T12:06:23.617345+00:00"
+    },
+    {
+      "crystal_id": "VKG_6C34B4D5577BB76A",
+      "knight": "SIR_HELIOS",
+      "title": "Open Source Recognition and Sovereign Renaming Ledger",
+      "category": "provenance",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6c34b4d5577bb76a.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Open|Source|Recognition|Sovereign|Renaming|Ledger|<!--|Copyright|2026|Invisioned|Marketing|rights|reserved|CAMELOT-OS|OPEN-SOURCE|RE-NAMING|MATRIX|SOVEREIGN|RECOGNITION|LEDGER|@context|camelot-os.dev/ukg/v10001/open_source_provenance|@type|Open_Source_Recognition_Ledger|id|\u03a9_OSS_PROVENANCE_LEDGER_V10001|**\"We|honor|giants|upon|whose|shoulders|build|while|giving|sovereign|identity|transformed|hardened|ascended|artifacts|operating|within|Camelot-OS.\"**|Executive|Philosophy|Honor|Prov\u27e9",
+      "added_at": "2026-10-16T12:17:25.582905+00:00"
+    },
+    {
+      "crystal_id": "VKG_FA1F4D84588DCED1",
+      "knight": "SIR_HELIOS",
+      "title": "The Twelfth Titanium Law of Camelot-OS",
+      "category": "constitution",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fa1f4d84588dced1.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Twelfth|Titanium|Camelot-OS|<!--|Copyright|2026|Invisioned|Marketing|rights|reserved|TWELFTH|TITANIUM|CAMELOT-OS|@context|camelot-os.dev/ukg/v10001/the_twelfth_law|@type|Constitutional_Titanium_Law|id|\u03a9_THE_TWELFTH_LAW_V10001|**\"Every|Architecture|Living|Hypermedia|Surface|System|Shall|Exist|Darkness|Sourced|HTMX|Sealed|Edge.\"**|CANONICAL|HTMX|DUAL-SOURCE|VERCEL|EDGE|CI/CD|MANDATE|**Rule:**|Every|architectural|subsystem|sovereign|compon\u27e9",
+      "added_at": "2026-10-16T12:24:31.678642+00:00"
+    },
+    {
+      "crystal_id": "VKG_B9ECEF18E7470465",
+      "knight": "LADY_MNEMOSYNE",
+      "title": "Omega Sovereign Thread Audit and Blueprint vMAX",
+      "category": "ARCHITECTURAL_BLUEPRINT",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b9ecef18e7470465.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Omega|Sovereign|Thread|Audit|Blueprint|vMAX|\u03a9_SOVEREIGN_THREAD_AUDIT_AND_BLUEPRINT_vMAX|@ctx|camelot-os.system/schema/vkg/vmax|@typ|UniversalKnowledgeGlyph_SessionAudit|id|KOA_REALM_MASTER_SESSION_2026_OCT|Sovereign|Operator|Portfolio|Entities|**Sovereign|Authority:**|VaShawn|Head|Vizion|**Primary|Operational|Entities:**|**Invisioned|Marketing|Inc.**|Digital|Marketing|Agency|Paid|Media|Conversational|**Head|Artworks|LLC**|Fine|Arts|Visual|Brand|Identity|Digital|Assets|**1VIZION|RCRDS**|Music\u27e9",
+      "added_at": "2026-10-17T00:02:19.419782+00:00"
+    },
+    {
+      "crystal_id": "VKG_626C71908972E035",
+      "knight": "SIR_HELIOS",
+      "title": "WebGPU Graph Delta Streaming Test",
+      "category": "WEBGPU_GRAPH_DELTA",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_626c71908972e035.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:WebGPU|Graph|Delta|Streaming|Test|WebGPU|compute|shaders|stream|incremental|triplets|into|Structure-of-Arrays|buffers\u27e9",
+      "added_at": "2026-10-17T01:04:11.680832+00:00"
+    },
+    {
+      "crystal_id": "VKG_FC21CE4F88724B8D",
+      "knight": "SIR_HELIOS",
+      "title": "WebMCP-to-Pantheon Mapping Specification",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fc21ce4f88724b8d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:WebMCP-to-Pantheon|Mapping|Specification|Master|Architectural|Specification|WebMCP-to-Pantheon|Mapping|**Camelot-OS|vMAX|Autonomous|Browser-Agentic|Substrate|Nanobrowser|Integration**|*Document|`@ctx|camelot-os.dev/architecture/webmcp-pantheon-vmax`|*Security|Level*|`AIR_GAPPED_CRYPTOGRAPHIC_TIER_1`|*Sovereign|Authority*|`KING_ARTHUR_OMEGA`|*Lead|Operators*|`ANYA_\u03a9|MERLIN_\u03a9|SIR_CODEX|SIR_HELIOS|Executive|Summary|Core|Thesis|Traditional|automation|architectures|rely|heav\u27e9",
+      "added_at": "2026-10-17T16:41:13.368265+00:00"
+    },
+    {
+      "crystal_id": "VKG_FBBE77E96C578026",
+      "knight": "SIR_BORIS",
+      "title": "Excalibur UI/UX Design System",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fbbe77e96c578026.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|UI/UX|Design|System|EXCALIBUR-CMD-1|Sovereign|Edge|UI/UX|Design|System|Specification|**Document|ID:**|`SPEC-EXCALIBUR-UIUX-V1000`|**System|Version:**|`v10001.00-CYBERTRONIA`|**Architects:**|SIR_BORIS|UI/UX|Vanguard|MERLIN_\u03a9|Task|SIR_HELIOS|Telemetry|ANYA_\u03a9|Gate|**Base|Repository|Reference:**|Cyberdad247/Excalibur_cmd-1](https://github.com/Cyberdad247/Excalibur_cmd-1|`apps/excalibur-cmd-1`|**Hardware|Profile:**|Edge|Node|4.0GB|strict|ceiling|Samsung|Ultra|120Hz\u27e9",
+      "added_at": "2026-10-17T21:22:28.472884+00:00"
+    },
+    {
+      "crystal_id": "VKG_6ED5078B484A433C",
+      "knight": "SIR_HELIOS",
+      "title": "Excalibur Micro Telemetry Suite",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6ed5078b484a433c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|Micro|Telemetry|Suite|Excalibur|edge|command|center|micro|telemetry|component|suite|covering|MicroSparkline|zero-dependency|trends|MicroRadialGauge|hardware|scarcity|dials|4096MB|ceilings|MicroPingBadge|Tailscale|mesh|latency|indicators|MicroFPSMeter|client-side|120Hz|frame|trackers|composite|MicroTelemetryStrip|Fully|verified|Vitest|test|suites|integrated|into|TelemetryHeader\u27e9",
+      "added_at": "2026-10-17T21:56:56.875595+00:00"
+    },
+    {
+      "crystal_id": "VKG_E5BC5F4F84395D38",
+      "knight": "SIR_SENTINEL",
+      "title": "Cybertronia Watchtower and Squire Audit",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_e5bc5f4f84395d38.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Cybertronia|Watchtower|Squire|Audit|Cybertronia|Watchtower|sensor|active|verified|byte|corruption|findings|strict|node|ceiling|compliance|Squire|Colony|Clarity|Core|v1.0.0|executed|full|7-stage|pipeline|SCAN|INDEX|GHOST|SWEEP|JUDGE|SENTINEL|MASON|across|apps/excalibur-cmd-1|files|scanned|symbols|indexed|critical|secrets|pristine|0.0/100|risk|assessment|score\u27e9",
+      "added_at": "2026-10-18T20:06:09.767380+00:00"
+    },
+    {
+      "crystal_id": "VKG_9423ED1E2EC460C3",
+      "knight": "MERLIN_OMEGA",
+      "title": "Camelot-OS Awakening Boot Verification",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_9423ed1e2ec460c3.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Camelot-OS|Awakening|Boot|Verification|Camelot-OS|v999.3|Sovereign|Lattice|universal|boot|sequence|awakened|Required|core|services|green|CLIProxyAPI|8080|Defense|Grid|Kinetic|Edge|3001|Morgana|Bridge|8001|phases|operational|Antigravity|Safe|engaged|Squire|PageKeeper|memory|governance|enforced|under|node|ceiling\u27e9",
+      "added_at": "2026-10-18T20:16:55.149287+00:00"
+    },
+    {
+      "crystal_id": "VKG_4596CBA14E833E51",
+      "knight": "SIR_HELIOS",
+      "title": "VPS Forefront and Cybertronia Fallback Verification",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_4596cba14e833e51.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Forefront|Cybertronia|Fallback|Verification|Verified|KVM563|162.35.107.134|100.110.180.18|actively|front|running|under|VPS_FOREFRONT|topology|mode|Hermes|Prime|Heimdall|governing|Bifrost|Gateway|port|3001|Mesh|Bridge|8095|Local|Cybertronia|node|100.118.224.52|verified|Edge|Fabric|Extension|autonomous|fallback|host|armed|bounded|SQLite|outbox|sub-5ms|local|Bifrost|bridge|fallback|upstream|connectivity|degrades\u27e9",
+      "added_at": "2026-10-18T20:22:23.074985+00:00"
+    },
+    {
+      "crystal_id": "VKG_7D17B742B2F6FF3D",
+      "knight": "SIR_HELIOS",
+      "title": "Excalibur DesktopGrid MicroTelemetry Integration and Automated VPS Fallback Watchdog",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_7d17b742b2f6ff3d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|DesktopGrid|MicroTelemetry|Integration|Automated|Fallback|Watchdog|Implemented|architectural|recommendations|Mounted|MicroTelemetryStrip|directly|into|DesktopGrid|dashboard|view|apps/excalibur-cmd-1|providing|live|at-a-glance|scarcity|load|metrics|adhering|hardware|boundary|Engineered|automated|watchdog|probe|reconciliation|loop|control_plane/dispatch/vps_fabric_toggle.py|socket|reachability|test|across|Tailscale|100.110.180.18:3001|public|162.35.107.134:3001|automatic|local|fallback|consecutive|fail\u27e9",
+      "added_at": "2026-10-18T20:34:18.325056+00:00"
+    },
+    {
+      "crystal_id": "VKG_D7920FB6B6E2D948",
+      "knight": "SIR_HELIOS",
+      "title": "VPS KVM563 Synchronization to New Camelot-OS Architecture",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_d7920fb6b6e2d948.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:KVM563|Synchronization|Camelot-OS|Architecture|Synchronized|sovereign|KVM563|/opt/camelot-ecosystem|feat/invisioned-marketing-digital-factory|commit|8dba5e42|Verified|Hermes|HERMES_PRIME|container|dashboard|9119|gateway|8642|active|research|cycle|timer|Verified|Heimdall|restored|Bifrost|gateway|3001|clean|DATABASE_URL|binding|apps/bifrost/.env|Rebuilt|verified|apps/bifrost|Prisma|Client|apps/excalibur-cmd-1|production|client|bundle|96.82|Veri\u27e9",
+      "added_at": "2026-10-18T22:04:25.819632+00:00"
+    },
+    {
+      "crystal_id": "VKG_7A3E3D854D18D695",
+      "knight": "SIR_HELIOS",
+      "title": "Sovereign VPS Hub Full Build & Service Reconciliation",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_7a3e3d854d18d695.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Sovereign|Full|Build|Service|Reconciliation|Full|synchronization|compilation|Camelot-OS|polyglot|monorepo|completed|successfully|Sovereign|vps_hub_kvm563|100.110.180.18|Resolved|Prisma|client|generation|policy-engine|TypeScript|compilation|scoping|React|Next|14.2.35|lockfile|alignment|Vite/Rollup|workspace|bundle|targets|Monorepo|Turbo|build|passed|12/12|successful|tasks|Verified|active|systemd|services|camelot-bifrost|3001|camelot-vps-mesh|8095|camelot-edge-bus|camelot-watchtowe\u27e9",
+      "added_at": "2026-10-18T23:28:43.640119+00:00"
+    },
+    {
+      "crystal_id": "VKG_7BE95201431139AA",
+      "knight": "SIR_HELIOS",
+      "title": "VPS Language Upgrade and CloudBrain Substrate Verification",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_7be95201431139aa.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Language|Upgrade|CloudBrain|Substrate|Verification|Upgraded|Sovereign|native|systems|language|stack|1.27.2|Rust|1.99.0|0.17.0|build-essential|pkg-config|libssl-dev|Successfully|compiled|native|Bifrost|mesh|engine|bifrost-go|verified|Rust|workspace|crates|cargo|check|01_KERNEL/agora|passed|Audited|verified|tiers|CloudBrain|architecture|Tier|Redis|127.0.0.1:6379|PONG|Tier|Qdrant|port|6333|collection|world_tree|healthy|MemCastle|SQLite-vec|Tier|Open-Notebook\u27e9",
+      "added_at": "2026-10-20T03:58:51.182103+00:00"
+    },
+    {
+      "crystal_id": "VKG_6996EEEA16C825C4",
+      "knight": "SIR_HELIOS",
+      "title": "Head Artworks Sovereign Entity Audit and CloudBrain Integration",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6996eeea16c825c4.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Head|Artworks|Sovereign|Entity|Audit|CloudBrain|Integration|Audited|Head|Artworks|sovereign|entity|within|Camelot-OS|WorldTree|CloudBrain|architecture|NotebookLM|Canonical|UUID|cc426848-2130-437b-aed9-ed1e6515f38d|registered|under|category|SPECIALIZED_SUBSTRATES|domain|tags|head|artworks|Governance|documents|SOVEREIGN_PORTFOLIO_AND_A2UI_SPECIFICATION.md|confirm|Head|Artworks|sovereign|operating|entities|Invisioned|Marketing|Head|Artworks|1VIZION|RCRDS|Kickbox|Audio|governed|Arthur|Omega\u27e9",
+      "added_at": "2026-10-20T11:25:02.081422+00:00"
+    },
+    {
+      "crystal_id": "VKG_2DC2FF266733D091",
+      "knight": "SIR_HELIOS",
+      "title": "Activation of Master UI/UX Cognitive Cartridge",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_2dc2ff266733d091.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Activation|Master|UI/UX|Cognitive|Cartridge|Activated|Master|UI/UX|Cartridge|across|Camelot-OS|Bound|knights|SIR_STITCH|LADY_GUINEVERE|SIR_BORIS|Backed|CloudBrain|Knowledge|Anchor|Mastering|Professional|UI/UX|Design|Development|UUID|03dc365b-1769-4632-9df3-d763f2bd90a7|verified|sources|Crystal|CRYS_DAX_WEB_DESIGN_MATRIX|Vanguard|routing|SIR_VISAGE|aesthetic|resonance|SIR_HYDRON|declarative|scaffolding|SIR_STITCH|kinetic|weaving|SALLY_AUDITOR|accessibility|gauntlet|Enforced|design\u27e9",
+      "added_at": "2026-10-20T11:37:17.159749+00:00"
+    },
+    {
+      "crystal_id": "VKG_27E8C4673762ADD5",
+      "knight": "SIR_HELIOS",
+      "title": "Head Artworks Living Tissue and Vector Substrate Materialization",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_27e8c4673762add5.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Head|Artworks|Living|Tissue|Vector|Substrate|Materialization|Materialized|fully|operationalized|Head|Artworks|sovereign|entity|across|Tier|Tier|Tier|memory|substrates|Scaffolded|03_VAULT/runtime_state/open_notebook/head_artworks_tissue.json|tethered|NotebookLM|UUID|cc426848-2130-437b-aed9-ed1e6515f38d|under|category|SPECIALIZED_SUBSTRATES|Inscribed|temporal|fact|triplets|into|sir_helios_graphiti.db|establishing|Arthur|Omega|sovereign|authority|Alfred|steward|invoicing|Luxury|Minimalist|Brutalism|design|system|laws\u27e9",
+      "added_at": "2026-10-20T12:38:11.624660+00:00"
+    },
+    {
+      "crystal_id": "VKG_1416F38AC3E4C879",
+      "knight": "SIR_HELIOS",
+      "title": "Enhanced Head Artworks UI/UX and Technical Architecture Evaluation",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_1416f38ac3e4c879.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Enhanced|Head|Artworks|UI/UX|Technical|Architecture|Evaluation|Completed|comprehensive|UI/UX|Technical|Evaluation|Enhanced|Head|Artworks|Formulated|complete|5-layer|architectural|blueprint|Identity|Aesthetic|Foundation|Luxury|Minimalist|Brutalism|#050505|Obsidian|Void|#D4AF37|Luxora|Gold|#1F1F1F|Graphite|60-30-10|chromatic|rule|Presentation|Dynamic|Canvas|Layer|powered|WebGPU|Three.js|Canvas|WGSL|compute|shaders|React|Next.js|streaming|Excalibur|Cartridge|Binding|HeadArtworksCartridge.tsx\u27e9",
+      "added_at": "2026-10-20T23:27:08.170205+00:00"
+    },
+    {
+      "crystal_id": "VKG_9748957FEFD34C79",
+      "knight": "SIR_HELIOS",
+      "title": "Head Artworks Accessible Variant PDP & Excalibur Integration",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_9748957fefd34c79.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Head|Artworks|Accessible|Variant|Excalibur|Integration|Resolved|three|core|e-commerce|heuristics|Head|Artworks|storefront|Variant|Mapping|Matrix|Resolution|Implemented|product-form.liquid|product.variants|json|matrix|script|product-form.js|Component|resolving|option-vessel|option-fragrance|underlying|canonical|name='id|input|state|sync|dynamic|stock|notice|Accessibility|Form|Control|Standards|Replaced|display:none|WCAG|compliant|sr-only-input|pattern|clip|rect(0\u27e9",
+      "added_at": "2026-10-21T00:50:29.770951+00:00"
+    },
+    {
+      "crystal_id": "VKG_42D1A8193072E90B",
+      "knight": "SIR_HELIOS",
+      "title": "Bare-Metal Dual-Tenant WebMCP & Mojo Olfactory SIMD Unification",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_42d1a8193072e90b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Bare-Metal|Dual-Tenant|WebMCP|Mojo|Olfactory|SIMD|Unification|Executed|Gemini|Engine|bare-metal|enhancement|eliminating|JavaScript|bloat|pauses|under|Scarcity|Protocol|Rust|WASM|Dual-Tenant|Membrane|Implemented|crates/camelot-webmcp|wasm-bindgen|UniversalWebMCP|registry|Routes|agentic|tool|execution|headartworks:search_scents|kba:get_client_status|system:verify_provenance|zero-copy|JSON|Mojo|SIMD|Olfactory|Tensor|Engine|Implemented|02_FORGE/kinetic/headartworks/scent_matcher.mojo|running|d=128|vector\u27e9",
+      "added_at": "2026-10-21T11:30:54.721311+00:00"
+    },
+    {
+      "crystal_id": "VKG_9332C3A57178AEB8",
+      "knight": "SIR_HELIOS",
+      "title": "Swarm Boot Routing & Sir Octavian Kinetic Ignition Sequence",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_9332c3a57178aeb8.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Swarm|Boot|Routing|Octavian|Kinetic|Ignition|Sequence|Executed|Camelot|v.700|Swarm|Boot|Routing|Kinetic|Ignition|Sequence|under|PRO_GEMINI_1M_HELIO_CORE_ACTIVE|Octavian|Factory|Metrics|Node|8400|Repaired|Windows|stdout|UTF-8|encoding|Captured|live|snapshot|Throughput|37.2|tasks/hr|live|terminals|1938|ledger|entries|Swarm|Boot|Routing|Verified|4-node|promoted|nano-swarm|Node_A_Frontend|React|Node_B_Bifrost|Rust|Node_C_Omni_Router|Go/tsnet|Node_D_MicroVM|Rust/wasm-bindgen|PRODUCTION_READY|state|Agent|Sync|Cons\u27e9",
+      "added_at": "2026-10-21T11:37:26.304133+00:00"
+    },
+    {
+      "crystal_id": "VKG_8EAD67AED4208580",
+      "knight": "SIR_HELIOS",
+      "title": "Go Ingress Multiplexer Kinetic Ignition & Zero-Copy Dual-Tenant IPC",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_8ead67aed4208580.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Ingress|Multiplexer|Kinetic|Ignition|Zero-Copy|Dual-Tenant|Executed|Kinetic|Ignition|Sequence|wiring|Rust|WASM|WebMCP|Mojo|SIMD|Scent|Engine|into|Gateway|Zero-Copy|Ingress|Multiplexer|Implemented|cmd/camelot-edge/main.go|sync.Pool|buffer|recycling|keeping|memory|utilization|strictly|under|3.2MB|without|thrashing|WASM|Membrane|Delivery|Serves|/wasm/camelot-webmcp.wasm|directly|client|browsers|zero-copy|Dual-Tenant|Edge|Routing|Dispatches|/api/headartworks/scent-search|directly|Mojo|SIMD\u27e9",
+      "added_at": "2026-10-21T11:40:32.786050+00:00"
+    },
+    {
+      "crystal_id": "VKG_068EB8524E78ECF9",
+      "knight": "SIR_HELIOS",
+      "title": "Single-Tenant Isolation Lattice: KBA Severed & HeadArtworks Singularity Locked",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_068eb8524e78ecf9.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Single-Tenant|Isolation|Lattice|Severed|HeadArtworks|Singularity|Locked|Executed|Single-Tenant|Isolation|Protocol|under|PRO_GEMINI_1M_HELIO_CORE_ACTIVE|KBA-Services|Severed|Detached|enterprise|routes|/api/kba/|kba:get_client_status|across|Ingress|Multiplexer|cmd/camelot-edge|returning|Forbidden|Rust|WASM|WebMCP|membrane|crates/camelot-webmcp|HeadArtworks|Singularity|Locked|100%|edge|runtime|zero-copy|buffer|pools|SIMD|hardware|lanes|dedicated|HeadArtworks|bespoke|olfactory|vessels|artisan|goods|matrix|Agent|Sync\u27e9",
+      "added_at": "2026-10-22T02:24:17.462002+00:00"
+    },
+    {
+      "crystal_id": "VKG_C61550F19758049D",
+      "knight": "SIR_HELIOS",
+      "title": "Head Artworks Singularity Forge & Headless Storefront Gateway",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_c61550f19758049d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Head|Artworks|Singularity|Forge|Headless|Storefront|Gateway|Executed|Head|Artworks|Singularity|Forge|under|Single-Tenant|Isolation|Lattice|Purge|KBA-Services|completely|purged|edge|routing|tables|HTTP|Gone|Headless|Shopify|GraphQL|Proxy|Implemented|/api/storefront/graphql|routing|directly|headartwork.myshopify.com|artisan|candles|tarts|incense|cones|handcrafted|soaps|fine|body|sprays|Semantic|Filter|Strips|banned|markers|vessels|rituals|botany|apothecary|adornments|illumination|crates\u27e9",
+      "added_at": "2026-10-22T02:27:05.090684+00:00"
+    },
+    {
+      "crystal_id": "VKG_B614BB4EA757B1DD",
+      "knight": "SIR_HELIOS",
+      "title": "Lady Aurelia Omega: Sovereign Avatar Knight of Head Artworks",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b614bb4ea757b1dd.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Lady|Aurelia|Omega|Sovereign|Avatar|Knight|Head|Artworks|Constructed|Lady|Aurelia|Omega|dedicated|interactive|Avatar|Knight|HeadArtworks.com|modeled|after|Camelot-OS|avatars|Lakesha|Tasha|Titan|Prompt|Engine|Inscribed|zero-entropy|system|instructions|03_VAULT/runtime_state/open_notebook/aurelia_avatar_knight_tissue.json|enforcing|sensory|precision|across|Amber|Cedarwood|Royal|Bergamot|Midnight|Incense|purging|banned|marketing|buzzwords|vessels|rituals|botany|apothecary|adornments|illumination\u27e9",
+      "added_at": "2026-10-22T02:44:07.006846+00:00"
+    },
+    {
+      "crystal_id": "VKG_F935178F13DABEBD",
+      "knight": "SIR_HELIOS",
+      "title": "Knight Law Consecration: Soul, Phial Engine, and Spark for Lady Aurelia Omega",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_f935178f13dabebd.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Knight|Consecration|Soul|Phial|Engine|Spark|Lady|Aurelia|Omega|Executed|sacred|Knight|Consecration|Lady|Aurelia|Omega|Sovereign|Avatar|Knight|HeadArtworks.com|SOUL.md|Consecrated|character|matrix|brand|voice|ethical|boundaries|purging|banned|marketing|markers|vessels|rituals|botany|apothecary|adornments|illumination|PHIAL-ENGINE.md|Grounded|Kickbox-Audio|WebRTC|duplex|streaming|UUID|8531e6d4|low-latency|Lisa's|Custom|Keychains|tactical|personalization|heuristics|Pinned|under|scarcity|ceiling\u27e9",
+      "added_at": "2026-10-22T02:54:55.404483+00:00"
+    },
+    {
+      "crystal_id": "VKG_BD66613905321EF8",
+      "knight": "SIR_HELIOS",
+      "title": "Lady Aurelia Omega: Audited CloudBrain Architecture & Sole Avatar Primacy",
+      "category": "AVATAR_KNIGHT_FORGE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_bd66613905321ef8.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Lady|Aurelia|Omega|Audited|CloudBrain|Architecture|Sole|Avatar|Primacy|Audited|WorldTree|NotebookLM|substrates|cc426848-2130-437b-aed9-ed1e6515f38d|HeadArtworks|8531e6d4-6fc4-428f-a754-b9e9592ac7ff|Kickbox-Audio|Lisa's|Custom|Keychains|cartridge|sandbox|Finalized|Lady|Aurelia|Omega|sole|exclusive|Avatar|Knight|HeadArtworks.com|Merlin|Anya|forged|SOUL.md|PHIAL-ENGINE.md|SPARK.md|under|Titan-OS|Master|Kernel|vMAX|architecture|combines|Ingress|Multiplexer|Rust|WASM|Membrane|Mojo|SIMD|Olfactory|Tensor|Core|Kickbox|WebRTC\u27e9",
+      "added_at": "2026-10-22T03:03:33.726923+00:00"
+    },
+    {
+      "crystal_id": "VKG_A35E178B4121A91C",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Omni-Channel Architecture: Cleveland Family-Crafted Sensory Dominance vMAX",
+      "category": "OMNICHANNEL_STOREFRONT",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_a35e178b4121a91c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Omni-Channel|Architecture|Cleveland|Family-Crafted|Sensory|Dominance|vMAX|Executed|HeadArtworks|Omni-Channel|Architecture|v1000.5.0-ASCENDED|anchored|Cleveland|Parallel|threads|Visage|Cleveland|Family-Crafted|trust|badge|Sensory|Microdata|cold-process|purity|layout|WebGPU|WGSL|candle-glow|shader|zero|Hydron|A2UI|JSONL|streaming|Shadcn/Tailwind|component|tree|WebMCP|registry|search_by_mood|get_cleveland_stockists|add_bundle_to_cart|Semantic|HTML5|1.2s|AVIF/WebP|Lady|Vivienne|Schema.org|@graph|linking|Brand|Artis\u27e9",
+      "added_at": "2026-10-22T19:08:53.832486+00:00"
+    },
+    {
+      "crystal_id": "VKG_4BEC4F4574D07720",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Nexus: Red Team Competitor Gap Audit & WebMCP Gauntlet Verification",
+      "category": "RUNIC_DISPATCH_VERIFICATION",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_4bec4f4574d07720.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Nexus|Team|Competitor|Audit|WebMCP|Gauntlet|Verification|Executed|runic|dispatch|sequence|//MOUNT_CARTRIDGE|--id=HEADARTWORKS_NEXUS|--mode=AUTO_BOOTSTRAP|successfully|mounted|Scabbard|Protocol|lead|lady_aurelia_omega|//RED_TEAM_AUDIT|--target=CLEVELAND_COMPETITOR_GAPS|completed|against|Thrive|Shine|Live.Simple.Soap|Ohio|Wick|House|demonstrating|technical|conversion|dominance|//GAUNTLET|--target=WEBMCP_ENDPOINTS|100%|passed|tests|verifying|search_by_mood|get_cleveland_stockists|add_bundle_to_cart|atomic\u27e9",
+      "added_at": "2026-10-22T19:12:02.940778+00:00"
+    },
+    {
+      "crystal_id": "VKG_23DC5C2079C6D150",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Nexus: End-to-End Recommendations Implemented & Verified",
+      "category": "RECOMMENDATIONS_IMPLEMENTATION",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_23dc5c2079c6d150.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Nexus|End-to-End|Recommendations|Implemented|Verified|Implemented|recommendations|Team|Competitor|Audit|Public|discovery|files|llms.txt|/.well-known/ucp|deployed|apps/invisioned-marketing/public|apps/pwa/public|Next.js|server-side|routes|created|/api/headartworks/scent-search|/api/headartworks/bundle-checkout|Full|interactive|storefront|showcase|created|apps/invisioned-marketing/src/app/headartworks/page.tsx|featuring|Cleveland|trust|badges|Lady|Aurelia|mood|search|Head|Lights|Edit\u27e9",
+      "added_at": "2026-10-22T21:32:38.995768+00:00"
+    },
+    {
+      "crystal_id": "VKG_75744812FD04FFCB",
+      "knight": "SIR_HELIOS",
+      "title": "Stage 2: The Cabin & Controls - Bento Box Matrix & Direct-on-Shelf Sensory Product Card",
+      "category": "STAGE_2_CABIN_CONTROLS",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_75744812fd04ffcb.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stage|Cabin|Controls|Bento|Matrix|Direct-on-Shelf|Sensory|Product|Card|Engineered|modular|Liquid|snippets|React|components|Stage|Cabin|Controls|Interactive|Bento|bento-box-categories.liquid|InteractiveBentoBox.tsx|covering|physical|categories|Artisan|Candles|Tarts|Incense|Cones|Cold-Process|Soaps|Fine|Body|Sprays|plus|portal|links|Phoenix|Portal|key=truth|Cleveland|Studio/Stockists|Portal|Direct-on-Shelf|Sensory|Product|Card|sensory-product-card.liquid|SensoryShelfProductCard.tsx|displaying\u27e9",
+      "added_at": "2026-10-23T03:12:05.071742+00:00"
+    },
+    {
+      "crystal_id": "VKG_D0D8D4BCF47C4381",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks.com: Zero-Entropy End-to-End Production Reforge & Directed Acyclic Graph (DAG) Compilation",
+      "category": "PRODUCTION_REFORGE_DAG",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_d0d8d4bcf47c4381.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks.com|Zero-Entropy|End-to-End|Production|Reforge|Directed|Acyclic|Graph|Compilation|Merlin|Omega|Anya|Omega|compiled|full-thread|Directed|Acyclic|Graph|HeadArtworks.com|production|reforge|Theme|#175658238271|under|Scarcity|Protocol|WCAG|Stage|Foundation|Tokens|Metafield|Schema|Obsidian|#0B0B0E|Gold|#D4AF37|Terracotta|#C86446|Stage|Optic|Asset|Forge|Technical|Taxonomy|plates|AVIF/WebP|zero|Stage|Semantic|Liquid|Templates|category-bento-grid.liquid|product-card-taxonomy.liquid|Aurelia|Stage|Client|Muta\u27e9",
+      "added_at": "2026-10-23T03:14:15.036238+00:00"
+    },
+    {
+      "crystal_id": "VKG_EDA35410B9AD3B19",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Progressive Dark-Mode Video Gateway Architecture",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_eda35410b9ad3b19.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Progressive|Dark-Mode|Video|Gateway|Architecture|HeadArtworks|Progressive|Dark-Mode|Video|Gateway|deployed|across|Shopify|sections/progressive-video-gateway.liquid|snippets/progressive-video-gateway.liquid|Next.js|Storefront|ProgressiveVideoGateway.tsx|Features|5-layer|progressive|hydration|Layer|Obsidian|Void|Layer|AVIF/WebP|Picture|Element|sub-1.2s|Layer|On-Intersection|Video|Stream|data-src|battery-saving|pause|Layer|Cinema|Vignette|Mask|Layer|Telemetry|432Hz|hearth|harmonic|soundscape\u27e9",
+      "added_at": "2026-10-23T04:43:14.568366+00:00"
+    },
+    {
+      "crystal_id": "VKG_416F32CCECE4DA66",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Progressive Hydrated Video Hero Architecture",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_416f32ccece4da66.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Progressive|Hydrated|Video|Hero|Architecture|HeadArtworks|Progressive|Hydrated|Video|Hero|deployed|snippets/hero-darkmode-video.liquid|sections/hero-darkmode-video.liquid|Solves|live|site|browser|does|support|video|error|asynchronous|progressive|hydration|Layer|Preloaded|Poster|Still|Screenshot-20261022-235744-Cap-Cut-2.jpg|0.8s|zero|Layer|Silent|Hardware-Accelerated|Video|decode|zero|layout|jump|intersection|hydration|Layer|Radial|Gradient|Vignette|Persuasion|Cleveland\u27e9",
+      "added_at": "2026-10-23T04:45:39.144665+00:00"
+    },
+    {
+      "crystal_id": "VKG_358D07684A07B360",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks The Gliding Shelves Native Mobile Carousel Architecture",
+      "category": "UX_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_358d07684a07b360.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Gliding|Shelves|Native|Mobile|Carousel|Architecture|HeadArtworks|Gliding|Shelves|deployed|across|sections/featured-sensory-grid.liquid|Next.js|Storefront|headartworks/page.tsx|Implements|zero-lag|native|mobile|snap|carousel|scroll-snap-type|mandatory|touch-action|pan-x|-webkit-overflow-scrolling|touch|82vw|card|snapping|desktop|renders|responsive|multi-column|sensory|grid|mobile|glides|horizontally|thumb|swipe|like|Instagram|carousel|Includes|mobile|swipe|pips|guarantees|0.00\u27e9",
+      "added_at": "2026-10-23T05:15:52.474254+00:00"
+    },
+    {
+      "crystal_id": "VKG_78CF45B052847A0F",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Technical Taxonomy Carousel Architecture",
+      "category": "STAGE_2_SECTION_2",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_78cf45b052847a0f.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Technical|Taxonomy|Carousel|Architecture|HeadArtworks|Section|Technical|Taxonomy|Carousel|deployed|sections/taxonomy-carousel.liquid|assets/product-card-taxonomy.css|Mounts|directly|below|hero|portal|Features|accessible|tabbed|taxonomy|filter|Candles|Sprays|Soaps|Incense|Bundles|procedural|gold|reticles|telemetry|status|native|60fps|scroll-snap|carousel|scroll-snap-type|mandatory|touch-action|pan-x|84vw|mobile|snapping|zero|decoupled|AJAX|storefront|mutation|/cart/add.js|wired|into\u27e9",
+      "added_at": "2026-10-23T05:18:33.244896+00:00"
+    },
+    {
+      "crystal_id": "VKG_DE52D325E22DD30A",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Founder Ledger and Process Bento Architecture",
+      "category": "STAGE_2_SECTION_3",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_de52d325e22dd30a.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Founder|Ledger|Process|Bento|Architecture|HeadArtworks|Stage|Section|Trust|Founder|Ledger|deployed|snippets/founder-ledger-bento.liquid|sections/founder-ledger-bento.liquid|Next.js|FounderLedgerBento.tsx|Replaces|generic|text|claims|open|material|documentation|small-batch|provenance|Features|asymmetrical|3-cell|process|Bento|grid|Cell|Poured|Batch|120-125F|Midwest|Cell|Cold-Process|6-week|lipid|cure|Cell|Sacred|Botanicals|Smoke|Anchors|Cuyahoga|County|studio|telemetry|41.4993\u27e9",
+      "added_at": "2026-10-23T05:40:42.621000+00:00"
+    },
+    {
+      "crystal_id": "VKG_D0C8E8E7E847A75C",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Founder Ledger and Cuyahoga County Local Engine Architecture",
+      "category": "STAGE_2_SECTION_3",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_d0c8e8e7e847a75c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Founder|Ledger|Cuyahoga|County|Local|Engine|Architecture|HeadArtworks|Section|Founder|Ledger|Local|Trust|Matrix|deployed|sections/founder-ledger.liquid|Features|12-column|asymmetrical|Bento|layout|Cell|Poured|Batch|Midwest|120-125F|pour|Cell|Cold-Process|Cure|42-day|saponification|Cell|Pure|72-hour|bamboo|punk|immersion|botanical|resins|Cell|Cuyahoga|County|Local|Engine|Pop-Up|Registry|anchoring|Cleveland|Bedford|Solon|Lakewood|live-updating|event|card|rich|geo-coordinates\u27e9",
+      "added_at": "2026-10-23T05:43:05.293863+00:00"
+    },
+    {
+      "crystal_id": "VKG_B237ED711AFBD6A3",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks The Head Lights Edit Bundle Engine and WebMCP Architecture",
+      "category": "STAGE_2_SECTION_4_STAGE_3",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b237ed711afbd6a3.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Head|Lights|Edit|Bundle|Engine|WebMCP|Architecture|HeadArtworks|Section|Head|Lights|Edit|Bundle|Engine|Stage|WebMCP|Registry|deployed|File|snippets/head-lights-bundle.liquid|sections/head-lights-bundle.liquid|multi-item|atomic|/cart/add.js|dispatch|GraphQL|cartCreate|mutation|HeadLightsEditMutation.ts|Packages|Signature|Triad|Suite|12oz|Candle|3.4oz|Royal|Spray|24ct|Midnight|Incense|discount|interactive|vessel|finish|selection|Matte|Obsidian|Brushed|Titanium|Luxora|Gold|Registers\u27e9",
+      "added_at": "2026-10-23T06:36:21.533530+00:00"
+    },
+    {
+      "crystal_id": "VKG_6A523CD198B7691F",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Curated Bundle Engine and WebMCP Ingress Architecture",
+      "category": "STAGE_2_SECTION_4_STAGE_3",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6a523cd198b7691f.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Curated|Bundle|Engine|WebMCP|Ingress|Architecture|HeadArtworks|Section|Curated|Bundle|Engine|WebMCP|Ingress|deployed|sections/bundle-engine.liquid|Solves|cart|abandonment|agentic|discovery|bottlenecks|Features|multi-SKU|sensory|sets|Slow|Morning|Afterglow|Ritual|Cleveland|3-6-9|Executes|single|atomic|POST|/cart/add.js|dispatch|multi-variant|arrays|preventing|partial|carts|Implements|window.__WEBMCP_REGISTRY|get_scent_profile(sku|get_cleveland_stockists|build_ritual_bundle(moo\u27e9",
+      "added_at": "2026-10-23T06:39:00.536802+00:00"
+    },
+    {
+      "crystal_id": "VKG_AEC7CB2245477851",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Sensory Slide-Out Cart Drawer and Seasonal Drop Scarcity Engine",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_aec7cb2245477851.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Sensory|Slide-Out|Cart|Drawer|Seasonal|Drop|Scarcity|Engine|Implementation|verification|snippets/cart-drawer-sensory.liquid|sections/seasonal-drop-countdown.liquid|snippets/seasonal-drop-countdown.liquid|432Hz|ambient|soundscape|real-time|Cuyahoga|shipping|threshold|progress|unit|tests|passing\u27e9",
+      "added_at": "2026-10-23T09:58:39.310157+00:00"
+    },
+    {
+      "crystal_id": "VKG_2EFF5E4AF1FE4718",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Stage 2 Section 5 Scent Journey Finder Deterministic Mood Graph Router",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_2eff5e4af1fe4718.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Stage|Section|Scent|Journey|Finder|Deterministic|Mood|Graph|Router|Implementation|verification|sections/scent-journey-finder.liquid|snippets/scent-journey-finder.liquid|ScentJourneyFinder.tsx|client-side|zero-latency|decision|matrix|UNWIND|ENERGIZE|GROUND|GATHER|DAWN|FOCUS|TWILIGHT|one-tap|/cart/add.js|injection|passing|test_headartworks_webmcp_gauntlet.py\u27e9",
+      "added_at": "2026-10-23T10:02:04.348076+00:00"
+    },
+    {
+      "crystal_id": "VKG_58E3F2AF4EDB59DB",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Stage 4 Core Web Vitals, Production Audit and Sovereign Delivery Protocol",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_58e3f2af4edb59db.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Stage|Core|Vitals|Production|Audit|Sovereign|Delivery|Protocol|Executed|scripts/audit_headartworks_vitals.py|100%|compliance|across|Liquid|templates|Zero-CLS|layout|guards|Schema.org|graph|WCAG|mathematical|contrast|ratios|9.42:1|Luxora|Gold|18.25:1|Pure|Cream|passing|WebMCP|gauntlet|tests\u27e9",
+      "added_at": "2026-10-23T10:50:53.582037+00:00"
+    },
+    {
+      "crystal_id": "VKG_8A5DD2C87669758B",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Stage 2 Section 6 Phoenix Portal and Aromatherapy Grimoire",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_8a5dd2c87669758b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Stage|Section|Phoenix|Portal|Aromatherapy|Grimoire|Implementation|sections/phoenix-grimoire.liquid|snippets/phoenix-grimoire.liquid|PhoenixGrimoire.tsx|DefinedTermSet|FAQPage|schema|injection|scraping|clean|brand|airgap|Invisioned|Marketing|automated|Liquid|customer|intake|phoenix_lead|tagging\u27e9",
+      "added_at": "2026-10-23T10:54:18.100977+00:00"
+    },
+    {
+      "crystal_id": "VKG_1028EC9333C16E10",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks and Invisioned Marketing Vercel Global Production Deployment",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_1028ec9333c16e10.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Invisioned|Marketing|Vercel|Global|Production|Deployment|Linked|deployed|apps/invisioned-marketing|Vercel|production|under|scope|invisionedmarketing|Successfully|built|Next.js|14.2.35|aliased|https://invisioned-marketing.vercel.app|https://invisioned-marketing.vercel.app/headartworks|HTTP\u27e9",
+      "added_at": "2026-10-23T12:36:41.208279+00:00"
+    },
+    {
+      "crystal_id": "VKG_24D762396A118A4F",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Stage 2 Section 7 Sovereign Footer Ledger and Core Web Vitals Gate",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_24d762396a118a4f.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Stage|Section|Sovereign|Footer|Ledger|Core|Vitals|Gate|Implementation|sections/sovereign-footer.liquid|snippets/sovereign-footer.liquid|SovereignFooter.tsx|clean|corporate|airgap|Invisioned|Marketing|direct|concierge|phone|216-586-4607|Schema.org|ArtisanStore|microdata|passing|11/11|gauntlet|tests|deployed|live|https://invisioned-marketing.vercel.app/headartworks\u27e9",
+      "added_at": "2026-10-23T16:35:36.191029+00:00"
+    },
+    {
+      "crystal_id": "VKG_9733986CB8971E0C",
+      "knight": "SIR_HELIOS",
+      "title": "HeadArtworks Titan Commerce Engine vMAX",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_9733986cb8971e0c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:HeadArtworks|Titan|Commerce|Engine|vMAX|Activation|\u03a9_HEADARTWORKS_TITAN_COMMERCE_ENGINE_vMAX|Multi-agent|orchestration|across|Merlin_Omega|Sir_Visage|Sir_Hydron|Sally_The_Auditor|Lady_Apis|Sir_Link|60-30-10|chromatic|rule|C.R.A.P|framework|Doherty|Threshold|under|400ms|Schema.org|injection|WebMCP|agentic|commerce|Midas|Loop|lead|flows\u27e9",
+      "added_at": "2026-10-23T23:40:02.393846+00:00"
+    },
+    {
+      "crystal_id": "VKG_0ECEF27112B29DF8",
+      "knight": "SIR_HELIOS",
+      "title": "CloudBrain Mesh Synchronization: HeadArtworks, Master UI/UX, Invisioned Marketing, Hive IDE, Anya, Merlin",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0ecef27112b29df8.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:CloudBrain|Mesh|Synchronization|HeadArtworks|Master|UI/UX|Invisioned|Marketing|Hive|Anya|Merlin|Complete|CloudBrain|synchronization|executed|across|primary|target|NotebookLM|nodes|HeadArtworks|cc426848-2130-437b-aed9-ed1e6515f38d|Master|UI/UX|03dc365b-1769-4632-9df3-d763f2bd90a7|Invisioned|Marketing|e6374819-50ce-41cf-b6b3-99924ca6ab90|Hive|Inspira|cadfe67e-7187-472e-8bf4-8a2aded84e4e|Anya|Omega|32d38906-5ae8-4ecc-b77e-705d12c89f4a|Merlin|Omega|af927fde-d7eb-42ee-8c79-51b3e78ef39b|Propagated|Stage|Section|architecture|live|Vercel|production|endpoints\u27e9",
+      "added_at": "2026-10-23T23:52:32.829149+00:00"
+    },
+    {
+      "crystal_id": "VKG_A263E9E341DBA467",
+      "knight": "SIR_HELIOS",
+      "title": "Head Artworks Source Knights Audit & Architectural Post Assignment",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_a263e9e341dba467.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Head|Artworks|Source|Knights|Audit|Architectural|Post|Assignment|Formal|audit|architectural|post|assignment|executed|Head|Artworks|Notebook|UUID|cc426848-2130-437b-aed9-ed1e6515f38d|Enacted|EXCLUSIVE_SINGLE_AVATAR_PRIMACY|establishing|Lady|Aurelia|Omega|sole|client-facing|olfactory|concierge|Stationed|9-post|operational|council|within|Camelot-OS|Post|Sovereign|Avatar|Lady|Aurelia|Post|Operations|Steward|Alfred|Post|Visual|Vanguard|Visage|Post|Agentic|Commerce|Hydron|Link|Post|Grimoire|Lady\u27e9",
+      "added_at": "2026-10-24T00:02:09.740739+00:00"
+    },
+    {
+      "crystal_id": "VKG_759C0638BCB32153",
+      "knight": "SIR_HELIOS",
+      "title": "Piece 2 Forged: Sensory Hero & Lady Aurelia Concierge Ingress",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_759c0638bcb32153.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Piece|Forged|Sensory|Hero|Lady|Aurelia|Concierge|Ingress|Forged|verified|Piece|Head|Artworks|storefront|architecture|SensoryHeroGateway.tsx|sensory-hero-gateway.liquid|Encapsulates|Lady|Aurelia|Omega|interactive|concierge|ingress|sub-15us|SIMD|olfactory|tensor|matching|/api/headartworks/scent-search|tactile|vessel|selection|Matte|Obsidian|Brushed|Titanium|Luxora|Gold|cold|throw|metrics|zero-CLS|dark-mode|macro|studio|video|streaming|AVIF/WebP|preload|battery-preserving|IntersectionObserver|Verifie\u27e9",
+      "added_at": "2026-10-24T00:49:47.906493+00:00"
+    },
+    {
+      "crystal_id": "VKG_ED21D7EABDC01C9E",
+      "knight": "SIR_HELIOS",
+      "title": "Piece 3 Forged: Craft Taxonomy Bento & Sensory Shelf Glider",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ed21d7eabdc01c9e.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Piece|Forged|Craft|Taxonomy|Bento|Sensory|Shelf|Glider|Forged|verified|Piece|Head|Artworks|storefront|architecture|CraftTaxonomyBento.tsx|physical|craft|categories|sovereign|portals|interactive|bento|grid|SensoryShelfGlider.tsx|hardware-accelerated|scroll-snap|glide|carousel|Scent|Triads|cold/hot|throw|metrics|one-tap|sanctuary|dispatch|Verified|zero|layout|shift|0.000|WCAG|compliance|100%|pass|across|Gauntlet|test|gauntlets\u27e9",
+      "added_at": "2026-10-24T00:57:40.230504+00:00"
+    },
+    {
+      "crystal_id": "VKG_7C828E03E1AA4F09",
+      "knight": "SIR_HELIOS",
+      "title": "Piece 4 Forged: Cleveland Founder Ledger & Bento Narrative",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_7c828e03e1aa4f09.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Piece|Forged|Cleveland|Founder|Ledger|Bento|Narrative|Forged|verified|Piece|Head|Artworks|storefront|architecture|FounderLedgerBento.tsx|founder-ledger-bento.liquid|Inscribes|3-Cell|Saponification|Pour|Process|Bento|Thermal|Pours|120-125F|42-day|cold|lipid|cure|100%|bound|glycerin|sacred|makko|wood|resins|verified|Cuyahoga|County|stockists|schedule|West|Side|Market|Tremont|Craft|Collective|Chagrin|Falls|Founder|Craft|Oath|Head|clean|corporate|airgap|attestation|separating|retail\u27e9",
+      "added_at": "2026-10-24T01:11:05.435909+00:00"
+    },
+    {
+      "crystal_id": "VKG_129E1DCB64CECF57",
+      "knight": "SIR_HELIOS",
+      "title": "Head Artworks Sovereign Storefront Complete Scaffolding: Pieces 1-9 & Sensory Cart Integration",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_129e1dcb64cecf57.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Head|Artworks|Sovereign|Storefront|Complete|Scaffolding|Pieces|Sensory|Cart|Integration|HEAD|ARTWORKS|SOVEREIGN|STOREFRONT|PIECES|THROUGH|KINETIC|SCAFFOLDING|COMPLETE|Storefront|Architecture|Components|Piece|SovereignHeader.tsx|Cleveland|coordinates|41.4993\u00b0|81.6944\u00b0|batch|pour|#048|telemetry|Audio|432Hz|hearth|synthesizer|toggle|dynamic|count|Piece|SensoryHeroGateway.tsx|Lady|Aurelia|conversational|concierge|ingress|sub-15\u00b5s|Rust|SIMD|scent|cosine|matching|architectural|vessel|selector|zero-CLS|dark-mode|video|gateway|Piece\u27e9",
+      "added_at": "2026-10-24T01:20:54.387911+00:00"
+    },
+    {
+      "crystal_id": "VKG_6EA1AD4152892A33",
+      "knight": "MERLIN_OMEGA",
+      "title": "Instillation of UI/UX Skills from Knights of Skill to Knights of Head Artworks",
+      "category": "SKILLS",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6ea1ad4152892a33.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Instillation|UI/UX|Skills|Knights|Skill|Knights|Head|Artworks|MERLIN|INSTILLATION|UI/UX|SKILLS|KNIGHTS|SKILL|NOTEBOOK|KNIGHTS|HEAD|ARTWORKS|Substrate|Ingestion|Sourced|Notebook|052fee28-9137-4c65-884c-9cab6a55e4be|Skills|Knights|Skill|Sourced|Notebook|03dc365b-1769-4632-9df3-d763f2bd90a7|Mastering|Professional|UI/UX|Design|Development|Sources|Bound|Notebook|cc426848-2130-437b-aed9-ed1e6515f38d|Head|Artworks|Axiomatic|Design|Laws|Instilled|C.R.A.P|Framework|Contrast|WCAG\u27e9",
+      "added_at": "2026-10-24T01:43:36.109775+00:00"
+    },
+    {
+      "crystal_id": "VKG_496928B8256EE5D4",
+      "knight": "SIR_HEIMDALL",
+      "title": "Tailscale Mesh Dynamic Node Audit: Ingress of Muse Agent Computer",
+      "category": "NETWORK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_496928b8256ee5d4.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Tailscale|Mesh|Dynamic|Node|Audit|Ingress|Muse|Agent|Computer|Dynamic|Tailscale|Mesh|Audit|Muse|Ingress|Report|Executive|Summary|Heimdall|Helios|conducted|live|end-to-end|telemetry|socket|verification|sweep|across|sovereign|Tailscale|WireGuard|mesh|`Cyberdad247@github`|newest|node|`muse`|`100.80.15.18`|OpenMuse|Autonomous|Agent|Computer|React|Native|Copilot|Surface|governed|Lukas|been|formally|ingested|into|single-source|mesh|topology|runtime|state|tissues|Bifrost|gateway\u27e9",
+      "added_at": "2026-10-24T15:47:08.035176+00:00"
+    },
+    {
+      "crystal_id": "VKG_4911D222E88938FD",
+      "knight": "SIR_HELIOS",
+      "title": "nanoMuse Architecture Assimilation Blueprint",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_4911d222e88938fd.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:nanoMuse|Architecture|Assimilation|Blueprint|nanoMuse|Architecture|Assimilation|Blueprint|Cyberdad247/nanoMuse|Overview|System|Topology|nanoMuse|cross-device|personal|agent|ecosystem|delivering|Frames|Protocol|/v1/hub|real-time|WebSocket|cross-device|communication|Sentinel|Safety|Gate|Capability-based|grants|risk|assessment|Human-In-The-Loop|approval|cards|Multimodal|Operator|Hands|999x999|normalized|coordinate|space|Qwen-VL|dialect|Android|OpenMinis|proot|Alpine|Linux|Deskt\u27e9",
+      "added_at": "2026-10-25T02:06:28.098073+00:00"
+    },
+    {
+      "crystal_id": "VKG_FF8F94EF621949D7",
+      "knight": "SIR_HELIOS",
+      "title": "LayerFS & OASIS Dual Assimilation Blueprint",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ff8f94ef621949d7.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:LayerFS|OASIS|Dual|Assimilation|Blueprint|LayerFS|OASIS|Dual|Assimilation|Blueprint|Cyberdad247/layerfs|Cyberdad247/OASIS|Subsystem|LayerFS|Rust|Native|License|Core|Substrate|Ephemeral|Workspaces|Durable|Shared|History|chunking|Btrfs/zstd|19.9x|compression|Architecture|Rust|crates|`layerfs-content`|`layerfs-storage`|`layerfs-workspace`|`layerfs-overlay`|`layerfs-sandbox`|`layerfs-fuse`|`sdk/js/native`|Camelot-OS|Mapping|Directly|elevates|Camelot|`vfs://worldtree/`|into|conten\u27e9",
+      "added_at": "2026-10-25T02:30:02.398128+00:00"
+    },
+    {
+      "crystal_id": "VKG_027EE8BD857C0A01",
+      "knight": "SIR_HELIOS",
+      "title": "NetWasm Speed Enhancement Language Assimilation Blueprint",
+      "category": "CODEBASES_DEV_TOOLING",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_027ee8bd857c0a01.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:NetWasm|Speed|Enhancement|Language|Assimilation|Blueprint|NetWasm|Speed|Enhancement|Language|Assimilation|Blueprint|Repository|https://github.com/Cyberdad247/NetWasm|Commit|3ac9a361bd567899f4463eeec4ecffb9c144655e|License|NetWasm|Community|License|Compiler/Tools|CoreLib/Runtime|Harmonized|Knights|SIR_OCTAVIAN|WASM|Sandbox|8400|SIR_CODEX|WASM32-WASI|Logic|Prover|SIR_FORGE|Kinetic|Compiler|LUKAS_\u03a9|Bare|Metal|Actuator|Executive|Summary|Speed|Enhancement|Paradigm|NetWasm|independent|compiler|CoreLib|native\u27e9",
+      "added_at": "2026-10-25T02:32:35.255956+00:00"
+    },
+    {
+      "crystal_id": "VKG_A581B2DE88B7C23F",
+      "knight": "SIR_HELIOS",
+      "title": "ConeAI Excalibur Command Center Assimilation Blueprint",
+      "category": "EXCALIBUR_MOBILE_OS",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_a581b2de88b7c23f.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:ConeAI|Excalibur|Command|Center|Assimilation|Blueprint|ConeAI|Excalibur|Command|Center|Assimilation|Blueprint|Repository|https://github.com/Cyberdad247/ConeAI|Branch|main|Staged|camelot/staging/repos/coneai|Target|Hardware|Samsung|Galaxy|Ultra|vashawns-s26-ultra|Tailscale|100.106.246.126|Architecture|Alignment|apps/excalibur-cmd-1|apps/excalibur-s26-orb|control_plane/dispatch/excalibur_omarchy_bridge.py|Harmonized|Knights|SIR_HELIO|Bifrost|Voice|Sentinel|SIR_LUCAS|Visual|Telemetry|LUKAS_\u03a9|Kinetic|Actuator|ANYA_\u03a9\u27e9",
+      "added_at": "2026-10-25T02:47:04.072830+00:00"
+    },
+    {
+      "crystal_id": "VKG_669ECF97C7005C0D",
+      "knight": "SIR_HELIOS",
+      "title": "Excalibur Command Center PWA Ecosystem Reconstruction Blueprint",
+      "category": "EXCALIBUR_MOBILE_OS",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_669ecf97c7005c0d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|Command|Center|Ecosystem|Reconstruction|Blueprint|Excalibur|Command|Center|Ecosystem|Reconstruction|Blueprint|Location|apps/excalibur-cmd-1|Ecosystem|Next-generation|mobile-first|desktop|dual-mode|progressive|Samsung|Galaxy|Ultra|vashawns-s26-ultra|100.106.246.126|Central|Control|Node|Camelot-OS|vps-camelot-hub|100.110.180.18|KVM563|Transport|Layer|Bifrost|Gateway|Bridge|port|3001|mTLS|WebSocket|/htmx/excalibur|Audio|Engine|Alfred|Multi-Persona|OmniVoice|Router|Helios|Merlin|Omega\u27e9",
+      "added_at": "2026-10-25T04:15:06.060444+00:00"
+    },
+    {
+      "crystal_id": "VKG_92236E4EC1D4AB8C",
+      "knight": "SIR_HELIOS",
+      "title": "Sovereign VPS Hub Full Integration into Multivoice Router",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_92236e4ec1d4ab8c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Sovereign|Full|Integration|into|Multivoice|Router|Full|architectural|integration|Sovereign|Camelot-OS|vps-camelot-hub|KVM563|100.110.180.18|port|7680|Aoede|port|3001|Bifrost|Gateway|into|packages/multivoice-router|Introduced|vps_sovereign_hub|voice|tier|self-hosted|cost|updated|voice-profile-registry|vpsHubConfig|across|Sonus|Boris|Codex|Helio|Lukas|added|Express|endpoints|server.ts|enhanced|diagnosticService|health|probes|added|telemetry|cards|App.tsx|verifie\u27e9",
+      "added_at": "2026-10-25T05:21:31.217058+00:00"
+    },
+    {
+      "crystal_id": "VKG_53A1EBDB6C11929C",
+      "knight": "SIR_HELIOS",
+      "title": "LayerFS and OASIS Recommendation Implementation",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_53a1ebdb6c11929c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:LayerFS|OASIS|Recommendation|Implementation|Completed|implementation|recommendations|LayerFS|ephemeral|workspaces|OASIS|universal|multi-provider|data|fabric|Created|crates/camelot-layerfs|SHA-256|deduplication|upper/lower|overlay|mounting|whiteout|deletions|verified|cargo|test|pass|Added|control_plane/sandbox/layerfs_workspace.py|instant|sub-5ms|agent|branching|verified|pytest|pass|Implemented|apps/bifrost/src/oasis_holon_adapter.ts|providing|universal|Holon|persistence\u27e9",
+      "added_at": "2026-10-25T05:31:49.013263+00:00"
+    },
+    {
+      "crystal_id": "VKG_52B9EACE392302C6",
+      "knight": "SIR_HELIOS",
+      "title": "Global Ledger Synchronization & Hash Chain Audit",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_52b9eace392302c6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Global|Ledger|Synchronization|Hash|Chain|Audit|Executed|complete|synchronization|verification|audit|across|Camelot-OS|ledgers|Synchronized|authoritative|root|PROVENANCE_LEDGER.md|SHA-256|BE8F160613AFD12143F1E10FD8F19C60DA877BC392D688D2B34852AA1753583E|8550|lines|mirrors|03_VAULT/|docs/|03_VAULT/training/configs/|03_VAULT/knowledge_vault/|control_plane/|docs/architecture/|zero|drift|verified|Reconciled|Mission|verification|ledgers|between|root|03_VAULT/Missions/verification_ledger.jsonl|control_plane\u27e9",
+      "added_at": "2026-10-25T05:50:22.243537+00:00"
+    },
+    {
+      "crystal_id": "VKG_FC2810660CDE2CCB",
+      "knight": "SIR_HELIOS",
+      "title": "Project Minerva: Scientific Research Paper Analysis Engine",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fc2810660cde2ccb.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Project|Minerva|Scientific|Research|Paper|Analysis|Engine|Complete|documentation|suite|Project|Minerva|Lady|Apis|Scholastic|Engine|Covers|LLDD|Test|Plan|Runbook|ADRs|autonomous|scientific|literature|ingestion|citation|graph|synthesis|multi-voice|audio|delivery|within|Camelot-OS\u27e9",
+      "added_at": "2026-10-25T06:01:47.526898+00:00"
+    },
+    {
+      "crystal_id": "VKG_AC288C93C0295AD3",
+      "knight": "SIR_HELIOS",
+      "title": "Project Minerva: Full Technical Expansion & Canonical HTMX Source Mounting",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ac288c93c0295ad3.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Project|Minerva|Full|Technical|Expansion|Canonical|HTMX|Source|Mounting|Materialized|full|technical|scientific|paper|documentation|across|Global|Docs|Modular|Component|Pipelines|Vertical|Study|projects/scientific_paper_analysis/|Integrated|canonical|HTMX|sources|into|apps/bifrost/src/htmx_router.ts|under|/htmx/minerva|live|HATEOAS|markdown|viewer|forest|plot|calculator|Aoede|audio|synthesis\u27e9",
+      "added_at": "2026-10-25T06:35:27.416511+00:00"
+    },
+    {
+      "crystal_id": "VKG_B0F8EE807EF1274D",
+      "knight": "SIR_HELIOS",
+      "title": "Canonical HTMX Document & Hypermedia Engine Update",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b0f8ee807ef1274d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Canonical|HTMX|Document|Hypermedia|Engine|Update|Updated|Canonical|2-Strand|HTMX|Interface|control_plane/infra/htmx_server.py|8096|Project|Minerva|Scientific|Engine|/docs/minerva|HATEOAS|sub-document|reader|Inscribed|Pillar|UKG_HTMX_HATEOAS_ASSIMILATION|updated|SAD.md|Section|Re-bootstrapped|EVD-HTMX-SITE-001|evidence|receipt|SHA-256|validation\u27e9",
+      "added_at": "2026-10-25T21:22:57.710725+00:00"
+    },
+    {
+      "crystal_id": "VKG_FB9EAC1F2B3CD08C",
+      "knight": "SIR_HELIOS",
+      "title": "Assimilation Protocol: Android SMS Gateway & Excalibur Cellular Telephony",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fb9eac1f2b3cd08c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Assimilation|Protocol|Android|Gateway|Excalibur|Cellular|Telephony|Executed|Assimilation|Protocol|Cyberdad247/android-sms-gateway|Cloned|repository|executed|Ghost|security|triage|secrets|criticals|analyzed|embedded|Ktor|Netty|local|server|binary|Data-SMS|port|53739|Designed|5-pillar|integration|into|Excalibur|Command|Center|Bifrost|Gateway|zero-cloud|out-of-band|cellular|telecommunications|Titanium|HITL|nonce|gates\u27e9",
+      "added_at": "2026-10-25T21:41:47.936986+00:00"
+    },
+    {
+      "crystal_id": "VKG_3B37493BEA90D902",
+      "knight": "SIR_HELIOS",
+      "title": "Android SMS Gateway Carrier & Cellular OOB Sentinel Implementation",
+      "category": "CELLULAR_TELEPHONY_SECURITY",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3b37493bea90d902.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Android|Gateway|Carrier|Cellular|Sentinel|Implementation|Completed|end-to-end|implementation|Android|Gateway|carrier|integration|Excalibur|Ultra|Moto|Delivered|Bifrost|carrier|adapter|apps/bifrost/src/sms_gateway_adapter.ts|mounted|/v1/sms|PayloadSigningPlugin|HMAC-SHA256|webhook|validation|Built|Titanium|Iron|Gate|Nonce|Bridge|control_plane/security/hitl_sms_gate.py|integrated|into|soul_oversight.pre_execute|Engineered|binary|Data-SMS|mesh|framing|protocol|control_plane/mesh/cellular_oob_mesh.py\u27e9",
+      "added_at": "2026-10-25T23:21:09.084560+00:00"
+    },
+    {
+      "crystal_id": "VKG_151098B864091C86",
+      "knight": "HERMES_PRIME",
+      "title": "Sir Hermes CloudBrain Dynamic WorldTree Cohort Synchronization",
+      "category": "CLOUDBRAIN_DYNAMIC_SYNC",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_151098b864091c86.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Hermes|CloudBrain|Dynamic|WorldTree|Cohort|Synchronization|Hermes|CloudBrain|dynamically|binds|synchronizes|across|Hermes|cohort|notebooks|Hermes|Prime|Forge|28f89cb6-5048-4b5d-9e94-376082d24744|Hermes|Courier|Workspace|5dc31b8d-169d-4d4d-ab90-d12724fca720|Hermes|Agent|Evolution|24f4a450-6456-49fe-bfab-8cfcf7c2a33b|Skill|cohort|notebooks|Knights|Skill|052fee28-9137-4c65-884c-9cab6a55e4be|Head|Artworks|cc426848-2130-437b-aed9-ed1e6515f38d|Master|UI/UX|03dc365b-1769-4632-9df3-d763f2bd90a7|HiveIDE|Inspira|cadfe67e-7187-47\u27e9",
+      "added_at": "2026-11-03T06:27:12.839868+00:00"
+    },
+    {
+      "crystal_id": "VKG_E50EB8EB353D828E",
+      "knight": "SIR_HELIOS",
+      "title": "Camelot-OS communication",
+      "category": "telephony_communication_mesh",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_e50eb8eb353d828e.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Camelot-OS|communication|CAMELOT-OS|COMMUNICATION|SOVEREIGN|TELEPHONY|AGENTIC|CARTRIDGE|ARCHITECTURE|========================================================================================|Authority|King|Arthur|VaShawn|Head|Vizion|Knights|SIR_HELIOS|High|Herald|LADY_MNEMOSYNE|Living|Memory|SIR_MUSE|Veil|SIR_HEIMDALL|Bifrost|Sentinel|Node|Coordinates|Orchestrator|cybertronia|100.118.224.52|Excalibur|Mobile|Sentinel|vashawns-s26-ultra|100.106.246.126:8080|Auxiliary|Sentinel\u27e9",
+      "added_at": "2026-11-05T17:34:34.669862+00:00"
+    },
+    {
+      "crystal_id": "VKG_C3CC5D35BE13E436",
+      "knight": "SIR_HELIOS",
+      "title": "Tri-Compendium Trilogy: Web5 Cartridges, Knight Pantheon & Bare-Metal Engines",
+      "category": "TRI_COMPENDIUM_TRILOGY",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_c3cc5d35be13e436.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Tri-Compendium|Trilogy|Web5|Cartridges|Knight|Pantheon|Bare-Metal|Engines|@context|https://camelot-os.dev/ukg/v10001/vfs/blueprint|@type|System_Architecture_Design_Document|DISTILLATION_TRI_COMPENDIUM_BLUEPRINT_vMAX|version|vMAX-20261110|authority|MERLIN_\u03a9|ANYA_\u03a9|BLUEPRINT.MD|MASTER|COMPENDIUMS|ARCHITECTURE|SADD|CONSTITUTIONAL|COLLAPSE|NOTEBOOKS|COMPENDIUMS|eliminate|context|cognitive|static|121+|active|notebooks|partitioned|across|Leech|Lattice|\\(\\Lambda_{24}\\|196,560|kissing\u27e9",
+      "added_at": "2026-11-11T04:25:35.218260+00:00"
+    },
+    {
+      "crystal_id": "VKG_3E97BBAE5D32BA1B",
+      "knight": "SIR_HELIOS",
+      "title": "Chameleon-Titan Prompt Engine Bridge & Dual Native WorldTree Watchers",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3e97bbae5d32ba1b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Chameleon-Titan|Prompt|Engine|Bridge|Dual|Native|WorldTree|Watchers|Camelot-OS|v10001-CYBERTRONIA|Unified|Chameleon|Softmax|Persona|Router|APEE|v6.1|compiler|dynamic|speech.md|dialect|schemas|across|Python/TS|dual|native|WorldTree|watchers|Rust|notify|sub-8MB|primary|fsnotify|sidecar|Canonical|Dual|Sources|HTMX|Python|8096|Bifrost|3001\u27e9",
+      "added_at": "2026-11-14T07:06:23.766136+00:00"
+    },
+    {
+      "crystal_id": "VKG_100DCB5173BBD542",
+      "knight": "MERLIN_OMEGA",
+      "title": "Implementation DAG Symbolect Bootstrap (SDE v1.0)",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_100dcb5173bbd542.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Implementation|Symbolect|Bootstrap|v1.0|Camelot-OS|v10001-CYBERTRONIA|MYTHOSMITH|Standalone|Cognitive|Microservice|Engine|v1.0|anchored|WorldTree|UUID|35443475-22d1-5bd9-8ccb-8b0a3ac6a4f8|Enforces|5-Phase|Gated|Execution|Matrix|Triple-QFT|Symbolect|Lexicon|Negative|Prompt|Firewall|under|Scarcity|Protocol\u27e9",
+      "added_at": "2026-11-14T11:34:22.788495+00:00"
+    }
+  ],
+  "updated_at": "2026-11-14T11:34:23.142481+00:00"
+}

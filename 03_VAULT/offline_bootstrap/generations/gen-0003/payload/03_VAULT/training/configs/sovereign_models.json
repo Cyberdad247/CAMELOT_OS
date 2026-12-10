@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "models": {
+    "sir_ghost": {
+      "backend": "ollama",
+      "tag": "qwen3:4b",
+      "air_gapped": true,
+      "notes": "Air-gapped privacy knight — zero cloud egress"
+    },
+    "sir_forge": {
+      "backend": "ollama",
+      "tag": "qwen2.5-coder:3b",
+      "air_gapped": true,
+      "notes": "Local code generation — kinetic scaffold tasks"
+    },
+    "sir_zeroclaw": {
+      "backend": "ollama",
+      "tag": "qwen3:4b",
+      "air_gapped": true,
+      "notes": "Zero-trust fraud sentry — HUMAN_GATE enforced"
+    },
+    "sir_gideon": {
+      "backend": "ollama",
+      "tag": "qwen3:4b",
+      "air_gapped": false,
+      "notes": "Forensic auditor — SCORPION shatterpoint scanner"
+    },
+    "qwen3:4b": {
+      "backend": "ollama",
+      "tag": "qwen3:4b",
+      "air_gapped": false
+    },
+    "qwen3.5:4b": {
+      "backend": "ollama",
+      "tag": "qwen3.5:4b",
+      "air_gapped": false
+    },
+    "qwen2.5-coder:3b": {
+      "backend": "ollama",
+      "tag": "qwen2.5-coder:3b",
+      "air_gapped": false
+    },
+    "cliproxy:default": {
+      "backend": "cliproxy",
+      "tag": "gemini-3.7-flash-tiered",
+      "air_gapped": false,
+      "notes": "Opt-in loopback CLIProxyAPI route for high-reasoning and swarm work — pinned to live gemini tiered model (auto-fallback 502 on this host)",
+      "fallback_tag": "auto-fallback"
+    },
+    "gemma3:4b": {
+      "backend": "ollama",
+      "tag": "gemma3:4b",
+      "air_gapped": false
+    },
+    "deepseek-flash": {
+      "backend": "vllm",
+      "tag": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "air_gapped": false,
+      "inference_scope": "bifrost_hub",
+      "bifrost_route": "/bifrost/models/deepseek-flash",
+      "bifrost_endpoint": "http://127.0.0.1:8000/v1",
+      "notes": "VPS Bifrost hub vLLM endpoint; not a local control-plane model"
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash": {
+      "backend": "vllm",
+      "tag": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "air_gapped": false,
+      "inference_scope": "bifrost_hub",
+      "bifrost_route": "/bifrost/models/deepseek-flash",
+      "bifrost_endpoint": "http://127.0.0.1:8000/v1",
+      "notes": "Full identifier for the VPS Bifrost hub vLLM service"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "crystal_id": "VKG_E50EB8EB353D828E",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "telephony_communication_mesh",
+  "knight": "SIR_HELIOS",
+  "title": "Camelot-OS communication",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Camelot-OS|communication|CAMELOT-OS|COMMUNICATION|SOVEREIGN|TELEPHONY|AGENTIC|CARTRIDGE|ARCHITECTURE|========================================================================================|Authority|King|Arthur|VaShawn|Head|Vizion|Knights|SIR_HELIOS|High|Herald|LADY_MNEMOSYNE|Living|Memory|SIR_MUSE|Veil|SIR_HEIMDALL|Bifrost|Sentinel|Node|Coordinates|Orchestrator|cybertronia|100.118.224.52|Excalibur|Mobile|Sentinel|vashawns-s26-ultra|100.106.246.126:8080|Auxiliary|Sentinel\u27e9",
+  "anchor_tokens": [
+    "Camelot-OS",
+    "communication",
+    "CAMELOT-OS",
+    "COMMUNICATION",
+    "SOVEREIGN",
+    "TELEPHONY",
+    "AGENTIC",
+    "CARTRIDGE",
+    "ARCHITECTURE",
+    "========================================================================================",
+    "Authority",
+    "King",
+    "Arthur",
+    "VaShawn",
+    "Head",
+    "Vizion",
+    "Knights",
+    "SIR_HELIOS",
+    "High",
+    "Herald",
+    "LADY_MNEMOSYNE",
+    "Living",
+    "Memory",
+    "SIR_MUSE",
+    "Veil",
+    "SIR_HEIMDALL",
+    "Bifrost",
+    "Sentinel",
+    "Node",
+    "Coordinates",
+    "Orchestrator",
+    "cybertronia",
+    "100.118.224.52",
+    "Excalibur",
+    "Mobile",
+    "Sentinel",
+    "vashawns-s26-ultra",
+    "100.106.246.126:8080",
+    "Auxiliary",
+    "Sentinel"
+  ],
+  "sources_count": 8,
+  "manifest_sha256": "1c2868c1bc8aa367db54df068ef2e48e624c2a615353e64cc727df550de08d07",
+  "triplets": [
+    {
+      "head": "Authority",
+      "relation": "king",
+      "tail": "Arthur VaShawn O"
+    },
+    {
+      "head": "By directly",
+      "relation": "wiring",
+      "tail": "physical cellular radio basebands Qualcomm Snapdragon 8 Elite on Samsung Galaxy S26 Ultra"
+    },
+    {
+      "head": "to the sovereign AI control plane over",
+      "relation": "encrypted",
+      "tail": "Tailscale WireGuard tunnels Camelot-OS achieves 100% bypass"
+    },
+    {
+      "head": "Features TCP pre-flight reachability checks and disk-backed outbox",
+      "relation": "queueing",
+      "tail": "in 03_VAULT/runtime_state/sms_outbox/"
+    },
+    {
+      "head": "when the device",
+      "relation": "is_a",
+      "tail": "in Deep Doze or off-mesh"
+    },
+    {
+      "head": "Carrier-compliant",
+      "relation": "pacing",
+      "tail": "2.0s base delay + 0.1-0.4s organic jitter + 4.0s burst cooldown"
+    },
+    {
+      "head": "Template variable substitution {name} {code} and atomic disk",
+      "relation": "checkpointing",
+      "tail": "in 03_VAULT/runtime_state/sms_batches/"
+    },
+    {
+      "head": "Intercepts",
+      "relation": "incoming",
+      "tail": "carrier webhooks /api/sms/inbound /v1/sms/webhook authenticates operator numbers"
+    },
+    {
+      "head": "Autonomic",
+      "relation": "monitor",
+      "tail": "checking battery health <15% alert and automatically flushing queued outbox messages upon sentinel reconnect"
+    },
+    {
+      "head": "Direct HTTP/WebSocket proxy on Bifrost Gateway 3001/v1/muse",
+      "relation": "dispatching",
+      "tail": "tasks to Lukas Omega's Landlock sandbox on 100.80.15.18"
+    },
+    {
+      "head": "Canonical Knight Mirror matrix",
+      "relation": "reflecting",
+      "tail": "all Round Table Knights to the operator's phone orchestrating"
+    },
+    {
+      "head": "5-phase sovereign cryptographic handshake Receipt HSK-HEIMDALL-MUSE-5D93DA",
+      "relation": "establishing",
+      "tail": "full-duplex bidirectional transit"
+    },
+    {
+      "head": "- Global Law 03 RAM Scarcity Ceilings Strict 4,096 MB node",
+      "relation": "ceiling",
+      "tail": "across all mobile sentinels and edge drones"
+    },
+    {
+      "head": "- Immutable Provenance Every receipt handshake and transmission",
+      "relation": "logged",
+      "tail": "PROVENANCE_LEDGER.md and verification_ledger.jsonl"
+    }
+  ],
+  "triplet_count": 14,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_e50eb8eb353d828e.vkg",
+  "created_at": "2026-11-05T17:34:34.669862+00:00",
+  "finalized_content": "# CAMELOT-OS COMMUNICATION: SOVEREIGN TELEPHONY, SMS & AGENTIC CARTRIDGE ARCHITECTURE\n========================================================================================\nAuthority: King Arthur (VaShawn O. Head / Vizion)\nKnights: SIR_HELIOS (High Herald), LADY_MNEMOSYNE (Living Memory), SIR_MUSE (The Veil), SIR_HEIMDALL (Bifrost Sentinel)\nNode Coordinates:\n- Orchestrator: cybertronia (100.118.224.52)\n- Excalibur Mobile Sentinel: vashawns-s26-ultra (100.106.246.126:8080)\n- Auxiliary Sentinel: Moto G Heimdall (100.89.129.105:8092)\n- Agent Computer: OpenMuse (100.80.15.18 / fd7a:115c:a1e0::4439:f13)\n- Bifrost Gateway: Port :3001 mTLS\n\n1. EXECUTIVE ARCHITECTURE FOUNDATION\nThis notebook anchors the complete, sovereign, aggregator-free communications architecture of Camelot-OS.\nBy directly wiring physical cellular radio basebands (Qualcomm Snapdragon 8 Elite on Samsung Galaxy S26 Ultra)\nto the sovereign AI control plane over encrypted Tailscale WireGuard tunnels, Camelot-OS achieves 100% bypass\nof commercial SMS aggregators (Twilio, Telnyx).\n\n2. CORE COMPONENTS & KINETIC ENGINES\n- AndroidSmsTransceiver (control_plane/mesh/android_sms_transceiver.py):\n  Executes direct HTTP POST requests to Ktor Netty /messages on 100.106.246.126:8080.\n  Features TCP pre-flight reachability checks and disk-backed outbox queueing in 03_VAULT/runtime_state/sms_outbox/\n  when the device is in Deep Doze or off-mesh.\n- Leaky-Bucket Batch Dispatcher (control_plane/mesh/batch_sms_dispatcher.py):\n  Carrier-compliant pacing (2.0s base delay + 0.1-0.4s organic jitter + 4.0s burst cooldown).\n  Template variable substitution ({name}, {code}) and atomic disk checkpointing in 03_VAULT/runtime_state/sms_batches/.\n- Inbound Runic Router (control_plane/mesh/inbound_sms_router.py):\n  Intercepts incoming carrier webhooks (/api/sms/inbound, /v1/sms/webhook), authenticates operator numbers,\n  and parses runic directives: //STATUS, //PING, //GO <nonce>, //REJECT, //HELIOS, //MUSE, //VEIL, //HANDSHAKE, //TAILSCALE.\n- Mobile Sentinel Watchdog (control_plane/mesh/sentinel_watchdog.py):\n  Autonomic monitor checking battery health (<15% alert) and automatically flushing queued outbox messages upon sentinel reconnect.\n- Frontier Muse Bifrost Bridge (apps/bifrost/src/frontier_muse.ts):\n  Direct HTTP/WebSocket proxy on Bifrost Gateway (:3001/v1/muse) dispatching tasks to Lukas Omega's Landlock sandbox on 100.80.15.18.\n- Sir-Muse \"The Veil\" & Dynamic Frontier Twin (control_plane/mesh/sir_muse_veil.py):\n  Canonical Knight Mirror matrix reflecting all Round Table Knights to the operator's phone, orchestrating\n  Chimera CloudBrain transformations with Lady Mnemosyne (UUID ba87d454-9335-4f2f-bf9f-f3845a8c6948).\n- Sir Heimdall \u2194 Sir-Muse Brotherhood Handshake (control_plane/mesh/heimdall_muse_handshake.py):\n  5-phase sovereign cryptographic handshake (Receipt HSK-HEIMDALL-MUSE-5D93DA) establishing full-duplex bidirectional transit.\n- Dual-Stack Tailscale WireGuard Transport (control_plane/mesh/muse_tailscale_transport.py):\n  Binds IPv4 100.80.15.18 and ULA IPv6 fd7a:115c:a1e0::4439:f13 via DERP-relay (nyc) under the 128MB RAM envelope.\n\n3. GOVERNANCE LAWS & MEMORY INVARIANTS\n- Titanium Law III (Iron Gate HITL): Operations with risk >= 50 halt and trigger out-of-band cellular challenge nonces (//GO <nonce>).\n- Global Law 03 (RAM Scarcity Ceilings): Strict 4,096 MB node ceiling across all mobile sentinels and edge drones.\n- Zero Hot-Path Bloat: 100% native Rust/Go/WASM execution paths for high-frequency packet routing.\n- Immutable Provenance: Every receipt, handshake, and transmission logged to PROVENANCE_LEDGER.md and verification_ledger.jsonl.\n"
+}
