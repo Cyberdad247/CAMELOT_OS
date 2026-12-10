@@ -9165,3 +9165,5 @@ line 2] | HYDRATED |
 | 2026-12-10T06:45:05.320345+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //KNIGHT_GOV governor=SIR_SENTINEL target=SIR_CODEX max_ram=1024 action=pqc_verify] | HYDRATED |
 | 2026-12-10T06:45:08.110884+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //KNIGHT_GOV governor=SIR_SENTINEL target=SIR_CODEX max_ram=1024 action=pqc_verify, Complexity: 9] | HYDRATED |
 | 2026-12-10T06:45:08.111229+00:00 | HYDRATION_MGR | HYDRATE [Intent: //KNIGHT_GOV governor=SIR_SENTINEL target=SIR_CODEX max_ram=1024 action=pqc_verify, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-10T07:35:07.886954+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: //ASSIMILATE assimilate cloudbrain architecture] | HYDRATED |
+| 2026-12-10T07:35:07.916959+00:00 | HYDRATION_MGR | HYDRATE [Intent: //ASSIMILATE assimilate cloudbrain architecture, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL] | HYDRATED |
