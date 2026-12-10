@@ -27,6 +27,6 @@
   "triplets": [],
   "triplet_count": 0,
   "vfs_coordinate": "vfs://worldtree/crystals/vkg_626c71908972e035.vkg",
-  "created_at": "2026-12-10T05:23:33.857893+00:00",
+  "created_at": "2026-12-10T06:44:02.384039+00:00",
   "finalized_content": "WebGPU compute shaders stream incremental AST triplets into Structure-of-Arrays buffers."
 }
