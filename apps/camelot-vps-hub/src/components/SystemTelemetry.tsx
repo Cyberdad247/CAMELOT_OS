@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
 import { Activity, Maximize2, Minimize2 } from 'lucide-react';
-import { SystemVitals } from '../types';
+import type React from 'react';
+import { useEffect, useState } from 'react';
+import type { SystemVitals } from '../types';
 
 interface SystemTelemetryProps {
   vitals: SystemVitals;

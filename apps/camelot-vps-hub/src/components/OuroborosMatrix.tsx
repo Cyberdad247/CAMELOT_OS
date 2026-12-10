@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
 import { Maximize2, Sparkles } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
 interface OuroborosMatrixProps {
   onOpenDetails?: () => void;

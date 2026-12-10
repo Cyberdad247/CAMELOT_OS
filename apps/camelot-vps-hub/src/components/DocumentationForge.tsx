@@ -1,29 +1,30 @@
-import React, { useState, useMemo } from 'react';
+import confetti from 'canvas-confetti';
 import {
-  FileText,
-  Copy,
-  Check,
-  Download,
-  Search,
+  Activity,
+  ArrowRight,
   BookOpen,
-  ShieldCheck,
-  Server,
-  Layers,
+  Check,
+  CheckCircle2,
+  Code2,
+  Compass,
+  Copy,
   Cpu,
   Database,
-  Lock,
-  Flame,
-  FileCode,
-  Activity,
-  Compass,
-  ArrowRight,
-  GitPullRequest,
-  CheckCircle2,
-  Sparkles,
+  Download,
   ExternalLink,
-  Code2,
+  FileCode,
+  FileText,
+  Flame,
+  GitPullRequest,
+  Layers,
+  Lock,
+  Search,
+  Server,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import type React from 'react';
+import { useMemo, useState } from 'react';
 
 export interface DocFile {
   path: string;

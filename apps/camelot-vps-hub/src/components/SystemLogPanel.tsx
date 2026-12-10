@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Terminal, Maximize2, Send } from 'lucide-react';
-import { TerminalLog } from '../types';
+import { Maximize2, Send, Terminal } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { TerminalLog } from '../types';
 
 interface SystemLogPanelProps {
   logs: TerminalLog[];

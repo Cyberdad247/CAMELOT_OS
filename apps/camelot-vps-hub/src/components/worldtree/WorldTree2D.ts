@@ -1,5 +1,5 @@
-import { WorldTreeGraphData, GraphNode, GraphLink } from '../../types/worldTreeGraph';
 import { STATE_COLORS } from '../../data/worldTreeGraphData';
+import { GraphLink, type GraphNode, type WorldTreeGraphData } from '../../types/worldTreeGraph';
 
 export interface WorldTree2DOptions {
   onNodeSelect?: (node: GraphNode | null) => void;

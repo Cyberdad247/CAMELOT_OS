@@ -1,28 +1,29 @@
-import React, { useState, useEffect, useRef } from 'react';
+import confetti from 'canvas-confetti';
 import {
-  Terminal as TerminalIcon,
-  Play,
-  RotateCcw,
-  CheckCircle2,
   AlertTriangle,
+  Binary,
+  CheckCircle2,
   ChevronRight,
-  Sparkles,
   Copy,
-  ShieldAlert,
-  FastForward,
   CornerDownLeft,
-  Minus,
-  Plus,
+  Eye,
+  FastForward,
+  Flame,
+  Key,
   Maximize2,
   Minimize2,
-  Key,
-  Flame,
-  Binary,
-  Eye,
+  Minus,
+  Play,
+  Plus,
   Radio,
+  RotateCcw,
+  ShieldAlert,
+  Sparkles,
+  Terminal as TerminalIcon,
 } from 'lucide-react';
-import { BootstrapPhase, TerminalLog } from '../types';
-import confetti from 'canvas-confetti';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { BootstrapPhase, TerminalLog } from '../types';
 
 const AVAILABLE_COMMANDS = [
   'clear',

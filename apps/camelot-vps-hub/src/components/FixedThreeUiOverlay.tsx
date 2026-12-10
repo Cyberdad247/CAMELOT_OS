@@ -1,28 +1,29 @@
-import React, { useState, useEffect, useRef } from 'react';
-import * as THREE from 'three';
-import { isWebGLAvailable } from '../utils/webglHelper';
 import {
+  ArrowDown,
+  Box,
+  Compass,
+  Eye,
+  Info,
   Layers,
-  RotateCcw,
-  X,
+  Lock,
   Maximize2,
   Minimize2,
   MousePointer,
-  Compass,
-  Box,
-  Sparkles,
+  Move,
+  RotateCcw,
   ShieldCheck,
-  Info,
-  Eye,
   Sliders,
+  Sparkles,
+  Unlock,
   Volume2,
   VolumeX,
-  Lock,
-  Unlock,
-  Move,
-  ArrowDown,
+  X,
 } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { audioEngine } from '../utils/audioEngine';
+import { isWebGLAvailable } from '../utils/webglHelper';
 
 interface FixedThreeUiOverlayProps {
   onClose?: () => void;

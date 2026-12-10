@@ -1,6 +1,6 @@
-import { WorldTreeGraphData, GraphNode, TransitionMode } from '../../types/worldTreeGraph';
-import { WorldTree2D } from './WorldTree2D';
-import { WorldTree3D } from './WorldTree3D';
+import type { GraphNode, TransitionMode, WorldTreeGraphData } from '../../types/worldTreeGraph';
+import type { WorldTree2D } from './WorldTree2D';
+import type { WorldTree3D } from './WorldTree3D';
 
 export interface WorldTreeTransitionOptions {
   duration?: number;

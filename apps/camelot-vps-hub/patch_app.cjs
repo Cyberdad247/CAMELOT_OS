@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 const content = fs.readFileSync('src/App.tsx', 'utf-8');
 let newContent = content.replace(
   "import { Header } from './components/Header';",

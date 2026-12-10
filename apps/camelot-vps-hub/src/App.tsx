@@ -1,23 +1,23 @@
 import React, { useState, Suspense, lazy } from 'react';
+import { Header } from './components/Header';
 import {
-  RAW_BOOTSTRAP_PROMPT,
   BOOTSTRAP_PHASES,
   CAMELOT_SERVICES,
-  SOVEREIGN_LAWS,
-  INITIAL_VITALS,
-  SAMPLE_AGENTS,
   INITIAL_LEDGER_RECEIPTS,
+  INITIAL_VITALS,
+  RAW_BOOTSTRAP_PROMPT,
+  SAMPLE_AGENTS,
+  SOVEREIGN_LAWS,
 } from './data/bootstrapData';
-import {
+import type {
+  AgentMission,
   BootstrapPhase,
   CamelotService,
+  LedgerReceipt,
   SovereignLaw,
   SystemVitals,
-  AgentMission,
-  LedgerReceipt,
   TerminalLog,
 } from './types';
-import { Header } from './components/Header';
 import { OmarchyManager } from './utils/OmarchyManager';
 
 const MasterWorldTreeDeck = lazy(() =>
@@ -58,21 +58,21 @@ const HermesDashboard = lazy(() =>
 );
 
 import {
-  Layers,
-  Maximize2,
-  Plus,
-  Minus,
-  TreeDeciduous,
-  Terminal,
-  Server,
-  Flame,
-  Lock,
-  Cpu,
-  FileCode,
-  ShieldCheck,
-  HardDrive,
   BookOpen,
   Bot,
+  Cpu,
+  FileCode,
+  Flame,
+  HardDrive,
+  Layers,
+  Lock,
+  Maximize2,
+  Minus,
+  Plus,
+  Server,
+  ShieldCheck,
+  Terminal,
+  TreeDeciduous,
 } from 'lucide-react';
 
 const INITIAL_LOGS: TerminalLog[] = [
@@ -258,28 +258,28 @@ export default function App() {
     }
 
     if (lower.includes('z3') || lower.includes('verify')) {
-      addLog(`[Z3 SMT SOLVER]: Checking 44 formal invariants against memory bounds...`, 'z3');
+      addLog('[Z3 SMT SOLVER]: Checking 44 formal invariants against memory bounds...', 'z3');
       setTimeout(() => {
-        addLog(`[Z3 SMT SOLVER]: SAT: All 44 theorems proved with 0 counterexamples.`, 'success');
+        addLog('[Z3 SMT SOLVER]: SAT: All 44 theorems proved with 0 counterexamples.', 'success');
       }, 500);
       return;
     }
 
     if (lower.includes('drop_caches') || lower.includes('optimize')) {
-      addLog(`[KERNEL]: Dropping clean pagecaches and reclaiming SLUB slab bins...`, 'info');
+      addLog('[KERNEL]: Dropping clean pagecaches and reclaiming SLUB slab bins...', 'info');
       setVitals((prev) => ({ ...prev, usedRamMB: Math.max(4800, prev.usedRamMB - 380) }));
       setTimeout(() => {
-        addLog(`[KERNEL]: Reclaimed 380MB RAM. Current utilization: 4.89 GB / 8.00 GB.`, 'success');
+        addLog('[KERNEL]: Reclaimed 380MB RAM. Current utilization: 4.89 GB / 8.00 GB.', 'success');
         showToast('Memory optimized: 380MB reclaimed');
       }, 400);
       return;
     }
 
     if (lower.includes('sync-engines') || lower.includes('wal2')) {
-      addLog(`[SQLITE WAL2]: Initiating checkpoint on /var/lib/camelot/ledger.db...`, 'sovereign');
+      addLog('[SQLITE WAL2]: Initiating checkpoint on /var/lib/camelot/ledger.db...', 'sovereign');
       setTimeout(() => {
         addLog(
-          `[SQLITE WAL2]: Checkpoint complete. Block Height: #850. Seal: R5/R6 verified.`,
+          '[SQLITE WAL2]: Checkpoint complete. Block Height: #850. Seal: R5/R6 verified.',
           'success',
         );
         showToast('Ledger & Engines synchronized');
@@ -313,10 +313,10 @@ export default function App() {
   // Execute All Phases Sequentially
   const handleExecuteAll = () => {
     setIsExecutingAll(true);
-    addLog(`=======================================================`, 'sovereign');
-    addLog(`[SYSTEM ACTIVATION]: INITIATING FULL BAREMETAL BOOTSTRAP`, 'sovereign');
+    addLog('=======================================================', 'sovereign');
+    addLog('[SYSTEM ACTIVATION]: INITIATING FULL BAREMETAL BOOTSTRAP', 'sovereign');
     addLog(`[TARGET]: 8GB InterServer VPS (${vitals.targetHost})`, 'sovereign');
-    addLog(`=======================================================`, 'sovereign');
+    addLog('=======================================================', 'sovereign');
 
     let current = 1;
     const interval = setInterval(() => {
@@ -327,7 +327,7 @@ export default function App() {
         clearInterval(interval);
         setIsExecutingAll(false);
         setVitals((prev) => ({ ...prev, gideonConvergence: 'CONVERGED' }));
-        addLog(`⚔️ SYSTEM CONVERGED: ALL 8 PHASES ACTIVE & SEALED.`, 'success');
+        addLog('⚔️ SYSTEM CONVERGED: ALL 8 PHASES ACTIVE & SEALED.', 'success');
         showToast('All 8 Bootstrap Phases Converged!');
       }
     }, 2000);
@@ -338,7 +338,7 @@ export default function App() {
     setPhases(BOOTSTRAP_PHASES);
     setActivePhaseId(1);
     setIsExecutingAll(false);
-    addLog(`[SYSTEM]: Bootstrap state reset to initial pending state.`, 'warn');
+    addLog('[SYSTEM]: Bootstrap state reset to initial pending state.', 'warn');
     showToast('Bootstrap sequence reset');
   };
 
@@ -358,14 +358,14 @@ export default function App() {
   // Sovereign Directives
   const handleGoLive = () => {
     addLog(
-      `//GO_LIVE command executed by Sovereign. Initiating zero-trust traffic cutover...`,
+      '//GO_LIVE command executed by Sovereign. Initiating zero-trust traffic cutover...',
       'sovereign',
     );
     showToast('//GO_LIVE executed: Live tailscale routing active');
   };
 
   const handleDispatch = () => {
-    addLog(`//DISPATCH sent to engineering team for VPS 162.35.107.134.`, 'sovereign');
+    addLog('//DISPATCH sent to engineering team for VPS 162.35.107.134.', 'sovereign');
     showToast('//DISPATCH broadcast to engineering nodes');
   };
 
@@ -406,7 +406,7 @@ export default function App() {
         <Suspense
           fallback={
             <div className="flex-1 flex flex-col items-center justify-center min-h-[500px]">
-              <div className="w-12 h-12 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-12 h-12 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
               <div className="mt-4 text-cyan-500 font-mono text-sm tracking-widest font-bold animate-pulse">
                 INITIATING DMA TRANSFER...
               </div>
@@ -581,7 +581,7 @@ export default function App() {
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border-2 border-cyan-400 text-cyan-200 font-mono text-xs shadow-[0_0_25px_rgba(34,211,238,0.4)] flex items-center gap-2.5 animate-bounce">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
           <span>{toastMessage}</span>
         </div>
       )}

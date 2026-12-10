@@ -6,8 +6,8 @@
  * to ensure seamless state interpolation during dimensional transitions.
  */
 
-import * as THREE from 'three';
 import ForceGraph3D from '3d-force-graph';
+import * as THREE from 'three';
 import { isWebGLAvailable } from '../utils/webglHelper';
 
 export const STATE_COLORS = {

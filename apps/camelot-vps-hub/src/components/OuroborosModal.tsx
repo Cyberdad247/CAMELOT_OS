@@ -1,17 +1,18 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
-  X,
-  Zap,
   Activity,
-  RefreshCw,
-  Play,
+  Cpu,
+  HardDrive,
   Pause,
+  Play,
+  RefreshCw,
   SkipForward,
   Sliders,
-  HardDrive,
-  Cpu,
+  X,
+  Zap,
 } from 'lucide-react';
-import { IOuroborosState, ITernaryVector, TernaryWeight } from '../types/ternary';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { type IOuroborosState, ITernaryVector, type TernaryWeight } from '../types/ternary';
 
 interface OuroborosModalProps {
   isOpen: boolean;
@@ -234,7 +235,7 @@ export const OuroborosModal: React.FC<OuroborosModalProps> = ({ isOpen, onClose 
                       max="0.95"
                       step="0.05"
                       value={sparsityTarget}
-                      onChange={(e) => setSparsityTarget(parseFloat(e.target.value))}
+                      onChange={(e) => setSparsityTarget(Number.parseFloat(e.target.value))}
                       className="w-full accent-amber-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer"
                     />
                   </div>
@@ -270,7 +271,7 @@ export const OuroborosModal: React.FC<OuroborosModalProps> = ({ isOpen, onClose 
                       max="1000"
                       step="50"
                       value={playbackSpeed}
-                      onChange={(e) => setPlaybackSpeed(parseInt(e.target.value))}
+                      onChange={(e) => setPlaybackSpeed(Number.parseInt(e.target.value))}
                       className="w-full accent-purple-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer"
                       style={{ direction: 'rtl' }} // Reverse so left is slower (higher ms), right is faster (lower ms)
                     />

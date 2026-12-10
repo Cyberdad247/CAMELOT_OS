@@ -1,5 +1,5 @@
-import React from 'react';
-import { Terminal, Maximize2, Minimize2 } from 'lucide-react';
+import { Maximize2, Minimize2, Terminal } from 'lucide-react';
+import type React from 'react';
 
 interface SystemCommandsPanelProps {
   onInitWorldTree: () => void;

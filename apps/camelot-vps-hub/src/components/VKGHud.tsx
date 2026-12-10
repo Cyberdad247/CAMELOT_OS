@@ -1,33 +1,34 @@
-import React, { useState } from 'react';
+import confetti from 'canvas-confetti';
 import {
-  Layers,
-  Search,
-  Cpu,
-  ShieldCheck,
-  CheckCircle2,
-  ExternalLink,
-  Terminal,
-  RefreshCw,
-  X,
-  Zap,
-  Database,
-  Radio,
+  Activity,
   Boxes,
-  Lock,
+  Brain,
+  CheckCircle2,
+  Code,
+  Cpu,
+  Database,
+  ExternalLink,
+  Eye,
   Flame,
+  Github,
+  Key,
+  Layers,
+  Lock,
   Minus,
   Plus,
-  Eye,
-  Activity,
-  Code,
-  Sparkles,
-  Key,
-  Brain,
-  Github,
+  Radio,
+  RefreshCw,
+  Search,
   Server,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  X,
+  Zap,
 } from 'lucide-react';
-import { CamelotService, ServiceCategory, SystemVitals } from '../types';
-import confetti from 'canvas-confetti';
+import type React from 'react';
+import { useState } from 'react';
+import { type CamelotService, ServiceCategory, type SystemVitals } from '../types';
 
 interface VKGHudProps {
   services: CamelotService[];

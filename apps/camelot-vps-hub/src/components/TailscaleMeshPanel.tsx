@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
 import {
-  Network,
-  Smartphone,
-  Laptop,
-  Server,
-  Radio,
-  ShieldCheck,
-  CheckCircle2,
   Activity,
-  ExternalLink,
+  CheckCircle2,
   Crown,
-  Zap,
+  ExternalLink,
+  Laptop,
+  Network,
+  Radio,
   RefreshCw,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
 
 export interface MeshNode {
   id: string;

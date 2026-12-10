@@ -1,32 +1,33 @@
-import React, { useState } from 'react';
 import {
-  ShieldCheck,
-  Terminal,
-  Cpu,
   Activity,
-  Copy,
-  Play,
-  Send,
-  CheckCircle2,
-  Server,
-  Layers,
-  Lock,
-  ScrollText,
-  FileCode,
-  Flame,
-  Sparkles,
-  TreeDeciduous,
-  Radio,
-  Minus,
-  Plus,
-  Crown,
-  Eye,
-  Key,
-  HardDrive,
   BookOpen,
   Bot,
+  CheckCircle2,
+  Copy,
+  Cpu,
+  Crown,
+  Eye,
+  FileCode,
+  Flame,
+  HardDrive,
+  Key,
+  Layers,
+  Lock,
+  Minus,
+  Play,
+  Plus,
+  Radio,
+  ScrollText,
+  Send,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  TreeDeciduous,
 } from 'lucide-react';
-import { SystemVitals } from '../types';
+import type React from 'react';
+import { useState } from 'react';
+import type { SystemVitals } from '../types';
 
 interface HeaderProps {
   activeTab: string;

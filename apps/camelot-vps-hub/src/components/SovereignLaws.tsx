@@ -1,25 +1,26 @@
-import React, { useState } from 'react';
+import confetti from 'canvas-confetti';
 import {
-  ShieldCheck,
-  Lock,
-  ScrollText,
   CheckCircle2,
-  Scale,
-  Key,
-  FileCheck,
-  History,
-  Sparkles,
-  Search,
-  Minus,
-  Plus,
+  Code,
   Crown,
   Eye,
+  FileCheck,
+  History,
+  Key,
+  Lock,
+  Minus,
+  Plus,
+  Scale,
+  ScrollText,
+  Search,
+  ShieldCheck,
+  Sparkles,
   Zap,
-  Code,
 } from 'lucide-react';
-import { SOVEREIGN_LAWS, INITIAL_LEDGER_RECEIPTS } from '../data/bootstrapData';
-import { SovereignLaw, LedgerReceipt } from '../types';
-import confetti from 'canvas-confetti';
+import type React from 'react';
+import { useState } from 'react';
+import { INITIAL_LEDGER_RECEIPTS, SOVEREIGN_LAWS } from '../data/bootstrapData';
+import type { LedgerReceipt, SovereignLaw } from '../types';
 
 interface SovereignLawsProps {
   laws?: SovereignLaw[];

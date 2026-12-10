@@ -1,28 +1,33 @@
-import React, { useState } from 'react';
-import { SentinelPolicyEngine, ILease, ITaskExecutionRequest } from './SentinelPolicyEngine';
-import {
-  Flame,
-  ShieldCheck,
-  Lock,
-  KeyRound,
-  Sparkles,
-  CheckCircle2,
-  AlertOctagon,
-  Cpu,
-  ScrollText,
-  CornerDownRight,
-  Play,
-  RotateCcw,
-  Minus,
-  Plus,
-  Crown,
-  Key,
-  Zap,
-  Layers,
-} from 'lucide-react';
-import { SAMPLE_AGENTS } from '../data/bootstrapData';
-import { AgentMission, LedgerReceipt, SystemVitals } from '../types';
 import confetti from 'canvas-confetti';
+import {
+  AlertOctagon,
+  CheckCircle2,
+  CornerDownRight,
+  Cpu,
+  Crown,
+  Flame,
+  Key,
+  KeyRound,
+  Layers,
+  Lock,
+  Minus,
+  Play,
+  Plus,
+  RotateCcw,
+  ScrollText,
+  ShieldCheck,
+  Sparkles,
+  Zap,
+} from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
+import { SAMPLE_AGENTS } from '../data/bootstrapData';
+import type { AgentMission, LedgerReceipt, SystemVitals } from '../types';
+import {
+  type ILease,
+  type ITaskExecutionRequest,
+  SentinelPolicyEngine,
+} from './SentinelPolicyEngine';
 
 interface MissionArenaProps {
   onDispatchMission?: (mission: AgentMission) => void;

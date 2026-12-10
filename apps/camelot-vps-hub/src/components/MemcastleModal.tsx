@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { X, Server, Activity, Database, Key, HardDrive, RefreshCw, Layers } from 'lucide-react';
+import { Activity, Database, HardDrive, Key, Layers, RefreshCw, Server, X } from 'lucide-react';
+import type React from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 interface MemcastleModalProps {
   isOpen: boolean;
@@ -183,7 +184,7 @@ export const MemcastleModal: React.FC<MemcastleModalProps> = ({ isOpen, onClose 
                     max="100"
                     step="5"
                     value={cachePressure}
-                    onChange={(e) => setCachePressure(parseInt(e.target.value))}
+                    onChange={(e) => setCachePressure(Number.parseInt(e.target.value))}
                     className="w-full accent-[#D4AF37] h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer"
                   />
                   <div className="text-[9px] text-slate-500 leading-tight">

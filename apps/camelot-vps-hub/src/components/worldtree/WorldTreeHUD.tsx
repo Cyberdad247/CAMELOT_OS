@@ -1,39 +1,39 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
-  TreeDeciduous,
-  Move3d,
-  Layers,
-  Search,
-  Filter,
-  RotateCcw,
-  Play,
-  Pause,
-  Sparkles,
-  ShieldCheck,
-  AlertTriangle,
-  CheckCircle2,
-  Zap,
-  Flame,
-  Lock,
-  Cpu,
   Activity,
-  Maximize2,
-  Radio,
-  Eye,
-  Sliders,
-  X,
-  Compass,
+  AlertTriangle,
   ArrowUpRight,
-  ExternalLink,
+  CheckCircle2,
   ChevronRight,
+  Compass,
+  Cpu,
+  ExternalLink,
+  Eye,
+  Filter,
+  Flame,
+  Layers,
+  Lock,
+  Maximize2,
+  Move3d,
+  Pause,
+  Play,
+  Radio,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Sliders,
+  Sparkles,
+  TreeDeciduous,
+  X,
+  Zap,
 } from 'lucide-react';
-import {
-  WorldTreeGraphData,
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { LINK_COLORS, STATE_COLORS, fetchWorldTreeTimeline } from '../../data/worldTreeGraphData';
+import type {
   GraphNode,
   NodeState,
   TransitionMode,
+  WorldTreeGraphData,
 } from '../../types/worldTreeGraph';
-import { fetchWorldTreeTimeline, STATE_COLORS, LINK_COLORS } from '../../data/worldTreeGraphData';
 import { WorldTree2D } from './WorldTree2D';
 import { WorldTree3D } from './WorldTree3D';
 import { WorldTreeTransition } from './WorldTreeTransition';
@@ -431,7 +431,7 @@ export const WorldTreeHUD: React.FC<WorldTreeHUDProps> = ({ onOpenModal, classNa
             max="1"
             step="0.01"
             value={morphProgress}
-            onChange={(e) => handleScrub(parseFloat(e.target.value))}
+            onChange={(e) => handleScrub(Number.parseFloat(e.target.value))}
             className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
             title="Scrub dimension continuously from flat CAD to 3D spatial"
           />

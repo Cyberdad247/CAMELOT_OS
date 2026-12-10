@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 
 function fixSyntax(file) {
   let content = fs.readFileSync(file, 'utf-8');

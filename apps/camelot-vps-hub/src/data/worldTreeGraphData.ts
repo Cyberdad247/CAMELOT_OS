@@ -1,11 +1,11 @@
-import {
-  WorldTreeGraphData,
-  GraphNode,
+import type {
   GraphLink,
+  GraphNode,
+  LinkKind,
+  NodeKind,
   NodeState,
   RiskTier,
-  NodeKind,
-  LinkKind,
+  WorldTreeGraphData,
 } from '../types/worldTreeGraph';
 
 export const STATE_COLORS: Record<NodeState, string> = {

@@ -2,7 +2,7 @@
 
 class CyberAudioEngine {
   private ctx: AudioContext | null = null;
-  private soundEnabled: boolean = true;
+  private soundEnabled = true;
 
   constructor() {
     // Lazy initialize on first interaction
@@ -146,7 +146,7 @@ class CyberAudioEngine {
     } catch {}
   }
 
-  public playSecretHarmonic(freq: number = 528) {
+  public playSecretHarmonic(freq = 528) {
     if (!this.soundEnabled) return;
     try {
       this.initCtx();

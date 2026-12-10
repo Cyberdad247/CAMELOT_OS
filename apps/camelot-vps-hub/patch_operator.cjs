@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 const content = fs.readFileSync('src/components/OperatorConsoleHtmx.tsx', 'utf-8');
 
 let newContent = content.replace(
@@ -79,8 +79,7 @@ const omarchyTabContent = `
 
 newContent = newContent.replace(
   '{/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}',
-  omarchyTabContent +
-    '\n      {/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}',
+  `${omarchyTabContent}\n      {/* ================= TAB 5: ADVERSARIAL TEST SUITE ================= */}`,
 );
 
 fs.writeFileSync('src/components/OperatorConsoleHtmx.tsx', newContent);

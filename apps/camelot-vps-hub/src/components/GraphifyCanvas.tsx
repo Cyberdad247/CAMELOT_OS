@@ -1,5 +1,6 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Network, Maximize2 } from 'lucide-react';
+import { Maximize2, Network } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface GraphifyCanvasProps {
   onExpandModal?: () => void;
@@ -126,16 +127,16 @@ export const GraphifyCanvas: React.FC<GraphifyCanvasProps> = ({ onExpandModal })
         {/* Legend on Right (Span 3) */}
         <div className="col-span-3 flex flex-col justify-between gap-1 text-[8px] text-slate-400 pl-1">
           <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> NODES
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" /> NODES
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> EDGES
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> EDGES
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-400"></span> DEPTH
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" /> DEPTH
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span> WEIGHT
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> WEIGHT
           </div>
         </div>
       </div>

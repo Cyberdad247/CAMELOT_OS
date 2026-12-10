@@ -1,45 +1,52 @@
-import React, { lazy, Suspense, useState } from 'react';
 import {
-  ShieldCheck,
-  Cpu,
-  Layers,
-  RotateCcw,
-  CheckCircle2,
   Activity,
-  Flame,
-  Play,
-  Terminal,
-  Server,
-  Database,
-  Lock,
-  Sparkles,
-  ExternalLink,
+  BookOpen,
+  Brain,
+  CheckCircle2,
+  Code,
+  Cpu,
   Crown,
-  Minus,
-  Plus,
+  Database,
+  ExternalLink,
   Eye,
   EyeOff,
+  FileCode,
+  Flame,
+  Github,
   Key,
+  Layers,
+  Lock,
   Maximize2,
   Minimize2,
+  Minus,
+  Play,
+  Plus,
   Radio,
-  FileCode,
+  RotateCcw,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
   Zap,
-  Code,
-  Brain,
-  BookOpen,
-  Github,
 } from 'lucide-react';
-import { CamelotService, SystemVitals, BootstrapPhase, SovereignLaw, TerminalLog } from '../types';
-import { WorldTreeVisual } from './WorldTreeVisual';
+import type React from 'react';
+import { Suspense, lazy, useState } from 'react';
+import type {
+  BootstrapPhase,
+  CamelotService,
+  SovereignLaw,
+  SystemVitals,
+  TerminalLog,
+} from '../types';
 import { GraphifyCanvas } from './GraphifyCanvas';
-import { OuroborosMatrix } from './OuroborosMatrix';
-import { VikingRefractions } from './VikingRefractions';
 import { IpcMemorySlabs } from './IpcMemorySlabs';
-import { SystemTelemetry } from './SystemTelemetry';
+import { OuroborosMatrix } from './OuroborosMatrix';
 import { ProcessMatrix } from './ProcessMatrix';
-import { SystemLogPanel } from './SystemLogPanel';
 import { SystemCommandsPanel } from './SystemCommandsPanel';
+import { SystemLogPanel } from './SystemLogPanel';
+import { SystemTelemetry } from './SystemTelemetry';
+import { VikingRefractions } from './VikingRefractions';
+import { WorldTreeVisual } from './WorldTreeVisual';
 const MemcastleModal = lazy(() =>
   import('./MemcastleModal').then((m) => ({ default: m.MemcastleModal })),
 );

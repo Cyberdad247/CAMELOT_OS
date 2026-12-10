@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 
 let content = fs.readFileSync('src/App.tsx', 'utf-8');
 
@@ -43,7 +43,7 @@ importsToReplace.forEach((imp) => {
 // Insert lazy imports after the OmarchyManager import
 content = content.replace(
   "import { OmarchyManager } from './utils/OmarchyManager';",
-  "import { OmarchyManager } from './utils/OmarchyManager';\n" + lazyImports,
+  `import { OmarchyManager } from './utils/OmarchyManager';\n${lazyImports}`,
 );
 
 // Wrap main content in Suspense
@@ -57,8 +57,8 @@ const suspenseStart = `<Suspense fallback={
         }>`;
 
 content = content.replace(
-  mainStart + '        {isCurrentTabMinimized ? (',
-  mainStart + '\n        ' + suspenseStart + '\n        {isCurrentTabMinimized ? (',
+  `${mainStart}        {isCurrentTabMinimized ? (`,
+  `${mainStart}\n        ${suspenseStart}\n        {isCurrentTabMinimized ? (`,
 );
 
 content = content.replace(

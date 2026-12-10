@@ -1,24 +1,25 @@
-import React, { useState } from 'react';
-import {
-  Terminal,
-  Copy,
-  Check,
-  Code2,
-  Download,
-  Play,
-  Layers,
-  CheckCircle2,
-  Flame,
-  FileCode,
-  Minus,
-  Plus,
-  Crown,
-  Key,
-  Binary,
-  Code,
-} from 'lucide-react';
-import { RAW_BOOTSTRAP_PROMPT, BOOTSTRAP_PHASES } from '../data/bootstrapData';
 import confetti from 'canvas-confetti';
+import {
+  Binary,
+  Check,
+  CheckCircle2,
+  Code,
+  Code2,
+  Copy,
+  Crown,
+  Download,
+  FileCode,
+  Flame,
+  Key,
+  Layers,
+  Minus,
+  Play,
+  Plus,
+  Terminal,
+} from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
+import { BOOTSTRAP_PHASES, RAW_BOOTSTRAP_PROMPT } from '../data/bootstrapData';
 
 interface MasterBootstrapScriptProps {
   scriptText?: string;

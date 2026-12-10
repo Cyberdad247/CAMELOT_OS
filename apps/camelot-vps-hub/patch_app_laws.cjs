@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 const content = fs.readFileSync('src/data.ts', 'utf-8');
 
 // The new set of laws we must inject.
@@ -27,9 +27,9 @@ const newLaws = `  {
     axiom: 'Zero-loss scaffolding & deterministic compilation.'
   }`;
 
-let newContent = content.replace(
+const newContent = content.replace(
   "    axiom: 'If a dependency exceeds memory quota, it is terminated.'\n  }",
-  "    axiom: 'If a dependency exceeds memory quota, it is terminated.'\n  },\n" + newLaws,
+  `    axiom: 'If a dependency exceeds memory quota, it is terminated.'\n  },\n${newLaws}`,
 );
 
 fs.writeFileSync('src/data.ts', newContent);

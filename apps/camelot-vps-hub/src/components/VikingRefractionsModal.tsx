@@ -1,18 +1,19 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
-  X,
-  Anchor,
-  Waves,
-  Terminal,
-  Shield,
-  RefreshCw,
-  Cpu,
   Activity,
-  Play,
-  Pause,
-  Zap,
+  Anchor,
   BarChart2,
+  Cpu,
+  Pause,
+  Play,
+  RefreshCw,
+  Shield,
+  Terminal,
+  Waves,
+  X,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface VikingRefractionsModalProps {
   isOpen: boolean;
@@ -189,7 +190,7 @@ export const VikingRefractionsModal: React.FC<VikingRefractionsModalProps> = ({
                     max="5.0"
                     step="0.1"
                     value={streamStress}
-                    onChange={(e) => setStreamStress(parseFloat(e.target.value))}
+                    onChange={(e) => setStreamStress(Number.parseFloat(e.target.value))}
                     className="w-full accent-cyan-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer"
                   />
                   <div className="text-[9px] text-slate-500">

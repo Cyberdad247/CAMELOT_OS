@@ -1,6 +1,6 @@
-import React from 'react';
-import { RotateCcw, Maximize2 } from 'lucide-react';
-import { CamelotService } from '../types';
+import { Maximize2, RotateCcw } from 'lucide-react';
+import type React from 'react';
+import type { CamelotService } from '../types';
 
 interface ProcessMatrixProps {
   services: CamelotService[];

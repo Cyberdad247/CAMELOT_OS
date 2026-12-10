@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 const content = fs.readFileSync('src/components/MissionArena.tsx', 'utf-8');
 
 // 1. First, make sure we import ILease and ITaskExecutionRequest from SentinelPolicyEngine
@@ -25,7 +25,7 @@ newContent = newContent.replace(
 
 // 3. Replace handleRun with the new one and add handleAuthorize, handleReject
 const handleRunRegex =
-  /const handleRun = \(\) => \{([\s\S]*?)z3ProofStatus: requireValidLease \? 'PROVED' \: 'UNSAT'\n    \};\n\n    setTimeout\(\(\) => \{\n      onDispatchMission\?\.\(newMission\);\n      setIsDispatching\(false\);\n      setCustomPrompt\(''\);\n    \}, 1200\);\n  \};/m;
+  /const handleRun = \(\) => \{([\s\S]*?)z3ProofStatus: requireValidLease \? 'PROVED' \: 'UNSAT'\n {4}\};\n\n {4}setTimeout\(\(\) => \{\n {6}onDispatchMission\?\.\(newMission\);\n {6}setIsDispatching\(false\);\n {6}setCustomPrompt\(''\);\n {4}\}, 1200\);\n {2}\};/m;
 
 // If the regex doesn't match, we will just use split/replace
 const newHandleRun = `const handleRun = () => {

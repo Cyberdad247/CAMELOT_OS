@@ -1,5 +1,5 @@
-import React from 'react';
 import { Maximize2 } from 'lucide-react';
+import type React from 'react';
 
 interface VikingRefractionsProps {
   onOpenDetails?: () => void;

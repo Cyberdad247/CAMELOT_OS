@@ -1,4 +1,4 @@
-const fs = require('fs');
+const fs = require('node:fs');
 let content = fs.readFileSync('src/components/OperatorConsoleHtmx.tsx', 'utf-8');
 
 // I need to add omarchyVitals and omarchySlices state variables back because they were overwritten somehow

@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Shield, ShieldAlert, CheckCircle2, Lock, Activity, Key } from 'lucide-react';
+import { Activity, CheckCircle2, Key, Lock, Shield, ShieldAlert } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
 export interface ILease {
   leaseId: string;

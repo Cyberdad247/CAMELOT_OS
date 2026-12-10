@@ -1,10 +1,10 @@
-import {
+import type {
+  AgentMission,
   BootstrapPhase,
   CamelotService,
+  LedgerReceipt,
   SovereignLaw,
   SystemVitals,
-  AgentMission,
-  LedgerReceipt,
 } from '../types';
 
 export const RAW_BOOTSTRAP_PROMPT = `========================================================================================

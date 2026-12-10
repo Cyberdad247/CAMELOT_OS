@@ -1,23 +1,24 @@
-import React, { useState } from 'react';
+import confetti from 'canvas-confetti';
 import {
-  Cpu,
-  ShieldAlert,
   Activity,
-  Layers,
-  Server,
-  Zap,
-  CheckCircle2,
   AlertTriangle,
+  CheckCircle2,
+  Cpu,
+  Crown,
+  Flame,
+  Key,
+  Layers,
   Minus,
   Plus,
-  Crown,
-  Key,
-  Flame,
   RotateCcw,
+  Server,
+  ShieldAlert,
   Sparkles,
+  Zap,
 } from 'lucide-react';
-import { CamelotService, SystemVitals } from '../types';
-import confetti from 'canvas-confetti';
+import type React from 'react';
+import { useState } from 'react';
+import type { CamelotService, SystemVitals } from '../types';
 
 interface ScarcityProtocolProps {
   vitals: SystemVitals;

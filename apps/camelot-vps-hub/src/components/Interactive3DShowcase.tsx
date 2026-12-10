@@ -1,36 +1,37 @@
-import React, { useState, useEffect, useRef } from 'react';
-import * as THREE from 'three';
-import { isWebGLAvailable } from '../utils/webglHelper';
 import {
-  Sparkles,
-  Layers,
-  Orbit,
-  Maximize2,
-  Minimize2,
-  Volume2,
-  VolumeX,
   Activity,
-  Zap,
+  ArrowUpRight,
+  Binary,
+  Box,
+  CheckCircle2,
+  Compass,
   Cpu,
   Database,
-  ShieldCheck,
-  Eye,
-  Sliders,
-  RefreshCw,
   ExternalLink,
-  TreeDeciduous,
-  Compass,
-  Terminal,
-  Lock,
-  ArrowUpRight,
-  CheckCircle2,
-  Play,
-  Pause,
-  Box,
+  Eye,
   Flame,
-  Binary,
+  Layers,
+  Lock,
+  Maximize2,
+  Minimize2,
+  Orbit,
+  Pause,
+  Play,
+  RefreshCw,
+  ShieldCheck,
+  Sliders,
+  Sparkles,
+  Terminal,
+  TreeDeciduous,
+  Volume2,
+  VolumeX,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { audioEngine } from '../utils/audioEngine';
+import { isWebGLAvailable } from '../utils/webglHelper';
 import { FixedThreeUiOverlay } from './FixedThreeUiOverlay';
 
 interface Interactive3DShowcaseProps {

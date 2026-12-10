@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { isWebGLAvailable } from '../utils/webglHelper';
 
@@ -382,7 +383,7 @@ export const ThreeWorldTreeScene: React.FC<ThreeWorldTreeSceneProps> = ({
     container.addEventListener('mousemove', handleMouseMove);
 
     // 11. Animation Loop
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
     let animId: number;
 
     const animate = () => {

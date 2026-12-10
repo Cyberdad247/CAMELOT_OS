@@ -1,55 +1,56 @@
-import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import {
-  Sparkles,
-  Volume2,
-  VolumeX,
-  Compass,
-  Maximize2,
-  Minimize2,
   Activity,
-  ShieldCheck,
-  Layers,
-  Terminal,
-  RefreshCw,
-  Zap,
-  Eye,
-  EyeOff,
-  Radio,
-  Play,
-  RotateCw,
-  Cpu,
-  Database,
-  Network,
-  Minus,
-  Plus,
-  Lock,
-  Unlock,
-  Key,
-  Flame,
-  Binary,
   Anchor,
-  HelpCircle,
-  Brain,
-  Github,
-  ExternalLink,
-  TreeDeciduous,
-  CheckCircle2,
-  SlidersHorizontal,
-  Move3d,
-  Orbit,
   ArrowUpRight,
+  Binary,
+  Brain,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Sliders,
-  Heart,
-  Gauge,
-  Server,
   Columns2,
+  Compass,
+  Cpu,
+  Database,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Flame,
+  Gauge,
+  Github,
+  Heart,
+  HelpCircle,
+  Key,
+  Layers,
+  Lock,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Move3d,
+  Network,
+  Orbit,
   Pause,
+  Play,
+  Plus,
+  Radio,
+  RefreshCw,
+  RotateCw,
+  Server,
+  ShieldCheck,
+  Sliders,
+  SlidersHorizontal,
+  Sparkles,
+  Terminal,
+  TreeDeciduous,
+  Unlock,
+  Volume2,
+  VolumeX,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { audioEngine } from '../utils/audioEngine';
 import { ThreeWorldTreeScene } from './ThreeWorldTreeScene';
 import { WorldTreeVisual } from './WorldTreeVisual';
-import { audioEngine } from '../utils/audioEngine';
 const MemcastleModal = lazy(() =>
   import('./MemcastleModal').then((m) => ({ default: m.MemcastleModal })),
 );
@@ -62,10 +63,10 @@ const VikingRefractionsModal = lazy(() =>
 const OuroborosModal = lazy(() =>
   import('./OuroborosModal').then((m) => ({ default: m.OuroborosModal })),
 );
-import { WorldTreeHUD } from './worldtree/WorldTreeHUD';
-import { SovereignWorldTreeScrollingExperience } from './SovereignWorldTreeScrollingExperience';
-import { Interactive3DShowcase } from './Interactive3DShowcase';
 import { FixedThreeUiOverlay } from './FixedThreeUiOverlay';
+import { Interactive3DShowcase } from './Interactive3DShowcase';
+import { SovereignWorldTreeScrollingExperience } from './SovereignWorldTreeScrollingExperience';
+import { WorldTreeHUD } from './worldtree/WorldTreeHUD';
 
 interface MasterWorldTreeDeckProps {
   vitals?: any;

@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { X, Brain, Activity, Database, ArrowRightLeft, Cpu, Network, Zap } from 'lucide-react';
+import { Activity, ArrowRightLeft, Brain, Cpu, Database, Network, X, Zap } from 'lucide-react';
+import type React from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 interface TwinBrainsModalProps {
   isOpen: boolean;
@@ -191,7 +192,7 @@ export const TwinBrainsModal: React.FC<TwinBrainsModalProps> = ({ isOpen, onClos
                       max="20"
                       step="1"
                       value={syncRate}
-                      onChange={(e) => setSyncRate(parseInt(e.target.value))}
+                      onChange={(e) => setSyncRate(Number.parseInt(e.target.value))}
                       className="w-full accent-purple-500 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer"
                     />
                   </div>

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { BrainCircuit, Cpu, Zap, Database, Activity, Code2, Layers } from 'lucide-react';
+import { Activity, BrainCircuit, Code2, Cpu, Database, Layers, Zap } from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
 
 export const BitNetWorker: React.FC = () => {
   const [prompt, setPrompt] = useState(
@@ -26,16 +27,16 @@ export const BitNetWorker: React.FC = () => {
     setStatus('SANDBOXING');
     setLogs((prev) => [
       ...prev,
-      `[WASMTIME] Initializing zero-heap WASI sandbox for task...`,
-      `[WASMTIME] Memory bounded to 1024 pages (64MB)...`,
+      '[WASMTIME] Initializing zero-heap WASI sandbox for task...',
+      '[WASMTIME] Memory bounded to 1024 pages (64MB)...',
     ]);
 
     setTimeout(() => {
       setStatus('INFERENCING');
       setLogs((prev) => [
         ...prev,
-        `[BITNET] Wasmtime host delegated inference vector to Ternary Engine.`,
-        `[BITNET] Processing 1.58b parameters...`,
+        '[BITNET] Wasmtime host delegated inference vector to Ternary Engine.',
+        '[BITNET] Processing 1.58b parameters...',
       ]);
 
       setTimeout(() => {
@@ -47,8 +48,8 @@ export const BitNetWorker: React.FC = () => {
         });
         setLogs((prev) => [
           ...prev,
-          `[BITNET_OUT] Acknowledged prompt. Processed strictly with -1, 0, 1 weights.`,
-          `[WASMTIME] Execution context tore down. 0 bytes leaked.`,
+          '[BITNET_OUT] Acknowledged prompt. Processed strictly with -1, 0, 1 weights.',
+          '[WASMTIME] Execution context tore down. 0 bytes leaked.',
         ]);
       }, 1500);
     }, 1000);
@@ -72,7 +73,7 @@ export const BitNetWorker: React.FC = () => {
           <div className="flex items-center gap-2 px-3 py-1 bg-black border border-fuchsia-900 rounded-full text-[10px] font-mono text-fuchsia-200">
             <span
               className={`w-2 h-2 rounded-full ${status === 'IDLE' || status === 'COMPLETE' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`}
-            ></span>
+            />
             {status}
           </div>
         </div>
@@ -165,9 +166,9 @@ export const BitNetWorker: React.FC = () => {
             ))}
             {(status === 'SANDBOXING' || status === 'INFERENCING') && (
               <div className="flex gap-1 items-center text-amber-500 mt-2">
-                <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping"></span>
-                <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping delay-75"></span>
-                <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping delay-150"></span>
+                <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping" />
+                <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping delay-75" />
+                <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping delay-150" />
               </div>
             )}
           </div>

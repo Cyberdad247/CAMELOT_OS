@@ -1,18 +1,19 @@
-import React, { useState, useEffect, useRef } from 'react';
 import {
-  Crown,
-  Brain,
-  Zap,
-  Layers,
-  Eye,
-  Maximize2,
-  Sparkles,
-  Compass,
-  ArrowRight,
-  Info,
   Activity,
+  ArrowRight,
+  Brain,
+  Compass,
+  Crown,
+  Eye,
+  Info,
+  Layers,
+  Maximize2,
   ShieldAlert,
+  Sparkles,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface WorldTreeVisualProps {
   onOpenMemcastle: () => void;

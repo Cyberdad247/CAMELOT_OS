@@ -77,7 +77,7 @@ export class OmarchyManager {
     return {
       cpuUsage: 15 + Math.random() * 20,
       memoryTotal: this.HOST_MEMORY_LIMIT,
-      memoryUsed: parseFloat(memoryUsed.toFixed(2)),
+      memoryUsed: Number.parseFloat(memoryUsed.toFixed(2)),
       memoryLimit: this.HOST_MEMORY_LIMIT,
       swapUsed: Math.random() * 50, // Minimal swap
       temperature: 42 + Math.random() * 5,

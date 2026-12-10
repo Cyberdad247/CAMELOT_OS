@@ -1,7 +1,7 @@
+import ForceGraph3D, { type ForceGraph3DInstance } from '3d-force-graph';
 import * as THREE from 'three';
-import ForceGraph3D, { ForceGraph3DInstance } from '3d-force-graph';
-import { WorldTreeGraphData, GraphNode, GraphLink } from '../../types/worldTreeGraph';
 import { STATE_COLORS } from '../../data/worldTreeGraphData';
+import { GraphLink, type GraphNode, type WorldTreeGraphData } from '../../types/worldTreeGraph';
 import { isWebGLAvailable } from '../../utils/webglHelper';
 
 export interface WorldTree3DOptions {
@@ -466,7 +466,7 @@ export class WorldTree3D {
 
   private getNodeAtScreenPos(screenX: number, screenY: number): GraphNode | null {
     let closestNode: GraphNode | null = null;
-    let closestDist = Infinity;
+    let closestDist = Number.POSITIVE_INFINITY;
 
     // Check in reverse depth order (front to back)
     Array.from(this.projectedNodes.values())

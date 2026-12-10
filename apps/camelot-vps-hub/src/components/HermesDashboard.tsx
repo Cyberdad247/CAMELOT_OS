@@ -1,27 +1,26 @@
-import React, { useState } from 'react';
 import {
+  ArrowUpRight,
   Bot,
+  Check,
+  Copy,
+  Cpu,
+  Database,
   ExternalLink,
-  RefreshCw,
+  Key,
+  Layers,
   Maximize2,
   Minimize2,
-  Copy,
-  Check,
-  ShieldCheck,
-  Key,
-  User,
-  Terminal,
-  Cpu,
-  Zap,
   Network,
-  Sparkles,
-  Eye,
-  EyeOff,
+  RefreshCw,
   Server,
-  Layers,
-  ArrowUpRight,
-  Database,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  User,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useState } from 'react';
 
 interface HermesDashboardProps {
   onExecuteCommand?: (cmd: string) => void;
@@ -33,7 +32,6 @@ export const HermesDashboard: React.FC<HermesDashboardProps> = ({
   onNavigateTab,
 }) => {
   const [networkTarget, setNetworkTarget] = useState<'public' | 'tailscale'>('public');
-  const [showPassword, setShowPassword] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [iframeKey, setIframeKey] = useState<number>(0);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -231,34 +229,11 @@ export const HermesDashboard: React.FC<HermesDashboardProps> = ({
             </div>
             <div className="flex items-center justify-between bg-black/50 p-2 rounded border border-slate-800">
               <span className="text-slate-400">Pass:</span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-amber-300 font-bold tracking-wider">
-                  {showPassword ? 'Rodimu$prime247' : '••••••••••••••'}
-                </span>
-                <button
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="p-1 hover:text-white text-slate-500 transition-all"
-                  title={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? (
-                    <EyeOff className="w-3.5 h-3.5" />
-                  ) : (
-                    <Eye className="w-3.5 h-3.5" />
-                  )}
-                </button>
-                <button
-                  onClick={() => handleCopy('Rodimu$prime247', 'pass')}
-                  className="p-1 hover:text-[#D4AF37] transition-all"
-                  title="Copy password"
-                >
-                  {copiedKey === 'pass' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-slate-500" />
-                  )}
-                </button>
-              </div>
+              <span className="text-[#D4AF37] font-bold tracking-wider">OPERATOR VAULT</span>
             </div>
+            <p className="text-[10px] text-slate-500">
+              Credentials are not stored in this bundle. Retrieve from the operator vault.
+            </p>
           </div>
         </div>
 

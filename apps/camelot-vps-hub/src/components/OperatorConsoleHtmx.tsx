@@ -1,37 +1,42 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { OmarchyManager, OmarchySystemVitals, SliceMetric } from '../utils/OmarchyManager';
-import { BitNetWorker } from './BitNetWorker';
+import confetti from 'canvas-confetti';
 import {
+  Activity,
+  AlertTriangle,
+  ArrowRight,
+  Boxes,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Cpu,
+  Database,
+  ExternalLink,
+  Eye,
+  FileCode,
+  Fingerprint,
+  HelpCircle,
+  Layers,
+  Lock,
+  Play,
+  Radio,
+  RefreshCw,
+  Search,
+  Send,
+  Server,
   Shield,
   ShieldCheck,
-  Terminal,
-  Layers,
-  Server,
-  Cpu,
-  Lock,
-  FileCode,
-  Database,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  RefreshCw,
-  Play,
-  Search,
-  Eye,
-  ExternalLink,
   Sparkles,
-  Activity,
-  ChevronRight,
-  Radio,
-  ArrowRight,
-  Send,
+  Terminal,
+  XCircle,
   Zap,
-  Boxes,
-  HelpCircle,
-  Clock,
-  Fingerprint,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  OmarchyManager,
+  type OmarchySystemVitals,
+  type SliceMetric,
+} from '../utils/OmarchyManager';
+import { BitNetWorker } from './BitNetWorker';
 
 export interface ContractSchema {
   id: string;
