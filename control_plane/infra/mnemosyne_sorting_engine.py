@@ -22,8 +22,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from control_plane.infra.tinyfish_adapter import sanitize_untrusted_web
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KERNEL_DIR = REPO_ROOT / "01_KERNEL"
 if str(KERNEL_DIR) not in sys.path:
@@ -135,8 +133,11 @@ class MnemosyneSortingEngine:
     ) -> dict[str, Any]:
         """Score source material against all unique notebooks via the Rust core."""
         payload = {
-            "title": sanitize_untrusted_web(title.strip()),
-            "content": sanitize_untrusted_web(content.strip()),
+            "title": title.strip(),
+            "content": content.strip(),
+            # The native core sanitizes before scoring (same order as the
+            # original Python), so this shim needs no TinyFish adapter import.
+            "sanitize": True,
             "explicit_tags": list(explicit_tags or []),
             "min_score": min_score,
             "max_targets": max_targets,

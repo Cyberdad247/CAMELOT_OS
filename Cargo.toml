@@ -31,6 +31,8 @@ members = [
     "crates/camelot-worldtree-watcher",
     "crates/camelot-lang-gate",
     "crates/camelot-mnemosyne-sort",
+    "crates/camelot-mnemosyne-squires",
+    "crates/camelot-web-sanitize",
     "crates/camelot-supervisor",
     "crates/camelot-journal",
     "crates/camelot-karen",

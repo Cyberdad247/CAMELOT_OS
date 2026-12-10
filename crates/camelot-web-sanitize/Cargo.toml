@@ -1,0 +1,11 @@
+[package]
+name = "camelot-web-sanitize"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Prompt-injection neutralizer for untrusted web payloads (sanitize_untrusted_web parity)."
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -33,10 +33,24 @@ fn main() {
         .map(|a| a.iter().filter_map(|t| t.as_str()).map(String::from).collect())
         .unwrap_or_default();
 
+    // Sanitizing here keeps the tracked Python shim free of any dependency on
+    // the (not-committed) TinyFish adapter while preserving its behaviour:
+    // the original sanitized title and content before scoring.
+    let raw_title = req.get("title").and_then(|v| v.as_str()).unwrap_or("");
+    let raw_content = req.get("content").and_then(|v| v.as_str()).unwrap_or("");
+    let (title, content) = if req.get("sanitize").and_then(|v| v.as_bool()).unwrap_or(false) {
+        (
+            camelot_web_sanitize::sanitize_untrusted_web(raw_title),
+            camelot_web_sanitize::sanitize_untrusted_web(raw_content),
+        )
+    } else {
+        (raw_title.to_string(), raw_content.to_string())
+    };
+
     let out = sort_source_material(
         &targets,
-        req.get("title").and_then(|v| v.as_str()).unwrap_or(""),
-        req.get("content").and_then(|v| v.as_str()).unwrap_or(""),
+        &title,
+        &content,
         &explicit_tags,
         req.get("min_score").and_then(|v| v.as_f64()).unwrap_or(2.5),
         req.get("max_targets")

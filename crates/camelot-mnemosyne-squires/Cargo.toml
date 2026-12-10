@@ -1,0 +1,13 @@
+[package]
+name = "camelot-mnemosyne-squires"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Lady Mnemosyne squire guild core: payload shaping, ledger dedupe, and outbox retry accounting."
+
+[dependencies]
+serde_json = "1"
+camelot-web-sanitize = { path = "../camelot-web-sanitize" }
+
+[lints]
+workspace = true

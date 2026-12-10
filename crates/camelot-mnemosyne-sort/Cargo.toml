@@ -7,6 +7,7 @@ description = "Lady Mnemosyne deterministic multi-notebook relevance scorer (Wor
 
 [dependencies]
 serde_json = "1"
+camelot-web-sanitize = { path = "../camelot-web-sanitize" }
 
 [lints]
 workspace = true

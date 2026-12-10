@@ -463,6 +463,15 @@ version = "0.1.0"
 name = "camelot-mnemosyne-sort"
 version = "0.1.0"
 dependencies = [
+ "camelot-web-sanitize",
+ "serde_json",
+]
+
+[[package]]
+name = "camelot-mnemosyne-squires"
+version = "0.1.0"
+dependencies = [
+ "camelot-web-sanitize",
  "serde_json",
 ]
 
@@ -547,6 +556,10 @@ dependencies = [
  "sha2",
  "tokio",
 ]
+
+[[package]]
+name = "camelot-web-sanitize"
+version = "0.1.0"
 
 [[package]]
 name = "camelot-webmcp"
