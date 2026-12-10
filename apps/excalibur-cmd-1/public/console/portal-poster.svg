@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="55%" r="70%">
+      <stop offset="0%" stop-color="#161622"/>
+      <stop offset="60%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#FFD700" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  <g opacity="0.35" stroke="#00F0FF" stroke-width="1" fill="none">
+    <circle cx="960" cy="540" r="120"/>
+    <circle cx="960" cy="540" r="220"/>
+    <circle cx="960" cy="540" r="340"/>
+    <circle cx="960" cy="540" r="480"/>
+  </g>
+  <g transform="translate(960,520)">
+    <path d="M0 -260 L18 -40 L0 60 L-18 -40 Z" fill="#00F0FF" opacity="0.9"/>
+    <rect x="-46" y="40" width="92" height="12" rx="3" fill="#FFD700"/>
+    <rect x="-8" y="52" width="16" height="40" rx="2" fill="#D4AF37"/>
+    <circle cx="0" cy="100" r="14" fill="#FFD700"/>
+  </g>
+  <rect x="0" y="900" width="1920" height="2" fill="url(#gold)"/>
+  <text x="960" y="960" text-anchor="middle" font-family="Cinzel, serif" font-size="46" font-weight="700" fill="#F5F2EB" letter-spacing="6">DRAW EXCALIBUR</text>
+  <text x="960" y="1010" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#00F0FF" letter-spacing="4">AWAKENING YOUR SOVEREIGN PERSONAL STUDIO</text>
+  <text x="960" y="1050" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#8E94A8" letter-spacing="3">CAMELOT // ARTHURIAN CYBER CORE</text>
+</svg>
