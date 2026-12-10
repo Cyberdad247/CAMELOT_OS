@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 
 import '@testing-library/jest-dom/vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import React from 'react';
-import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  MicroSparkline,
-  MicroRadialGauge,
-  MicroPingBadge,
   MicroFPSMeter,
+  MicroPingBadge,
+  MicroRadialGauge,
+  MicroSparkline,
   MicroTelemetryStrip,
 } from './index';
 

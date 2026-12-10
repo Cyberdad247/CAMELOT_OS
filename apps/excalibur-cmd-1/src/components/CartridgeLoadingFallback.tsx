@@ -1,4 +1,4 @@
-import { Cpu, Shield, Loader2 } from 'lucide-react';
+import { Cpu, Loader2, Shield } from 'lucide-react';
 
 interface Props {
   cartridgeName?: string;

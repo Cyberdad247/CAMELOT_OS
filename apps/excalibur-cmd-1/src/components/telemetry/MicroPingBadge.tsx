@@ -1,6 +1,6 @@
-import React from 'react';
-import { cn } from '../../lib/utils';
 import { Radio } from 'lucide-react';
+import type React from 'react';
+import { cn } from '../../lib/utils';
 
 export interface MicroPingBadgeProps {
   nodeName: string;

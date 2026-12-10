@@ -1,20 +1,20 @@
-import { useState, useRef, useEffect } from 'react';
 import {
-  Shield,
+  AlertTriangle,
   Camera,
+  CheckCircle2,
+  Cpu,
+  Key,
+  Lock,
   Mic,
   QrCode,
-  Lock,
-  CheckCircle2,
-  AlertTriangle,
-  Key,
-  Cpu,
-  Zap,
   RefreshCw,
+  Shield,
   Smartphone,
+  Zap,
 } from 'lucide-react';
-import { BioAuthState } from '../types';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '../lib/utils';
+import type { BioAuthState } from '../types';
 
 interface Props {
   onAuthenticated: (leaseId: string, operator: string) => void;

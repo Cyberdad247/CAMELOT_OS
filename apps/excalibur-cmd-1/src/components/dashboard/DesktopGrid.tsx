@@ -1,22 +1,22 @@
+import {
+  HardDrive,
+  LayoutDashboard,
+  Monitor,
+  Scroll,
+  ShoppingBag,
+  Smartphone,
+  Users,
+} from 'lucide-react';
 import { useEcosystemStore } from '../../state/useEcosystemStore';
 import { CartridgeVault } from '../cartridges/CartridgeVault';
 import { Marketplace } from '../cartridges/Marketplace';
 import { GuildBoard } from '../guild/GuildBoard';
 import { KnightCustomizer } from '../knights/KnightCustomizer';
-import { TelemetryWidget } from './Widgets/TelemetryWidget';
-import { ReceiptWidget } from './Widgets/ReceiptWidget';
-import { CommandBar } from './CommandBar';
-import { GlassPanel } from '../ui/GlassPanel';
 import { MicroTelemetryStrip } from '../telemetry';
-import {
-  HardDrive,
-  ShoppingBag,
-  Scroll,
-  Users,
-  LayoutDashboard,
-  Smartphone,
-  Monitor,
-} from 'lucide-react';
+import { GlassPanel } from '../ui/GlassPanel';
+import { CommandBar } from './CommandBar';
+import { ReceiptWidget } from './Widgets/ReceiptWidget';
+import { TelemetryWidget } from './Widgets/TelemetryWidget';
 
 export const DesktopGrid = () => {
   const { activeView, setActiveView, deviceMode, setDeviceMode } = useEcosystemStore();

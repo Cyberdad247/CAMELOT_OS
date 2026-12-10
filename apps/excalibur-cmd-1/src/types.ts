@@ -28,7 +28,8 @@ export type CartridgeId =
   | 'digital-factory'
   | '1vizion-rcrds'
   | 'vps-bifrost-hub'
-  | 'sms-gateway';
+  | 'sms-gateway'
+  | 'excalibur-s26-orb';
 
 export interface VoicePersona {
   id: string;

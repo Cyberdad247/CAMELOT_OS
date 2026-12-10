@@ -1,6 +1,6 @@
 import React from 'react';
+import { type HapticPattern, triggerHaptic } from '../../lib/haptics';
 import { cn } from '../../lib/utils';
-import { triggerHaptic, HapticPattern } from '../../lib/haptics';
 
 export interface TacticalButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'gold' | 'purple' | 'ghost' | 'danger';

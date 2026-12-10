@@ -1,8 +1,8 @@
+import { ArrowRight, CheckCircle2, Crown, Shield, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useEcosystemStore } from '../../state/useEcosystemStore';
-import { TenantBioAuth } from './TenantBioAuth';
 import { GlassPanel } from '../ui/GlassPanel';
-import { Crown, Sparkles, ArrowRight, Shield, CheckCircle2 } from 'lucide-react';
+import { TenantBioAuth } from './TenantBioAuth';
 
 export const OnboardingFlow = ({ onComplete }: { onComplete: () => void }) => {
   const [step, setStep] = useState(1);

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { cn } from '../../lib/utils';
 
 export interface MetricStatProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -22,7 +22,7 @@ export const MetricStat = ({
   className,
   ...props
 }: MetricStatProps) => {
-  const numericVal = typeof value === 'number' ? value : parseFloat(value);
+  const numericVal = typeof value === 'number' ? value : Number.parseFloat(value);
   const percentage =
     ceiling && !isNaN(numericVal) && ceiling > 0 ? (numericVal / ceiling) * 100 : null;
 

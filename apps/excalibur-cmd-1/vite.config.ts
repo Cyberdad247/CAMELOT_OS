@@ -1,7 +1,7 @@
+import path from 'path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
-import { defineConfig, type PluginOption } from 'vite';
+import { type PluginOption, defineConfig } from 'vite';
 
 const plugins = [react(), tailwindcss()] as unknown as PluginOption[];
 
@@ -19,6 +19,11 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+    test: {
+      // Global Law 03 (4GB Node RAM Ceiling): single worker avoids V8 zone OOMs on 8GB hosts
+      maxWorkers: 1,
+      minWorkers: 1,
     },
   };
 });

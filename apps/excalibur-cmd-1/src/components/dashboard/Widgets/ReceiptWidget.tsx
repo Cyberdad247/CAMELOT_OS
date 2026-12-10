@@ -1,5 +1,5 @@
+import { ExternalLink, Receipt, ShieldCheck } from 'lucide-react';
 import { useEcosystemStore } from '../../../state/useEcosystemStore';
-import { Receipt, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export function ReceiptWidget() {
   const { receipts } = useEcosystemStore();

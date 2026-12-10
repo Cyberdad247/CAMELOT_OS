@@ -1,5 +1,5 @@
+import { CheckCircle2, QrCode, RefreshCw, Scan, Smartphone } from 'lucide-react';
 import { useState } from 'react';
-import { QrCode, Scan, CheckCircle2, RefreshCw, Smartphone } from 'lucide-react';
 import { GlassPanel } from '../ui/GlassPanel';
 
 interface Props {

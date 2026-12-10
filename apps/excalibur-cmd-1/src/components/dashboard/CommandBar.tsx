@@ -1,9 +1,9 @@
+import { RefreshCw, Send, Terminal } from 'lucide-react';
 import { useState } from 'react';
 import { useEcosystemStore } from '../../state/useEcosystemStore';
-import { Terminal, Send, RefreshCw } from 'lucide-react';
+import { CommandInput } from '../ui/CommandInput';
 import { GlassPanel } from '../ui/GlassPanel';
 import { TacticalButton } from '../ui/TacticalButton';
-import { CommandInput } from '../ui/CommandInput';
 
 export function CommandBar() {
   const [commandInput, setCommandInput] = useState('');

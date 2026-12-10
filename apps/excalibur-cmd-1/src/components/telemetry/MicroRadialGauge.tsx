@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { cn } from '../../lib/utils';
 
 export interface MicroRadialGaugeProps {
@@ -64,7 +64,12 @@ export const MicroRadialGauge: React.FC<MicroRadialGaugeProps> = ({
         className="relative flex items-center justify-center"
         style={{ width: dimension, height: dimension }}
       >
-        <svg width={dimension} height={dimension} className="rotate-[-90deg]">
+        <svg
+          width={dimension}
+          height={dimension}
+          viewBox={`0 0 ${dimension} ${dimension}`}
+          className="rotate-[-90deg]"
+        >
           {/* Background Track */}
           <circle
             cx={dimension / 2}

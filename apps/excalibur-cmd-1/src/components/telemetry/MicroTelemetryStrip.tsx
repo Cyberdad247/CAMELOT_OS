@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { cn } from '../../lib/utils';
-import { TelemetryData } from '../../types';
-import { MicroSparkline } from './MicroSparkline';
-import { MicroRadialGauge } from './MicroRadialGauge';
-import { MicroPingBadge } from './MicroPingBadge';
-import { MicroFPSMeter } from './MicroFPSMeter';
 import { ArrowUpRight, Cpu } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
+import { cn } from '../../lib/utils';
+import type { TelemetryData } from '../../types';
+import { MicroFPSMeter } from './MicroFPSMeter';
+import { MicroPingBadge } from './MicroPingBadge';
+import { MicroRadialGauge } from './MicroRadialGauge';
+import { MicroSparkline } from './MicroSparkline';
 
 export interface MicroTelemetryStripProps {
   telemetry?: TelemetryData | null;

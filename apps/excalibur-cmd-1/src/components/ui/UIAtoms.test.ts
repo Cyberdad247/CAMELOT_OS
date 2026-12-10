@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 
 import '@testing-library/jest-dom/vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
-import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { TacticalButton } from './TacticalButton';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BadgeGlyph } from './BadgeGlyph';
-import { MetricStat } from './MetricStat';
 import { CommandInput } from './CommandInput';
 import { GlassPanel } from './GlassPanel';
+import { MetricStat } from './MetricStat';
+import { TacticalButton } from './TacticalButton';
 
 describe('Excalibur UI Atoms Design System', () => {
   beforeEach(() => {

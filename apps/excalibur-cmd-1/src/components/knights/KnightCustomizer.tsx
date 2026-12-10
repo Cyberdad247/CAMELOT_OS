@@ -1,12 +1,12 @@
+import { Check, RotateCcw, Shield, Sliders, Sparkles, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import {
-  useEcosystemStore,
   INITIAL_KNIGHTS,
-  KnightPersonality,
+  type KnightPersonality,
+  useEcosystemStore,
 } from '../../state/useEcosystemStore';
-import { KnightCard } from './KnightCard';
 import { GlassPanel } from '../ui/GlassPanel';
-import { Sliders, Sparkles, Volume2, Shield, RotateCcw, Check } from 'lucide-react';
+import { KnightCard } from './KnightCard';
 
 export function KnightCustomizer() {
   const { selectedKnight, setSelectedKnight } = useEcosystemStore();

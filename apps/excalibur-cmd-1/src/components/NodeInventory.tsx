@@ -1,7 +1,21 @@
-import { NodeRecord } from '../types';
-import { cn } from '../lib/utils';
-import { BadgeGlyph, SystemStatusType } from './ui/BadgeGlyph';
 import { triggerHaptic } from '../lib/haptics';
+import { cn } from '../lib/utils';
+import type { NodeRecord } from '../types';
+import { BadgeGlyph, type SystemStatusType } from './ui/BadgeGlyph';
+
+export function getKnightsForHost(nodeName: string): string[] {
+  const n = nodeName.toLowerCase();
+  if (n.includes('cybertronia')) return ['LUKAS_Ω', 'SIR_HELIOS', 'ANYA_Ω', 'MERLIN_Ω'];
+  if (n.includes('hermes') || n.includes('camelot-host') || n.includes('kvm563')) {
+    return ['HERMES_PRIME', 'SIR_SENTINEL'];
+  }
+  if (n.includes('s26') || n.includes('excalibur') || n.includes('moto')) {
+    return ['SIR_HEIMDALL', 'SIR_HELIO'];
+  }
+  if (n.includes('lakesha')) return ['LADY_LAKISHA', 'SIR_SONUS'];
+  if (n.includes('muse')) return ['LUKAS_Ω', 'SIR_BORIS'];
+  return ['SIR_CODEX'];
+}
 
 export function NodeInventory({
   nodes,
@@ -39,10 +53,15 @@ export function NodeInventory({
       <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#D4AF37] rounded-tl-sm" />
       <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#D4AF37] rounded-br-sm" />
 
-      <div className="p-4 border-b border-[#4B0082]/60 bg-[#050510]">
-        <h2 className="text-sm font-['Cinzel'] text-[#D4AF37] tracking-[0.1em] uppercase font-bold">
-          Node Inventory
-        </h2>
+      <div className="p-4 border-b border-[#4B0082]/60 bg-[#050510] space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-['Cinzel'] text-[#D4AF37] tracking-[0.1em] uppercase font-bold">
+            Machine &amp; Knight Rail
+          </h2>
+          <span className="text-[9px] font-mono px-1.5 py-0.5 border border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#D4AF37] rounded uppercase truncate max-w-[130px]">
+            SCOPE: {nodes.find((n) => n.id === selectedId)?.name ?? 'CYBERTRONIA'}
+          </span>
+        </div>
       </div>
 
       <div
@@ -90,6 +109,17 @@ export function NodeInventory({
                   LOAD: {node.load}%
                 </span>
               </div>
+
+              <div className="mt-2 flex flex-wrap gap-1">
+                {getKnightsForHost(node.name).map((knight) => (
+                  <span
+                    key={knight}
+                    className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/60 border border-[#D4AF37]/30 text-[#F0EAD6]/80"
+                  >
+                    {knight}
+                  </span>
+                ))}
+              </div>
             </button>
           );
         })}
@@ -98,6 +128,22 @@ export function NodeInventory({
             Awaiting Merlin_Ω DAG node streams...
           </div>
         )}
+      </div>
+
+      <div className="p-2.5 border-t border-[#4B0082]/60 bg-[#050510] flex items-center justify-between gap-1 text-[9px] font-mono">
+        <a
+          href="/?shell=classic"
+          className="px-2 py-1 border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37]/15 rounded uppercase"
+        >
+          Classic
+        </a>
+        <a
+          href="/hybrid"
+          className="px-2 py-1 border border-white/15 text-[#F0EAD6]/80 hover:border-[#D4AF37]/50 rounded uppercase"
+        >
+          /Hybrid
+        </a>
+        <span className="text-emerald-400/90 uppercase">6h Watchtower</span>
       </div>
     </section>
   );

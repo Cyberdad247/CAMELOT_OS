@@ -1,9 +1,9 @@
-import { NodeRecord } from '../types';
-import { Plus, Minus, CheckCircle } from 'lucide-react';
+import { CheckCircle, Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
-import { TacticalButton } from './ui/TacticalButton';
-import { BadgeGlyph, SystemStatusType } from './ui/BadgeGlyph';
 import { triggerHaptic } from '../lib/haptics';
+import type { NodeRecord } from '../types';
+import { BadgeGlyph, type SystemStatusType } from './ui/BadgeGlyph';
+import { TacticalButton } from './ui/TacticalButton';
 
 export function SovereignActions({
   node,

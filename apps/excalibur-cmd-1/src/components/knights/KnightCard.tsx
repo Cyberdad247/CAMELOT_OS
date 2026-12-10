@@ -1,6 +1,6 @@
-import { KnightPersonality, useEcosystemStore } from '../../state/useEcosystemStore';
-import { GlassPanel } from '../ui/GlassPanel';
 import { Check, Shield } from 'lucide-react';
+import { type KnightPersonality, useEcosystemStore } from '../../state/useEcosystemStore';
+import { GlassPanel } from '../ui/GlassPanel';
 
 interface Props {
   knight: KnightPersonality;

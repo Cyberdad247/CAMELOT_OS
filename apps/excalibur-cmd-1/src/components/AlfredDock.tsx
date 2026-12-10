@@ -1,8 +1,9 @@
-import { Mic, Settings2, Volume2, ChevronUp, Check, Radio } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
-import { cn } from '../lib/utils';
+import { Check, ChevronUp, Mic, Settings2, Volume2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { triggerHaptic } from '../lib/haptics';
-import { VoicePersona } from '../types';
+import { cn } from '../lib/utils';
+import type { VoicePersona } from '../types';
+import { AudioWaveform } from './audio/AudioWaveform';
 
 const FALLBACK_PERSONAS: VoicePersona[] = [
   {
@@ -304,23 +305,17 @@ export function AlfredDock() {
           </button>
         </div>
 
-        {/* Right side: Waveform & Settings */}
+        {/* Right side: 60fps Canvas Audio Waveform & Settings */}
         <div className="flex-1 flex items-center justify-end gap-2 sm:gap-4 z-10">
-          <div className="flex items-end gap-1 sm:gap-1.5 h-8 px-2 sm:px-4" aria-hidden="true">
-            {[...Array(8)].map((_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  'w-1 sm:w-1.5 rounded-full transition-all duration-100',
-                  isListening ? 'animate-pulse opacity-100' : 'h-1 opacity-40',
-                )}
-                style={{
-                  backgroundColor: activePersona.accentColor,
-                  height: isListening ? `${Math.max(25, ((i * 17 + 31) % 80) + 20)}%` : '4px',
-                  boxShadow: isListening ? `0 0 8px ${activePersona.accentColor}` : 'none',
-                }}
-              />
-            ))}
+          <div className="flex items-center h-8 px-1 sm:px-3">
+            <AudioWaveform
+              active={isListening}
+              accentColor={activePersona.accentColor}
+              mediaStream={mediaStream.current}
+              barCount={16}
+              width={112}
+              height={32}
+            />
           </div>
 
           <button

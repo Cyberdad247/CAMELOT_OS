@@ -1,8 +1,18 @@
+import {
+  Building2,
+  Disc,
+  Factory,
+  Layers,
+  Lock,
+  Radio,
+  Shield,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
 import { useEffect } from 'react';
-import { Shield, Layers, Building2, Factory, Disc, Lock, Smartphone, Radio } from 'lucide-react';
-import { CartridgeId, CartridgeMetadata } from '../types';
-import { cn } from '../lib/utils';
 import { triggerHaptic } from '../lib/haptics';
+import { cn } from '../lib/utils';
+import type { CartridgeId, CartridgeMetadata } from '../types';
 
 interface Props {
   activeCartridge: CartridgeId;
@@ -120,6 +130,24 @@ export const CARTRIDGES: CartridgeMetadata[] = [
       'payload_hmac_sha256',
     ],
   },
+  {
+    id: 'excalibur-s26-orb',
+    code: 'CARTRIDGE 06',
+    name: 'S26 Orb Live',
+    tagline: 'Vercel Edge Vocal-to-Command Orb Aperture',
+    type: 'ORB_APERTURE',
+    risk: 'R2',
+    status: 'ACTIVE',
+    category: 'Edge Aperture',
+    description:
+      'Live embedded aperture to https://excalibur-s26-orb.vercel.app/ with bidirectional postMessage rune bridge and local /orb air-gap mirror.',
+    capabilities: [
+      'vercel_orb_edge',
+      'postmessage_bridge',
+      'aoede_vocal_orb',
+      'local_orb_fallback',
+    ],
+  },
 ];
 
 export function TenantCarousel({
@@ -136,7 +164,7 @@ export function TenantCarousel({
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
         return;
       }
-      const keyNum = parseInt(e.key, 10);
+      const keyNum = Number.parseInt(e.key, 10);
       if (keyNum >= 1 && keyNum <= CARTRIDGES.length) {
         const target = CARTRIDGES[keyNum - 1];
         if (target && target.id !== activeCartridge) {
@@ -204,6 +232,9 @@ export function TenantCarousel({
                 <Radio className="w-3.5 h-3.5 text-cyan-400" />
               )}
               {cartridge.id === 'sms-gateway' && <Radio className="w-3.5 h-3.5 text-emerald-400" />}
+              {cartridge.id === 'excalibur-s26-orb' && (
+                <Sparkles className="w-3.5 h-3.5 text-[#00F0FF]" />
+              )}
               <span>{cartridge.name}</span>
               <span className="text-[9px] font-['JetBrains_Mono'] opacity-60">
                 [{cartridge.risk}]

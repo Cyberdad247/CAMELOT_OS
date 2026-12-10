@@ -1,7 +1,7 @@
+import { ArrowRight, Award, CheckCircle2, Clock, Scroll, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useEcosystemStore } from '../../state/useEcosystemStore';
 import { GlassPanel } from '../ui/GlassPanel';
-import { Scroll, Award, Clock, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export function GuildBoard() {
   const { activeContracts, claimContract } = useEcosystemStore();

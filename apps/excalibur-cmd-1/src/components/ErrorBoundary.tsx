@@ -1,13 +1,13 @@
-import React from 'react';
 import {
   AlertOctagon,
-  RotateCcw,
-  ShieldAlert,
-  Cpu,
-  Terminal,
   ChevronDown,
   ChevronUp,
+  Cpu,
+  RotateCcw,
+  ShieldAlert,
+  Terminal,
 } from 'lucide-react';
+import React from 'react';
 
 interface Props {
   children: React.ReactNode;
@@ -159,7 +159,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <button
                   id="reboot-cartridge-btn"
                   type="button"
@@ -167,19 +167,29 @@ export class ErrorBoundary extends React.Component<Props, State> {
                   className="py-2.5 px-4 bg-[#D4AF37] hover:bg-[#F1EFF4] text-black font-['Cinzel'] font-bold text-xs transition-all flex items-center justify-center gap-2 min-h-[44px] shadow-[0_0_15px_rgba(212,175,55,0.3)]"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  REBOOT CARTRIDGE SLAB
+                  REBOOT SLAB
                 </button>
 
                 <button
-                  id="switch-ecc-btn"
+                  id="switch-classic-shell-btn"
                   type="button"
                   onClick={() => {
-                    this.handleReset();
-                    window.location.hash = '#excalibur-ecc';
+                    window.location.assign('/?shell=classic');
+                  }}
+                  className="py-2.5 px-4 bg-transparent border border-[#D4AF37]/70 hover:bg-[#D4AF37]/15 text-[#D4AF37] font-['Cinzel'] font-bold text-xs transition-all flex items-center justify-center gap-2 min-h-[44px]"
+                >
+                  CLASSIC SHELL
+                </button>
+
+                <button
+                  id="switch-hybrid-hud-btn"
+                  type="button"
+                  onClick={() => {
+                    window.location.assign('/hybrid');
                   }}
                   className="py-2.5 px-4 bg-transparent border border-[#4B0082] hover:border-[#D4AF37] text-[#F1EFF4] font-['Cinzel'] font-bold text-xs transition-all flex items-center justify-center gap-2 min-h-[44px]"
                 >
-                  RETURN TO DIGITAL THRONE
+                  MINIMAL /HYBRID
                 </button>
               </div>
             </div>

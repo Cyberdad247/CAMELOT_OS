@@ -1,7 +1,7 @@
+import { AlertCircle, Check, Cpu, Eye, Mic, QrCode, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
-import { ShieldCheck, Eye, Mic, QrCode, Cpu, Check, AlertCircle, RefreshCw } from 'lucide-react';
+import { captureFace, captureVoice, encryptBiometricPacket, scanQR } from '../../lib/biometric';
 import { useEcosystemStore } from '../../state/useEcosystemStore';
-import { captureFace, captureVoice, scanQR, encryptBiometricPacket } from '../../lib/biometric';
 import { GlassPanel } from '../ui/GlassPanel';
 
 interface Props {

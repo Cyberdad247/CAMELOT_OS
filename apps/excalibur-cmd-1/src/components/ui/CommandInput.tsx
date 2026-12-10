@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { cn } from '../../lib/utils';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { triggerHaptic } from '../../lib/haptics';
+import { cn } from '../../lib/utils';
 
 export interface CommandInputProps {
   value?: string;
