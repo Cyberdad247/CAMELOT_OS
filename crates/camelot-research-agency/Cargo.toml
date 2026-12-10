@@ -1,0 +1,13 @@
+[package]
+name = "camelot-research-agency"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native dossier and manifest core for the Camelot Global Research Agency bridge: source extraction, ICM quote fact-checking, and bounded manifest staging."
+
+[dependencies]
+serde_json = "1"
+camelot-web-sanitize = { path = "../camelot-web-sanitize" }
+
+[lints]
+workspace = true

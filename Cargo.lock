@@ -489,6 +489,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "camelot-research-agency"
+version = "0.1.0"
+dependencies = [
+ "camelot-web-sanitize",
+ "serde_json",
+]
+
+[[package]]
 name = "camelot-runtime"
 version = "10001.0.0"
 dependencies = [

@@ -34,6 +34,7 @@ members = [
     "crates/camelot-mnemosyne-squires",
     "crates/camelot-web-sanitize",
     "crates/camelot-tinyfish",
+    "crates/camelot-research-agency",
     "crates/camelot-supervisor",
     "crates/camelot-journal",
     "crates/camelot-karen",

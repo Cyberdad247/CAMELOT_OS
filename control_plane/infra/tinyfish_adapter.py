@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from typing import Any, Callable
 
@@ -32,6 +33,7 @@ from control_plane.infra.tinyfish_policy import (  # re-exported public surface
     guard_blocked,
     has_api_key,
     record_free_usage,
+    resolve_binary,
     sanitize_payload,
     sanitize_untrusted_web,
     validate_output_schema,
@@ -163,8 +165,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-steps", type=int, default=DEFAULT_MAX_STEPS)
     ap.add_argument("--output-schema", default="", help="JSON string for TinyAgent output_schema")
     ap.add_argument("--json", action="store_true", help="Accepted for compatibility; output is always JSON")
+    ap.add_argument("--self-test", action="store_true",
+                    help="Round-trip the native stdin/stdout contract (no SDK, no network)")
     args = ap.parse_args(argv)
 
+    if args.self_test:
+        proc = subprocess.run([str(resolve_binary()), "--self-test"], capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
+        sys.stdout.write(proc.stdout or proc.stderr)
+        return proc.returncode
     if args.wallet:
         out = wallet_and_runs()
     elif args.search:
