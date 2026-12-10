@@ -3,26 +3,30 @@
 'use client';
 
 import { useState } from 'react';
-import { InterphaseCartridge } from '../cartridges/interphase/InterphaseCartridge';
+import dynamic from 'next/dynamic';
 import { useBifrost } from '../context/BifrostContext';
 import { LakishaHUD } from './LakishaHUD';
 import { PlanCard } from './PlanCard';
-import { CoffeeTab } from './tabs/CoffeeTab';
-import { ExcaliburCommandCenterTab } from './tabs/ExcaliburCommandCenterTab';
-import { KnightsTab } from './tabs/KnightsTab';
-import { OverviewTab } from './tabs/OverviewTab';
-import { TenantsTab } from './tabs/TenantsTab';
-import { PropertiesTab } from './tabs/PropertiesTab';
-import { SettingsTab } from './tabs/SettingsTab';
-import { StreamingTab } from './tabs/StreamingTab';
-import { VentureTab } from './tabs/VentureTab';
-import { DesktopGrid } from './DesktopGrid';
 import { AlfredCommandDock } from './AlfredCommandDock';
-import { TwinBrainNodeManager } from './TwinBrainNodeManager';
 import { ThemeToggle } from './ThemeToggle';
-import { WorldTreeWebGpuCanvas } from './WorldTreeWebGpuCanvas';
-import { NanoMuseTab } from './tabs/NanoMuseTab';
-import { KnightDashboard } from './KnightDashboard';
+
+// Heavy/conditional surfaces are code-split so they do not inflate the
+// initial route bundle (verification.md edge cold-start < 150 KB).
+const InterphaseCartridge = dynamic(() => import('../cartridges/interphase/InterphaseCartridge').then((m) => m.InterphaseCartridge), { ssr: false });
+const CoffeeTab = dynamic(() => import('./tabs/CoffeeTab').then((m) => m.CoffeeTab), { ssr: false });
+const ExcaliburCommandCenterTab = dynamic(() => import('./tabs/ExcaliburCommandCenterTab').then((m) => m.ExcaliburCommandCenterTab), { ssr: false });
+const KnightsTab = dynamic(() => import('./tabs/KnightsTab').then((m) => m.KnightsTab), { ssr: false });
+const OverviewTab = dynamic(() => import('./tabs/OverviewTab').then((m) => m.OverviewTab), { ssr: false });
+const TenantsTab = dynamic(() => import('./tabs/TenantsTab').then((m) => m.TenantsTab), { ssr: false });
+const PropertiesTab = dynamic(() => import('./tabs/PropertiesTab').then((m) => m.PropertiesTab), { ssr: false });
+const SettingsTab = dynamic(() => import('./tabs/SettingsTab').then((m) => m.SettingsTab), { ssr: false });
+const StreamingTab = dynamic(() => import('./tabs/StreamingTab').then((m) => m.StreamingTab), { ssr: false });
+const VentureTab = dynamic(() => import('./tabs/VentureTab').then((m) => m.VentureTab), { ssr: false });
+const NanoMuseTab = dynamic(() => import('./tabs/NanoMuseTab').then((m) => m.NanoMuseTab), { ssr: false });
+const DesktopGrid = dynamic(() => import('./DesktopGrid').then((m) => m.DesktopGrid), { ssr: false });
+const TwinBrainNodeManager = dynamic(() => import('./TwinBrainNodeManager').then((m) => m.TwinBrainNodeManager), { ssr: false });
+const WorldTreeWebGpuCanvas = dynamic(() => import('./WorldTreeWebGpuCanvas').then((m) => m.WorldTreeWebGpuCanvas), { ssr: false });
+const KnightDashboard = dynamic(() => import('./KnightDashboard').then((m) => m.KnightDashboard), { ssr: false });
 
 const TABS = [
   'Overview',
