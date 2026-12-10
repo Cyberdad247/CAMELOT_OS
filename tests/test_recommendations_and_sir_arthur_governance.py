@@ -81,8 +81,8 @@ def test_sir_arthur_scarcity_governor_role_and_character_sheet():
 
 def test_merlin_forge_nano_squire_and_reporting_chain():
     """Verify Merlin Omega //FORGE runic symbolect workflow and nano-squire hierarchical escalation."""
-    from control_plane.runes.runic_router import route_rune
     from control_plane.infra.nano_squire_forge import nano_squire_forge
+    from control_plane.runes.runic_router import route_rune
 
     # 1. Dispatch //FORGE_SQUIRE via runic router
     res = route_rune("//FORGE_SQUIRE", "node=fleet type=scarcity_sentry")

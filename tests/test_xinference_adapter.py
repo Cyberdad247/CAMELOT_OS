@@ -15,10 +15,11 @@ Tests cover:
 from __future__ import annotations
 
 import ast
+import importlib.util
 import inspect
+import os
 import socket
 import time
-
 
 from control_plane.dispatch.omniroute_policies import (
     LANE_XINFERENCE_MULTI_MODEL,
@@ -32,19 +33,17 @@ from control_plane.infra.xinference_engine_adapter import (
     EngineBackend,
     ModelSpec,
     ModelType,
-    WorkerResource,
-    WorkerStatus,
-    XLlamaCppEngine,
-    VLLMEngine,
     SGLangEngine,
     TransformersEngine,
+    VLLMEngine,
+    WorkerResource,
+    WorkerStatus,
     XinferenceClusterSupervisor,
     XinferenceRestDaemon,
     XinferenceWorkerNode,
+    XLlamaCppEngine,
     create_engine_wrapper,
 )
-import os
-import importlib.util
 
 WORKSPACE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 _runtime_path = os.path.join(WORKSPACE_ROOT, "02_FORGE", "kinetic", "xinference_kinetic_runtime.py")

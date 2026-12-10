@@ -12,15 +12,14 @@ PROMPT (per VFS_PREFLIGHT_DESIGN.md §4); the probes themselves don't
 behave differently — they're tagged in the catalog, not coded into the
 probe module. Tests here focus on probe correctness for the same probes.
 """
-from datetime import datetime, timezone, timedelta
 import os
+from datetime import datetime, timedelta, timezone
 
 from control_plane.preflight.probes import (
     file_age,
     file_present,
     yaml_parses,
 )
-
 
 # ---- file_age -------------------------------------------------------------
 

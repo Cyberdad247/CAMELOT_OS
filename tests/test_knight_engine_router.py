@@ -1,9 +1,6 @@
 ﻿# SPDX-License-Identifier: MIT
-from control_plane.dispatch.knight_engine_router import (
-    KNIGHT_ENGINE_MAP,
-    get_knight_engine,
-    dispatch_knight_inference
-)
+from control_plane.dispatch.knight_engine_router import KNIGHT_ENGINE_MAP, dispatch_knight_inference, get_knight_engine
+
 
 def test_knight_engine_mappings():
     assert "MERLIN_OMEGA" in KNIGHT_ENGINE_MAP

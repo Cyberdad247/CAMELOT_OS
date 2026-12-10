@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
 import pytest
+
 from control_plane.dispatch.inference_contract import InferenceBroker
 
 

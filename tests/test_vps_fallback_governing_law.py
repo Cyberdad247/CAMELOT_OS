@@ -6,9 +6,9 @@ import time
 import pytest
 
 from control_plane.dispatch.vps_fallback_governing_law import (
+    MAX_RSS_BYTES,
     BoundedEdgeOutbox,
     FallbackState,
-    MAX_RSS_BYTES,
     VPSFallbackGovernor,
 )
 

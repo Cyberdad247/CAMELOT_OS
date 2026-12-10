@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from control_plane.core.knight_configuration import write_knight_configuration
 from control_plane.knight_agent import get_capability, load_roster
 from control_plane.switchboard import TERMINAL_REGISTRY
+
+from control_plane.core.knight_configuration import write_knight_configuration
 
 
 def test_sir_hermes_is_commander_in_roster_and_switchboard() -> None:

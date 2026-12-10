@@ -3,11 +3,12 @@
 
 import json
 from pathlib import Path
-from control_plane.sandbox.wasmtime_runner import (
-    WasmtimeSandboxRunner,
-    NetWasmCollectorStrategy,
-)
+
 from control_plane.infra.sir_octavian import _collect_wasm_sandbox
+from control_plane.sandbox.wasmtime_runner import (
+    NetWasmCollectorStrategy,
+    WasmtimeSandboxRunner,
+)
 
 
 def test_netwasm_bump_allocator_execution(tmp_path: Path):

@@ -6,8 +6,9 @@
 Hierarchical Memory Trees, InfoQuest Web Crawler, and Secure Sandbox."""
 
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

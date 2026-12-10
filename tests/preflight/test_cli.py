@@ -6,7 +6,6 @@ import subprocess
 import sys
 
 
-
 def _run_cli(*args, env_extra=None, cwd=None):
     """Invoke `python -m control_plane.preflight <args>` and return
     the CompletedProcess. Caller sets cwd/env to scope the test."""

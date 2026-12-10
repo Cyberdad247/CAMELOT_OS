@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
 """End-to-end integration test for Kinetic Trinity + VPS Hub (Task 5)."""
 
-from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP
+from control_plane.infra.cribo_bundle_validator import CriboBundleValidator
 from control_plane.infra.kinetic_vps_sentinel import KineticVPSSentinel
+from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP
 from control_plane.infra.rotel_vps_forwarder import RotelVPSForwarder
 from control_plane.infra.saltare_hub_adapter import SaltareHubAdapter
-from control_plane.infra.cribo_bundle_validator import CriboBundleValidator
 
 
 def test_kinetic_trinity_modules_import_cleanly():

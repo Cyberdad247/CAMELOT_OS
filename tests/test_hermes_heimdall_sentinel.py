@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from control_plane.infra.hermes_heimdall_sentinel import HermesHeimdallSentinel
 
+
 def test_paladin_heimdall_perimeter_audit(tmp_path):
     sentinel = HermesHeimdallSentinel(workspace_root=str(tmp_path))
     audit = sentinel.audit_bifrost_perimeter()

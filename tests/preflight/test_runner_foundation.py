@@ -10,7 +10,9 @@ Validates:
 - Empty dir returns [] (no exceptions).
 """
 from pathlib import Path
+
 import pytest
+
 from control_plane.preflight import runner
 
 SYNTHETIC_YAML_A = """

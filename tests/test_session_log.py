@@ -8,9 +8,9 @@ import time
 from pathlib import Path
 
 from control_plane.cli.session_log import (
+    MAX_FILE_SIZE_BYTES,
     MAX_LOG_AGE_DAYS,
     MAX_LOG_FILES,
-    MAX_FILE_SIZE_BYTES,
     TRUNCATE_KEEP_BYTES,
     _truncate_file,
     get_log_path,

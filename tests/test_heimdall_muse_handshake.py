@@ -4,13 +4,14 @@ Tests for Sir Heimdall ↔ Sir-Muse & The Dynamic Frontier Twin Handshake
 """
 
 from unittest.mock import MagicMock
+
 import pytest
 
 from control_plane.mesh.heimdall_muse_handshake import (
-    HeimdallMuseHandshakeProtocol,
     HEIMDALL_SPARK_ID,
     MUSE_SPARK_ID,
     OPENMUSE_TWIN_IP,
+    HeimdallMuseHandshakeProtocol,
 )
 from control_plane.mesh.sir_muse_veil import SirMuseVeil
 

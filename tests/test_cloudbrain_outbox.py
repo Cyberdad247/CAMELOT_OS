@@ -7,9 +7,12 @@ if str(_REPO_ROOT) not in sys.path:
 if str(_REPO_ROOT / "vfs") not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT / "vfs"))
 
-import pytest
 import asyncio
+
+import pytest
+
 from vfs.cloudbrain_outbox import CloudBrainOutbox, check_source_caps, resolve_canonical_workspace_uuid
+
 
 def test_cloudbrain_outbox_lifecycle(tmp_path):
     outbox_file = tmp_path / "test_outbox.jsonl"

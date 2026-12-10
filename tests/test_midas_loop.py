@@ -1,6 +1,9 @@
-import pytest
 from pathlib import Path
+
+import pytest
+
 from control_plane.dispatch.midas_loop import MidasLoopDispatcher
+
 
 def test_midas_loop_qualification(tmp_path):
     leads_file = tmp_path / "invisioned_leads.jsonl"

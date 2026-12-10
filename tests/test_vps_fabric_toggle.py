@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+
 from control_plane.dispatch.vps_fabric_toggle import (
     DynamicTopologyManager,
     TopologyMode,
@@ -100,7 +101,14 @@ def test_poll_and_reconcile_auto_restores_on_recovery(temp_manager: DynamicTopol
             "timestamp": "2026-10-18T20:01:00Z",
         }
 
-        res, failures = temp_manager.poll_and_reconcile(consecutive_failures=3, max_failures=3)
+        # Hysteresis: first success only warms up the restore (anti-flap).
+        res1, failures1 = temp_manager.poll_and_reconcile(consecutive_failures=3, max_failures=3)
+        assert res1["action"] == "RESTORE_WARMING"
+        assert res1["successes"] == 1
+        assert failures1 == 0
+        assert temp_manager.config.local_fallback_engaged is True
+
+        res, failures = temp_manager.poll_and_reconcile(consecutive_failures=0, max_failures=3)
         assert res["action"] == "AUTO_RESTORED_VPS_FOREFRONT"
         assert failures == 0
         assert temp_manager.config.local_fallback_engaged is False

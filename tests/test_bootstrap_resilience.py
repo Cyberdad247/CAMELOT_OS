@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 
-from control_plane.infra.provenance import ProvenanceManager
 from control_plane.infra import harness
 from control_plane.infra.harness import HarnessTask, SovereignHarness
-import asyncio
+from control_plane.infra.provenance import ProvenanceManager
 
 
 def test_provenance_manager_degrades_without_mempalace_secret(monkeypatch, tmp_path: Path) -> None:

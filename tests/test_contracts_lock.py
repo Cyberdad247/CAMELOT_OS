@@ -5,8 +5,8 @@ Ensures zero schema drift across language boundaries. Fails immediately
 if any contract schema or cross-language binding mutates without lockfile regeneration.
 """
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:

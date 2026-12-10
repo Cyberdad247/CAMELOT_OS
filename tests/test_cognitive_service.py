@@ -66,6 +66,26 @@ def test_ingest_then_search(server):
     assert any("rtk" in r["text"].lower() or "rust" in r["text"].lower() for r in res["results"])
 
 
+def test_search_hybrid_mode(server):
+    base, _ = server
+    ing1 = _post(f"{base}/ingest", {"text": "go_router uses the rust rtk engine", "source": "src_router"})
+    ing2 = _post(f"{base}/ingest", {"text": "phoenix_vault stores quantum lattice keys", "source": "src_vault"})
+    assert ing1["count"] >= 1
+    assert ing2["count"] >= 1
+
+    with urllib.request.urlopen(f"{base}/search?q=quantum%20lattice&mode=hybrid&k=3", timeout=5) as resp:
+        assert resp.status == 200
+        body = json.loads(resp.read())
+
+    assert body["mode"] == "hybrid"
+    matches = [
+        r for r in body["results"]
+        if "quantum" in r["text"].lower() or "lattice" in r["text"].lower()
+    ]
+    assert matches
+    assert matches[0]["score"] > 0
+
+
 def test_sync_route(server):
     base, svc = server
     out = _post(f"{base}/sync", {"query": "summarize"})

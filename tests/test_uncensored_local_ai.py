@@ -15,6 +15,15 @@ WORKSPACE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if WORKSPACE_ROOT not in sys.path:
     sys.path.insert(0, WORKSPACE_ROOT)
 
+import importlib.util
+
+from control_plane.dispatch.omniroute_policies import (
+    LANE_UNCENSORED_LOCAL_OFFLINE,
+    VALID_LANES,
+    get_fcc_provider_policy,
+    resolve_fcc_failover_chain,
+    select_lane,
+)
 from control_plane.infra.uncensored_local_ai_daemon import (
     AiModelInfo,
     ChatMessage,
@@ -25,14 +34,6 @@ from control_plane.infra.uncensored_local_ai_daemon import (
     OfflineAirGapGuard,
     UncensoredLocalAiDaemon,
 )
-from control_plane.dispatch.omniroute_policies import (
-    LANE_UNCENSORED_LOCAL_OFFLINE,
-    VALID_LANES,
-    get_fcc_provider_policy,
-    resolve_fcc_failover_chain,
-    select_lane,
-)
-import importlib.util
 
 _runtime_path = os.path.join(WORKSPACE_ROOT, "02_FORGE", "kinetic", "uncensored_local_ai_runtime.py")
 _spec = importlib.util.spec_from_file_location("uncensored_local_ai_runtime", _runtime_path)

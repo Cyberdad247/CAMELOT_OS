@@ -14,8 +14,9 @@ Verifies:
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pytest
 
 from control_plane.runes.runic_router import route_rune

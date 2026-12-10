@@ -29,3 +29,20 @@ def test_write_ascension_report_persists_json(tmp_path: Path) -> None:
     output = Path(result["output_path"])
     assert output.exists()
     assert output.name == "ascension_mode_latest.json"
+
+
+def test_lady_m_sweep_without_optional_router(tmp_path):
+    from types import SimpleNamespace
+
+    from control_plane.lady_m import LadyM
+
+    lady = LadyM()
+    report = SimpleNamespace(risk_score=0, secrets=[])
+    lady.triage = SimpleNamespace(run=lambda _path: report)
+    lady.purge = SimpleNamespace(run=lambda **_kwargs: [])
+    lady.merge = SimpleNamespace(list_staged=lambda: [])
+    lady.brief = SimpleNamespace(compile=lambda **_kwargs: "brief", send=lambda _body: False)
+
+    result = lady.run_full_sweep(tmp_path, dry_run=True)
+
+    assert result == {"triage": {"risk": 0, "secrets": 0}, "purged": 0, "merges": [], "brief_sent": False}

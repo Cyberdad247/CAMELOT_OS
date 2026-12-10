@@ -14,9 +14,8 @@ from unittest.mock import MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
-from PIL import Image
-
 from gradio_photo_viewer import AppConfig, _stage_uploads, create_app
+from PIL import Image
 
 
 @pytest.fixture

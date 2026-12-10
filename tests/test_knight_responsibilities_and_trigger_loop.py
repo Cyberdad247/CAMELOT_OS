@@ -68,8 +68,8 @@ def test_sir_sonus_multivoice_router_engineer_responsibilities():
 
 def test_lady_mnemosyne_active_triggered_sync_loop():
     """Verify Lady Mnemosyne active sync triggered loop per 5 changes to Cloudbrain system."""
-    from vfs.worldtree_vkg_sync import LadyMnemosyneTriggerLoop
     from control_plane.infra.knight_registry import ArchLibrarianRegistry
+    from vfs.worldtree_vkg_sync import LadyMnemosyneTriggerLoop
 
     # 1. Verify character sheet
     reg = ArchLibrarianRegistry()

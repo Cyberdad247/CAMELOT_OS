@@ -16,10 +16,9 @@ from pathlib import Path
 import pytest
 
 from control_plane.preflight.boot_integration import (
-    boot_vfs_preflight,
     _summarize_manifest,
+    boot_vfs_preflight,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

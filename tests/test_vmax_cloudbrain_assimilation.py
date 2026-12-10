@@ -10,20 +10,21 @@ Unit and integration tests for vMAX 3.1 & CloudBrain Assimilation Pipeline:
 """
 
 import json
-import pytest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import pytest
+
+from control_plane.assimilation.compendium_mutator import (
+    CompendiumMutationResult,
+    MasterCompendiumMutator,
+)
 from control_plane.assimilation.vmax_plane_router import (
+    DL_TO_VKG_MAPPING,
+    KNIGHT_PLANE_AFFINITY,
     DocumentationLayer,
     RuntimePlane,
     VMAXPlaneRouter,
-    DL_TO_VKG_MAPPING,
-    KNIGHT_PLANE_AFFINITY,
-)
-from control_plane.assimilation.compendium_mutator import (
-    MasterCompendiumMutator,
-    CompendiumMutationResult,
 )
 from control_plane.runes.runic_router import route_rune
 

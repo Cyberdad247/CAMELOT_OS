@@ -6,10 +6,10 @@ Unit tests for Cybertronia Scaffolding Optimizer & WorldTree Max Version Matcher
 import unittest
 
 from scripts.optimize_cybertronia_worldtree_max import (
-    CybertroniaScaffoldingOptimizer,
+    OPEN_NOTEBOOK_DIR,
     SOULS_DIR,
     SPARKS_DIR,
-    OPEN_NOTEBOOK_DIR,
+    CybertroniaScaffoldingOptimizer,
 )
 
 

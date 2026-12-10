@@ -2,6 +2,7 @@
 
 """TDD-first tests for GraduationFlag (slice #1 Task 1, Step 1)."""
 from pathlib import Path
+
 from control_plane.preflight import state
 
 

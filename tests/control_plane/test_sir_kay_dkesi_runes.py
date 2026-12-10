@@ -10,7 +10,8 @@ the Department of Kinetic Engineering & Systems Implementation (DKESI) Runes:
 
 import json
 from pathlib import Path
-from control_plane.runes.runic_router import normalize_rune, route_rune, RUNIC_COMMANDS
+
+from control_plane.runes.runic_router import RUNIC_COMMANDS, normalize_rune, route_rune
 
 
 def test_sir_kay_runes_present_in_table():

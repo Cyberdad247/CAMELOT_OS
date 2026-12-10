@@ -13,11 +13,10 @@ import io
 from pathlib import Path
 
 import bcrypt
+import gradio_photo_viewer as spv
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image as PILImage
-
-import gradio_photo_viewer as spv
 
 
 def _sized_image_bytes(size: tuple[int, int] = (400, 400)) -> bytes:

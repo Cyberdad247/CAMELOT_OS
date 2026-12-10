@@ -6,12 +6,13 @@ Unit Tests for Hardware Sonar Watchdog (`test_hardware_sonar_watchdog.py`)
 
 import json
 from pathlib import Path
+
 import pytest
 
 from control_plane.monitoring.hardware_sonar_watchdog import (
+    CANONICAL_VFS_ANCHORS,
     HardwareSonarWatchdog,
     SonarEchoReport,
-    CANONICAL_VFS_ANCHORS,
 )
 
 

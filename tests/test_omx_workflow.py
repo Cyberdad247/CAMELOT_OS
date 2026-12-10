@@ -18,6 +18,7 @@ Validates:
 
 import pytest
 
+from control_plane import runic_router
 from control_plane.runes.omx_workflow_adapter import (
     AutopilotPhase,
     AutopilotStateMachine,
@@ -40,8 +41,6 @@ from control_plane.runes.omx_workflow_adapter import (
     UltraQAStateMachine,
     normalize_omx_rune,
 )
-from control_plane import runic_router
-
 
 # ============================================================================
 # 1. Plan State Machine Tests

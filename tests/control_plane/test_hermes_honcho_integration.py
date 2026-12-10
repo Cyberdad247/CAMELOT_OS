@@ -12,7 +12,7 @@ from pathlib import Path
 
 from control_plane.infra.hermes_bridge import CHANNELS
 from control_plane.infra.honcho_bridge import HonchoBridge
-from control_plane.runes.runic_router import normalize_rune, route_rune, RUNIC_COMMANDS
+from control_plane.runes.runic_router import RUNIC_COMMANDS, normalize_rune, route_rune
 
 
 def test_honcho_runes_present_in_table():

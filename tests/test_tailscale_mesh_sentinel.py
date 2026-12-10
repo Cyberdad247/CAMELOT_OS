@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
-import pytest
 from pathlib import Path
+
+import pytest
+
 from control_plane.infra.tailscale_mesh_sentinel import (
-    TailscaleMeshSentinel,
-    PathStatus,
     MeshHealthReport,
+    PathStatus,
+    TailscaleMeshSentinel,
     boot_tailscale_sentinel,
 )
 

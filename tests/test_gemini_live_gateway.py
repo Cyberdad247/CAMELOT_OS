@@ -1,10 +1,9 @@
 ﻿# SPDX-License-Identifier: MIT
 import asyncio
 from unittest.mock import patch
-from control_plane.dispatch.gemini_live_gateway import (
-    KNIGHT_VOICE_MAP,
-    GeminiLiveRelay
-)
+
+from control_plane.dispatch.gemini_live_gateway import KNIGHT_VOICE_MAP, GeminiLiveRelay
+
 
 def test_knight_voice_mapping():
     assert "MERLIN_OMEGA" in KNIGHT_VOICE_MAP

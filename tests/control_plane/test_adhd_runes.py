@@ -3,7 +3,9 @@
 """Unit tests for ADHD cognitive shaping runes and Sir Codex routing."""
 import unittest
 from pathlib import Path
+
 import control_plane.runes.runic_router as rr
+
 
 class TestADHDRunes(unittest.TestCase):
     def test_adhd_rune_commands_registered(self):

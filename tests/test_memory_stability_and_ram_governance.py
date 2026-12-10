@@ -14,10 +14,11 @@ from __future__ import annotations
 import gc
 import json
 import os
-import psutil
 import sys
 import time
 from pathlib import Path
+
+import psutil
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent

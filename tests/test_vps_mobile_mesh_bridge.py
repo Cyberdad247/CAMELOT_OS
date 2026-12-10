@@ -68,3 +68,35 @@ def test_edge_listener_only_accepts_tailnet_bind_hosts():
     assert is_tailnet_bind_host("100.110.180.18")
     assert not is_tailnet_bind_host("0.0.0.0")
     assert not is_tailnet_bind_host("162.35.107.134")
+
+
+def test_router_health_uses_socket_probe(tmp_path, monkeypatch):
+    import socket
+    from contextlib import nullcontext
+
+    from control_plane.dispatch import vps_mobile_mesh_bridge as bridge
+
+    runtime = tmp_path / "03_VAULT" / "runtime_state"
+    runtime.mkdir(parents=True)
+    (runtime / "bifrost_router_matrix.json").write_text(
+        json.dumps({"routers": [{"id": "local", "name": "fixture", "port": 12345}]}), encoding="utf-8"
+    )
+    monkeypatch.setattr(bridge, "_hub_home", lambda: tmp_path)
+    monkeypatch.setenv("MESH_BRIDGE_TOKEN", "unit-test-only-mesh")
+    calls = []
+
+    def connect(address, timeout):
+        calls.append((address, timeout))
+        return nullcontext()
+
+    monkeypatch.setattr(socket, "create_connection", connect)
+    handler = bridge.MeshBridgeHandler.__new__(bridge.MeshBridgeHandler)
+    handler.path = "/api/v1/bifrost/routers"
+    handler.headers = {"x-camelot-token": "unit-test-only-mesh"}
+    responses = []
+    handler._send_json = responses.append
+
+    handler.do_GET()
+
+    assert calls == [(("127.0.0.1", 12345), 0.4)]
+    assert responses[0]["up_count"] == 1

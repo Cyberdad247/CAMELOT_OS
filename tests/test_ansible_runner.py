@@ -11,12 +11,13 @@ Tests:
 - SIR_DEBUG drift inspection and PIV self-healing loop
 """
 
+import sys
 from pathlib import Path
 
-import sys
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import importlib.util
+
 ansible_runner_path = Path(__file__).parent.parent / "02_FORGE" / "KINETIC_ARMORY" / "ansible_runner.py"
 spec = importlib.util.spec_from_file_location("ansible_runner", str(ansible_runner_path))
 ansible_runner_module = importlib.util.module_from_spec(spec)

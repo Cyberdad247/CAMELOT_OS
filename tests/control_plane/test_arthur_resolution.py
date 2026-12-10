@@ -14,11 +14,11 @@ from __future__ import annotations
 import pytest
 
 from control_plane.security.arthur_resolution import (
-    ArthurResolutionGovernor,
     ArthurResolutionError,
+    ArthurResolutionGovernor,
 )
 from control_plane.security.receipt_chain import TenantReceiptChain
-from control_plane.security.sir_gideon import GideonVerifier, GideonVerdict
+from control_plane.security.sir_gideon import GideonVerdict, GideonVerifier
 
 
 def make_sample_gideon_verdict(verdict: str = "pass") -> GideonVerdict:

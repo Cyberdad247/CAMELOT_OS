@@ -25,7 +25,6 @@ from control_plane.infra.mission_templates import (
     resolve_template_parameters,
 )
 
-
 # ---------------------------------------------------------------------------
 # Template catalog
 # ---------------------------------------------------------------------------

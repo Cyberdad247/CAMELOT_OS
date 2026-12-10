@@ -12,9 +12,9 @@ import asyncio
 import importlib.util
 
 import pytest
+from control_plane.harness import HarnessTask, SovereignHarness
 
 from control_plane import runic_router
-from control_plane.harness import HarnessTask, SovereignHarness
 
 
 @pytest.fixture

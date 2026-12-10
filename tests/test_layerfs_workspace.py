@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MIT
 """Unit tests for Camelot-OS LayerFS Ephemeral Workspace Controller."""
 
-from pathlib import Path
 import tempfile
+from pathlib import Path
+
 import pytest
 
 from control_plane.sandbox.layerfs_workspace import LayerFsWorkspace

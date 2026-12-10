@@ -8,15 +8,16 @@ Tenant: Lisa's Custom Keychains (LisaCustomKeychains.com)
 """
 
 import pytest
+
 from control_plane.departments.dept3_social_saas import (
+    CANONICAL_PALETTE,
+    BrandViolationError,
+    CustomerReview,
     Department3SocialEngine,
     LisaBrandGuard,
-    BrandViolationError,
     ProductInput,
     ProductMaterial,
-    CustomerReview,
     SocialDropQueue,
-    CANONICAL_PALETTE,
 )
 from control_plane.runes.dag_wave_executor import DAGWaveExecutor
 

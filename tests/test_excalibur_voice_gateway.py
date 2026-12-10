@@ -1,10 +1,12 @@
 ﻿# SPDX-License-Identifier: MIT
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from control_plane.dispatch.excalibur_voice_gateway import (
-    trigger_voice_capture,
+    check_excalibur_status,
     send_voice_response,
-    check_excalibur_status
+    trigger_voice_capture,
 )
+
 
 def test_check_excalibur_status_offline():
     status = check_excalibur_status()

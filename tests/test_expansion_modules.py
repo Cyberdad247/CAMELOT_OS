@@ -2,10 +2,11 @@
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
 import pytest
+
 from control_plane.cartridges.crm_sync import CRMSyncCartridge
 from control_plane.cartridges.finance_ledger import FinanceLedgerCartridge
-from control_plane.security.tpm2_vault_unseal import TPM2VaultUnsealDaemon
 from control_plane.infra.mesh_sentinel import TailscaleMeshSentinel
+from control_plane.security.tpm2_vault_unseal import TPM2VaultUnsealDaemon
 
 
 def test_crm_sync_enrich_and_permission_gate(tmp_path):

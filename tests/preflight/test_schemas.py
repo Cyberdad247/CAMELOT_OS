@@ -4,8 +4,8 @@
 from textwrap import dedent
 
 import pytest
-from control_plane.preflight import schemas
 
+from control_plane.preflight import schemas
 
 GOOD_YAML = dedent("""
     sequence: 10

@@ -13,12 +13,13 @@ Verifies:
 
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
+
 import pytest
 
 from control_plane.runes.runic_router import route_rune
-import importlib.util
 
 CAMELOT_HOME = Path(__file__).resolve().parent.parent
 

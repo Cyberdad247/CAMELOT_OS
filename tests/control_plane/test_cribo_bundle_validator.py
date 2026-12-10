@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Failing-first test for Cribo bundle validator (Task 3)."""
 
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from control_plane.infra.cribo_bundle_validator import CriboBundleValidator
 
 

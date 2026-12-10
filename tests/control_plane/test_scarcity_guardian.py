@@ -2,8 +2,10 @@
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
 import os
-import pytest
 from pathlib import Path
+
+import pytest
+
 from control_plane.infra.scarcity_guardian import (
     DockerFootprintViolation,
     PSIReading,

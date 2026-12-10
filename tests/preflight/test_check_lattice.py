@@ -9,13 +9,13 @@ The check verifies both:
 Tests here exercise the lattice path mapping using a tmp tree mirroring
 docs/architecture/lattice.yaml.
 """
-from pathlib import Path
-import textwrap
 import os
+import textwrap
+from pathlib import Path
+
 import yaml
 
 from control_plane.preflight.probes import yaml_parses
-
 
 SAMPLE_LATTICE = textwrap.dedent("""
     version: 1

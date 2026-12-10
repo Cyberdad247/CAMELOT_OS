@@ -5,7 +5,6 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from control_plane.dispatch.edge_protocol import EdgeProtocol, canonical_envelope_bytes
 
-
 NOW = 1_700_000_000
 MOTO = "motorola-moto-g-power-5g---2024"
 

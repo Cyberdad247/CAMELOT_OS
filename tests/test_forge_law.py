@@ -14,6 +14,15 @@ from control_plane.provenance import ProvenanceManager, VerificationRun
 from control_plane import forge_law, runic_router
 
 
+def test_default_root_accepts_repository_bootstrap_source():
+    source = Path(__file__).resolve().parents[1] / "blueprints" / "audit_remediation"
+    contract = forge_law.validate_source(source)
+    assert contract["sourceDir"] == "blueprints/audit_remediation"
+    assert contract["sourceHashes"]["forge.json"] == hashlib.sha256(
+        (source / "forge.json").read_bytes()
+    ).hexdigest()
+
+
 def _write_source(root: Path, operations: list[dict] | None = None) -> Path:
     source = root / "blueprints" / "test"
     source.mkdir(parents=True, exist_ok=True)

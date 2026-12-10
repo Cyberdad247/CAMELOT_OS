@@ -20,10 +20,9 @@ Validates:
 """
 from __future__ import annotations
 
-
 from control_plane.security.sir_gideon import (
-    GideonVerifier,
     CANONICAL_GIDEON_GATES,
+    GideonVerifier,
 )
 
 

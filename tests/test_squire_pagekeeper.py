@@ -5,8 +5,10 @@
 from __future__ import annotations
 
 import os
+
 import pytest
-from squires.pagekeeper import SquirePageKeeper, MemoryAuditStatus, NODE_MAX_RAM_MB
+
+from squires.pagekeeper import NODE_MAX_RAM_MB, MemoryAuditStatus, SquirePageKeeper
 
 
 def test_pagekeeper_system_memory():

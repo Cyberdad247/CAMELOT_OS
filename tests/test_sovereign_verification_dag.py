@@ -6,13 +6,14 @@ Tests topological execution, gate enforcement, error handling, and DAG hash gene
 """
 
 import pytest
+
 from control_plane.infra.sovereign_verification_dag import (
-    SovereignVerificationDAG,
     Node01_HardwareScarcity,
     Node02_SecurityIngress,
     Node03_MemoryVFS,
     Node04_CognitiveRouting,
     Node05_LocalA2UINexus,
+    SovereignVerificationDAG,
 )
 
 

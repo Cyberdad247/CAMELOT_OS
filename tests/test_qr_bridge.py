@@ -2,7 +2,8 @@
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
 from dataclasses import asdict
-from control_plane.cartridges.qr_bridge import QRBridgeEngine, WORLDTREE_ROOT_UUID
+
+from control_plane.cartridges.qr_bridge import WORLDTREE_ROOT_UUID, QRBridgeEngine
 
 
 def test_qr_bridge_encoding_and_verification(tmp_path):

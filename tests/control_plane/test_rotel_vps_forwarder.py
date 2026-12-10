@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Failing-first test for Rotel VPS mesh forwarder (Task 1)."""
 
-from unittest.mock import patch, MagicMock
-from control_plane.infra.rotel_vps_forwarder import RotelVPSForwarder
+from unittest.mock import MagicMock, patch
+
 from control_plane.infra.mesh_topology import HUB_TAILSCALE_IP
+from control_plane.infra.rotel_vps_forwarder import RotelVPSForwarder
 
 
 def test_rotel_forwarder_init_defaults():

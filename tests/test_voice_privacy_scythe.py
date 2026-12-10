@@ -3,6 +3,7 @@
 """Unit tests for VoicePrivacyScythe & Telephony Compliance Engine."""
 
 from pathlib import Path
+
 import pytest
 
 from control_plane.security.voice_privacy_scythe import (

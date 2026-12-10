@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from control_plane.infra.paladin_crucible import PaladinCrucibleEngine
 
+
 def test_paladin_crucible_memory_boundedness():
     engine = PaladinCrucibleEngine()
     obligation = engine.prove_memory_boundedness()

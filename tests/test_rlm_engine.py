@@ -5,8 +5,9 @@
 """Unit tests for the assimilated RLM engine and continual /refine loop."""
 
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

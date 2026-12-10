@@ -17,6 +17,7 @@ Validates:
 """
 import hashlib
 import json
+
 import pytest
 
 from control_plane.pipeline.synthetos_proof import (

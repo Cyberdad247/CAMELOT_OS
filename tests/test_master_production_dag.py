@@ -7,10 +7,11 @@ Z3 formal gate, 10-line diff firewall, and ledger commit anchoring.
 """
 
 import pytest
+
+from control_plane.infra.bifrost_mesh_bridge import BifrostMeshBridge
 from control_plane.infra.master_production_dag import MasterProductionDAG
 from control_plane.infra.process_governor import BareMetalProcessGovernor
 from control_plane.infra.vfs_scaffolder import VFSScaffolder
-from control_plane.infra.bifrost_mesh_bridge import BifrostMeshBridge
 
 
 def test_vfs_scaffolder_contract_files_materialized():

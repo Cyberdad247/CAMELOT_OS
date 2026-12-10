@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
-from control_plane.memory.worldtree_graph_sync import WorldTreeGraphSyncEngine, WORLDTREE_ROOT_UUID
+from control_plane.memory.worldtree_graph_sync import WORLDTREE_ROOT_UUID, WorldTreeGraphSyncEngine
 
 
 def test_worldtree_cypher_staging_and_batch_commit(tmp_path):

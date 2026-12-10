@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from control_plane.mesh.cellular_oob_mesh import (
     DataSmsOpcode,
     compute_node_hash,

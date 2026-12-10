@@ -2,6 +2,7 @@
 """Failing-first test for Kinetic VPS Sentinel (Task 4)."""
 
 from unittest.mock import patch
+
 from control_plane.infra.kinetic_vps_sentinel import KineticVPSSentinel
 
 

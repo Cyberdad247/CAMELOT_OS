@@ -5,8 +5,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT / "01_KERNEL") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "01_KERNEL"))
 
-from control_plane.runes.runic_router import route_rune
 from memory.cloudbrain_connector import route_by_domain
+
+from control_plane.runes.runic_router import route_rune
 
 
 def test_forge_ui_dag_routing():

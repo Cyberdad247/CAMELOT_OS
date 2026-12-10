@@ -11,7 +11,6 @@ owns chain genesis and the merkle root is unaffected.
 
 import sqlite3
 
-
 from control_plane.runes import runic_router as rr
 
 EXPECTED_COLUMNS = ["id", "payload", "sha256", "timestamp"]

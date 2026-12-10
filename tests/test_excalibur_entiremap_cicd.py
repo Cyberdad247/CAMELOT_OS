@@ -6,7 +6,7 @@ Unit tests for Excalibur EntireMap & CI/CD Snapshot Versioning Engine.
 import json
 import unittest
 
-from scripts.forge_excalibur_entiremap import create_cicd_snapshot, WORLDTREE_HOME_ID
+from scripts.forge_excalibur_entiremap import WORLDTREE_HOME_ID, create_cicd_snapshot
 
 
 class TestExcaliburEntireMapCICD(unittest.TestCase):

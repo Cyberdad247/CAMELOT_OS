@@ -3,7 +3,9 @@
 """Unit tests for Diagram Design runes and Sir Boris / Lady Guinevere routing."""
 import unittest
 from pathlib import Path
+
 import control_plane.runes.runic_router as rr
+
 
 class TestDiagramRunes(unittest.TestCase):
     def test_diagram_rune_commands_registered(self):

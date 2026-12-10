@@ -16,6 +16,7 @@ Validates:
 import json
 import sys
 from pathlib import Path
+
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,18 +24,19 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "cartridges" / "cartridge-hive-ide-swarm"))
 
 from hive_engine import (
-    HiveEngine,
-    MEMORY_LIMIT_PER_NODE_MB,
     COW_DELTA_LIMIT_MIB,
+    MEMORY_LIMIT_PER_NODE_MB,
+    HiveEngine,
 )
 from parallel_ast_runner import ParallelASTExecutionEngine
 from zeroclaw_ipc import (
-    ZeroClawRingBuffer,
-    WASMComponentRuntime,
-    VFSGuardianError,
-    CgroupsV2QuotaExceeded,
     COW_OVERHEAD_CEILING_MIB,
+    CgroupsV2QuotaExceeded,
+    VFSGuardianError,
+    WASMComponentRuntime,
+    ZeroClawRingBuffer,
 )
+
 from vfs.worldtree_cartridge_knight_bridge import WorldtreeCartridgeKnightBridge
 
 

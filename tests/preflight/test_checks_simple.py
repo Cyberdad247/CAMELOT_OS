@@ -21,9 +21,10 @@ from control_plane.preflight.probes import (
     file_present,
     import_smoke,
     license_header,
+)
+from control_plane.preflight.probes import (
     ports as ports_probe,  # tested here too — covers check 040 logic
 )
-
 
 # ---- ports_probe ----------------------------------------------------------
 

@@ -15,8 +15,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +51,6 @@ from control_plane.dispatch.omniroute_policies import (
     resolve_fcc_failover_chain,
     select_lane,
 )
-
 
 # ── 1. Architecture Configuration Tests ─────────────────────────────────────
 

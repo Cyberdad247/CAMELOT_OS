@@ -9,16 +9,15 @@ Assimilated from AiPBX and Android SMS Gateway into:
 """
 
 import base64
+import importlib.util
 import struct
+import sys
 from pathlib import Path
+
 import pytest
 
 from control_plane.dispatch.vps_fabric_toggle import DynamicTopologyManager, TopologyMode
 from control_plane.infra.hermes_commander_fabric import build_hermes_commander_fabric
-
-
-import importlib.util
-import sys
 
 _fabric_path = Path(__file__).resolve().parents[1] / "02_FORGE" / "assimilation" / "reya" / "reya_fabric_layer.py"
 _spec = importlib.util.spec_from_file_location("reya_fabric_layer", str(_fabric_path))

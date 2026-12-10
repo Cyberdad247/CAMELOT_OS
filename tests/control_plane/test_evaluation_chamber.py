@@ -6,11 +6,12 @@ Validates Gideon schema conformance, multi-dimensional scoring, and hard gate en
 
 import json
 from pathlib import Path
+
 import jsonschema
 
 from control_plane.runners.evaluation_chamber_runner import (
-    EvaluationChamberEngine,
     MANDATORY_HARD_GATES,
+    EvaluationChamberEngine,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +32,20 @@ def test_schema_conformance_pass():
     assert len(verdict["block_reasons"]) == 0
     assert verdict["gates"] == MANDATORY_HARD_GATES
     assert result["telemetry"]["promotion_eligible"] is True
+
+
+def test_chamber_failure_returns_failed_verdict(monkeypatch):
+    from control_plane.runes.handlers.forge_swarm_handlers import _handle_chamber
+    from control_plane.runners import evaluation_chamber_runner
+
+    def unavailable(_candidate):
+        raise RuntimeError("fixture chamber unavailable")
+
+    monkeypatch.setattr(evaluation_chamber_runner, "execute_evaluation_run", unavailable)
+    result = _handle_chamber("candidate", {})
+
+    assert result["status"] == "FAILED"
+    assert result["error"] == "fixture chamber unavailable"
 
 
 def test_schema_conformance_block():

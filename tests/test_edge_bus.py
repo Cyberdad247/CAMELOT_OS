@@ -4,8 +4,8 @@ import json
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from control_plane.dispatch.edge_protocol import canonical_envelope_bytes
 from control_plane.dispatch.edge_bus import edge_request_authorized, is_tailnet_bind_host
+from control_plane.dispatch.edge_protocol import canonical_envelope_bytes
 
 
 def test_edge_bus_rejects_missing_signed_envelope(monkeypatch):

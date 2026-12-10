@@ -5,17 +5,18 @@ Pytest suite for ZeroClaw Shared Memory & File-Lock Manager under Cybertronia 4G
 """
 
 import os
-import pytest
 from pathlib import Path
 
+import pytest
+
 from control_plane.infra.agent_slab_sync import (
-    CYBERTRONIA_IS_EDGE_NODE,
-    NODE_RAM_CEILING_MB,
     ACTIVE_ALLOCATION_FLOOR_MB,
     CANONICAL_SLABS,
-    SlabLockManager,
-    SlabLockError,
+    CYBERTRONIA_IS_EDGE_NODE,
+    NODE_RAM_CEILING_MB,
     MemoryMappedSlab,
+    SlabLockError,
+    SlabLockManager,
     audit_memory,
     render_htmx_status_fragment,
 )

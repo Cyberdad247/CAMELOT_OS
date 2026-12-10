@@ -5,11 +5,8 @@ Unit tests for OpenNotebookCompactor and TrajectoryHarvestEngine.
 """
 from __future__ import annotations
 
-from control_plane.infra.open_notebook_compactor import (
-    OpenNotebookCompactor,
-    TrajectoryHarvestEngine,
-    TrajectorySpan
-)
+from control_plane.infra.open_notebook_compactor import OpenNotebookCompactor, TrajectoryHarvestEngine, TrajectorySpan
+
 
 def test_trajectory_harvest_engine(tmp_path):
     engine = TrajectoryHarvestEngine(trajectory_dir=tmp_path)

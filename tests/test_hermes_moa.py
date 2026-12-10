@@ -20,7 +20,6 @@ import json
 import sqlite3
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = REPO_ROOT / "01_KERNEL" / "reasoning" / "hermes_moa_loop.py"
 

@@ -22,11 +22,12 @@ import hashlib
 import http.server
 import json
 import os
-from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
 import threading
+from pathlib import Path
+
 import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519

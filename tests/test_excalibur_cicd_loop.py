@@ -38,7 +38,7 @@ class TestExcaliburCICDLoop(unittest.TestCase):
         self.assertGreater(res["tethered_knights"], 0)
 
     def test_markdown_log_generation(self):
-        from control_plane.runners.excalibur_cicd_loop import LOG_MD_PATH, DOCS_LOG_MD_PATH, LOGS_LOG_MD_PATH
+        from control_plane.runners.excalibur_cicd_loop import DOCS_LOG_MD_PATH, LOG_MD_PATH, LOGS_LOG_MD_PATH
         self.assertTrue(LOG_MD_PATH.exists())
         self.assertTrue(DOCS_LOG_MD_PATH.exists())
         self.assertTrue(LOGS_LOG_MD_PATH.exists())

@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: MIT
 """Unit tests for Phase 1B IdempotencyGuardian (Durable WAL & FastMutex)."""
 import time
+
 import pytest
+
 from control_plane.dispatch.idempotency_guardian import (
     FastMutexAccelerator,
     IdempotencyConflictError,

@@ -4,8 +4,9 @@ Pytest suite for Acoustic Triple-QFT Renormalization & Chameleon Softmax Router.
 """
 
 import math
+
 from control_plane.voice.acoustic_triple_qft import AcousticTripleQFTFilter
-from control_plane.voice.chameleon_router import ChameleonRouter, KNIGHT_ACOUSTIC_PROFILES
+from control_plane.voice.chameleon_router import KNIGHT_ACOUSTIC_PROFILES, ChameleonRouter
 
 
 def test_acoustic_triple_qft_hesitation_stripping():

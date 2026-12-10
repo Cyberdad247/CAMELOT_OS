@@ -7,7 +7,9 @@ Verifies Gate 1 of the Sovereign System Verification DAG.
 """
 
 from datetime import datetime, timezone
+
 import pytest
+
 from control_plane.infra.agent_armor import AgentArmor, ArmorVerdict, SecurityViolationError
 
 

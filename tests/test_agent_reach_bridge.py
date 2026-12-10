@@ -2,7 +2,8 @@
 """Unit tests for Agent-Reach Bifrost Bridge Cartridge & HITL Governance."""
 
 import pytest
-from control_plane.cartridges.agent_reach_bridge import AgentReachBridgeCartridge, PERMITTED_KNIGHTS
+
+from control_plane.cartridges.agent_reach_bridge import PERMITTED_KNIGHTS, AgentReachBridgeCartridge
 
 
 @pytest.fixture

@@ -9,6 +9,7 @@ possess the complete Emergence 5 Pillars mathematical and algorithmic architectu
 import json
 import math
 from pathlib import Path
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent

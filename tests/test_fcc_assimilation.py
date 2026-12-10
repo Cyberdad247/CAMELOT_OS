@@ -13,7 +13,6 @@ Verifies:
 
 from __future__ import annotations
 
-
 from control_plane.core.ocx_bridge import (
     FCC_DEFAULT_BASE_URLS,
     FCC_PROVIDER_CATALOG,
@@ -41,7 +40,6 @@ from control_plane.dispatch.omniroute_policies import (
     resolve_fcc_failover_chain,
     select_lane,
 )
-
 
 # ── 1. FCC Provider Catalog & Canonical Endpoints ────────────────────────────
 

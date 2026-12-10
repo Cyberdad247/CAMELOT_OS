@@ -54,7 +54,7 @@ def test_cloudbrain_worldtree_main_access():
 def test_open_notebook_dynamically_twinned_ltm():
     """Verify Open-Notebook is dynamically twinned to NotebookLM as Longterm Memory."""
     from open_notebook_bridge import OpenNotebookBridge, audit_all_knight_tethers
-    from worldtree_vkg_sync import worldtree_vkg_sync, WORLDTREE_UUID
+    from worldtree_vkg_sync import WORLDTREE_UUID, worldtree_vkg_sync
 
     assert WORLDTREE_UUID == WORLDTREE_ROOT_UUID
 
@@ -75,7 +75,10 @@ def test_open_notebook_dynamically_twinned_ltm():
     assert len(crystals) >= 30, "Open-Notebook must store finalized machine-actionable VKG crystals"
 
     # Verify long_term_cloudbrain module imports and recognises Open-Notebook
-    from agora.cloud_orchestrator_shim.long_term_cloudbrain import OPEN_NOTEBOOK_ROOT, configure_open_notebook_environment
+    from agora.cloud_orchestrator_shim.long_term_cloudbrain import (
+        OPEN_NOTEBOOK_ROOT,
+        configure_open_notebook_environment,
+    )
     assert OPEN_NOTEBOOK_ROOT.exists()
     cfg = configure_open_notebook_environment()
     assert cfg is not None

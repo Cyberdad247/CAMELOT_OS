@@ -238,7 +238,7 @@ def test_lane_module_source_ast_forbids_upstream_control_plane_imports():
 
 
 def test_omniroute_failover_chain_resolution():
-    from control_plane.omniroute_policies import resolve_fcc_failover_chain, get_fcc_provider_policy
+    from control_plane.omniroute_policies import get_fcc_provider_policy, resolve_fcc_failover_chain
 
     chain_omni = resolve_fcc_failover_chain("omniroute_350_providers")
     assert chain_omni[0] == "omniroute_gateway"

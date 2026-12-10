@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from control_plane.dispatch.sovereign_inference import VLLMBackend, SovereignInferenceEngine
+from control_plane.dispatch.sovereign_inference import SovereignInferenceEngine, VLLMBackend
 
 
 class _VLLMFixture(BaseHTTPRequestHandler):

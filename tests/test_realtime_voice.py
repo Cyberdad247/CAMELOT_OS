@@ -17,6 +17,7 @@ import json
 import math
 import struct
 import sys
+
 import pytest
 
 from control_plane.dispatch.realtime_voice_bridge import (
@@ -29,9 +30,9 @@ from control_plane.dispatch.realtime_voice_bridge import (
     RealtimeSessionConfig,
     RealtimeVoiceBridge,
     RealtimeVoiceSession,
-    STTProcessor,
     StreamAudioFormat,
     StreamDirection,
+    STTProcessor,
     TTSProcessor,
     VADConfig,
     VADProcessor,
@@ -41,7 +42,6 @@ from control_plane.dispatch.realtime_voice_bridge import (
     create_wav_header,
 )
 from control_plane.multivoice_bridge import MultivoiceBridge, render_panel
-
 
 # ── 1. Dependency & Core Utilities Verification ──────────────────────────────
 

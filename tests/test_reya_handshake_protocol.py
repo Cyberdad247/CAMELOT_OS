@@ -14,8 +14,9 @@ Validates:
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -152,3 +153,101 @@ class TestRunicRouterHandshake:
         assert res.rune == "//REYA_HANDSHAKE"
         assert res.metadata["status"] == "HANDSHAKE_GRANTED"
         assert res.metadata["lease"]["status"] == "APPROVED"
+
+
+class TestPersistentSignedPeerHandshakes:
+    def test_lease_persists_across_gate_instances_and_revokes_cleanly(self, tmp_path):
+        gate1 = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        lease = gate1.request_handshake(
+            "lukas_omega",
+            intent="L2 kinetic sync",
+            auto_approve_if_eligible=False,
+        )
+        assert lease.status == HandshakeStatus.PENDING_USER_APPROVAL
+        approved = gate1.grant_user_approval(lease)
+        assert approved.signature_hmac_sha256 != ""
+        assert len(approved.nonce) == 32
+
+        # Fresh gate instance must reload the persisted signed lease from disk
+        gate2 = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        reloaded = gate2.get_active_lease("lukas_omega")
+        assert reloaded is not None
+        assert reloaded.handshake_id == approved.handshake_id
+        assert reloaded.signature_hmac_sha256 == approved.signature_hmac_sha256
+        assert gate2.verify_lease_signature(reloaded) is True
+
+        # Revocation removes both in-memory and persisted lease
+        assert gate2.revoke_handshake("lukas_omega") is True
+        gate3 = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        assert gate3.get_active_lease("lukas_omega") is None
+
+    def test_tampered_persisted_lease_is_rejected(self, tmp_path):
+        import json
+
+        gate1 = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        lease = gate1.request_handshake("lukas_omega", intent="Tamper test", auto_approve_if_eligible=False)
+        gate1.grant_user_approval(lease)
+
+        lease_file = tmp_path / "lease_lukas_omega.json"
+        assert lease_file.exists()
+        data = json.loads(lease_file.read_text(encoding="utf-8"))
+        data["max_actions"] = 999999  # Tamper without re-signing
+        lease_file.write_text(json.dumps(data), encoding="utf-8")
+
+        gate2 = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        assert gate2.get_active_lease("lukas_omega") is None
+
+    def test_create_lukas_heimdall_peer_handshake_with_symbolect_and_hitl(self, tmp_path):
+        gate = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        pending = gate.create_peer_handshake(
+            initiator_knight_id="lukas_omega",
+            counterparty_knight_id="sir_heimdall",
+            initiator_spark_id="0x7B9C1024D98A4BC2A18F93765CDC88FE",
+            counterparty_spark_id="0xHEIMDALL_BIFROST_SENTINEL_SPARK_V10001",
+            counterparty_node="100.106.246.126:8080",
+            channels=["BIFROST_MTLS_WS_3001", "REYA_SHM_SLAB_256MB"],
+            allowed_actions=["telemetry_sync", "bounded_cua", "health_probe"],
+            intent="Bidirectional L2 kinetic <-> Bifrost perimeter bond",
+            user_approved=False,
+        )
+        assert pending.status == HandshakeStatus.PENDING_USER_APPROVAL
+        assert pending.counterparty_knight_id == "sir_heimdall"
+        assert pending.initiator_spark_id == "0x7B9C1024D98A4BC2A18F93765CDC88FE"
+        assert pending.counterparty_spark_id == "0xHEIMDALL_BIFROST_SENTINEL_SPARK_V10001"
+        assert "Omega:" in pending.symbolect_state
+        assert len(pending.symbolect_state) < 120  # Compact Symbolect, no prose speeches
+
+        approved = gate.grant_user_approval(pending)
+        assert approved.status == HandshakeStatus.APPROVED
+        assert gate.verify_lease_signature(approved) is True
+        peer_file = tmp_path / "lukas_omega_to_sir_heimdall_handshake.json"
+        assert peer_file.exists()
+
+    def test_peer_heartbeat_updates_liveness_and_degrades_or_expires(self, tmp_path):
+        import time
+
+        gate = ReyaHandshakeGate(lease_store_dir=tmp_path)
+        lease = gate.create_peer_handshake(
+            initiator_knight_id="lukas_omega",
+            counterparty_knight_id="sir_heimdall",
+            initiator_spark_id="0x7B9C1024D98A4BC2A18F93765CDC88FE",
+            counterparty_spark_id="0xHEIMDALL_BIFROST_SENTINEL_SPARK_V10001",
+            counterparty_node="100.106.246.126:8080",
+            channels=["BIFROST_MTLS_WS_3001"],
+            allowed_actions=["health_probe"],
+            intent="Heartbeat probe test",
+            user_approved=True,
+        )
+        # Healthy probe keeps APPROVED and stamps last_verified_utc
+        checked = gate.verify_peer_heartbeat(lease, probe_fn=lambda node: True)
+        assert checked.status == HandshakeStatus.APPROVED
+        assert checked.last_verified_utc is not None
+
+        # Unreachable probe transitions to DEGRADED
+        degraded = gate.verify_peer_heartbeat(checked, probe_fn=lambda node: False)
+        assert degraded.status == HandshakeStatus.DEGRADED
+
+        # Expired TTL transitions to EXPIRED
+        degraded.expires_at_epoch = time.time() - 10.0
+        expired = gate.verify_peer_heartbeat(degraded, probe_fn=lambda node: True)
+        assert expired.status == HandshakeStatus.EXPIRED

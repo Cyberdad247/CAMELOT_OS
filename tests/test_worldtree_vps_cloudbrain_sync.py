@@ -7,11 +7,11 @@ import json
 import unittest
 
 from control_plane.runners.worldtree_vps_cloudbrain_sync import (
-    WorldTreeCloudBrainVPSSync,
-    WORLDTREE_HOME_ID,
     HERMES_PRIME_UUID,
     MAX_VERSION,
     OPEN_NOTEBOOK_DIR,
+    WORLDTREE_HOME_ID,
+    WorldTreeCloudBrainVPSSync,
 )
 
 

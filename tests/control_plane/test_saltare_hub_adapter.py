@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Failing-first test for Saltare hub adapter (Task 2)."""
 
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from control_plane.infra.saltare_hub_adapter import SaltareHubAdapter
 
 

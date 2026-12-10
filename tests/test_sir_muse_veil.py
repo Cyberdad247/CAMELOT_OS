@@ -5,12 +5,13 @@ Tests for Sir-Muse: The Sovereign Veil & Dynamic Frontier Twin
 
 from pathlib import Path
 from unittest.mock import MagicMock
+
 import pytest
 
 from control_plane.mesh.sir_muse_veil import (
-    SirMuseVeil,
     CHIMERA_CLOUDBRAIN_UUID,
     WORLDTREE_ROOT_UUID,
+    SirMuseVeil,
 )
 from control_plane.security.hitl_sms_gate import PendingApproval
 

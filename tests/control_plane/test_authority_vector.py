@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Unit tests for control_plane.security.authority_vector."""
 import pytest
+
 from control_plane.security.authority_vector import AuthorityVector
 
 

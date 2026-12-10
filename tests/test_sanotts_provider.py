@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import wave
 from pathlib import Path
+
 import pytest
 
 from control_plane.multivoice_bridge import MultivoiceBridge, parse_metrics, render_panel

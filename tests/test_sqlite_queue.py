@@ -187,3 +187,32 @@ def test_stats_and_complete(tmp_path: Path) -> None:
         assert q.stats() == {"queued": 1, "leased": 0, "done": 1, "dead_letter": 1}
     finally:
         q.close()
+
+
+def test_worker_run_once_sqlite_processes_and_completes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import control_plane.worker as worker
+
+    db = tmp_path / "worker_queue.db"
+    seed = SQLiteJobQueue(db)
+    try:
+        assert seed.enqueue("w-job-1", "sir_forge", "//FORGE alpha", priority=1)
+        assert seed.enqueue("w-job-2", "sir_boris", "//PLAN beta", priority=1)
+    finally:
+        seed.close()
+
+    monkeypatch.setattr(worker, "_dispatch", lambda task, dry_run, auto_approve: "ok")
+
+    processed = worker.run_once_sqlite(
+        dry_run=True,
+        auto_approve=True,
+        db_path=db,
+    )
+    assert processed == 2
+
+    check = SQLiteJobQueue(db)
+    try:
+        assert check.stats()["done"] == 2
+    finally:
+        check.close()

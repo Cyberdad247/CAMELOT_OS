@@ -17,25 +17,25 @@ Verifies:
 """
 
 from control_plane.infra.jcode_memory_guard import (
-    JCodeMemoryGuard,
-    Message,
-    ContentBlock,
-    Role,
-    CompactionActionType,
+    CHARS_PER_TOKEN,
     DEFAULT_TOKEN_BUDGET,
     IMAGE_TOKEN_COST,
-    CHARS_PER_TOKEN,
     SYSTEM_OVERHEAD_TOKENS,
-    safe_compaction_cutoff,
-    truncate_str_boundary,
-    tail_str_boundary,
-    message_char_count,
-    estimate_compaction_tokens,
+    CompactionActionType,
+    ContentBlock,
+    JCodeMemoryGuard,
+    Message,
+    Role,
     effective_context_tokens_from_usage,
-    emergency_truncated_tool_result,
-    emergency_truncate_large_payloads,
     emergency_strip_large_images,
+    emergency_truncate_large_payloads,
+    emergency_truncated_tool_result,
+    estimate_compaction_tokens,
     is_request_payload_too_large_error,
+    message_char_count,
+    safe_compaction_cutoff,
+    tail_str_boundary,
+    truncate_str_boundary,
 )
 
 

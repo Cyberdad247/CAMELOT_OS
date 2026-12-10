@@ -5,7 +5,8 @@
 from __future__ import annotations
 
 import pytest
-from squires.tokenpress import SquireTokenPress, MAGIC_ZSTD, MAGIC_ZLIB
+
+from squires.tokenpress import MAGIC_ZLIB, MAGIC_ZSTD, SquireTokenPress
 
 
 def test_tokenpress_symbolect_substitution():

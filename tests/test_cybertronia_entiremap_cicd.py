@@ -6,7 +6,7 @@ Unit tests for Cybertronia EntireMap & CI/CD Snapshot Versioning Engine.
 import json
 import unittest
 
-from scripts.forge_cybertronia_entiremap import create_cybertronia_snapshot, WORLDTREE_HOME_ID
+from scripts.forge_cybertronia_entiremap import WORLDTREE_HOME_ID, create_cybertronia_snapshot
 
 
 class TestCybertroniaEntireMapCICD(unittest.TestCase):

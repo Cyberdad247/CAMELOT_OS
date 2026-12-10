@@ -5,13 +5,14 @@ Unit tests for Excalibur Mobile Dispatcher and Real-World Operational Modes
 """
 
 import pytest
+
 from control_plane.dispatch.excalibur_mobile_dispatcher import (
-    ExcaliburMobileDispatcher,
-    MobileTaskRequest,
-    OperationalMode,
     NODE_RAM_LIMIT_MB,
     TARGET_DEVICE_ID,
     TARGET_TAILSCALE_IP,
+    ExcaliburMobileDispatcher,
+    MobileTaskRequest,
+    OperationalMode,
 )
 
 

@@ -15,6 +15,7 @@ Verifies:
 from __future__ import annotations
 
 import pytest
+
 from control_plane.sase.briefing import BriefingScript, MentorScript
 from control_plane.sase.dual_workbench import (
     AgentCommandEnvironment,

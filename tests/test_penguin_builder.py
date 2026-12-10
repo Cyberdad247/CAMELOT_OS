@@ -1,10 +1,11 @@
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 # Camelot Apex OS — Verification Tests for Penguin Builder & Tool Scaffolding
 
-import sys
 import shutil
+import sys
 import tempfile
 from pathlib import Path
+
 import pytest
 
 # Ensure skill path is in sys.path

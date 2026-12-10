@@ -5,10 +5,8 @@ Unit tests for Bio-Kinetic Swarm Coordinator & Nanobot Embedding Engine.
 """
 from __future__ import annotations
 
-from control_plane.swarm.bio_kinetic_swarm import (
-    BioKineticSwarmCoordinator,
-    NanobotEmbeddingEngine
-)
+from control_plane.swarm.bio_kinetic_swarm import BioKineticSwarmCoordinator, NanobotEmbeddingEngine
+
 
 def test_nanobot_self_healing_missing_import():
     engine = NanobotEmbeddingEngine()

@@ -11,6 +11,11 @@ from __future__ import annotations
 
 import pytest
 
+from control_plane.security.action_approval_matrix import (
+    ActionApprovalMatrix,
+    ActionApprovalStatus,
+    ApprovalTier,
+)
 from control_plane.security.effect_idempotency_governor import (
     EffectIdempotencyGovernor,
     ReplayStatus,
@@ -24,12 +29,6 @@ from control_plane.security.web_ssrf_scythe import (
     assert_safe_web_url,
     is_ip_address_prohibited,
 )
-from control_plane.security.action_approval_matrix import (
-    ActionApprovalMatrix,
-    ActionApprovalStatus,
-    ApprovalTier,
-)
-
 
 # ==============================================================================
 # 1. Effect Idempotency & RFC 8785 Canonical JSON Tests

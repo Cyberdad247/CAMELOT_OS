@@ -186,8 +186,7 @@ def test_air_gapped_knights_are_identified_from_the_router_roster():
 def test_gate_blocks_air_gapped_knight_when_host_cannot_isolate(monkeypatch):
     """An unenforceable air-gap claim must BLOCK, not proceed unisolated."""
     import control_plane.core.airgap as airgap
-    from control_plane.core.anya_gate import _stage_validate, _stage_parse, _stage_enrich
-    from control_plane.core.anya_gate import _stage_compile
+    from control_plane.core.anya_gate import _stage_compile, _stage_enrich, _stage_parse, _stage_validate
 
     monkeypatch.setattr(
         airgap, "probe",
@@ -207,7 +206,10 @@ def test_gate_does_not_block_a_normal_knight_for_airgap_reasons(monkeypatch):
     """The air-gap check must not leak into lanes that never claimed it."""
     import control_plane.core.airgap as airgap
     from control_plane.core.anya_gate import (
-        _stage_compile, _stage_enrich, _stage_parse, _stage_validate,
+        _stage_compile,
+        _stage_enrich,
+        _stage_parse,
+        _stage_validate,
     )
 
     monkeypatch.setattr(

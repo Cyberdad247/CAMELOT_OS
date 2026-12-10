@@ -57,7 +57,7 @@ DECLARATION_ALLOWLIST = {
 }
 
 # A whole-line assignment: NAME="..." or NAME="${NAME:-...}"
-_DECLARATION = re.compile(rf"^[A-Za-z_][A-Za-z0-9_]*=")
+_DECLARATION = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 
 
 def _operational_files() -> list[Path]:

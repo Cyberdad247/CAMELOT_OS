@@ -5,12 +5,13 @@ Tests for Excalibur Omarchy Mobile Bridge & Governance Invariants
 """
 
 import pytest
+
 from control_plane.dispatch.excalibur_omarchy_bridge import (
-    ExcaliburOmarchyBridge,
     NODE_RAM_LIMIT_MB,
     TARGET_DEVICE_ID,
     TARGET_GPU,
     TARGET_TAILSCALE_IP,
+    ExcaliburOmarchyBridge,
 )
 from control_plane.security.warp_gate import AlexandriaKeypassVault, WarpGateCryptographicSwitch
 
@@ -26,6 +27,21 @@ def test_bridge_hardware_profile(bridge: ExcaliburOmarchyBridge) -> None:
     assert TARGET_GPU in bridge.profile.gpu
     assert bridge.profile.ram_limit_mb == NODE_RAM_LIMIT_MB
     assert bridge.profile.ram_limit_mb <= 4096  # Global Law 03
+
+
+def test_master_keypass_returns_the_verified_input() -> None:
+    import hashlib
+
+    vault = AlexandriaKeypassVault.__new__(AlexandriaKeypassVault)
+    vault._master_seed = "unit-test-only-seed"
+    vault._cache = {}
+    key = f"WARP-PASS-MASTER-{hashlib.sha256(vault._master_seed.encode()).hexdigest()[:24].upper()}"
+
+    keypass = vault.verify_keypass(key)
+
+    assert keypass is not None
+    assert keypass.forever_access_key == key
+    assert vault.verify_keypass(key + "invalid") is None
 
 
 def test_bridge_keypass_generation(bridge: ExcaliburOmarchyBridge) -> None:
