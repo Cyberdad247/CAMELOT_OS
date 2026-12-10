@@ -2,15 +2,15 @@
 // Interactive B2B Proposal & ROI Calculator (Bifrost Board Edition)
 // Compatible with lucide-react
 
-import React, { useState, MouseEvent } from 'react';
 import {
-  Calculator,
-  ShieldCheck,
   ArrowRight,
-  FileSignature,
-  TrendingUp,
+  Calculator,
   Check,
+  FileSignature,
+  ShieldCheck,
+  TrendingUp,
 } from 'lucide-react';
+import React, { useState, type MouseEvent } from 'react';
 
 export interface InteractiveB2BProposalProps {
   clientName?: string;

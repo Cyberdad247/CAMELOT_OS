@@ -87,6 +87,11 @@ export function isAuthorized(request: NextRequest): boolean {
   // usable without manual cookie minting. Production never takes this branch.
   if (process.env.NODE_ENV !== 'production' && isLocalRequest(request)) return true;
 
+  return isPairedOperator(request);
+}
+
+/** Command authority always requires pairing, including on development loopback. */
+export function isPairedOperator(request: NextRequest): boolean {
   const secret = configuredToken();
   if (secret.length < MIN_TOKEN_LENGTH) return false;
 

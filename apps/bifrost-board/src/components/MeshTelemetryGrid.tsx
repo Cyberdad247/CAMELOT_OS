@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
 import {
-  Network,
-  Radio,
-  ShieldCheck,
-  Cpu,
-  Server,
-  Smartphone,
-  Laptop,
-  RefreshCw,
-  Lock,
   Activity,
   CheckCircle2,
   Clock,
+  Cpu,
+  Laptop,
+  Lock,
+  Network,
+  Radio,
+  RefreshCw,
+  Server,
+  ShieldCheck,
+  Smartphone,
 } from 'lucide-react';
+import React, { useState } from 'react';
 
 export interface MeshNodeItem {
   ip: string;

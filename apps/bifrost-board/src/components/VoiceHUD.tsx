@@ -1,15 +1,15 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  Volume2,
+  MessageSquare,
   Mic,
   MicOff,
-  Radio,
-  Zap,
   Play,
+  Radio,
   RotateCw,
-  MessageSquare,
   ShieldCheck,
+  Volume2,
+  Zap,
 } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 interface VoiceHUDProps {
   gatewayPort?: number;

@@ -2,8 +2,9 @@
 // Holographic Client Oracle (Bifrost Board Edition)
 // Compatible with lucide-react
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Mic, MicOff, Volume2, Sparkles, Send, Activity, Radio } from 'lucide-react';
+import { Activity, Mic, MicOff, Radio, Send, Sparkles, Volume2 } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export interface OracleMessage {
   id: string;

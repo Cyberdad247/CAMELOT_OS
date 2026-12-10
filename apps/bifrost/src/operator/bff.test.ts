@@ -81,16 +81,16 @@ describe('operator BFF', () => {
     });
   });
 
-  it('accepts a manifest-scoped approve decision and returns a lease', async () => {
+  it('does not mint execution authority from demonstration fixtures', async () => {
     const res = await fetch(`${base}/v1/operator/effect-manifests/eff_1/decision`, {
       method: 'POST',
       headers: { 'x-operator-token': 'test-token', 'content-type': 'application/json' },
       body: JSON.stringify({ decision: 'approve', reason: 'evidence verified' }),
     });
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(403);
     const body = (await res.json()) as { status: string; lease?: { leaseId: string } };
-    expect(body.status).toBe('APPROVED');
-    expect(body.lease?.leaseId).toBeTruthy();
+    expect(body.status).toBe('FIXTURE_ONLY');
+    expect(body.lease).toBeUndefined();
   });
 
   it('rejects a decision body with extra command/path fields', async () => {

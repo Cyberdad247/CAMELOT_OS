@@ -2,18 +2,18 @@
 // Omni-Marketing Fulfillment Canvas (Bifrost Board Edition)
 // Compatible with lucide-react
 
-import React, { useState } from 'react';
 import {
+  CheckCircle2,
+  Code,
   GitCommit,
+  Megaphone,
   Play,
   Plus,
-  Settings2,
-  Code,
-  Megaphone,
-  Workflow,
   RefreshCw,
-  CheckCircle2,
+  Settings2,
+  Workflow,
 } from 'lucide-react';
+import React, { useState } from 'react';
 
 export interface NodeData {
   id: string;

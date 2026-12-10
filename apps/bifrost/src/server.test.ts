@@ -16,6 +16,7 @@ let url: string;
 beforeAll(async () => {
   // Bind a dedicated test port (server.ts treats 0 as falsy → use a real one).
   process.env.PORT = '34117';
+  process.env.OPERATOR_SESSION_TOKEN = 'gateway-test-token';
   const mod = await import('./server');
   server = mod.server;
   wss = mod.wss;
@@ -33,6 +34,14 @@ afterAll(async () => {
 });
 
 describe('Bifrost WebSocket gateway', () => {
+  it('rejects anonymous signing requests before processing the body', async () => {
+    const response = await fetch(`${url.replace(/^ws/, 'http')}/api/bifrost/issue`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ actionId: 'KBA_AUDIT_AB' }),
+    });
+    expect(response.status).toBe(401);
+  });
   it('rejects anonymous mesh telemetry requests', async () => {
     const response = await fetch(
       `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/mesh/nodes`,
@@ -56,7 +65,7 @@ describe('Bifrost WebSocket gateway', () => {
   });
 
   it('transmits a STATE_UPDATE with valid metrics on connect', async () => {
-    const ws = new WebSocket(url);
+    const ws = new WebSocket(url, { headers: { 'x-operator-token': 'gateway-test-token' } });
 
     const frame = await new Promise<{ type: string; payload: Record<string, unknown> }>(
       (resolve, reject) => {

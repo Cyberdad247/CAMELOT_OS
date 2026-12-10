@@ -2,8 +2,9 @@
 // Client Oracle Portal (Bifrost Board Edition)
 // Compatible with lucide-react
 
-import React, { useState, useEffect } from 'react';
-import { Mic, MicOff, BarChart3, TrendingUp, ShieldCheck, Zap, Activity, Send } from 'lucide-react';
+import { Activity, BarChart3, Mic, MicOff, Send, ShieldCheck, TrendingUp, Zap } from 'lucide-react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
 export interface ClientMetrics {
   conversions: number;

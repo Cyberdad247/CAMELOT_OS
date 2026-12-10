@@ -2,8 +2,8 @@
 // Tenant Cartridge Manager (Bifrost Board Edition)
 // Compatible with lucide-react
 
+import { CheckCircle2, Cpu, Database, Lock, Plus, Server, X, Zap } from 'lucide-react';
 import React, { useState } from 'react';
-import { Server, Cpu, Database, Plus, X, Lock, CheckCircle2, Zap } from 'lucide-react';
 
 export interface CartridgeDescriptor {
   id: string;

@@ -1,23 +1,23 @@
-import React, { useState, useEffect } from 'react';
 import {
-  Workflow,
+  Activity,
+  Boxes,
+  Check,
   CheckCircle2,
   Circle,
-  Loader2,
-  ShieldCheck,
   Cpu,
-  Layers,
-  Play,
-  Hash,
   FileCode,
-  Terminal,
-  Check,
-  Network,
+  Hash,
+  Layers,
+  Loader2,
   Lock,
-  Boxes,
+  Network,
+  Play,
+  ShieldCheck,
+  Terminal,
+  Workflow,
   Zap,
-  Activity,
 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 
 export interface StageState {
   id: number;

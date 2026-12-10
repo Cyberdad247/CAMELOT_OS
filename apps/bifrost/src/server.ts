@@ -22,6 +22,7 @@ import htmxRouter from './htmx_router';
 import { createOasisRouter } from './oasis_holon_adapter';
 import { createSmsGatewayRouter } from './sms_gateway_adapter';
 import { createFrontierMuseRouter } from './frontier_muse';
+import { OperatorAccess } from './operator-auth';
 
 // WebSocket carrying the heartbeat flag used by the reaper loop below.
 interface LiveSocket extends WebSocket {
@@ -48,7 +49,43 @@ const MAX_WS_PAYLOAD = 16 * 1024;
 
 const app = express();
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, maxPayload: MAX_WS_PAYLOAD });
+const access = new OperatorAccess(
+  process.env.OPERATOR_SESSION_TOKEN ?? '',
+  (process.env.BIFROST_ALLOWED_ORIGINS ?? '').split(',').map((origin) => origin.trim()).filter(Boolean),
+);
+const wss = new WebSocketServer({
+  noServer: true,
+  maxPayload: MAX_WS_PAYLOAD,
+  handleProtocols: (protocols) => protocols.has('camelot.v1') ? 'camelot.v1' : false,
+});
+server.on('upgrade', (req, socket, head) => {
+  const origin = req.headers.origin;
+  const protocols = (req.headers['sec-websocket-protocol'] ?? '').split(',').map((value) => value.trim());
+  const ticket = protocols.find((value) => value.startsWith('camelot-ticket.'))?.slice(15);
+  const header = req.headers['x-operator-token'];
+  const authorized = origin
+    ? protocols.includes('camelot.v1') && Boolean(ticket) && access.consumeTicket(ticket ?? '', origin)
+    : access.authorized(typeof header === 'string' ? header : undefined);
+  if (!authorized) {
+    socket.write('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+    socket.destroy();
+    return;
+  }
+  wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
+});
+
+const requireOperator: express.RequestHandler = (req, res, next) => {
+  if (!access.authorized(req.header('x-operator-token'))) {
+    res.status(401).json({ error: 'UNAUTHORIZED' });
+    return;
+  }
+  const origin = req.header('origin');
+  if (origin && !access.allowedOrigin(origin)) {
+    res.status(403).json({ error: 'ORIGIN_NOT_ALLOWED' });
+    return;
+  }
+  next();
+};
 
 // Microcubic Matrix — each command runs in an isolated worker_threads microcube
 // (Zero Docker). Cubes own DB side effects; this thread owns state + broadcast.
@@ -426,7 +463,15 @@ const IssueBodySchema = z.object({
     ),
 });
 
-app.post('/api/bifrost/issue', issueLimiter, async (req, res) => {
+app.post('/api/bifrost/ws-ticket', requireOperator, issueLimiter, (req, res) => {
+  const origin = req.body?.origin;
+  const ticket = typeof origin === 'string' ? access.issueTicket(origin) : null;
+  if (!ticket) return res.status(403).json({ error: 'TICKET_UNAVAILABLE' });
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json({ ticket, expiresInMs: 30_000 });
+});
+
+app.post('/api/bifrost/issue', requireOperator, issueLimiter, async (req, res) => {
   const parsed = IssueBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: 'INVALID_BODY', issues: parsed.error.issues });
@@ -441,7 +486,7 @@ app.post('/api/bifrost/issue', issueLimiter, async (req, res) => {
   }
 });
 
-app.post('/api/bifrost/hitl', hitlLimiter, async (req, res) => {
+app.post('/api/bifrost/hitl', requireOperator, hitlLimiter, async (req, res) => {
   const actionId = req.header('x-webhook-action');
   const signature = req.header('x-webhook-signature');
   const expiresAtRaw = req.header('x-webhook-expires-at');

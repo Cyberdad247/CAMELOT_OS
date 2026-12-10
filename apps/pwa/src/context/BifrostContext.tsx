@@ -100,8 +100,20 @@ export function BifrostProvider({ children }: { children: React.ReactNode }) {
     let closed = false;
     let reconnectTimer: ReturnType<typeof setTimeout>;
 
-    const connect = () => {
-      const ws = new WebSocket(BIFROST_URL);
+    const connect = async () => {
+      let ticket: string;
+      try {
+        const response = await fetch('/api/bifrost/ws-ticket', { method: 'POST', cache: 'no-store' });
+        if (!response.ok) throw new Error('Operator session unavailable');
+        const body = await response.json();
+        if (typeof body.ticket !== 'string') throw new Error('Invalid upgrade ticket');
+        ticket = body.ticket;
+      } catch {
+        if (!closed) reconnectTimer = setTimeout(connect, 5000);
+        return;
+      }
+      if (closed) return;
+      const ws = new WebSocket(BIFROST_URL, ['camelot.v1', `camelot-ticket.${ticket}`]);
       wsRef.current = ws;
 
       ws.onopen = () => setConnected(true);

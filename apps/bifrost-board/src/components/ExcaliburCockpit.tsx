@@ -1,18 +1,19 @@
-import React, { useState, useRef } from 'react';
 import {
-  Smartphone,
-  Wifi,
   Battery,
-  Zap,
-  Terminal,
-  RotateCw,
-  Power,
   ChevronLeft,
   Circle,
+  Power,
+  RotateCw,
+  Smartphone,
   Square,
+  Terminal,
   Volume2,
   VolumeX,
+  Wifi,
+  Zap,
 } from 'lucide-react';
+import type React from 'react';
+import { useRef, useState } from 'react';
 
 interface ExcaliburDeviceProps {
   tailscaleIp?: string;

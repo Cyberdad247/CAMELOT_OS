@@ -1,5 +1,5 @@
+import { CheckCircle2, Cpu, HardDrive, Layers, Play, Shield, Terminal, Zap } from 'lucide-react';
 import React, { useState } from 'react';
-import { Cpu, Terminal, Zap, Shield, Layers, HardDrive, CheckCircle2, Play } from 'lucide-react';
 
 interface PolyglotEngine {
   id: string;

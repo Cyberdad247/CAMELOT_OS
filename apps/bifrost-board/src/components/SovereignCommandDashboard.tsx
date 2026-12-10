@@ -2,8 +2,8 @@
 // Sovereign Command Dashboard // Invisioned Command Nexus (Bifrost Board Edition)
 // Compatible with lucide-react & framer-motion
 
+import { Activity, Database, Network, ShieldCheck, TrendingUp, Users, Zap } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
-import { Activity, Network, Zap, ShieldCheck, Database, TrendingUp, Users } from 'lucide-react';
 
 export interface SwarmNode {
   id: string;

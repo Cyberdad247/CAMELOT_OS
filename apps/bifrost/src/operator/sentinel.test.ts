@@ -39,6 +39,11 @@ function makeCtx(overrides: Partial<VerifyContext> = {}): VerifyContext {
 }
 
 describe('sentinel decision service', () => {
+  it('rejects a nonce already accepted even if a caller supplies a fresh context', () => {
+    const manifest = makeManifest({ oneTimeNonce: 'replay-cross-context' });
+    expect(verifyManifest(manifest, makeCtx()).approved).toBe(true);
+    expect(verifyManifest(manifest, makeCtx()).approved).toBe(false);
+  });
   it('approves a valid, unexpired manifest with all evidence present', () => {
     const r = verifyManifest(makeManifest(), makeCtx());
     expect(r.approved).toBe(true);
