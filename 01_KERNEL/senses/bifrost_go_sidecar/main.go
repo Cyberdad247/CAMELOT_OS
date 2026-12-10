@@ -272,6 +272,13 @@ func main() {
 		}
 		proxyRequest(w, r, client, cfg, "/agent/dispatch")
 	})
+	repoRoot := detectRepoRoot()
+	cloudBrainResolver := NewCloudBrainResolver(repoRoot)
+	RegisterAuthenticatedCloudBrainVFSRoutes(mux, cloudBrainResolver, cfg)
+	teleportStore := NewTeleportStoreWithResolver(cloudBrainResolver)
+	RegisterAuthenticatedTeleportRoutes(mux, teleportStore, cfg)
+	sirMuseStore := NewSirMuseHandshakeStore(cloudBrainResolver, repoRoot)
+	RegisterAuthenticatedSirMuseRoutes(mux, sirMuseStore, cfg)
 
 	server := &http.Server{
 		Addr:              cfg.BindAddr,

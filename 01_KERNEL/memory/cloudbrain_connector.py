@@ -56,7 +56,7 @@ _NOTEBOOK_UUID_RE = re.compile(
 
 KNIGHT_NOTEBOOKS: Dict[str, str] = {
     # Core Knights (Sovereign_Workspace verified)
-    "SIR_BORIS":           "f7707daa-2d10-4db8-8fda-be4661a27793",
+    "SIR_BORIS":           "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # WorldTree-tethered (rebound from retired f7707daa)
     "SIR_ALEX":            "f490c05e-d8c4-4008-87e1-5f901bf57c6a",
     "SIR_FORGE":           "91c5da8b-e2de-4a56-b7fd-c8b76c00afc7",
     "SIR_SENTINEL":        "07cbb441-f008-424c-820a-85676210be39",
@@ -74,7 +74,7 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "SIR_STITCH":          "0fdccdc1-a1d2-48c2-8948-187398bfbeb5",
     "SIR_ALCHEMIST":       "d6bdd57c-84d2-4e24-bb10-ad1fd179fb04",
     "SIR_RUSTCLAW":        "2b3b6ec3-e020-484d-914d-92241a97ea55",
-    "ANYA_OMEGA":          "32d38906-5ae8-4ecc-b77e-705d12c89f4a",
+    "ANYA_OMEGA":          "140101e0-bc2a-41c8-87c0-cd512f130387",   # Anya Omega: Sovereign Compiler of Camelot-OS (Verified Live)
     "SIR_HERMES":          "5dc31b8d-169d-4d4d-ab90-d12724fca720",
     "HERMES_PRIME":        "28f89cb6-5048-4b5d-9e94-376082d24744",   # hermes_prime_vfs_forge (verified 2026-08-10)
     "HERMES_PRIME_VFS_FORGE": "28f89cb6-5048-4b5d-9e94-376082d24744",# Hermes_prime_vfs_forge CloudBrain Node
@@ -87,7 +87,7 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "SIR_MNEMO":           "8bf3f24e-da2e-45b9-8719-162fcd02a80d",
     # Living System / Project Notebooks
     "LADY_MNEMOSYNE":      "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # World Tree
-    "ANYA_QUANTUM_MANTRA": "219e765a-0c8e-4b66-b356-f277cb441b14",   # Anya Omega: Sovereign Compiler
+    "ANYA_QUANTUM_MANTRA": "140101e0-bc2a-41c8-87c0-cd512f130387",   # Anya Omega: Sovereign Compiler (Verified Live)
     "CAMELOT_V1000":       "8c656cfa-a189-409e-a72d-07692a47f17e",   # Camelot-OS v.1000
     "CAMELOT_MASTER":      "c5544902-cfb4-4864-b28e-1838b69b9814",   # The Camelot-OS Master Construction Codex
     "BIFROST":             "cbbb0c32-3919-4b77-9158-1d9f9ebf359f",   # Bifrost Bridge Architecture
@@ -98,9 +98,9 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "ANTIGRAVITY":         "ab8aa359-2b3b-4bc1-b41f-34979cdc184e",   # Legacy alias for Sir Helios FastMCP
     "KICKBOX":             "8531e6d4-6fc4-428f-a754-b9e9592ac7ff",   # KickBox Audio
     "INSPIRA":             "cadfe67e-7187-472e-8bf4-8a2aded84e4e",   # HiveIDE-aka Inspira
-    "BIO_KINETIC_SWARM":   "93b21c40-10ff-4e89-a212-08f37b1297e1",   # Bio-Kinetic Swarm Node
-    "ANCESTRAL_CHIMERA_RESEARCH_SWARM_PROTOCOL_V400": "ba87d454-9335-4f2f-bf9f-f3845a8c6948", # Ancestral Chimera Research Swarm Protocol v400.0
-    "CHIMERA_RESEARCH_SWARM": "ba87d454-9335-4f2f-bf9f-f3845a8c6948",# Chimera Research Swarm Protocol v400.0 alias
+    "BIO_KINETIC_SWARM":   "cbca130f-f487-4eea-b11e-b2e03efd38d4",   # Living Camelot-OS [NB_11]: Bio-Kinetic Swarm, NullClaw & BASHR Foraging (Verified Live)
+    "ANCESTRAL_CHIMERA_RESEARCH_SWARM_PROTOCOL_V400": "17e08fe2-5db4-4d93-b34c-f4f6c61f1fce", # LIVING — Ancestral Chimera Research Swarm Protocol v400.0 (Verified Live)
+    "CHIMERA_RESEARCH_SWARM": "17e08fe2-5db4-4d93-b34c-f4f6c61f1fce",# LIVING — Ancestral Chimera Research Swarm Protocol v400.0 alias (Verified Live)
     "SIR_GIDEON":          "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # Sir Gideon: Hyperbolic Chamber, Z3 & Gideon Verdict Gate
     "INVISIONED_MARKETING":"e6374819-50ce-41cf-b6b3-99924ca6ab90",   # Invisioned Marketing: Agentic OS and Digital Strategy Dashboard (Verified Live)
     "KNIGHT_STRATEGOS":    "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # Knight Strategos Marketing Assimilation Node
@@ -128,8 +128,9 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "LADY_SPARKLE":        "b6ec57ed-e232-4b9b-9bcf-338b70bc5365",   # Sovereign_Workspace: LADY SPARKLE
     "SIR_VISAGE":          "e41c0c29-a7ba-4bd8-94df-30eb9224f7f8",   # Sovereign_Workspace: SIR VISAGE
     "SIR_MARCUS":          "1c55963f-4a02-4c26-92ed-e087ecfdf8b8",   # Sovereign_Workspace: SIR MARCUS
-    "SIR_KAY":             "7e4a8c12-f9b3-d650-e1a8-c7b2d3e4f5a6",   # Sovereign_Workspace: SIR KAY (Kai Richter: Agentic Architect)
-    "SIR_LUCAS":           "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # WorldTree-tethered: SIR LUCAS (Lukas Müller: Telemetry & Visualization)
+    "SIR_KAY":             "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # WorldTree-tethered: SIR KAY (rebound from placeholder 7e4a8c12)
+    "LUKAS_OMEGA":         "bebdf3e3-bbb0-455b-9c02-1469202baf74",   # Lukas Müller v3.0: The Ultimate Cognitive Forge Persona (Verified Live)
+    "SIR_LUCAS":           "bebdf3e3-bbb0-455b-9c02-1469202baf74",   # Lukas Müller v3.0: Telemetry & Visualization alias (Verified Live)
     "LADY_LAKISHA":        "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # WorldTree-tethered: LADY LAKISHA (Voice OS Sentinel & Intercom Matrix)
     # Target Node Aliases & Specialized Substrates
     "HEADARTWORKS":        "cc426848-2130-437b-aed9-ed1e6515f38d",   # Head Artworks (Sovereign Artisanal Commerce)
@@ -137,7 +138,7 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "LADY_AURELIA":        "cc426848-2130-437b-aed9-ed1e6515f38d",   # Lady Aurelia Ω (Sovereign Olfactory Concierge)
     "MASTER_UI_UX":        "03dc365b-1769-4632-9df3-d763f2bd90a7",   # Mastering Professional UI/UX Design for AI Web Development
     "HIVE_IDE":            "cadfe67e-7187-472e-8bf4-8a2aded84e4e",   # HiveIDE-aka Inspira alias
-    "ANYA":                "32d38906-5ae8-4ecc-b77e-705d12c89f4a",   # Anya Omega alias
+    "ANYA":                "140101e0-bc2a-41c8-87c0-cd512f130387",   # Anya Omega alias (Verified Live)
     "MERLIN":              "af927fde-d7eb-42ee-8c79-51b3e78ef39b",   # Merlin Omega alias
 }
 
@@ -200,6 +201,27 @@ NOTEBOOK_DOMAIN_TAGS: Dict[str, List[str]] = {
     "HIVE_IDE":            ["ide", "developer", "spatial", "workstation", "hive_ide", "ui", "pwa_shell"],
     "ANYA":                ["helm", "gate", "quality", "first_law", "router", "compiler", "sanitization"],
     "MERLIN":              ["reasoning", "got", "tot", "deep_think", "math", "z3", "formal_verification", "dag"],
+    "LUKAS_OMEGA":         ["lukas", "cybertronia", "node_lead", "zig", "disk_guard", "consequence_gate", "pid_governor", "reya_os"],
+    "BIFROST":             ["bifrost", "bridge", "tailscale", "teleport", "sidecar", "go_gateway", "mesh"],
+    "ALPHA_OMEGA":         ["titan_omega", "alpha_omega", "memory_stack", "vault", "graph", "sovereign_core"],
+    "CHIMERA_RESEARCH_SWARM": ["chimera", "research", "swarm", "forage", "lady_apis", "bio_kinetic"],
+    "SIR_OCTAVIAN":        ["octavian", "factory", "wasm", "pty", "metrics", "sandbox", "warden"],
+    "SIR_OPENCLAW":        ["openclaw", "acp", "gateway", "harness", "agent_runtime"],
+    "SIR_OUROBOROS":       ["ouroboros", "ssm", "state_space", "ternary", "recurrence", "rust_engine"],
+    "SIR_LIBERTE":         ["liberte", "sovereignty", "local_first", "foss", "offline"],
+    "SIR_ZEROCLAW":        ["zeroclaw", "memfd", "wasm_pill", "micro_slab", "ipc"],
+    "SIR_NANOBOT":         ["nanobot", "edge", "micro_agent", "swarm", "telemetry"],
+    "SIR_GAWAIN":          ["gawain", "oversight", "compliance", "law_enforcement", "audit"],
+    "SIR_HASHIMOTO":       ["hashimoto", "infrastructure", "provisioning", "immutable", "devops"],
+    "SIR_VALERIAN":        ["valerian", "resilience", "recovery", "stability", "watchdog"],
+    "SIR_AURELIUS":        ["aurelius", "stoic", "strategy", "governance", "reflection"],
+    "SIR_VAELEN":          ["vaelen", "recon", "scouting", "discovery", "indexing"],
+    "SIR_SCAVENGER":       ["scavenger", "cleanup", "gc", "compaction", "storage_hygiene"],
+    "LADY_SPARKLE":        ["sparkle", "polish", "ui_motion", "micro_interactions", "visual_craft"],
+    "SIR_VISAGE":          ["visage", "avatar", "visual_identity", "rendering", "frontend"],
+    "SIR_MARCUS":          ["marcus", "operations", "execution", "discipline", "telemetry"],
+    "SIR_VERITAS":         ["veritas", "truth", "verification", "fact_check", "evidence", "provenance"],
+    "SIR_PROXY":           ["proxy", "cliproxy", "routing", "gateway", "api_bridge", "openai_proxy"],
 }
 
 # ── Scabbard Cartridge CloudBrain Bindings ──────────────────────────────────
@@ -315,7 +337,7 @@ class CloudBrainConnector:
         }
 
     def _sync_open_notebook_local(self, artifact_type: str, title: str, content_str: str) -> None:
-        """Dynamically mirrors local tissue updates to the Open-Notebook local counterpart."""
+        """Dynamically mirrors local tissue updates atomically to the Open-Notebook local counterpart."""
         try:
             entry = {
                 "knight_id": self.knight_id,
@@ -331,15 +353,42 @@ class CloudBrainConnector:
             history: List[Dict[str, Any]] = []
             if self.open_notebook_path.exists():
                 try:
-                    history = json.loads(self.open_notebook_path.read_text(encoding="utf-8"))
+                    loaded = json.loads(self.open_notebook_path.read_text(encoding="utf-8"))
+                    if isinstance(loaded, list):
+                        history = loaded
+                    elif isinstance(loaded, dict):
+                        history = [loaded]
                 except Exception:
                     history = []
             history.insert(0, entry)
-            self.open_notebook_path.write_text(json.dumps(history[:50], indent=2), encoding="utf-8")
+            import tempfile
+            self.open_notebook_path.parent.mkdir(parents=True, exist_ok=True)
+            payload = json.dumps(history[:50], indent=2)
+            fd, tmp_name = tempfile.mkstemp(
+                dir=str(self.open_notebook_path.parent),
+                prefix=f".{self.open_notebook_path.stem}_",
+                suffix=".tmp",
+            )
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(payload)
+                os.replace(tmp_name, self.open_notebook_path)
+            except Exception:
+                try:
+                    os.unlink(tmp_name)
+                except OSError:
+                    pass
+                raise
         except Exception as exc:
             logging.warning(f"[OPEN_NOTEBOOK] Local sync failed for {self.knight_id}: {exc}")
 
-    def push_to_notebook(self, artifact_type: str, content: Any, title: str) -> bool:
+    def push_to_notebook(
+        self,
+        artifact_type: str,
+        content: Any,
+        title: str,
+        skip_local_sync: bool = False,
+    ) -> bool:
         """Push artifact to the Knight's NotebookLM node via SDK priority chain with World Tree tethering."""
         if not self.notebook_id:
             return False
@@ -350,8 +399,9 @@ class CloudBrainConnector:
             else str(content)
         )
 
-        # Mirror artifact dynamically to local Open-Notebook counterpart
-        self._sync_open_notebook_local(artifact_type, title, content_str)
+        # Mirror artifact dynamically to local Open-Notebook counterpart (unless already mirrored by caller)
+        if not skip_local_sync:
+            self._sync_open_notebook_local(artifact_type, title, content_str)
 
         # Priority 1: Real notebooklm-py SDK
         if _NLM_REAL:

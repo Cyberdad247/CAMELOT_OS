@@ -25,11 +25,23 @@ sys.path.insert(0, str(CAMELOT_ROOT / "01_KERNEL"))
 DEFAULT_GRAPHITI_VAULT = CAMELOT_ROOT / "03_VAULT" / "memory" / "graphiti"
 
 
+_KNIGHT_ALIASES: Dict[str, str] = {
+    "SIR_HELIO": "SIR_HELIOS",
+    "HELIOS": "SIR_HELIOS",
+    "HELIO": "SIR_HELIOS",
+    "ANTIGRAVITY": "SIR_HELIOS",
+    "LADY_MNEMOSYNE_\u03a9": "LADY_MNEMOSYNE",
+    "LADY_MNEMOSYNE_OMEGA": "LADY_MNEMOSYNE",
+    "MNEMOSYNE": "LADY_MNEMOSYNE",
+}
+
+
 class KnightGraphitiEngine:
     """Temporal Knowledge Graph engine partitioned per Knight of the Round Table."""
 
     def __init__(self, knight_id: str, vault_dir: Optional[Path] = None):
-        self.knight_id = knight_id.upper()
+        norm = str(knight_id or "").strip().upper()
+        self.knight_id = _KNIGHT_ALIASES.get(norm, norm)
         self.vault_dir = Path(vault_dir) if vault_dir else DEFAULT_GRAPHITI_VAULT
         self.vault_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = self.vault_dir / f"{self.knight_id.lower()}_graphiti.db"

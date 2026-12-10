@@ -106,17 +106,52 @@ class LadyApisConductor:
         """Execute Ancestral Chimera Research Swarm Protocol v400.0 across the horde."""
         return self.engine.execute_chimera_pipeline(objective=objective)
 
+    def forage_global_web(
+        self,
+        topic: str,
+        *,
+        domain_type: Optional[str] = None,
+        recency_minutes: Optional[int] = None,
+        max_urls: int = 5,
+        requester_knight: str = "LADY_APIS",
+        target_notebook: str = "LADY_APIS",
+    ) -> Dict[str, Any]:
+        """Run Lady Apis's FREE-first TinySearch -> TinyFetch foraging pipeline and stage to Research Agency NotebookLM."""
+        from control_plane.infra.research_agency_bridge import forage_and_stage
+
+        return forage_and_stage(
+            topic,
+            domain_type=domain_type,
+            recency_minutes=recency_minutes,
+            max_urls=max_urls,
+            requester_knight=requester_knight,
+            target_notebook=target_notebook,
+        )
+
+    def get_research_agency_status(self) -> Dict[str, Any]:
+        """Return Lady Apis global Research Agency NotebookLM bindings and TinyFish cost-tier status."""
+        from control_plane.infra.research_agency_bridge import global_research_config
+        from control_plane.infra.tinyfish_adapter import adapter_status
+
+        return {
+            "commander": "LADY_APIS",
+            "research_agency": global_research_config(),
+            "tinyfish": adapter_status(),
+        }
+
     def sync_ancestral_chimera_protocol(self) -> Dict[str, Any]:
         """Dynamically synchronize and tether with CloudBrain Node ba87d454-9335-4f2f-bf9f-f3845a8c6948."""
         return {
             "status": "SYNCHRONIZED",
             "protocol": "Ancestral Chimera Research Swarm Protocol v400.0",
             "cloudbrain_node_uuid": "ba87d454-9335-4f2f-bf9f-f3845a8c6948",
+            "lady_apis_notebook_uuid": "378d6049-ffc3-4ed3-a9e7-47ffc5c0ac3f",
             "anchor_tether": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
             "commander": "LADY_APIS",
             "fauna_mapped": list(self.engine.workers.keys()),
             "aegis_shield": "ONLINE",
             "stealth_camouflage": "AES-256-GCM",
+            "web_forager": "TinyFish FREE Cascade (TinySearch + TinyFetch)",
         }
 
     def get_status(self) -> Dict[str, Any]:
