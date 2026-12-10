@@ -24,6 +24,7 @@ import contextlib
 import json
 import logging
 import os
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,9 +35,12 @@ LOG = logging.getLogger("CloudBrainOutbox")
 
 ROOT = Path(__file__).resolve().parent.parent
 VAULT_RUNTIME = ROOT / "03_VAULT" / "runtime_state"
-OUTBOX_FILE = VAULT_RUNTIME / "cloudbrain_outbox.jsonl"
-OUTBOX_DLQ = VAULT_RUNTIME / "cloudbrain_outbox_dlq.jsonl"
-OUTBOX_DRAIN_STATUS = VAULT_RUNTIME / "outbox_drain_status.json"
+LEGACY_OUTBOX_FILE = VAULT_RUNTIME / "cloudbrain_outbox.jsonl"
+VOLATILE_RUNTIME = VAULT_RUNTIME / "volatile"
+OUTBOX_FILE = VOLATILE_RUNTIME / "cloudbrain_outbox.jsonl"
+OUTBOX_DLQ = VOLATILE_RUNTIME / "cloudbrain_outbox_dlq.jsonl"
+OUTBOX_DRAIN_STATUS = VOLATILE_RUNTIME / "outbox_drain_status.json"
+MAX_OUTBOX_BYTES = 16 * 1024 * 1024
 MANIFEST_FILE = VAULT_RUNTIME / "NOTEBOOK_MANIFEST.json"
 
 NOTEBOOKLM_SOURCE_LIMIT = 50
@@ -72,6 +76,17 @@ class CloudBrainOutbox:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.dlq_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock: Optional[asyncio.Lock] = None
+        # Copy once; the tracked legacy spool is retained as historical evidence.
+        # An empty live file is intentional and must never re-import delivered work.
+        if outbox_path is None and not self.path.exists():
+            temporary = self.path.with_name(f"{self.path.name}.import.{uuid4().hex}")
+            with temporary.open("wb") as destination:
+                if LEGACY_OUTBOX_FILE.exists():
+                    with LEGACY_OUTBOX_FILE.open("rb") as source:
+                        shutil.copyfileobj(source, destination)
+                destination.flush()
+                os.fsync(destination.fileno())
+            temporary.replace(self.path)
 
     def _get_async_lock(self) -> asyncio.Lock:
         if self._lock is None:
@@ -100,8 +115,11 @@ class CloudBrainOutbox:
             "retry_count": 0,
             "metadata": metadata or {},
         }
+        line = json.dumps(entry) + "\n"
         with _locked_open(self.path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(entry) + "\n")
+            if os.fstat(f.fileno()).st_size + len(line.encode("utf-8")) > MAX_OUTBOX_BYTES:
+                raise BufferError("outbox capacity reached; drain pending work before retrying")
+            f.write(line)
         LOG.info(f"[OUTBOX] Enqueued {item_type} '{title}' for {knight_id}")
         return entry
 
@@ -170,7 +188,12 @@ class CloudBrainOutbox:
                     else:
                         # Move to dead-letter queue after 5 retries
                         with _locked_open(self.dlq_path, "a", encoding="utf-8") as dlq:
-                            dlq.write(json.dumps(item) + "\n")
+                            line = json.dumps(item) + "\n"
+                            if os.fstat(dlq.fileno()).st_size + len(line.encode("utf-8")) > MAX_OUTBOX_BYTES:
+                                remaining.append(item)
+                                LOG.error("[OUTBOX] Dead-letter capacity reached; retaining pending item")
+                            else:
+                                dlq.write(line)
 
             # Atomically rewrite outbox with remaining pending items via temp file swap
             temp_path = self.path.with_name(f"{self.path.name}.tmp.{uuid4().hex[:8]}")

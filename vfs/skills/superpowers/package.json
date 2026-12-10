@@ -4,20 +4,9 @@
   "description": "Superpowers skills and runtime bootstrap for coding agents",
   "type": "module",
   "main": ".opencode/plugins/superpowers.js",
-  "keywords": [
-    "pi-package",
-    "skills",
-    "tdd",
-    "debugging",
-    "collaboration",
-    "workflow"
-  ],
+  "keywords": ["pi-package", "skills", "tdd", "debugging", "collaboration", "workflow"],
   "pi": {
-    "extensions": [
-      "./.pi/extensions/superpowers.ts"
-    ],
-    "skills": [
-      "./skills"
-    ]
+    "extensions": ["./.pi/extensions/superpowers.ts"],
+    "skills": ["./skills"]
   }
 }
