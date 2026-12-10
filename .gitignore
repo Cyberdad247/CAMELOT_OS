@@ -403,3 +403,6 @@ data/audit_remediation/
 # Runtime state is regenerable machine state (tissues, snapshots, telemetry).
 # Provenance ledgers live OUTSIDE this tree and remain tracked.
 03_VAULT/runtime_state/
+
+# Zig build cache (multi-MB compiler objects, never source)
+**/.zig-cache/
