@@ -1,0 +1,59 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), camera=(self)"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/hybrid/(.*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "credentialless"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/orb",
+      "destination": "/orb/index.html"
+    },
+    {
+      "source": "/orb/",
+      "destination": "/orb/index.html"
+    },
+    {
+      "source": "/hybrid",
+      "destination": "/hybrid/index.html"
+    },
+    {
+      "source": "/hybrid/",
+      "destination": "/hybrid/index.html"
+    },
+    {
+      "source": "/htmx",
+      "destination": "/hybrid/index.html"
+    },
+    {
+      "source": "/((?!api/|orb/|hybrid/|assets/|manifest\\.json|sw\\.js).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
