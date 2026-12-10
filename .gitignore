@@ -50,6 +50,12 @@ data/.pytest_temp/
 03_VAULT/runtime_state/inference_receipts/
 03_VAULT/runtime_state/ravenry_mail/
 03_VAULT/runtime_state/*.pid
+03_VAULT/runtime_state/tinyfish_quota.json
+03_VAULT/runtime_state/open_notebook/research_agency_intake/
+03_VAULT/runtime_state/open_notebook/routed_sources/
+03_VAULT/runtime_state/open_notebook/mnemosyne_routing_ledger.json
+03_VAULT/runtime_state/open_notebook/research_agency_manifest.json
+apps/excalibur-cmd-1/data/
 03_VAULT/firnflow/
 *.pid
 
@@ -382,3 +388,18 @@ CAMELOT_DefenseGrid_Quarantine/
 # Live Warp Gate keypasses (Zero-Trust Law 04 — never version runtime keypasses)
 03_VAULT/security/warp_gates/keypasses.json
 
+# Audit evidence and preserved working-tree snapshots are local runtime data.
+data/audit_remediation/
+03_VAULT/runtime_state/volatile/
+
+
+# Glass Fabric telemetry (delta log + KAREN audit journal, volatile by design)
+03_VAULT/runtime_state/telemetry/graph_deltas*.jsonl
+03_VAULT/runtime_state/telemetry/archive/
+03_VAULT/runtime_state/telemetry/karen_audit/
+03_VAULT/runtime_state/glass_karen_state.json
+03_VAULT/runtime_state/glass_fabric_latest.json
+
+# Runtime state is regenerable machine state (tissues, snapshots, telemetry).
+# Provenance ledgers live OUTSIDE this tree and remain tracked.
+03_VAULT/runtime_state/

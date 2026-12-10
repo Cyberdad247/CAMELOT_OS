@@ -1,8 +1,0 @@
-{
-  "artifact": "verification.json",
-  "path": "03_VAULT\\runtime_state\\missions\\test-factory-pipeline\\verification.json",
-  "sha256": "010ff532883d550693e20cc87f7e5e2e14c94c8ae820421eba691760c7e9c1a0",
-  "bytes": 560,
-  "written_at": "2026-10-14T23:21:52Z",
-  "receipt_no": 4
-}

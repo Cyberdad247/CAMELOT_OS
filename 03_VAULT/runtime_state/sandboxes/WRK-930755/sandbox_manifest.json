@@ -1,9 +1,0 @@
-{
-  "schema": "camelot-sandbox/1",
-  "worker_id": "WRK-930755",
-  "knight_id": "MERLIN_\u03a9",
-  "vfs_root": "vfs://worldtree/knights/MERLIN_\u03a9/sandbox/WRK-930755",
-  "max_memory_mb": 350.0,
-  "cpu_quota_pct": 60.0,
-  "created_at": "2026-09-21T10:22:29.966078+00:00"
-}
