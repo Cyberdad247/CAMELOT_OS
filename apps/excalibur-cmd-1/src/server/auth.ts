@@ -1,6 +1,6 @@
-import { Router, Request, Response } from 'express';
-import { z } from 'zod';
 import crypto from 'crypto';
+import { type Request, type Response, Router } from 'express';
+import { z } from 'zod';
 
 export const authRouter = Router();
 

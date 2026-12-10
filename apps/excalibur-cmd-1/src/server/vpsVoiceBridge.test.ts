@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
 import express from 'express';
-import { vpsVoiceBridgeRouter, SOVEREIGN_VOICE_PERSONAS } from './vpsVoiceBridge';
+import { describe, expect, it } from 'vitest';
+import { SOVEREIGN_VOICE_PERSONAS, vpsVoiceBridgeRouter } from './vpsVoiceBridge';
 
 describe('Excalibur VPS Camelot-OS Hub & Voice Bridge Router', () => {
   const app = express();
@@ -42,7 +42,7 @@ describe('Excalibur VPS Camelot-OS Hub & Voice Bridge Router', () => {
     expect(res.body.routes).toContain('/htmx/excalibur');
   });
 
-  it('returns all 6 sovereign voice personas with distinct styles and engines', async () => {
+  it('returns all 7 sovereign voice personas with distinct styles and engines', async () => {
     const res = await new Promise<{ status: number; body: any[] }>((resolve) => {
       const server = app.listen(0, async () => {
         const addr = server.address();
@@ -54,9 +54,11 @@ describe('Excalibur VPS Camelot-OS Hub & Voice Bridge Router', () => {
     });
 
     expect(res.status).toBe(200);
-    expect(res.body.length).toBe(6);
+    expect(res.body.length).toBe(SOVEREIGN_VOICE_PERSONAS.length);
+    expect(res.body.length).toBe(7);
 
     const ids = res.body.map((p) => p.id);
+    expect(ids).toContain('hermes-prime');
     expect(ids).toContain('sir-helios');
     expect(ids).toContain('merlin-omega');
     expect(ids).toContain('anya-omega');

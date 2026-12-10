@@ -1,11 +1,17 @@
-import { Shield, Clock, Activity, Cpu, HardDrive } from 'lucide-react';
+import { Activity, Clock, Cpu, HardDrive, Shield, Terminal } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { TelemetryData } from '../types';
-import { MicroSparkline } from './telemetry/MicroSparkline';
-import { MicroPingBadge } from './telemetry/MicroPingBadge';
+import type { TelemetryData } from '../types';
 import { MicroFPSMeter } from './telemetry/MicroFPSMeter';
+import { MicroPingBadge } from './telemetry/MicroPingBadge';
+import { MicroSparkline } from './telemetry/MicroSparkline';
 
-export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null }) {
+export function TelemetryHeader({
+  telemetry,
+  onOpenCommandVisor,
+}: {
+  telemetry: TelemetryData | null;
+  onOpenCommandVisor?: () => void;
+}) {
   const [time, setTime] = useState(new Date().toLocaleTimeString());
   const [ramHistory, setRamHistory] = useState<number[]>([1200, 1280, 1340, 1380, 1420]);
 
@@ -26,7 +32,6 @@ export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null
 
   return (
     <header
-      role="banner"
       aria-label="System Telemetry Visor"
       className="h-16 border-b border-[#D4AF37] bg-[#050510]/95 backdrop-blur-md sticky top-0 z-50 flex items-center justify-between px-3 sm:px-6 relative shadow-[0_4px_20px_rgba(75,0,130,0.4)]"
     >
@@ -54,7 +59,7 @@ export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null
 
         {/* 4GB Strict Boundary Pill */}
         <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono border border-[#4B0082] px-2 py-0.5 bg-black/60 text-[#F1EFF4]/80">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           4GB RAM STRICT
         </span>
 
@@ -70,7 +75,7 @@ export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null
           <HardDrive
             className={`w-3.5 h-3.5 shrink-0 ${isHighRam ? 'text-[#DE4258] animate-pulse' : 'text-[#D4AF37]'}`}
           />
-          <div className="flex flex-col">
+          <div className="flex flex-col" aria-live="polite" aria-atomic="true">
             <div className="flex items-center gap-1.5 text-[11px]">
               <span className="text-[#D4AF37] font-bold">RAM:</span>
               <span className={isHighRam ? 'text-[#DE4258] font-bold' : 'text-[#F1EFF4]'}>
@@ -114,6 +119,30 @@ export function TelemetryHeader({ telemetry }: { telemetry: TelemetryData | null
         <div className="hidden md:block">
           <MicroFPSMeter targetFps={120} />
         </div>
+
+        {/* Excalibur V2 Sovereign Surface */}
+        <a
+          href="/v2/"
+          aria-label="Open Excalibur V2 Sovereign Bifrost Command Center"
+          className="hidden sm:inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 border border-[#00F0FF]/40 bg-black/60 hover:border-[#00F0FF] hover:bg-[#00F0FF]/10 text-[#00F0FF] rounded text-[11px] font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+          title="Open Excalibur V2 Sovereign Bifrost Command Center"
+        >
+          <span>EXCALIBUR V2 →</span>
+        </a>
+
+        {/* Sovereign Command Visor Trigger (Cmd+K / //) */}
+        {onOpenCommandVisor && (
+          <button
+            type="button"
+            onClick={onOpenCommandVisor}
+            aria-label="Open Sovereign Command Visor"
+            className="hidden sm:inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 border border-[#D4AF37]/40 bg-black/60 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 text-[#D4AF37] rounded text-[11px] font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            title="Open Sovereign Command Visor (Ctrl+K or //)"
+          >
+            <Terminal className="w-3.5 h-3.5" />
+            <span>{'// CMD+K'}</span>
+          </button>
+        )}
 
         <div className="flex items-center gap-1.5 text-[#F1EFF4] text-xs opacity-90">
           <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />

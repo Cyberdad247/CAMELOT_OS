@@ -1,6 +1,6 @@
-import { Router, Request, Response, NextFunction } from 'express';
+import { type NextFunction, type Request, type Response, Router } from 'express';
 import { z } from 'zod';
-import { NodeRecord } from '../types';
+import type { NodeRecord } from '../types';
 
 export const registryRouter = Router();
 
@@ -16,7 +16,7 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
 };
 
 // In-memory registry, initialized with canonical Sovereign Tailscale Mesh
-let nodes: Map<string, NodeRecord> = new Map([
+const nodes: Map<string, NodeRecord> = new Map([
   [
     'vps-camelot-hub',
     {
@@ -66,15 +66,39 @@ let nodes: Map<string, NodeRecord> = new Map([
     },
   ],
   [
-    'fothers-camelot',
+    'fathers-camelot',
     {
-      id: 'fothers-camelot',
-      name: 'Fothers Sovereign Node',
+      id: 'fathers-camelot',
+      name: 'Fathers Camelot Sovereign Node',
       status: 'online',
-      ip: '100.121.48.50',
+      ip: '100.121.48.49',
       load: 6.2,
       lastSeen: Date.now(),
       coordinates: { x: 50, y: 35 },
+    },
+  ],
+  [
+    'rt7-titan-5g',
+    {
+      id: 'rt7-titan-5g',
+      name: 'RT7 Titan 5G Rugged Sentinel',
+      status: 'online',
+      ip: '100.75.1.91',
+      load: 4.5,
+      lastSeen: Date.now(),
+      coordinates: { x: -55, y: 45 },
+    },
+  ],
+  [
+    'vashawn-fs-s24',
+    {
+      id: 'vashawn-fs-s24',
+      name: 'Galaxy S24 Mobile Sentinel',
+      status: 'online',
+      ip: '100.91.129.2',
+      load: 5.5,
+      lastSeen: Date.now(),
+      coordinates: { x: -20, y: 55 },
     },
   ],
   [
@@ -150,8 +174,19 @@ registryRouter.get('/:id', (req, res) => {
 registryRouter.post('/', (req, res) => {
   try {
     const payload = nodeSchema.parse(req.body);
+    const coordinates =
+      payload.coordinates &&
+      typeof payload.coordinates.x === 'number' &&
+      typeof payload.coordinates.y === 'number'
+        ? { x: payload.coordinates.x, y: payload.coordinates.y }
+        : undefined;
     const newNode: NodeRecord = {
-      ...payload,
+      id: payload.id!,
+      name: payload.name!,
+      status: payload.status!,
+      ip: payload.ip!,
+      load: payload.load!,
+      coordinates,
       lastSeen: Date.now(),
     };
     nodes.set(newNode.id, newNode);
@@ -174,9 +209,19 @@ registryRouter.put('/:id', (req, res) => {
     const payload = partialSchema.parse(req.body);
 
     const existing = nodes.get(targetId)!;
-    const updated = {
-      ...existing,
-      ...payload,
+    const nextCoordinates =
+      payload.coordinates &&
+      typeof payload.coordinates.x === 'number' &&
+      typeof payload.coordinates.y === 'number'
+        ? { x: payload.coordinates.x, y: payload.coordinates.y }
+        : existing.coordinates;
+    const updated: NodeRecord = {
+      id: existing.id,
+      name: payload.name ?? existing.name,
+      status: payload.status ?? existing.status,
+      ip: payload.ip ?? existing.ip,
+      load: payload.load ?? existing.load,
+      coordinates: nextCoordinates,
       lastSeen: Date.now(),
     };
 
