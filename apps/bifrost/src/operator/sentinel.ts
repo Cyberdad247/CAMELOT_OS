@@ -58,10 +58,15 @@ export function verifyManifest(manifest: EffectManifest, ctx: VerifyContext): Ve
   }
   if (ctx.gideonVerdict !== 'pass') reasons.push('gideon_verdict_not_pass');
   if (!ctx.vfsEvidenceOk) reasons.push('vfs_evidence_not_ok');
-  if (ctx.seenNonces.has(manifest.oneTimeNonce)) reasons.push('nonce_replayed');
+  // Replay protection must not depend on the caller's context: a fresh
+  // `seenNonces` Set per request would let any caller replay a one-time nonce.
+  // The module registry is authoritative; ctx.seenNonces stays an extra check.
+  const taskNonces = seenNonceRegistry.get(manifest.taskId) ?? new Set<string>();
+  if (ctx.seenNonces.has(manifest.oneTimeNonce) || taskNonces.has(manifest.oneTimeNonce)) {
+    reasons.push('nonce_replayed');
+  }
 
   if (reasons.length === 0) {
-    const taskNonces = seenNonceRegistry.get(manifest.taskId) ?? new Set<string>();
     taskNonces.add(manifest.oneTimeNonce);
     seenNonceRegistry.set(manifest.taskId, taskNonces);
   }

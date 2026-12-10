@@ -313,6 +313,16 @@ export function createOperatorBff(deps: OperatorBffDeps): Router {
       return res.status(200).json({ status: 'DENIED', manifestId, envelope });
     }
 
+    // This BFF keeps no manifest store, so every approve request is backed by a
+    // fabricated demonstration manifest. Minting a lease from one would confer
+    // real execution authority on fixture data (design §9), so refuse outright.
+    if (process.env.OPERATOR_FIXTURE_TASK) {
+      return res.status(403).json({
+        status: 'FIXTURE_ONLY',
+        reasons: ['fixture_manifests_cannot_mint_authority'],
+      });
+    }
+
     const manifest: EffectManifest = {
       schemaVersion: 'effect-manifest/1',
       manifestId,
