@@ -1,0 +1,41 @@
+{
+  "protocolVersion": "forge-law/v1",
+  "title": "Audit remediation bootstrap verification",
+  "targetRoot": ".",
+  "risk": { "level": "high" },
+  "operations": [
+    {
+      "id": "bootstrap-contract-tests",
+      "type": "run_check",
+      "dependsOn": [],
+      "argv": [".venv/Scripts/python.exe", "-m", "pytest", "tests/test_forge_law.py", "tests/test_approval_grants.py", "-q", "-o", "addopts=", "-p", "no:cacheprovider"],
+      "cwd": ".",
+      "timeoutSeconds": 300
+    },
+    {
+      "id": "typecheck",
+      "type": "run_check",
+      "dependsOn": ["bootstrap-contract-tests"],
+      "argv": ["npm.cmd", "run", "typecheck"],
+      "cwd": ".",
+      "timeoutSeconds": 900
+    },
+    {
+      "id": "node-tests",
+      "type": "run_check",
+      "dependsOn": ["typecheck"],
+      "argv": ["npm.cmd", "test", "--", "--maxWorkers=1", "--minWorkers=1"],
+      "cwd": ".",
+      "timeoutSeconds": 900
+    },
+    {
+      "id": "build",
+      "type": "build",
+      "dependsOn": ["node-tests"],
+      "argv": ["npm.cmd", "run", "build"],
+      "cwd": ".",
+      "timeoutSeconds": 900
+    }
+  ],
+  "verification": ["bootstrap-contract-tests", "typecheck", "node-tests", "build"]
+}
