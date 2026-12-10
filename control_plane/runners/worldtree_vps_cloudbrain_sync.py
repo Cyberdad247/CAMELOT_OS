@@ -79,6 +79,9 @@ TS_IP_BOUND_PORTS = {8095}
 
 VPS_SSH_TARGET = f"root@{VPS_PUBLIC_IP}"
 VPS_DEPLOY_DIR = "/opt/camelot-ecosystem"
+# The deploy dir is an artifact drop, not necessarily a checkout. These are the
+# known hub checkouts to fall back to when resolving the deployed commit.
+VPS_GIT_DIR_CANDIDATES = ("/opt/camelot-vps",)
 
 # HTTP health endpoints. Historical note: the original tissue carried
 # worldtree_http_status / bifrost_health_status but as hardcoded 200s
@@ -163,9 +166,17 @@ def _ssh_tcp_probe(host: str, port: int, timeout: float = 2.0) -> bool:
 def _ssh_commit_probe(
     target: str, workdir: str, timeout: float = 8.0
 ) -> Tuple[Optional[str], Optional[str]]:
-    """Return (sha, subject) from a live `git rev-parse` on the VPS, or (None, None)."""
+    """Return (sha, subject) from a live `git rev-parse` on the VPS, or (None, None).
+
+    The deploy directory is an artifact drop, so probing it directly yields no
+    SHA and the tissue would silently keep a stale short one. Try it first, then
+    the known hub checkouts, and only accept a real full SHA.
+    """
+    dirs = [workdir, *VPS_GIT_DIR_CANDIDATES]
+    quoted = " ".join(f"'{d}'" for d in dict.fromkeys(dirs))
     remote = (
-        f"cd {workdir} && git rev-parse HEAD && git log -1 --format=%s"
+        f'for d in {quoted}; do if [ -d "$d/.git" ]; then cd "$d" || continue; '
+        'git rev-parse HEAD && git log -1 --format=%s && exit 0; fi; done; exit 1'
     )
     try:
         proc = subprocess.run(

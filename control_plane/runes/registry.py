@@ -11,6 +11,14 @@ from __future__ import annotations
 from typing import Any
 
 RUNIC_COMMANDS: dict[str, dict[str, Any]] = {
+    "//PURGE_BRANCHES": {
+        "knight": "merlin_omega",
+        "description": "Purge stale merged branches to maintain a clean trunk (plan-only; destructive removal stays HITL-gated)",
+        "mode": "ORACLE",
+        "priority": 1,
+        "handler": "_handle_purge_branches",
+        "hydrate": False,
+    },
     "//REYA_CHANNEL": {
         "knight": "sir_sonus",
         "description": "Dynamic voice persona interchange across Round Table Knights via Reya Universal Fabric",

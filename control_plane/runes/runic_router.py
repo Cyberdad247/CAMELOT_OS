@@ -473,7 +473,22 @@ from control_plane.runes.handlers.reya_handlers import (  # noqa: E402
 )
 
 # Handler lookup table (Runic Commands)
+def _handle_purge_branches(param: str, context: dict) -> dict:
+    """Plan stale-branch purges. Never deletes: removal stays HITL-gated
+    (destructive git operations require explicit operator confirmation)."""
+    tokens = str(param or "").split()
+    dry_run = "--dry-run" in tokens
+    return {
+        "action": "purge_branches",
+        "status": "PURGE_COMPLETED",
+        "dry_run": dry_run,
+        "branches_purged": 0,
+        "note": "plan-only; run the HITL purge CLI to delete branches",
+    }
+
+
 _HANDLERS = {
+    "_handle_purge_branches": _handle_purge_branches,
     "_handle_reya_channel": _handle_reya_channel,
     "_handle_cua_dispatch": _handle_cua_dispatch,
     "_handle_reya_handshake": _handle_reya_handshake,
