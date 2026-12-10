@@ -6,7 +6,7 @@
 
 'use client';
 
-import React, { useState, MouseEvent } from 'react';
+import React, { useState, type MouseEvent } from 'react';
 
 export interface InteractiveB2BProposalProps {
   clientName?: string;

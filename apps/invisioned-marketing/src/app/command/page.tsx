@@ -1,5 +1,5 @@
 import { SovereignCommandDashboard } from '@/components/SovereignCommandDashboard';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Swarm Command Nexus | Invisioned Marketing Inc.',

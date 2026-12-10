@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
 import ProgressiveVideoGateway from '@/components/ProgressiveVideoGateway';
+import type React from 'react';
+import { useState } from 'react';
 
 /**
  * HEAD ARTWORKS // PIECE 2: SENSORY HERO & LADY AURELIA CONCIERGE INGRESS

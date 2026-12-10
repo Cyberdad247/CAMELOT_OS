@@ -3,13 +3,13 @@
 export const dynamic = 'force-dynamic';
 
 import React, { useState } from 'react';
-import { MidasLeadCapture } from '../components/MidasLeadCapture';
-import { SovereignCommandDashboard } from '../components/SovereignCommandDashboard';
-import { InteractiveB2BProposal } from '../components/InteractiveB2BProposal';
-import { TenantCartridgeManager } from '../components/TenantCartridgeManager';
-import { OmniFulfillmentCanvas } from '../components/OmniFulfillmentCanvas';
-import { HolographicClientOracle } from '../components/HolographicClientOracle';
 import { ClientOraclePortal } from '../components/ClientOraclePortal';
+import { HolographicClientOracle } from '../components/HolographicClientOracle';
+import { InteractiveB2BProposal } from '../components/InteractiveB2BProposal';
+import { MidasLeadCapture } from '../components/MidasLeadCapture';
+import { OmniFulfillmentCanvas } from '../components/OmniFulfillmentCanvas';
+import { SovereignCommandDashboard } from '../components/SovereignCommandDashboard';
+import { TenantCartridgeManager } from '../components/TenantCartridgeManager';
 import { WebGpuNeuralAccelerator } from '../components/WebGpuNeuralAccelerator';
 
 type ModuleTab =

@@ -1,6 +1,10 @@
-import type { Config } from 'tailwindcss';
+// SPDX-License-Identifier: MIT
 
-const config: Config = {
+// Single Tailwind theme source for invisioned-marketing (Tailwind v4 loads
+// this via `@config` in globals.css; v4 cannot load a `.ts` config, so the
+// previous `tailwind.config.ts` is superseded by this file).
+/** @type {import('tailwindcss').Config} */
+module.exports = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -29,5 +33,3 @@ const config: Config = {
   },
   plugins: [],
 };
-
-export default config;

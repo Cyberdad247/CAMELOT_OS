@@ -1,5 +1,5 @@
 import { InteractiveB2BProposal } from '@/components/InteractiveB2BProposal';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Interactive B2B Proposal | Invisioned Marketing Inc.',

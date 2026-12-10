@@ -1,6 +1,6 @@
+import crypto from 'node:crypto';
 // SPDX-License-Identifier: MIT
 import { promises as fs } from 'node:fs';
-import crypto from 'node:crypto';
 import { type NextRequest, NextResponse } from 'next/server';
 import {
   escapeHtml,

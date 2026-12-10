@@ -1,5 +1,5 @@
 import { OmniFulfillmentCanvas } from '@/components/OmniFulfillmentCanvas';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Omni-Fulfillment Canvas | Invisioned Marketing Inc.',

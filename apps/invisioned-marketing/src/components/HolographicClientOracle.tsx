@@ -6,8 +6,9 @@
 
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { SOVEREIGN_PERSONAS, VoicePersona } from '../lib/voiceInferenceLayer';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { SOVEREIGN_PERSONAS, type VoicePersona } from '../lib/voiceInferenceLayer';
 
 export interface OracleMessage {
   id: string;

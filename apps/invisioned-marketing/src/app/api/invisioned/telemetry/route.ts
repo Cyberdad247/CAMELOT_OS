@@ -1,6 +1,6 @@
+import os from 'node:os';
 // SPDX-License-Identifier: MIT
 import { NextResponse } from 'next/server';
-import os from 'node:os';
 
 interface AgentStatus {
   id: string;

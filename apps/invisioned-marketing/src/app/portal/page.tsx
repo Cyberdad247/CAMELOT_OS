@@ -1,6 +1,6 @@
 import { ClientOraclePortal } from '@/components/ClientOraclePortal';
 import { HolographicClientOracle } from '@/components/HolographicClientOracle';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'VIP Client Lounge & Voice Oracle | Invisioned Marketing Inc.',

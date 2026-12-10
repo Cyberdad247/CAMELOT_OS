@@ -1,5 +1,5 @@
 import { MidasLeadCapture } from '@/components/MidasLeadCapture';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Inbound Intake Funnel | Invisioned Marketing Inc.',

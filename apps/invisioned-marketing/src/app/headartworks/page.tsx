@@ -2,19 +2,19 @@
 
 export const dynamic = 'force-dynamic';
 
-import React, { useState, useEffect } from 'react';
-import SovereignHeader from '@/components/SovereignHeader';
-import SensoryHeroGateway from '@/components/SensoryHeroGateway';
 import CraftTaxonomyBento from '@/components/CraftTaxonomyBento';
-import SensoryShelfGlider from '@/components/SensoryShelfGlider';
 import FounderLedgerBento from '@/components/FounderLedgerBento';
 import HeadLightsBundleEngine from '@/components/HeadLightsBundleEngine';
-import ShopByRitualBento from '@/components/ShopByRitualBento';
-import PuritySaponificationBento from '@/components/PuritySaponificationBento';
-import SensoryCartDrawer from '@/components/SensoryCartDrawer';
-import ScentJourneyFinder from '@/components/ScentJourneyFinder';
 import PhoenixGrimoire from '@/components/PhoenixGrimoire';
+import PuritySaponificationBento from '@/components/PuritySaponificationBento';
+import ScentJourneyFinder from '@/components/ScentJourneyFinder';
+import SensoryCartDrawer from '@/components/SensoryCartDrawer';
+import SensoryHeroGateway from '@/components/SensoryHeroGateway';
+import SensoryShelfGlider from '@/components/SensoryShelfGlider';
+import ShopByRitualBento from '@/components/ShopByRitualBento';
 import SovereignFooter from '@/components/SovereignFooter';
+import SovereignHeader from '@/components/SovereignHeader';
+import React, { useState, useEffect } from 'react';
 
 interface Stockist {
   name: string;
