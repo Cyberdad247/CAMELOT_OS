@@ -11,14 +11,35 @@ Write-Host "==========================================================" -Foregro
 $envVars = @{
     "OPENAI_API_BASE"        = "https://api.chatanywhere.org/v1"
     "OPENAI_BASE_URL"        = "https://api.chatanywhere.org/v1"
-    "OPENAI_API_KEY"         = "sk-a76oLgZdMNOVTRfPWJzim1j4HO6XNJHFyHMUr7lDqWx7gbq2"
     "CHATANYWHERE_API_BASE"  = "https://api.chatanywhere.org/v1"
-    "CHATANYWHERE_API_KEY"   = "sk-a76oLgZdMNOVTRfPWJzim1j4HO6XNJHFyHMUr7lDqWx7gbq2"
     "OPENCODEX_URL"          = "http://127.0.0.1:10100"
     "NINE_ROUTER_URL"        = "http://127.0.0.1:8079"
     "BITROUTER_URL"          = "http://127.0.0.1:8077"
     "OMNIROUTE_URL"          = "http://127.0.0.1:20128/v1"
     "CLAUDE_CODE_ROUTER_URL" = "http://127.0.0.1:8079"
+}
+
+# Secrets are referenced from .env.local / live environment - never hard-coded (HITL scrub 2026-12-11)
+$envLocalFile = "C:\Users\vizio\CAMELOT_OS\.env.local"
+$secretKeys = @("OPENAI_API_KEY", "CHATANYWHERE_API_KEY")
+if (Test-Path $envLocalFile) {
+    Get-Content $envLocalFile | ForEach-Object {
+        if ($_ -match '^\s*([^#=]+)=(.*)$') {
+            $k = $matches[1].Trim()
+            $v = $matches[2].Trim()
+            if (($k -eq "OPENAI_API_KEY" -or $k -eq "CHATANYWHERE_API_KEY") -and $v) {
+                $envVars[$k] = $v
+            }
+        }
+    }
+}
+foreach ($secretKey in $secretKeys) {
+    if (-not $envVars.Contains($secretKey)) {
+        $existing = [Environment]::GetEnvironmentVariable($secretKey, "User")
+        if (-not $existing) { $existing = [Environment]::GetEnvironmentVariable($secretKey, "Process") }
+        if ($existing) { $envVars[$secretKey] = $existing }
+        else { Write-Host "[WARN] $secretKey not found in .env.local or environment - left unset (add it there, never in this script)" -ForegroundColor Yellow }
+    }
 }
 
 foreach ($key in $envVars.Keys) {
@@ -52,9 +73,8 @@ $meshHeader
 # Auto-injected by SIR_HELIOS = Omega_Anti_Gravity_2.0
 `$env:OPENAI_API_BASE       = "https://api.chatanywhere.org/v1"
 `$env:OPENAI_BASE_URL       = "https://api.chatanywhere.org/v1"
-`$env:OPENAI_API_KEY        = "sk-a76oLgZdMNOVTRfPWJzim1j4HO6XNJHFyHMUr7lDqWx7gbq2"
+`# OPENAI_API_KEY / CHATANYWHERE_API_KEY persist as User env vars (set by this script from .env.local) - never stored here (HITL scrub 2026-12-11)
 `$env:CHATANYWHERE_API_BASE = "https://api.chatanywhere.org/v1"
-`$env:CHATANYWHERE_API_KEY  = "sk-a76oLgZdMNOVTRfPWJzim1j4HO6XNJHFyHMUr7lDqWx7gbq2"
 `$env:OPENCODEX_URL         = "http://127.0.0.1:10100"
 `$env:NINE_ROUTER_URL       = "http://127.0.0.1:8079"
 `$env:BITROUTER_URL         = "http://127.0.0.1:8077"

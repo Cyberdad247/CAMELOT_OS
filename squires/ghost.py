@@ -34,6 +34,12 @@ _MOCK_VALUE_MARKERS = (
 )
 
 
+# Inline-test assertions that a detector CATCHES a marker are fixtures, not live
+# secrets (e.g. Rust `assert!(contains_secret("-----BEGIN RSA PRIVATE KEY-----"))`
+# inside src/ unit tests, which sit outside any /test/ path).
+_TEST_ASSERT_MARKERS = ("assert!(", "assert_eq!(", "assert_ne!(")
+
+
 def _is_readable_constant(value: str) -> bool:
     """True when a generic_token match is a human-readable identifier, not an
     opaque credential.
@@ -129,6 +135,7 @@ def triage(records: Iterable[FileRecord]) -> GhostReport:
                     is_test_file
                     or is_template_path
                     or any(h in haystack for h in _MOCK_VALUE_MARKERS)
+                    or any(a in line_text for a in _TEST_ASSERT_MARKERS)
                 )
                 if is_mock:
                     report.flags.append(GhostFlag(

@@ -139,7 +139,12 @@ export async function executeHeadLightsEditCheckout(
       ? "/api/storefront/graphql"
       : "https://headartwork.myshopify.com/api/2024-01/graphql.json";
 
-  const publicToken = "4c9d92134a81b3ce9830591e1d09ad4a"; // Public Storefront Token (Read/Cart Scope)
+  // Public Storefront Token (Read/Cart Scope) - read from build env, never committed (HITL scrub 2026-12-11).
+  // Unset -> empty header -> API rejects -> deterministic fallback cart below.
+  const publicToken =
+    typeof process !== "undefined"
+      ? process.env.NEXT_PUBLIC_HEADARTWORKS_SHOPIFY_STOREFRONT_TOKEN ?? ""
+      : "";
 
   try {
     const res = await fetch(storefrontEndpoint, {

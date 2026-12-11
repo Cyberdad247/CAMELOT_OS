@@ -1,5 +1,5 @@
 # CLARITY_CORE Colony Report
-**Generated:** 2026-09-27 02:53 UTC
+**Generated:** 2026-12-11 21:58 UTC
 **Root:** `C:\Users\vizio\CAMELOT_OS`
 
 ---
@@ -8,21 +8,21 @@
 
 | Metric | Value |
 |--------|-------|
-| Files scanned | 11,954 |
-| Total lines | 2,501,327 |
-| Symbols indexed | 30,631 |
+| Files scanned | 15,835 |
+| Total lines | 2,819,828 |
+| Symbols indexed | 32,915 |
 | Risk Score | 100.0 / 100 |
 | Risk Label | **CRITICAL** |
 | HITL Required | Yes ⚠️ |
 
 ## Findings
 
-- 19 potential secret(s) detected — CRITICAL
-- 29 large file(s) (>500 KB) found
-- 221 TODO/FIXME markers — technical debt accumulation
-- 2274 duplicate file(s) detected
-- 38 unused imports (dead code)
-- Large codebase: 2,501,327 lines — context management critical
+- 9 potential secret(s) detected — CRITICAL
+- 30 large file(s) (>500 KB) found
+- 284 TODO/FIXME markers — technical debt accumulation
+- 526 duplicate file(s) detected
+- 58 unused imports (dead code)
+- Large codebase: 2,819,828 lines — context management critical
 
 ## Recommendations
 
@@ -37,59 +37,49 @@
 
 | Category | Count |
 |----------|-------|
-| Secrets (critical) | 19 |
-| Warnings | 102 |
-| Info | 490 |
+| Secrets (critical) | 9 |
+| Warnings | 72 |
+| Info | 521 |
 
 ### Critical Flags
 
 - `02_FORGE/apps/lux11/firebase-applet-config.json:4` — secret: google_api_key: AIza...Zw4M
 - `02_FORGE/PORTAL_CORE/Modal/morgana/local_modal.toml:3` — secret: generic_token: secr...iL3'
+- `03_VAULT/credentials/chatanywhere.json:4` — secret: openai_key: sk-a...gbq2
 - `03_VAULT/credentials/identity_mirror/claude.json:1` — secret: anthropic_key: sk-a...5wAA
 - `03_VAULT/credentials/identity_mirror/claude.json:1` — secret: anthropic_key: sk-a...cgAA
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:795` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:796` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:846` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:847` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:872` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:873` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:898` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:899` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:924` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:925` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:1163` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:1164` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:1282` — secret: private_key: ----...----
-- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:1283` — secret: private_key: ----...----
+- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:807` — secret: private_key: ----...----
+- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c0_discovery.json:808` — secret: private_key: ----...----
+- `03_VAULT/runtime_state/consolidation/mbc-v1/evidence/c3_manual_review.txt:13` — secret: generic_token: API_...KEY"
 - `deploy/multivoice-router/firebase-applet-config.json:4` — secret: google_api_key: AIza...Zw4M
 
 ## SWEEP Report
 
 | Category | Count |
 |----------|-------|
-| Duplicate Content | 2274 |
-| Unused Import | 38 |
-| Unreferenced File | 311 |
+| Duplicate Content | 526 |
+| Unused Import | 58 |
+| Unreferenced File | 303 |
 
 ## Language Breakdown
 
 | Extension | Files |
 |-----------|-------|
-| `.json` | 3246 |
-| `.md` | 2964 |
-| `.py` | 2915 |
-| `.ts` | 1098 |
-| `.tsx` | 425 |
-| `.yaml` | 220 |
-| `.js` | 210 |
-| `.sh` | 179 |
-| `.rs` | 152 |
-| `.go` | 143 |
+| `.md` | 6332 |
+| `.py` | 3133 |
+| `.json` | 3045 |
+| `.ts` | 1225 |
+| `.tsx` | 538 |
+| `.yaml` | 248 |
+| `.js` | 233 |
+| `.rs` | 231 |
+| `.sh` | 199 |
+| `.go` | 163 |
+| `.txt` | 119 |
+| `.toml` | 101 |
 | `.c` | 88 |
 | `.h` | 88 |
-| `.txt` | 83 |
-| `.toml` | 75 |
-| `.ps1` | 37 |
+| `.ps1` | 57 |
 
 ## Symbol Index (Top 30)
 
@@ -126,7 +116,7 @@
 | `stream_avatar_faculty` | function | `excalibur_controller.py` | 739 |
 | `health` | function | `excalibur_controller.py` | 750 |
 
-*...and 30601 more symbols in full index.*
+*...and 32885 more symbols in full index.*
 
 ---
 

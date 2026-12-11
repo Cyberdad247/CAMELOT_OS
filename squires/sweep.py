@@ -1,6 +1,7 @@
 """SWEEP squire — dead code & orphan file detection."""
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from typing import Iterable

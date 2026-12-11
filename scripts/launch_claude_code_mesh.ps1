@@ -35,7 +35,7 @@ if (Test-Path $envFile) {
 switch ($TargetRouter) {
     "chatanywhere" {
         $env:OPENAI_BASE_URL = "https://api.chatanywhere.org/v1"
-        $env:OPENAI_API_KEY = "sk-a76oLgZdMNOVTRfPWJzim1j4HO6XNJHFyHMUr7lDqWx7gbq2"
+        if (-not $env:OPENAI_API_KEY) { throw "OPENAI_API_KEY missing - .env.local must define it (secrets are never stored in scripts)" }
         $env:ANTHROPIC_BASE_URL = "http://127.0.0.1:8080/v1"
         Write-Host "--> Wired to ChatAnywhere Global Proxy ($env:OPENAI_BASE_URL)" -ForegroundColor Magenta
     }

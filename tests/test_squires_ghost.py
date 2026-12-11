@@ -79,6 +79,22 @@ def test_multiline_pem_private_key_is_critical(tmp_path):
     assert any(f.kind == "secret" and "private_key" in f.detail for f in report.critical)
 
 
+def test_rust_inline_assert_pem_marker_is_mock(tmp_path):
+    """A src/ unit-test asserting the detector catches a PEM marker is a fixture.
+
+    Regression: crates/camelot-edge-mcp/src/lib.rs keeps detection-coverage
+    assertions inline in src/, outside any /test/ path, and must not be
+    classified as a live critical secret.
+    """
+    report = _triage(
+        tmp_path,
+        "lib.rs",
+        '    assert!(contains_secret("-----BEGIN RSA PRIVATE KEY-----"));\n',
+    )
+    assert not report.critical, "assertion fixture must not be critical"
+    assert any(f.kind == "mock_secret" for f in report.flags)
+
+
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
