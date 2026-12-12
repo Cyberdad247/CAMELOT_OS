@@ -9375,3 +9375,19 @@ line 2] | HYDRATED |
 - **Verification performed**:
   - `pytest tests/test_squires_ghost.py (17 passed); pytest tests/test_headartworks_webmcp_gauntlet.py (11 passed); PS Parser PARSE OK x2; scoped ghost re-scan 0 criticals on 4 scrubbed files; colony triage . --json -> criticals 19->9 all untracked, root colony_report.md written via Sentinel approval`
 - **Tag**: security
+| 2026-12-11T23:30:10.016460+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-11T23:30:10.019862+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-11T23:30:11.481212+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-11T23:30:11.485884+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-12T05:30:33.046749+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-12T05:30:33.051342+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-12T05:30:34.301565+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-12T05:30:34.304664+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-12T11:30:07.303016+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-12T11:30:07.305851+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-12T11:30:08.825507+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-12T11:30:08.826195+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-12T17:30:13.111066+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-12T17:30:13.113451+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-12T17:30:15.105986+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-12T17:30:15.106565+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
