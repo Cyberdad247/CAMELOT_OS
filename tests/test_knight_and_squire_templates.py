@@ -19,7 +19,6 @@ import json
 from pathlib import Path
 
 import jsonschema
-import pytest
 
 CAMELOT_HOME = Path(__file__).resolve().parent.parent
 

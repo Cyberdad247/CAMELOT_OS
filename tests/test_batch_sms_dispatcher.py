@@ -3,18 +3,13 @@
 Tests for Carrier-Safe Batch SMS Dispatcher (control_plane/mesh/batch_sms_dispatcher.py)
 """
 
-import json
-import os
 import tempfile
-import time
 from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 
 from control_plane.mesh.batch_sms_dispatcher import (
-    BatchJob,
-    BatchRecipient,
     BatchSmsDispatcher,
     render_template,
 )

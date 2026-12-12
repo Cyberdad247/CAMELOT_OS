@@ -470,7 +470,7 @@ class InboundSmsRouter:
                     queue_if_offline=True,
                 )
                 reply_sent = bool(res.get("success") or res.get("queued"))
-            except Exception as e:
+            except Exception:
                 reply_sent = False
 
         # 9. Inscribe audit trail
@@ -536,7 +536,7 @@ class InboundSmsRouter:
                 return f"[HERMES REACH] Notice: {err_msg[:90]}"
             else:
                 return f"[HERMES REACH ⚡ SIR MUSE]\nDispatched to Hermes Prime: '{query_str[:40]}'. Handshake: BONDED."
-        except Exception as exc:
+        except Exception:
             return (
                 f"[HERMES REACH ⚡ SIR MUSE]\n"
                 f"🤝 Architectural Link: S26 Mobile ↔ VPS Hub [BONDED]\n"

@@ -4,8 +4,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from squires.tokenpress import MAGIC_ZLIB, MAGIC_ZSTD, SquireTokenPress
 
 

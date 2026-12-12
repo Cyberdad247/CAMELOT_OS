@@ -1221,7 +1221,7 @@ router.get('/minerva', (_req, res) => {
       <meta charset="UTF-8">
       <title>Camelot-OS :: Project Minerva Scientific Research Cockpit</title>
       <script src="https://cdn.tailwindcss.com"></script>
-      <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+      <script src="https://unpkg.com/htmx.org@2.0.11"></script>
       <style>
         body { background-color: #050811; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }

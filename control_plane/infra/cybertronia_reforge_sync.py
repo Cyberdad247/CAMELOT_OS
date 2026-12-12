@@ -30,8 +30,10 @@ from control_plane.infra.hub_transport import (
     DEFAULT_HUB_BIFROST_URL,
     DEFAULT_HUB_MESH_URL,
     drain_offline_outbox,
-    http_request as _http,
     probe_hub,
+)
+from control_plane.infra.hub_transport import (
+    http_request as _http,
 )
 from control_plane.infra.native_core import call_native
 

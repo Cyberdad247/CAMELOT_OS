@@ -16,11 +16,7 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-import pytest
-import yaml
-
 from scripts.doc_check import (
-    is_path_waived,
     load_waivers,
     parse_front_matter,
     validate_canonical_home,

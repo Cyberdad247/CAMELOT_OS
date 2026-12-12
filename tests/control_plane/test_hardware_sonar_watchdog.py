@@ -10,7 +10,6 @@ from pathlib import Path
 import pytest
 
 from control_plane.monitoring.hardware_sonar_watchdog import (
-    CANONICAL_VFS_ANCHORS,
     HardwareSonarWatchdog,
     SonarEchoReport,
 )

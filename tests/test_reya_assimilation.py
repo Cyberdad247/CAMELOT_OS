@@ -17,8 +17,6 @@ import importlib.util
 import json
 from pathlib import Path
 
-import pytest
-
 from control_plane.runes.runic_router import route_rune
 
 CAMELOT_HOME = Path(__file__).resolve().parent.parent

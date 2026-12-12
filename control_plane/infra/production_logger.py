@@ -17,7 +17,6 @@ import json
 import logging
 import os
 import re
-import sys
 from datetime import datetime, timezone
 from logging.handlers import RotatingFileHandler
 from pathlib import Path

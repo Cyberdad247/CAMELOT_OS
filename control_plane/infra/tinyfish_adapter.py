@@ -23,7 +23,6 @@ import sys
 from typing import Any, Callable
 
 from control_plane.infra.tinyfish_policy import (  # re-exported public surface
-    DEFAULT_MAX_DAILY_AGENT_STEPS,
     DEFAULT_MAX_STEPS,
     DEFAULT_SYNC_TIMEOUT_S,
     MAX_FETCH_BATCH_URLS,
@@ -35,7 +34,6 @@ from control_plane.infra.tinyfish_policy import (  # re-exported public surface
     record_free_usage,
     resolve_binary,
     sanitize_payload,
-    sanitize_untrusted_web,
     validate_output_schema,
 )
 

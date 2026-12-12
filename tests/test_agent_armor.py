@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from control_plane.infra.agent_armor import AgentArmor, ArmorVerdict, SecurityViolationError
+from control_plane.infra.agent_armor import AgentArmor, SecurityViolationError
 
 
 def test_agent_armor_benign_commands_pass():

@@ -1,5 +1,4 @@
 import json
-import os
 
 from token_bucket import TokenBucket
 

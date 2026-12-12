@@ -11,10 +11,8 @@ import io
 import wave
 from pathlib import Path
 
-import pytest
-
-from control_plane.multivoice_bridge import MultivoiceBridge, parse_metrics, render_panel
-from control_plane.voice.sanotts_provider import SanoTTSProvider, SanoVoiceTelemetry
+from control_plane.multivoice_bridge import MultivoiceBridge, render_panel
+from control_plane.voice.sanotts_provider import SanoTTSProvider
 
 
 def test_sanotts_provider_initialization_and_metadata():

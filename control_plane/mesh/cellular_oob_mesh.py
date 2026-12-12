@@ -23,7 +23,6 @@ import base64
 import binascii
 import enum
 import struct
-import time
 from dataclasses import dataclass
 
 MAGIC_BYTE = 0xCA

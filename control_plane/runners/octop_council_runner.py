@@ -13,11 +13,8 @@ Assimilated from Cyberdad247/Octop:
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
-import json
 import logging
-import os
 import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone

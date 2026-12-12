@@ -9,19 +9,14 @@ Unit and integration tests for vMAX 3.1 & CloudBrain Assimilation Pipeline:
   5. Strict RAM ceiling boundaries (4 GB Node / 8 GB Server / 256 MB Arthur)
 """
 
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import pytest
-
 from control_plane.assimilation.compendium_mutator import (
-    CompendiumMutationResult,
     MasterCompendiumMutator,
 )
 from control_plane.assimilation.vmax_plane_router import (
     DL_TO_VKG_MAPPING,
-    KNIGHT_PLANE_AFFINITY,
     DocumentationLayer,
     RuntimePlane,
     VMAXPlaneRouter,

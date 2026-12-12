@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import time
@@ -588,3 +589,82 @@ def test_boot_vps_fabric_watchdog_opt_in(monkeypatch, tmp_path) -> None:
     ok, msg = boot_sequence.boot_vps_fabric_watchdog(tmp_path)
     assert ok is True and "PID=777" in msg
     assert "--watch" in seen["cmd"]
+
+
+# ---------------------------------------------------------------------------
+# Quick-boot cache reuse: symbiotic sweep and graft freshness probe
+# ---------------------------------------------------------------------------
+
+
+def _symbiotic_artifact(root: Path, payload: dict, *, age_s: float = 0.0) -> Path:
+    path = root / "03_VAULT" / "runtime_state" / "symbiotic_maintenance_latest.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    if age_s:
+        stamp = time.time() - age_s
+        os.utime(path, (stamp, stamp))
+    return path
+
+
+def test_symbiotic_quick_boot_reuses_fresh_artifact(tmp_path: Path, monkeypatch) -> None:
+    from control_plane.infra import symbiotic_maintenance as sm
+
+    monkeypatch.delenv("CAMELOT_SYMBIOTIC_DISABLE", raising=False)
+    monkeypatch.delenv("CAMELOT_SYMBIOTIC_FORCE", raising=False)
+    monkeypatch.setenv("CAMELOT_SYMBIOTIC_MIN_INTERVAL_S", "900")
+    _symbiotic_artifact(tmp_path, {"status": "OK", "duration_ms": 7052})
+
+    ok, msg = sm.boot_symbiotic_maintenance(tmp_path, quick=True)
+
+    assert ok is True
+    assert "cached" in msg
+
+
+def test_symbiotic_cache_ignores_stale_or_error_artifact(tmp_path: Path) -> None:
+    from control_plane.infra import symbiotic_maintenance as sm
+
+    _symbiotic_artifact(tmp_path, {"status": "OK"}, age_s=5000)
+    assert sm._recent_symbiotic_result(tmp_path, max_age_s=900) is None
+
+    _symbiotic_artifact(tmp_path, {"status": "ERROR"})
+    assert sm._recent_symbiotic_result(tmp_path, max_age_s=999_999) is None
+
+
+def test_graft_cheap_staleness_compares_graph_age_to_commit_age(
+    tmp_path: Path, monkeypatch
+) -> None:
+    manifest = tmp_path / "graft" / "manifest.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("{}", encoding="utf-8")
+    now = time.time()
+    commit_age = {"s": 7200}
+
+    def fake_run(cmd, **kwargs):
+        return subprocess.CompletedProcess(
+            cmd, 0, stdout=str(int(now - commit_age["s"])), stderr=""
+        )
+
+    monkeypatch.setattr(boot_sequence.subprocess, "run", fake_run)
+
+    # Graph built now, newest commit 2h old -> graph is ahead, in sync.
+    ok, msg = boot_sequence._graft_staleness(tmp_path)
+    assert ok is True and "in sync" in msg
+
+    # Graph built 2h ago and a commit landed 60s ago -> graph is behind, stale.
+    stale = now - 7200
+    os.utime(manifest, (stale, stale))
+    commit_age["s"] = 60
+    ok, msg = boot_sequence._graft_staleness(tmp_path)
+    assert ok is False and "stale" in msg
+
+
+def test_boot_graft_graph_defaults_to_cheap_probe(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("CAMELOT_GRAFT_CHECK_TIMEOUT", raising=False)
+    monkeypatch.setattr(
+        boot_sequence.shutil, "which", lambda name: "graft" if name == "graft" else None
+    )
+
+    ok, msg = boot_sequence.boot_graft_graph(tmp_path)
+
+    assert ok is True
+    assert "cheap" in msg

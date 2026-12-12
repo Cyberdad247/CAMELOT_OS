@@ -11,6 +11,7 @@ job. These tests are local, fast, and focused on the wrapper.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -147,6 +148,115 @@ def test_boot_vfs_preflight_handles_missing_catalog_root(
         assert "GO" in msg
     else:
         assert "error" in msg.lower() or "REJECT" in msg
+
+
+# ---------------------------------------------------------------------------
+# Quick-boot cache: reuse a fresh GO manifest instead of re-running the catalog
+# ---------------------------------------------------------------------------
+
+
+def _seed_go_manifest(home: Path, *, halt: str = "continue") -> Path:
+    """Write a manifest that matches the synthetic catalog (as a real run would)."""
+    from control_plane.preflight.runner import (
+        _spec_text_for_hash,
+        compute_catalog_hash_from_text,
+        load_catalog,
+    )
+
+    specs = load_catalog(home / "vfs" / "checks")
+    catalog_hash = compute_catalog_hash_from_text(
+        "\n".join(_spec_text_for_hash(spec) for spec in specs)
+    )
+    run_dir = (
+        home / "03_VAULT" / "runtime_state" / "preflight" / "2026-01-01T00-00-00"
+    )
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "_manifest.json").write_text(
+        json.dumps(
+            {
+                "run_id": "preflight-seeded",
+                "catalog_hash": catalog_hash,
+                "halt_decision": halt,
+                "checks_passed": len(specs),
+                "checks_total": len(specs),
+                "checks_failed": 0,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return run_dir
+
+
+def _run_dir_names(home: Path) -> list[str]:
+    root = home / "03_VAULT" / "runtime_state" / "preflight"
+    return sorted(entry.name for entry in root.iterdir() if entry.is_dir())
+
+
+def test_boot_vfs_preflight_quick_reuses_fresh_go_manifest(
+    home_with_catalog: Path, monkeypatch
+) -> None:
+    """quick=True with a fresh matching GO manifest skips the catalog run."""
+    monkeypatch.delenv("CAMELOT_PREFLIGHT_FORCE", raising=False)
+    monkeypatch.setenv("CAMELOT_PREFLIGHT_MIN_INTERVAL_S", "900")
+    _seed_go_manifest(home_with_catalog)
+    before = _run_dir_names(home_with_catalog)
+
+    ok, msg = boot_vfs_preflight(home_with_catalog, quick=True)
+
+    assert ok is True
+    assert "cached" in msg
+    assert _run_dir_names(home_with_catalog) == before  # no new run dir
+
+
+def test_boot_vfs_preflight_full_boot_never_uses_cache(
+    home_with_catalog: Path, monkeypatch
+) -> None:
+    """Full/interactive boots always stratify for real."""
+    monkeypatch.delenv("CAMELOT_PREFLIGHT_FORCE", raising=False)
+    _seed_go_manifest(home_with_catalog)
+
+    ok, msg = boot_vfs_preflight(home_with_catalog)
+
+    assert ok is True
+    assert "cached" not in msg
+
+
+def test_boot_vfs_preflight_strict_mode_ignores_cache(
+    home_with_catalog: Path, monkeypatch
+) -> None:
+    """Graduated (strict) mode must never serve a cached verdict."""
+    from control_plane.preflight.state import GraduationFlag
+
+    monkeypatch.delenv("CAMELOT_PREFLIGHT_FORCE", raising=False)
+    GraduationFlag(home_with_catalog / "03_VAULT" / "runtime_state").graduate()
+    _seed_go_manifest(home_with_catalog)
+
+    _ok, msg = boot_vfs_preflight(home_with_catalog, quick=True)
+
+    assert "cached" not in msg
+
+
+def test_boot_vfs_preflight_force_env_bypasses_cache(
+    home_with_catalog: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("CAMELOT_PREFLIGHT_FORCE", "1")
+    _seed_go_manifest(home_with_catalog)
+
+    _ok, msg = boot_vfs_preflight(home_with_catalog, quick=True)
+
+    assert "cached" not in msg
+
+
+def test_boot_vfs_preflight_cache_ignores_block_boot_manifest(
+    home_with_catalog: Path, monkeypatch
+) -> None:
+    """A block_boot manifest must fall through to a real run, never cache."""
+    monkeypatch.delenv("CAMELOT_PREFLIGHT_FORCE", raising=False)
+    _seed_go_manifest(home_with_catalog, halt="block_boot")
+
+    _ok, msg = boot_vfs_preflight(home_with_catalog, quick=True)
+
+    assert "cached" not in msg
 
 
 def test_summarize_manifest_format() -> None:

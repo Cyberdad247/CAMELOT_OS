@@ -19,13 +19,10 @@ from control_plane.security.action_approval_matrix import (
 from control_plane.security.effect_idempotency_governor import (
     EffectIdempotencyGovernor,
     ReplayStatus,
-    compute_effect_digest,
-    compute_tool_idempotency_key,
     stable_json_value,
 )
 from control_plane.security.web_ssrf_scythe import (
     SSRFSecurityViolation,
-    WebSSRFValidator,
     assert_safe_web_url,
     is_ip_address_prohibited,
 )

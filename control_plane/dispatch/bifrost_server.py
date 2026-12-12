@@ -130,8 +130,8 @@ def _board_html() -> str:
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><title>Bifrost Intelligence Board</title>
-<script src="https://unpkg.com/htmx.org@2.0.3"></script>
-<script src="https://unpkg.com/htmx-ext-sse@2.2.2/sse.js"></script>
+<script src="https://unpkg.com/htmx.org@2.0.11"></script>
+<script src="https://unpkg.com/htmx-ext-sse@2.2.4/sse.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   body {{ background:#0a0a0a; color:#e5e5e5; font-family:ui-monospace,monospace; }}

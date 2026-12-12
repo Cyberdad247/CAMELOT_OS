@@ -263,15 +263,92 @@ class TailscaleMeshSentinel:
         return False
 
 
+_ADB_REPAIR_STAMP_REL = Path("03_VAULT") / "runtime_state" / "tailscale_adb_repair.stamp"
+_ADB_REPAIR_MIN_INTERVAL_S = 60.0
+_ADB_REPAIR_ENV = "CAMELOT_TAILSCALE_ADB_REPAIR"
+
+
+def _adb_repair_enabled() -> bool:
+    return os.environ.get(_ADB_REPAIR_ENV, "1").strip().lower() not in {
+        "0", "false", "no", "off",
+    }
+
+
+def dispatch_adb_repair(
+    home: Path, *, min_interval_s: float = _ADB_REPAIR_MIN_INTERVAL_S
+) -> str:
+    """Fire-and-forget ADB wireless repair (never blocks the boot path).
+
+    The repair is two `adb connect` attempts with 2s timeouts (~4s measured),
+    and it cannot change the health verdict this phase reports — waiting for it
+    only lengthened the *serial* boot stage by ~4s per boot. It now runs as a
+    detached child of the same module's CLI, throttled by a stamp file so
+    repeated boots do not stack repair children. `CAMELOT_TAILSCALE_ADB_REPAIR=0`
+    disables the dispatch entirely.
+    """
+    if not _adb_repair_enabled():
+        return f"adb repair disabled ({_ADB_REPAIR_ENV}=0)"
+    stamp = home / _ADB_REPAIR_STAMP_REL
+    try:
+        age_s = time.time() - stamp.stat().st_mtime
+        if age_s < min_interval_s:
+            return f"adb repair throttled (last dispatch {int(age_s)}s ago)"
+    except OSError:
+        pass
+    kwargs: Dict[str, Any] = {
+        "cwd": str(home),
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.DEVNULL,
+        "stdin": subprocess.DEVNULL,
+        "close_fds": True,
+    }
+    if platform.system() == "Windows":
+        kwargs["creationflags"] = (
+            getattr(subprocess, "DETACHED_PROCESS", 0x00000008)
+            | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x00000200)
+            | getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+        )
+    else:
+        kwargs["start_new_session"] = True
+    try:
+        proc = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "control_plane.infra.tailscale_mesh_sentinel",
+                "--reconnect",
+            ],
+            **kwargs,
+        )
+    except OSError as exc:
+        return f"adb repair dispatch failed ({type(exc).__name__})"
+    try:
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.write_text(datetime.now(timezone.utc).isoformat(), encoding="utf-8")
+    except OSError:
+        pass
+    return f"adb repair dispatched pid={proc.pid}"
+
+
 def boot_tailscale_sentinel(home: Path) -> Tuple[bool, str]:
-    """Boot phase function for Camelot-OS sequencer (bin/awaken.py)."""
+    """Boot phase function for Camelot-OS sequencer (bin/awaken.py).
+
+    Measures mesh health and reports it; the ADB/always-on repair is dispatched
+    detached (see dispatch_adb_repair) so boot never waits ~4s on it.
+    """
     try:
         sentinel = TailscaleMeshSentinel(home)
         report = sentinel.assess_mesh_health()
-        sentinel.ensure_adb_connected()
+        try:
+            repair_msg = dispatch_adb_repair(home)
+        except Exception as exc:  # repair is best-effort, never a phase failure
+            repair_msg = f"adb repair unavailable ({type(exc).__name__})"
         active = report.active_routing_path
         status = report.overall_status
-        return True, f"Always-On Mesh Sentinel [{status}] — Active Path: {active}"
+        return (
+            True,
+            f"Always-On Mesh Sentinel [{status}] — Active Path: {active}; {repair_msg}",
+        )
     except Exception as exc:
         return False, f"Tailscale Sentinel offline: {exc}"
 

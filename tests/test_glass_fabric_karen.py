@@ -12,11 +12,12 @@ from pathlib import Path
 
 import pytest
 
-from control_plane.infra import boot_sequence, glass_fabric_karen as karen_mod
+from control_plane.infra import boot_sequence
+from control_plane.infra import glass_fabric_karen as karen_mod
 from control_plane.infra.delta_paths import (
     graph_deltas_path,
-    karen_audit_dir,
     karen_artifact_path,
+    karen_audit_dir,
     karen_fold_state_path,
 )
 

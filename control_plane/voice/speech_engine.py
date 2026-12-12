@@ -24,8 +24,6 @@ from __future__ import annotations
 __version__ = "10001.00-CYBERTRONIA"
 
 import asyncio
-import base64
-import json
 import math
 import os
 import struct

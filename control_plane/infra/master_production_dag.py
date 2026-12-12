@@ -29,7 +29,6 @@ from typing import Any, Dict, List, Optional
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
-from control_plane.infra.agent_armor import AgentArmor
 from control_plane.infra.bifrost_mesh_bridge import BifrostMeshBridge
 from control_plane.infra.process_governor import BareMetalProcessGovernor
 from control_plane.infra.sovereign_verification_dag import Node03_MemoryVFS

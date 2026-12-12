@@ -15,6 +15,7 @@ Each repository owns its own licensing; foreign trees are never scanned.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -100,6 +101,31 @@ def _gitlink_dirs(repo_root: Path | None) -> set[str]:
     return links
 
 
+_CACHE_REL = Path("03_VAULT") / "runtime_state" / "preflight" / "license_scan_cache.json"
+
+
+def _load_cache(path: Path | None) -> dict[str, list]:
+    if path is None:
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _save_cache(path: Path | None, entries: dict[str, list]) -> None:
+    if path is None:
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(entries), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
 def scan(roots: list[Path]) -> list[Path]:
     """Return source files (non-skipped ext) missing a recognized marker.
 
@@ -112,6 +138,13 @@ def scan(roots: list[Path]) -> list[Path]:
     flagged: list[Path] = []
     repo_root = _repo_root(roots)
     gitlinks = _gitlink_dirs(repo_root)
+    # Per-file verdict cache keyed on (mtime_ns, size): this scan is the single
+    # most expensive boot check (~25s of a 27s preflight under load) because it
+    # reads the head of every source file. Steady state only re-reads files
+    # that actually changed.
+    cache_path = (repo_root / _CACHE_REL) if repo_root is not None else None
+    cache = _load_cache(cache_path)
+    cache_dirty = False
     for root in roots:
         if not root.exists():
             continue
@@ -143,15 +176,38 @@ def scan(roots: list[Path]) -> list[Path]:
                 if fp.suffix.lower() in SKIP_EXTS:
                     continue
                 try:
-                    head_bytes = fp.read_bytes()[:4096]
+                    stat = fp.stat()
                 except OSError:
                     continue
-                if _looks_binary(head_bytes):
-                    continue
-                head = head_bytes.decode("utf-8", errors="ignore")
-                if any(rx.search(head) for rx in SPDX_PATTERNS):
+                key = str(fp)
+                cached = cache.get(key)
+                if (
+                    isinstance(cached, list)
+                    and len(cached) == 3
+                    and cached[0] == stat.st_mtime_ns
+                    and cached[1] == stat.st_size
+                ):
+                    missing_marker = bool(cached[2])
+                else:
+                    missing_marker = False
+                    try:
+                        head_bytes = fp.read_bytes()[:4096]
+                    except OSError:
+                        continue
+                    if not _looks_binary(head_bytes):
+                        head = head_bytes.decode("utf-8", errors="ignore")
+                        missing_marker = not any(
+                            rx.search(head) for rx in SPDX_PATTERNS
+                        )
+                    cache[key] = [stat.st_mtime_ns, stat.st_size, 1 if missing_marker else 0]
+                    cache_dirty = True
+                if not missing_marker:
                     continue
                 flagged.append(fp)
                 if len(flagged) >= MAX_FLAGGED:
+                    if cache_dirty:
+                        _save_cache(cache_path, cache)
                     return flagged
+    if cache_dirty:
+        _save_cache(cache_path, cache)
     return flagged

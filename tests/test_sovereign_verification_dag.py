@@ -5,7 +5,6 @@ End-to-End Test Suite for Sovereign System Verification DAG.
 Tests topological execution, gate enforcement, error handling, and DAG hash generation.
 """
 
-import pytest
 
 from control_plane.infra.sovereign_verification_dag import (
     Node01_HardwareScarcity,

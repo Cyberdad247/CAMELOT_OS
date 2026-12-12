@@ -4,8 +4,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from squires.uma_sentry import FleetMemoryBalance, OffloadPlan, SquireUMASentry
 
 

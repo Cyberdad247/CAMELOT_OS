@@ -10,7 +10,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 from control_plane.quantization.frontier_compressor import (
     AttentionEvictionState,

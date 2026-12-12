@@ -13,7 +13,7 @@ from control_plane.dispatch.excalibur_omarchy_bridge import (
     TARGET_TAILSCALE_IP,
     ExcaliburOmarchyBridge,
 )
-from control_plane.security.warp_gate import AlexandriaKeypassVault, WarpGateCryptographicSwitch
+from control_plane.security.warp_gate import AlexandriaKeypassVault
 
 
 @pytest.fixture

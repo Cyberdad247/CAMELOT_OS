@@ -3,7 +3,6 @@
 Tests for Mobile Sentinel Watchdog (control_plane/mesh/sentinel_watchdog.py)
 """
 
-import json
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock

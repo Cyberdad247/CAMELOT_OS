@@ -1,9 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Invisioned Marketing Inc. All rights reserved.
 
-from pathlib import Path
 
-import pytest
 
 from control_plane.infra.tailscale_mesh_sentinel import (
     MeshHealthReport,
@@ -49,7 +47,36 @@ def test_sentinel_assessment(tmp_path):
     assert (tmp_path / "03_VAULT" / "runtime_state" / "mesh_heartbeats.json").exists()
 
 
-def test_boot_tailscale_sentinel(tmp_path):
+def test_boot_tailscale_sentinel(tmp_path, monkeypatch):
+    # ADB repair is dispatched detached; keep the test hermetic.
+    monkeypatch.setenv("CAMELOT_TAILSCALE_ADB_REPAIR", "0")
     ok, msg = boot_tailscale_sentinel(tmp_path)
     assert ok is True
     assert "Always-On Mesh Sentinel" in msg
+    assert "adb repair disabled" in msg
+
+
+def test_boot_tailscale_sentinel_dispatches_repair_without_waiting(tmp_path, monkeypatch):
+    """The repair is spawned, not awaited — boot must not stall on adb."""
+    import time
+
+    from control_plane.infra import tailscale_mesh_sentinel as sentinel_mod
+
+    monkeypatch.delenv("CAMELOT_TAILSCALE_ADB_REPAIR", raising=False)
+    seen: dict = {}
+
+    def fake_popen(cmd, **kwargs):
+        seen["cmd"] = cmd
+        seen["kwargs"] = kwargs
+        return type("P", (), {"pid": 4242})()
+
+    monkeypatch.setattr(sentinel_mod.subprocess, "Popen", fake_popen)
+
+    started = time.perf_counter()
+    ok, msg = boot_tailscale_sentinel(tmp_path)
+    elapsed = time.perf_counter() - started
+
+    assert ok is True
+    assert "adb repair dispatched pid=4242" in msg
+    assert "--reconnect" in seen["cmd"]
+    assert elapsed < 9.0  # health probe only; no adb wait on top

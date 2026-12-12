@@ -21,7 +21,6 @@ from typing import Any, Dict, Optional, Set, Tuple
 
 from control_plane.security.effect_idempotency_governor import (
     compute_effect_digest,
-    stable_json_value,
 )
 
 

@@ -324,6 +324,50 @@ def _stage_parse(raw: str) -> ParseResult:
     )
 
 
+# Ambient enrichment (UKG node refs + service reachability) is not a function
+# of the intent, so it is sampled at most once per TTL instead of on every
+# call. Measured before: 340-460ms per triage() because each call globbed the
+# UKG dir and opened 3 sockets with 150ms timeouts.
+_ENRICH_TTL_S = 5.0
+_enrich_cache: tuple[float, list[str], list[str]] | None = None
+_DEFAULT_UKG_DIR = ROOT / "03_VAULT" / "training" / "configs" / "memory"
+_ENRICH_SERVICES: tuple[tuple[str, int], ...] = (
+    ("saltare", 8085),
+    ("excalibur", 8000),
+    ("holotable", 3000),
+)
+
+
+def _ambient_enrichment() -> tuple[list[str], list[str]]:
+    """UKG refs + local service reachability, cached for _ENRICH_TTL_S."""
+    global _enrich_cache
+    now = time.monotonic()
+    if _enrich_cache is not None:
+        sampled, refs, tags = _enrich_cache
+        if now - sampled <= _ENRICH_TTL_S:
+            return list(refs), list(tags)
+
+    refs: list[str] = []
+    if _DEFAULT_UKG_DIR.exists():
+        try:
+            refs = [p.stem for p in list(_DEFAULT_UKG_DIR.glob("*.json"))[:3]]
+        except OSError:
+            refs = []
+
+    import socket
+
+    tags: list[str] = []
+    for svc, port in _ENRICH_SERVICES:
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.15):
+                tags.append(f"{svc}:{port}:ONLINE")
+        except OSError:
+            tags.append(f"{svc}:{port}:OFFLINE")
+
+    _enrich_cache = (now, refs, tags)
+    return list(refs), list(tags)
+
+
 def _stage_enrich(parse: ParseResult) -> EnrichResult:
     domain = "general"
     for pattern, d in _DOMAIN_MAP:
@@ -337,21 +381,8 @@ def _stage_enrich(parse: ParseResult) -> EnrichResult:
             cartridge = c
             break
 
-    # Light UKG probe — look for matching node files without loading full graph
-    ukg_refs: list[str] = []
-    ukg_dir = ROOT / "03_VAULT" / "training" / "configs" / "memory"
-    if ukg_dir.exists():
-        for node_file in list(ukg_dir.glob("*.json"))[:3]:
-            ukg_refs.append(node_file.stem)
-
-    context_tags: list[str] = []
-    for svc, port in [("saltare", 8085), ("excalibur", 8000), ("holotable", 3000)]:
-        import socket
-        try:
-            with socket.create_connection(("127.0.0.1", port), timeout=0.15):
-                context_tags.append(f"{svc}:{port}:ONLINE")
-        except OSError:
-            context_tags.append(f"{svc}:{port}:OFFLINE")
+    # Light UKG probe + local service reachability — cached ambient signals.
+    ukg_refs, context_tags = _ambient_enrichment()
 
     magnitude = min(1.0, parse.complexity + (0.1 if len(context_tags) > 2 else 0.0))
 

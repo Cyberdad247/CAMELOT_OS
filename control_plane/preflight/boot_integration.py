@@ -30,24 +30,100 @@ so boot_vfs_preflight NEVER crashes when AnyaGate is unreachable
 """
 from __future__ import annotations
 
+import json
+import os
+import time
 from pathlib import Path
 from typing import Any
 
 from .runner import (
     _ADVISORY_UNAVAILABLE,
     CatalogError,
+    _spec_text_for_hash,
+    compute_catalog_hash_from_text,
     execute_catalog,
     load_catalog,
 )
 from .state import GraduationFlag
 
+# Freshness window for reusing the newest GO manifest on quick boots.
+_PREFLIGHT_INTERVAL_ENV = "CAMELOT_PREFLIGHT_MIN_INTERVAL_S"
+_DEFAULT_PREFLIGHT_INTERVAL_S = 900.0
 
-def boot_vfs_preflight(home: Path) -> tuple[bool, str]:
+
+def _min_interval_s() -> float:
+    raw = os.environ.get(_PREFLIGHT_INTERVAL_ENV)
+    if raw:
+        try:
+            return max(0.0, float(raw))
+        except ValueError:
+            pass
+    return _DEFAULT_PREFLIGHT_INTERVAL_S
+
+
+def _force_refresh() -> bool:
+    return os.environ.get("CAMELOT_PREFLIGHT_FORCE", "").strip().lower() in {
+        "1", "true", "yes", "on",
+    }
+
+
+def _cached_go(
+    run_root: Path, catalog_hash: str, interval_s: float
+) -> tuple[bool, str] | None:
+    """Reuse the newest GO manifest while it is fresh and the catalog matches.
+
+    The catalog cost lives in a repo-wide SPDX walk (25s+ under load), so an
+    automated boot must not repeat it on every invocation. A cached hit is
+    only ever a *non-blocking* GO: any block_boot verdict, catalog change, or
+    stale manifest falls through to a real run, and strict mode never caches
+    (see boot_vfs_preflight).
+    """
+    preflight_root = run_root / "preflight"
+    try:
+        runs = sorted(
+            (
+                entry
+                for entry in preflight_root.iterdir()
+                if entry.is_dir() and (entry / "_manifest.json").is_file()
+            ),
+            key=lambda entry: entry.name,
+        )
+    except OSError:
+        return None
+    for run_dir in reversed(runs[-5:]):
+        manifest_path = run_dir / "_manifest.json"
+        try:
+            payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+            age_s = time.time() - manifest_path.stat().st_mtime
+        except (OSError, ValueError):
+            continue
+        if payload.get("catalog_hash") != catalog_hash:
+            continue
+        if str(payload.get("halt_decision", "continue")) == "block_boot":
+            return None
+        if age_s < 0 or age_s > interval_s:
+            return None
+        return (
+            True,
+            f"VFS_PREFLIGHT GO (cached): {payload.get('checks_passed')}/"
+            f"{payload.get('checks_total')} CONFIRMED "
+            f"catalog_hash={catalog_hash[:8]} age={round(age_s)}s "
+            f"< {interval_s:.0f}s run={payload.get('run_id')}",
+        )
+    return None
+
+
+def boot_vfs_preflight(home: Path, *, quick: bool = False) -> tuple[bool, str]:
     """Boot-phase VFS preflight entry point.
 
     Stratifies before EXCALIBUR pre-flight (slice #1 design §10).
     Returns (ok, msg) for the boot summary row, matching the EXCALIBUR
     pre-flight contract.
+
+    `quick=True` (automated/`--status` boots) may reuse a fresh GO
+    manifest instead of re-running the catalog; full boots and strict
+    mode always stratify for real. `CAMELOT_PREFLIGHT_FORCE=1` disables
+    the reuse, `CAMELOT_PREFLIGHT_MIN_INTERVAL_S` sets the window.
     """
     # Single state root for BOTH artifacts and the graduation flag.
     # execute_catalog writes per-run dirs at
@@ -73,6 +149,17 @@ def boot_vfs_preflight(home: Path) -> tuple[bool, str]:
             f"VFS_PREFLIGHT GO: 0 check(s) catalog_hash=(empty) "
             f"halt=allow_boot strict_mode={strict_mode}"
         )
+
+    catalog_hash = compute_catalog_hash_from_text(
+        "\n".join(_spec_text_for_hash(spec) for spec in specs)
+    )
+
+    if quick and not strict_mode and not _force_refresh():
+        interval_s = _min_interval_s()
+        if interval_s > 0:
+            cached = _cached_go(run_root, catalog_hash, interval_s)
+            if cached is not None:
+                return cached
 
     scene_text = _scene_for(home)
 

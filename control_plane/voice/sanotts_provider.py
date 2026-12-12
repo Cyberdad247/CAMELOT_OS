@@ -131,7 +131,6 @@ class SanoTTSProvider:
 
     def _synthesize_neural(self, text: str, voice: str) -> tuple[np.ndarray, int]:
         """Run inference using the loaded sanoTTS model."""
-        import sanotts  # type: ignore
         sentences = [s.strip() for s in re.split(r"[.!?।\n]+", text) if s.strip()]
         if not sentences:
             sentences = [text]

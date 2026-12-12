@@ -499,9 +499,50 @@ def _prune_git_worktrees(root: Path) -> dict[str, Any]:
     }
 
 
+def _min_interval_s() -> float:
+    """Minimum age before a *quick* boot re-runs the sweep (default 900s)."""
+    raw = os.environ.get("CAMELOT_SYMBIOTIC_MIN_INTERVAL_S")
+    if raw:
+        try:
+            return max(0.0, float(raw))
+        except ValueError:
+            pass
+    return 900.0
+
+
+def _recent_symbiotic_result(root: Path, *, max_age_s: float) -> dict[str, Any] | None:
+    """Last sweep artifact if it is younger than `max_age_s`, else None."""
+    path = root / "03_VAULT" / "runtime_state" / "symbiotic_maintenance_latest.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        age_s = time.time() - path.stat().st_mtime
+    except (OSError, ValueError):
+        return None
+    if age_s < 0 or age_s > max_age_s or payload.get("status") not in {"OK", "WARN"}:
+        return None
+    payload["_age_s"] = round(age_s)
+    return payload
+
+
 def boot_symbiotic_maintenance(home: Path, *, quick: bool = False) -> tuple[bool, str]:
     if _truthy(os.environ.get("CAMELOT_SYMBIOTIC_DISABLE")):
         return True, "symbiotic maintenance disabled via CAMELOT_SYMBIOTIC_DISABLE=1"
+
+    # The sweep costs ~25s (repo walk + compileall + purge/compress), so a
+    # quick/automated boot must not repeat it on every invocation: reuse the
+    # last artifact while it is fresh. Nothing here is a boot gate, and the
+    # lint/generated-artifact gates still run in pre-commit and CI, so a
+    # cached result loses no signal. CAMELOT_SYMBIOTIC_FORCE=1 bypasses.
+    if quick and not _truthy(os.environ.get("CAMELOT_SYMBIOTIC_FORCE")):
+        interval_s = _min_interval_s()
+        cached = _recent_symbiotic_result(home, max_age_s=interval_s)
+        if cached is not None:
+            return True, (
+                f"symbiont cached age={cached['_age_s']}s "
+                f"< interval={interval_s:.0f}s "
+                f"last_run={cached.get('duration_ms', 0)}ms "
+                f"status={cached.get('status')}"
+            )
 
     strict = _truthy(os.environ.get("CAMELOT_SYMBIOTIC_STRICT"))
     started_at = time.perf_counter()

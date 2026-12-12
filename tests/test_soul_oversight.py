@@ -69,7 +69,7 @@ def test_human_gate_with_sms_nonce(tmp_path, monkeypatch):
     gate.handle_incoming_sms("+12165550199", f"//GO {approval.nonce}")
 
     job = _make_job("HUMAN_GATE", 0.8, "test-hg-sms-001")
-    setattr(job, "sms_nonce", approval.nonce)
+    job.sms_nonce = approval.nonce
 
     decision = asyncio.run(pre_execute(job))
     assert decision.approved

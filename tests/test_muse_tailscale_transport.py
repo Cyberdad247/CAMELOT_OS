@@ -3,10 +3,7 @@
 Tests for Muse Tailscale Transport
 """
 
-import json
-from unittest.mock import MagicMock, patch
-
-import pytest
+from unittest.mock import patch
 
 from control_plane.mesh.muse_tailscale_transport import (
     MUSE_TAILSCALE_FQDN,

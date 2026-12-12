@@ -9,6 +9,7 @@ the markdown ledger. Idempotent: records whose ``seq_range`` end is at or
 below the folded delta cursor are skipped (crash-replay safe).
 """
 from __future__ import annotations
+
 import argparse
 import ctypes
 import json
@@ -16,6 +17,7 @@ import os
 import sys
 from pathlib import Path
 from typing import Any
+
 from .delta_paths import karen_artifact_path, karen_audit_dir, karen_fold_state_path, repo_root
 from .ledger_sync import append_provenance_entry, reconcile_all_ledgers
 

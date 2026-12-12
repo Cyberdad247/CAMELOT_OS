@@ -84,3 +84,50 @@ def test_load_catalog_missing_dir_raises_catalog_error(tmp_path: Path):
 def test_load_catalog_empty_dir_returns_empty_list(tmp_path: Path):
     """Empty dir -> [] (caller decides whether to halt)."""
     assert runner.load_catalog(tmp_path) == []
+
+
+# ---------------------------------------------------------------------------
+# Evidence-dir retention (boot preflight runs every time; unbounded growth)
+# ---------------------------------------------------------------------------
+
+
+def _make_run_dirs(root: Path, names: list[str]) -> None:
+    for name in names:
+        run_dir = root / name
+        run_dir.mkdir(parents=True)
+        (run_dir / "_manifest.json").write_text("{}")
+
+
+def test_prune_old_runs_keeps_newest_and_spares_non_run_entries(tmp_path: Path):
+    root = tmp_path / "preflight"
+    root.mkdir()
+    _make_run_dirs(
+        root,
+        [
+            "2026-01-01T00-00-00",
+            "2026-01-02T00-00-00",
+            "2026-01-03T00-00-00",
+            "2026-01-04T00-00-00_01",
+            "2026-01-05T00-00-00",
+        ],
+    )
+    (root / "_graduated.flag").write_text("vfs-preflight-strict-mode\n")
+    (root / "notes").mkdir()  # not a timestamp run dir — never pruned
+
+    removed = runner._prune_old_runs(root, keep=2)
+
+    assert removed == 3
+    assert sorted(p.name for p in root.iterdir() if p.is_dir()) == [
+        "2026-01-04T00-00-00_01",
+        "2026-01-05T00-00-00",
+        "notes",
+    ]
+    assert (root / "_graduated.flag").exists()
+
+
+def test_prune_old_runs_noop_under_limit(tmp_path: Path):
+    root = tmp_path / "preflight"
+    root.mkdir()
+    _make_run_dirs(root, ["2026-01-01T00-00-00"])
+    assert runner._prune_old_runs(root, keep=20) == 0
+    assert runner._keep_runs() >= 1

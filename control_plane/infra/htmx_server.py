@@ -12,7 +12,6 @@ import argparse
 import html
 import http.server
 import json
-import os
 import socketserver
 import sys
 from pathlib import Path
@@ -22,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from control_plane.infra.agent_slab_sync import audit_memory, render_htmx_status_fragment
+from control_plane.infra.agent_slab_sync import render_htmx_status_fragment
 from squires.nullclaw import run_nullclaw_probe
 
 PORT: int = 8096
@@ -39,8 +38,8 @@ CANONICAL_INDEX_HTML = """<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-    <!-- HTMX Core Library (Hypermedia Engine — pinned 2.0.4 + SRI) -->
-    <script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+    <!-- HTMX Core Library (Hypermedia Engine — pinned 2.0.11 + SRI) -->
+    <script src="https://unpkg.com/htmx.org@2.0.11" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg" crossorigin="anonymous"></script>
     
     <style>
         :root {
@@ -599,8 +598,8 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             """
             self._send_html(html_snippet)
         elif path == "/docs/doc-check":
-            from scripts.doc_check import validate_metadata, validate_slices, validate_canonical_home, validate_waivers
             from control_plane.infra.firnflow import FirnFlow
+            from scripts.doc_check import validate_canonical_home, validate_metadata, validate_slices, validate_waivers
             ok_meta, _ = validate_metadata()
             ok_slices, _ = validate_slices()
             ok_home, _ = validate_canonical_home()
@@ -996,7 +995,7 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             """
             self._send_html(html_snippet)
         elif path == "/docs/eleventh-law":
-            html_snippet = f"""
+            html_snippet = """
             <div class="content-card" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 900px;">
                 <div style="border-bottom: 1px solid #222; padding-bottom: 1rem; margin-bottom: 1.5rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -1060,7 +1059,7 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             """
             self._send_html(html_snippet)
         elif path == "/docs/oss-recognition":
-            html_snippet = f"""
+            html_snippet = """
             <div class="content-card" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 950px;">
                 <div style="border-bottom: 1px solid #222; padding-bottom: 1rem; margin-bottom: 1.5rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -1943,8 +1942,8 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             """
             self._send_html(html_snippet)
         elif path in ("/docs/living-nervous-system", "/docs/nervous-system"):
-            from vfs.cloudbrain_outbox import CloudBrainOutbox, OUTBOX_DLQ
             from control_plane.dispatch.midas_loop import QUALIFIED_LEADS_FILE
+            from vfs.cloudbrain_outbox import OUTBOX_DLQ, CloudBrainOutbox
 
             outbox = CloudBrainOutbox()
             outbox_count = outbox.pending_count()
@@ -1958,7 +1957,6 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
 
             # Check Z3 verifier status
             try:
-                from control_plane.infra.z3_verify import verify_patch
                 z3_status = "ONLINE (Paladin Octem SMT Solver)"
                 z3_color = "#10b981"
             except Exception:
@@ -2254,12 +2252,12 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             top_mgr = get_topology_manager()
             self._send_json(top_mgr.get_telephony_fabric_status())
         elif path in ("/docs/assimilation-rakazo", "/docs/rakazo", "/docs/security-fabric"):
-            from control_plane.security.effect_idempotency_governor import EFFECT_GOVERNOR
             from control_plane.security.action_approval_matrix import (
-                EXEMPT_TOOLS,
                 AUDIT_LOGGED_TOOLS,
+                EXEMPT_TOOLS,
                 EXPLICIT_APPROVAL_TOOLS,
             )
+            from control_plane.security.effect_idempotency_governor import EFFECT_GOVERNOR
 
             html_snippet = f"""
             <div class="content-card" style="border: 1px solid #f59e0b; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15); padding: 1.5rem; border-radius: 8px;">
@@ -2355,13 +2353,13 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             """
             self._send_html(html_snippet)
         elif path in ("/docs/vps-cloudbrain", "/docs/vps", "/docs/cloudbrain"):
-            from bin.vps_hub import get_vps_status, VPS_PUBLIC_IP, VPS_TAILSCALE_IP
-            from vfs.cloudbrain_outbox import CloudBrainOutbox, check_source_caps
+            from bin.vps_hub import VPS_PUBLIC_IP, VPS_TAILSCALE_IP, get_vps_status
             from control_plane.runners.worldtree_vps_cloudbrain_sync import (
-                WORLDTREE_HOME_ID,
                 HERMES_PRIME_UUID,
                 MAX_VERSION,
+                WORLDTREE_HOME_ID,
             )
+            from vfs.cloudbrain_outbox import CloudBrainOutbox, check_source_caps
 
             vps_st = get_vps_status()
             outbox = CloudBrainOutbox()
@@ -2494,12 +2492,12 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
             st["outbox_pending"] = outbox.pending_count()
             self._send_json(st)
         elif path == "/api/governance/status":
-            from control_plane.security.effect_idempotency_governor import EFFECT_GOVERNOR
             from control_plane.security.action_approval_matrix import (
-                EXEMPT_TOOLS,
                 AUDIT_LOGGED_TOOLS,
+                EXEMPT_TOOLS,
                 EXPLICIT_APPROVAL_TOOLS,
             )
+            from control_plane.security.effect_idempotency_governor import EFFECT_GOVERNOR
             self._send_json({
                 "status": "ACTIVE_HARDENED",
                 "idempotency_records": EFFECT_GOVERNOR.total_records(),

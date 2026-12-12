@@ -3,7 +3,6 @@
 Tests for Inbound SMS Router (Excalibur ↔ Knights Communication Vector)
 """
 
-import json
 import tempfile
 import time
 from pathlib import Path

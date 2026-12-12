@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import shutil
 import sys
 import tempfile
 import time
@@ -323,6 +325,7 @@ def execute_catalog(
         suffix_counter += 1
         run_dir = run_root / "preflight" / f"{ts}_{suffix_counter:02d}"
     run_dir.mkdir(parents=True, exist_ok=True)
+    _prune_old_runs(run_root / "preflight")
 
     started_at = utc_now_iso()
     started_mono = time.monotonic()
@@ -427,6 +430,52 @@ def execute_catalog(
 
     _write_manifest(run_dir, manifest)
     return manifest
+
+
+_DEFAULT_KEEP_RUNS = 20
+# `<YYYY-MM-DDTHH-MM-SS>` with an optional `_NN` idempotency suffix.
+_RUN_DIR_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}(?:_\d{2})?$")
+
+
+def _keep_runs() -> int:
+    raw = os.environ.get("CAMELOT_PREFLIGHT_KEEP_RUNS")
+    if raw:
+        try:
+            return max(1, int(raw))
+        except ValueError:
+            pass
+    return _DEFAULT_KEEP_RUNS
+
+
+def _prune_old_runs(preflight_root: Path, *, keep: int | None = None) -> int:
+    """Keep only the newest `keep` per-run evidence dirs (bounded retention).
+
+    Boot runs preflight every time, so `preflight/<UTC>/` grew without bound
+    (238 dirs / ~9k files observed) and every listing paid for it. Only
+    timestamp-named run dirs are candidates — aborted runs have no manifest
+    and must still age out — while `_graduated.flag` (a file, not a dir) is
+    never touched.
+    """
+    limit = _keep_runs() if keep is None else keep
+    try:
+        runs = [
+            entry
+            for entry in preflight_root.iterdir()
+            if entry.is_dir() and _RUN_DIR_NAME.match(entry.name)
+        ]
+    except OSError:
+        return 0
+    if len(runs) <= limit:
+        return 0
+    runs.sort(key=lambda entry: entry.name)
+    removed = 0
+    for stale in runs[:-limit]:
+        try:
+            shutil.rmtree(stale)
+            removed += 1
+        except OSError:
+            continue
+    return removed
 
 
 def _write_result_artifact(run_dir: Path, result: CheckResult) -> None:

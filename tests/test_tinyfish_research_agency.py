@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 from control_plane.infra import research_agency_bridge as rab
 from control_plane.infra import tinyfish_adapter as tfa

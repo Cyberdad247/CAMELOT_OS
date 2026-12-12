@@ -30,7 +30,7 @@ import psutil
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from control_plane.infra.agent_armor import AgentArmor, ArmorVerdict
+from control_plane.infra.agent_armor import AgentArmor
 from control_plane.infra.z3_verify import PatchIntent, verify_patch
 
 # ─────────────────────────────────────────────────────────────────────────────

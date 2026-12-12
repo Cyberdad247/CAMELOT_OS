@@ -22,14 +22,10 @@ from __future__ import annotations
 
 __version__ = "10001.00-CYBERTRONIA"
 
-import argparse
-import base64
-import json
 import logging
 import math
 import os
 import shutil
-import struct
 import subprocess
 import sys
 import time

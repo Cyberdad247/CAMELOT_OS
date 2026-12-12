@@ -20,11 +20,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import asyncio
 import gc
 import json
 import logging
-import os
 import sys
 import time
 from dataclasses import asdict, dataclass

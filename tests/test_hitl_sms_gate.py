@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
 
 import pytest
 
-from control_plane.security.hitl_sms_gate import HitlSmsGate, PendingApproval
+from control_plane.security.hitl_sms_gate import HitlSmsGate
 
 
 @pytest.fixture

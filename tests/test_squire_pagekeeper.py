@@ -4,8 +4,6 @@
 
 from __future__ import annotations
 
-import os
-
 import pytest
 
 from squires.pagekeeper import NODE_MAX_RAM_MB, MemoryAuditStatus, SquirePageKeeper

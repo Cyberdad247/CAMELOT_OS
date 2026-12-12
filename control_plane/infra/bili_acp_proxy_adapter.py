@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import os
 import sys
 import time
@@ -41,7 +40,6 @@ except ImportError:
     from control_plane.infra.lmcache_affinity_adapter import (
         CacheEngineKey,
         LMCacheAffinityAdapter,
-        WorkerAffinityNode,
     )
 
 

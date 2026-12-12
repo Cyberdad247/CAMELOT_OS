@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 from control_plane.infra.firnflow import FirnFlow
-from control_plane.services.state_service import VALID_UI_STATES, StateService
+from control_plane.services.state_service import StateService
 from control_plane.services.vfs_promoter import VFSPromoter
 
 

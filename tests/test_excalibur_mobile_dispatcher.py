@@ -9,7 +9,6 @@ import pytest
 from control_plane.dispatch.excalibur_mobile_dispatcher import (
     NODE_RAM_LIMIT_MB,
     TARGET_DEVICE_ID,
-    TARGET_TAILSCALE_IP,
     ExcaliburMobileDispatcher,
     MobileTaskRequest,
     OperationalMode,

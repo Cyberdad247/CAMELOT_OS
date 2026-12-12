@@ -20,17 +20,13 @@ Acceptance Criteria:
 from __future__ import annotations
 
 import hashlib
-import json
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 
 import pytest
-from cryptography.hazmat.primitives.asymmetric import ed25519
 
 from control_plane.security.arthur_resolution import (
     ArthurResolution,
-    ArthurResolutionError,
     ArthurResolutionGovernor,
 )
 from control_plane.security.receipt_chain import (

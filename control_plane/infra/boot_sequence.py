@@ -19,6 +19,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -359,9 +360,13 @@ _SERIAL_PHASE_HINTS = (
     "kinetic edge",
     "morgana bridge",
     "bifrost sidecar",
-    "symbiotic",
     "vps hub",
 )
+# NOTE: symbiotic maintenance is deliberately NOT serial. It is a maintenance
+# sweep (~25s cold), not an ordering dependency, so it belongs in the parallel
+# group where it overlaps the other phases instead of extending the serial
+# critical path. Quick boots usually reuse its artefact via the sweep's own
+# min-interval cache (CAMELOT_SYMBIOTIC_MIN_INTERVAL_S), making it ~0ms.
 # Local cognition phases deferred while the VPS forefront is reachable
 # (kinetic-only Cybertronia); allowed again when local fallback engages.
 _LOCAL_COGNITION_TOKENS = (
@@ -1218,12 +1223,90 @@ def sync_knight_configuration(home: Path):
         return False, f"Knight config snapshot failed: {type(exc).__name__}: {exc}"
 
 
+_GRAFT_DEEP_TIMEOUT_ENV = "CAMELOT_GRAFT_CHECK_TIMEOUT"
+
+
+def _graft_deep_timeout_s() -> float:
+    """Budget for the authoritative `graft check`; 0 (default) = cheap probe."""
+    raw = os.environ.get(_GRAFT_DEEP_TIMEOUT_ENV)
+    if raw is None:
+        return 0.0
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return 0.0
+
+
+def _graft_staleness(home: Path) -> tuple[bool, str] | None:
+    """Cheap staleness proxy: graph build time vs the newest commit.
+
+    `graft check` costs a full graph re-derivation (>60s here). Comparing the
+    manifest's mtime against `git log -1 --format=%ct` costs ~100ms and answers
+    the boot-time question ("is the graph behind the code?") well enough for a
+    non-blocking orientation row. Working-tree-only edits are not detected —
+    that is what the pre-commit `graft check` gate is for.
+    """
+    # `graft build` refreshes cards/INDEX.md but replays an unchanged
+    # manifest.json from cache (observed: manifest 75 days old after a full
+    # rebuild), so freshness is the NEWEST of the graph's own build outputs.
+    graph_files = [
+        home / "graft" / "INDEX.md",
+        home / "graft" / "manifest.json",
+    ]
+    stamps = [path.stat().st_mtime for path in graph_files if path.is_file()]
+    if not stamps:
+        return None
+    try:
+        head = subprocess.run(
+            ["git", "log", "-1", "--format=%ct"],
+            cwd=str(home),
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if head.returncode != 0 or not head.stdout.strip():
+            return None
+        commit_age_s = time.time() - float(head.stdout.strip())
+        graph_age_s = time.time() - max(stamps)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    # In sync when the graph was built at/after the newest commit, i.e. its
+    # age is no greater than the commit's age. 60s of slack because a build
+    # normally starts a moment after the commit lands.
+    if graph_age_s <= commit_age_s + 60:
+        return True, (
+            "graft graph in sync with HEAD "
+            f"(cheap check: graph {graph_age_s / 3600:.1f}h "
+            f"vs commit {commit_age_s / 3600:.1f}h)"
+        )
+    return False, (
+        "graft graph stale vs HEAD "
+        f"(graph {graph_age_s / 3600:.1f}h older than commit "
+        f"{commit_age_s / 3600:.1f}h) — run: graft build"
+    )
+
+
 def boot_graft_graph(home: Path) -> tuple[bool, str]:
-    """Non-blocking graft context-graph freshness probe (orientation only)."""
+    """Non-blocking graft context-graph freshness probe (orientation only).
+
+    `graft check` re-derives the graph from the whole repo and did not finish
+    inside a 60s budget on this tree, so the old default (8s cap) could only
+    ever report "timed out" while costing 8.4s of the parallel stage. The
+    default path is now a cheap local probe (~100ms): newest commit vs
+    `graft/manifest.json` mtime. Set CAMELOT_GRAFT_CHECK_TIMEOUT>0 to run the
+    authoritative CLI check with that budget instead (pre-commit still runs
+    `graft check` for real).
+    """
     graft = shutil.which("graft")
     if not graft:
         return True, "graft CLI not on PATH — context graph unavailable (optional)"
-    timeout_s = float(os.environ.get("CAMELOT_GRAFT_CHECK_TIMEOUT", "8"))
+    timeout_s = _graft_deep_timeout_s()
+    if timeout_s <= 0:
+        cheap = _graft_staleness(home)
+        if cheap is None:
+            return True, "graft graph present (cheap freshness probe unavailable)"
+        return cheap
     proc: subprocess.Popen[str] | None = None
     try:
         popen_kwargs: dict[str, Any] = {
@@ -1908,7 +1991,7 @@ def boot_kinetic_adb_watchdog(home: Path) -> tuple[bool, str]:
         return True, f"Kinetic ADB watchdog pass ({e})"
 
 
-def _boot_vfs_preflight_stage0(home: Path) -> tuple[bool, str]:
+def _boot_vfs_preflight_stage0(home: Path, *, quick: bool = False) -> tuple[bool, str]:
     """Stage-0 VFS preflight gate (hard halt on strict REJECT).
 
     boot_vfs_preflight returns (ok, msg) for the summary row. In strict
@@ -1917,7 +2000,7 @@ def _boot_vfs_preflight_stage0(home: Path) -> tuple[bool, str]:
     is a BaseException, so run_boot's `except Exception` does not swallow
     it: the boot aborts immediately and awaken exits 1.
     """
-    ok, msg = boot_vfs_preflight(home)
+    ok, msg = boot_vfs_preflight(home, quick=quick)
     if not ok:
         sys.stderr.write(f"[VFS_PREFLIGHT] BOOT HALTED: {msg}\n")
         raise SystemExit(1)
@@ -2022,17 +2105,31 @@ def _run_phase_timed(phase: dict[str, Any]) -> tuple[str, bool, str, int, bool]:
     # Threads cannot be killed in Python; on timeout the phase thread keeps
     # running detached (phases are subprocess/port-bound), but boot proceeds
     # and records a WARN instead of hanging forever on one slow phase.
+    #
+    # One bare daemon thread + join(timeout) rather than a per-phase
+    # ThreadPoolExecutor: the old nested executor spawned an extra pool and
+    # thread per phase (41 executors, and up to ~45 live threads while the
+    # 4-worker group ran), which starved the CPU/GIL-bound phases badly
+    # enough that VFS preflight blew its whole 30s budget.
     timeout_s = _phase_timeout_s(phase)
+    label = str(phase["name"])
+    required = bool(phase.get("required", False))
     t0 = time.perf_counter()
-    executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-    future = executor.submit(_run_one_phase, phase)
-    try:
-        return future.result(timeout=timeout_s)
-    except TimeoutError:
+    box: list[tuple[str, bool, str, int, bool]] = []
+
+    def _target() -> None:
+        box.append(_run_one_phase(phase))
+
+    worker = threading.Thread(target=_target, name=f"boot-phase:{label}", daemon=True)
+    worker.start()
+    worker.join(timeout_s)
+    if worker.is_alive():
         dt = round((time.perf_counter() - t0) * 1000)
-        return (str(phase["name"]), False, f"timeout after {timeout_s:.0f}s", dt, bool(phase.get("required", False)))
-    finally:
-        executor.shutdown(wait=False)
+        return (label, False, f"timeout after {timeout_s:.0f}s", dt, required)
+    if not box:
+        dt = round((time.perf_counter() - t0) * 1000)
+        return (label, False, "phase produced no result", dt, required)
+    return box[0]
 
 
 def run_boot(
@@ -2071,7 +2168,7 @@ def run_boot(
         {"name": "Offline Bootstrap", "required": bool(profile == "living-node" or offline),
          "fn": lambda: boot_offline_bootstrap_bundle(home)},
         {"name": "VFS Preflight    :stage-0", "required": False,
-         "fn": lambda: _boot_vfs_preflight_stage0(home)},
+         "fn": lambda: _boot_vfs_preflight_stage0(home, quick=quick)},
         {"name": "EXCALIBUR Pre-Flight", "required": False, "fn": lambda: boot_excalibur_preflight(home)},
         {"name": "Excalibur Sentinel", "required": False, "fn": lambda: boot_excalibur_mobile_sentinel(home)},
         {"name": "Excalibur Cmd :3010", "required": False, "fn": lambda: boot_excalibur_command_center(home)},
@@ -2134,13 +2231,13 @@ def run_boot(
             continue
         active.append(phase)
 
-    vfs_strict_mode = (home / "03_VAULT" / "runtime_state" / "preflight" / "_graduated.flag").exists()
-    effective_serial_hints = (
-        _SERIAL_PHASE_HINTS
-        if vfs_strict_mode
-        else tuple(h for h in _SERIAL_PHASE_HINTS if h != "vfs preflight")
-    )
-    serial = [p for p in active if any(h in str(p["name"]).lower() for h in effective_serial_hints)]
+    # VFS preflight always runs serial and alone, in BOTH advisor and strict
+    # mode. Standalone it takes ~3s, but inside the 4-worker group it competed
+    # with Tailscale/ADB/graph phases and hit its 30s timeout every boot, which
+    # then became the floor of the whole parallel stage. Strict mode only
+    # changes whether a REJECT halts (see _boot_vfs_preflight_stage0), never
+    # where the phase is scheduled.
+    serial = [p for p in active if any(h in str(p["name"]).lower() for h in _SERIAL_PHASE_HINTS)]
     post_phases = [p for p in active if "lukas node diagnostic" in str(p["name"]).lower()]
     parallel = [p for p in active if p not in serial and p not in post_phases]
 

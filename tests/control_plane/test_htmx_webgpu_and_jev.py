@@ -13,19 +13,15 @@ Verifies:
 
 from __future__ import annotations
 
-import io
 import json
 from pathlib import Path
 from typing import Any
-
-import pytest
 
 from control_plane.infra.htmx_server import CANONICAL_INDEX_HTML, CanonicalHTMXHandler
 from control_plane.runners.jev_offline_engine import (
     JevOfflineEngine,
     LightbotWasmBridge,
     TernaryMatrix158b,
-    run_jev_offline_probe,
 )
 
 CAMELOT_HOME = Path(__file__).resolve().parent.parent.parent

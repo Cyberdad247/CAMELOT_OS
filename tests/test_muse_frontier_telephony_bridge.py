@@ -3,7 +3,6 @@
 Tests for Muse Frontier Telephony Bridge (Bifrost ↔ OpenMuse 100.80.15.18 ↔ Excalibur S26 Ultra)
 """
 
-import json
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -11,10 +10,9 @@ import pytest
 
 from control_plane.mesh.inbound_sms_router import InboundSmsRouter
 from control_plane.mesh.muse_frontier_bridge import (
-    MuseBridgeTask,
     MuseFrontierBridge,
 )
-from control_plane.security.hitl_sms_gate import HitlSmsGate, PendingApproval
+from control_plane.security.hitl_sms_gate import PendingApproval
 
 
 @pytest.fixture

@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import os
 import sys
 import time
 from dataclasses import asdict, dataclass, field
@@ -42,13 +41,9 @@ from control_plane.dispatch.excalibur_omarchy_bridge import (
     TARGET_DEVICE_ID,
     TARGET_TAILSCALE_IP,
     ExcaliburOmarchyBridge,
-    PreflightDoctorResult,
 )
 from control_plane.security.warp_gate import (
     AlexandriaKeypassVault,
-    WarpGateCryptographicSwitch,
-    WarpGateEnvelope,
-    WarpGateKeypass,
 )
 
 LOG = logging.getLogger("ExcaliburMobileDispatcher")

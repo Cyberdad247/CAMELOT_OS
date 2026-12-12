@@ -9,8 +9,6 @@ if str(_REPO_ROOT / "vfs") not in sys.path:
 
 import asyncio
 
-import pytest
-
 from vfs.cloudbrain_outbox import CloudBrainOutbox, check_source_caps, resolve_canonical_workspace_uuid
 
 

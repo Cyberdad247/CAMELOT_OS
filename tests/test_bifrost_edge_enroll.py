@@ -12,7 +12,6 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from control_plane.mesh.bifrost_edge_enroll import (
-    BifrostDevice,
     BifrostEdgeEnrollmentEngine,
 )
 
