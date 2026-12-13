@@ -295,6 +295,61 @@ jobs:
       - name: Control plane suite (blocking)
         run: python -m pytest tests/control_plane -q -p no:cacheprovider
 
+      # ── Quantum-finality metric (P1-T03) ──────────────────────────────
+      # finality_consecutive_runs: consecutive successful test-kernel runs.
+      # Persisted across runs via actions/cache (runner-local files do NOT
+      # survive between workflow runs; $GITHUB_STATE is a single-run file,
+      # not a directory). Cache keys are immutable, so each run saves under
+      # a unique key and restores the newest via the `finality-` prefix.
+      # A failure step resets the counter to 0 and saves that reset.
+      - name: Restore quantum-finality counter
+        id: finality-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: finality-counter
+          key: finality-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            finality-
+
+      - name: Increment quantum-finality counter
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p finality-counter
+          COUNTER_FILE="finality-counter/finality_counter.txt"
+          prev=0
+          if [ -f "$COUNTER_FILE" ]; then
+            prev=$(cat "$COUNTER_FILE" 2>/dev/null || echo 0)
+            case "$prev" in ''|*[!0-9]*) prev=0 ;; esac
+          fi
+          new=$((prev + 1))
+          echo "$new" > "$COUNTER_FILE"
+          echo "finality_consecutive_runs=$new" >> "$GITHUB_OUTPUT"
+          echo "Quantum-finality counter: $prev -> $new"
+
+      - name: Save quantum-finality counter
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: finality-counter
+          key: finality-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Reset quantum-finality counter on failure
+        if: failure() && steps.finality-restore.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p finality-counter
+          echo "0" > finality-counter/finality_counter.txt
+          echo "Quantum-finality counter reset to 0 after failure"
+
+      - name: Save reset quantum-finality counter
+        if: failure()
+        uses: actions/cache/save@v4
+        with:
+          path: finality-counter
+          key: finality-reset-${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index }}
+
       # Non-blocking: the full tests/ suite has ~55 pre-existing failures/errors
       # (mostly security-diode PermissionError + heavier deps). Run it for signal,
       # but the enforced kernel gate is the lightweight smokes above. Tracked debt.

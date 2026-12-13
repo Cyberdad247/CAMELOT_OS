@@ -66,6 +66,19 @@ def test_ingest_and_query_pipeline(tmp_path):
     gf.close()
 
 
+def test_matroid_sparsify_extract_dedupes_and_keeps_span():
+    # P1-T02: repeated sentences extract identical triplets; the matroid
+    # sparsifier must collapse exact duplicates and never exceed the naive set.
+    text = "Graphify uses MemCastle. Graphify uses MemCastle. NotebookLM is a cloud brain."
+    naive = graphify.extract_triplets(text)
+    sparse = graphify.matroid_sparsify_extract(text)
+    assert len(sparse) <= len(naive)
+    assert len(set(sparse)) == len(sparse)  # no duplicates survive
+    assert ("Graphify", "use", "MemCastle") in {
+        (t.head, t.relation, t.tail) for t in sparse
+    }
+
+
 def test_pluggable_extractor(tmp_path):
     mc = memcastle.MemCastle(db_path=tmp_path / "p.db", dim=64)
     fake = lambda text: [graphify.Triplet("x", "rel", "y")]

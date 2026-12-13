@@ -27,6 +27,13 @@ from typing import Callable, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from memcastle import MemCastle  # noqa: E402
 
+# Oriented-matroid sparsification (P1-T02): greedy GF(2) basis sparsifier
+# over naive triplets - see control_plane/infra/graphify_matroid.py.
+try:
+    from control_plane.infra.graphify_matroid import sparsify_triplets
+except ImportError:  # loaded as a loose module (tests/test_graphify.py)
+    from infra.graphify_matroid import sparsify_triplets  # noqa: E402
+
 
 @dataclass(frozen=True)
 class Triplet:
@@ -132,6 +139,18 @@ def extract_triplets(text: str) -> list[Triplet]:
     return triplets
 
 
+def matroid_sparsify_extract(text: str) -> list[Triplet]:
+    """Naive triplets reduced to a minimal spanning subset (P1-T02).
+
+    Runs extract_triplets, then greedy matroid-basis sparsification:
+    duplicates collapse and triplets whose tokens are already spanned by
+    earlier ones are dropped, preserving deterministic input order.
+    """
+    naive = extract_triplets(text)
+    kept = sparsify_triplets([(t.head, t.relation, t.tail) for t in naive])
+    return [Triplet(head=h, relation=r, tail=t) for h, r, t in kept]
+
+
 class Graphify:
     """Pipeline: text -> triplets -> MemCastle vault."""
 
@@ -173,6 +192,9 @@ def _cli() -> None:
 
     if args.cmd == "extract":
         for t in extract_triplets(args.text):
+            print(" ", t)
+        print("--- matroid-sparsified ---")
+        for t in matroid_sparsify_extract(args.text):
             print(" ", t)
         return
 
