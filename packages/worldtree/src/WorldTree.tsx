@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHAPTERS, chapterById } from './chapters.js';
 import type { GraphTransport, VitalsSnapshot } from './data/transport.js';
 import { useChapterObserver } from './hooks/useChapterObserver.js';
@@ -26,6 +26,13 @@ export function WorldTree({ transport, vitals, initialChapterId, className }: Wo
   const [activeChapter, setActiveChapter] = useState<number>(() =>
     chapterIndexFromId(initialChapterId),
   );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const id = new URLSearchParams(window.location.search).get('chapter');
+    const idx = chapterIndexFromId(id ?? undefined);
+    if (id && idx !== 0) setActiveChapter(idx);
+  }, []);
   const { graph, status, error } = useTransport(transport);
   const reducedMotion = useReducedMotion();
 
@@ -53,6 +60,11 @@ export function WorldTree({ transport, vitals, initialChapterId, className }: Wo
       setActiveChapter(index);
       const chapter = CHAPTERS[index];
       if (!chapter) return;
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('chapter', chapter.id);
+        window.history.replaceState(null, '', url.toString());
+      }
       const el = document.getElementById(`wt-chapter-${chapter.id}`);
       if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
     },
