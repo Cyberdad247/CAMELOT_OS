@@ -68,6 +68,32 @@ except ImportError:
     _NLM_AVAILABLE = False
 
 
+def _tier4_cloud_status() -> str:
+    """Tier-4 (NotebookLM CloudBrain) reachability, cheaply probed.
+
+    _NLM_AVAILABLE only means the client package imports - it says nothing
+    about Google auth (the session cookie expires independently, which is
+    how status reported ONLINE while every live call failed CSRF). This
+    probe checks the same session locations vfs/notebooklm_client uses.
+    No network call: status is polled in hot loops, so a present session
+    reports AUTH_PRESENT (unverified) rather than claiming ONLINE;
+    live verification is list_notebooks()/query_notebook().
+    """
+    if not _NLM_AVAILABLE:
+        return "OFFLINE"
+    if os.environ.get("CAMELOT_OFFLINE_CLOUDBRAIN") == "1":
+        return "OFFLINE_DISABLED"
+    if os.environ.get("NOTEBOOKLM_AUTH_JSON"):
+        return "AUTH_PRESENT"
+    session_paths = [
+        Path.home() / ".notebooklm" / "profiles" / "default" / "storage_state.json",
+        Path.home() / ".notebooklm" / "storage_state.json",
+    ]
+    if any(p.exists() for p in session_paths):
+        return "AUTH_PRESENT_UNVERIFIED"
+    return "AUTH_MISSING"
+
+
 class BoundedLRUCache:
     """Bounded in-memory L1 cache with LRU eviction, TTL, and strict byte cap (4GB Node Law)."""
 
@@ -365,7 +391,7 @@ class HybridMemoryRouter:
             "tier_2_memcastle": "ONLINE" if memcastle_ready else "OFFLINE",
             "tier_2_qdrant": "ONLINE" if self.qdrant_client else "MEMCASTLE_LOCAL_FALLBACK",
             "tier_3_open_notebook": "ONLINE" if self.open_notebook_dir.exists() else "MISSING",
-            "tier_4_worldtree_cloud": "ONLINE" if _NLM_AVAILABLE else "OFFLINE",
+            "tier_4_worldtree_cloud": _tier4_cloud_status(),
             "estimated_token_reduction": "85-95%",
             "scarcity_profile": "<4GB Node RAM / <=64MB L1 Cap",
         }
