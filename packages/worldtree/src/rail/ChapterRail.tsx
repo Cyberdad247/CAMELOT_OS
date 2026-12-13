@@ -1,4 +1,4 @@
-import { CHAPTERS } from '../chapters.js';
+﻿import { CHAPTERS } from '../chapters.js';
 import type { WorldTreeViewModel } from '../data/normalize.js';
 
 export interface ChapterRailProps {
@@ -30,7 +30,7 @@ export function ChapterRail({ activeChapter, graph, onSelectChapter }: ChapterRa
                   className={['wt-rail-button', active ? 'is-active' : '']
                     .filter(Boolean)
                     .join(' ')}
-                  aria-current={active ? 'true' : undefined}
+                  aria-current={active ? 'step' : undefined}
                   aria-label={`Chapter ${chapter.numeral}: ${chapter.title}`}
                   onClick={() => onSelectChapter(i)}
                 >
@@ -66,7 +66,7 @@ export function ChapterRail({ activeChapter, graph, onSelectChapter }: ChapterRa
 
       <div className="wt-rail-footer">
         <p className="wt-rail-footnote">
-          States render as <code>state ← evidence</code>. Absence renders as <code>NOT WIRED</code>.
+          States render as <code>state &larr; evidence</code>. Absence renders as <code>NOT WIRED</code>.
         </p>
       </div>
     </aside>

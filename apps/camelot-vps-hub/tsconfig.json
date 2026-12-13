@@ -12,7 +12,10 @@
     "allowJs": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@camelot/worldtree": ["../../packages/worldtree/src/index.ts"],
+      "@camelot/worldtree/tokens.css": ["../../packages/worldtree/tokens/build/tokens.css"],
+      "@camelot/worldtree/worldtree.css": ["../../packages/worldtree/src/worldtree.css"]
       // No `vite` pin here: this app no longer installs its own copy. It used to
       // nest vite@6 while the repo root hoisted vite@8, and the two
       // structurally-incompatible `Plugin` types made vite.config.ts fail with

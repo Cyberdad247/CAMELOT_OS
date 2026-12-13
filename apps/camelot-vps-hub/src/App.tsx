@@ -56,6 +56,34 @@ const DocumentationForge = lazy(() =>
 const HermesDashboard = lazy(() =>
   import('./components/HermesDashboard').then((m) => ({ default: m.HermesDashboard })),
 );
+const WorldTree = lazy(() =>
+  import('@camelot/worldtree').then((m) => ({ default: m.WorldTree })),
+);
+import '@camelot/worldtree/tokens.css';
+import '@camelot/worldtree/worldtree.css';
+import type { GraphTransport, WorldTreeGraphData } from '@camelot/worldtree';
+
+const STATIC_GRAPH: WorldTreeGraphData = {
+  version: 'p0-static',
+  generatedAt: '2026-12-13T00:00:00Z',
+  nodes: [
+    { id: 'apex.throne', label: 'Throne Room', kind: 'gate', stratum: 'apex', level: 'L7', state: 'not_wired', riskTier: 'R4', summary: 'Intent and governance. Static placeholder until a live transport is wired.' },
+    { id: 'brains.council', label: 'Twin Brains Council', kind: 'brain', stratum: 'brains', level: 'L5', state: 'not_wired', riskTier: 'R3', summary: 'Reasoning plane. Static placeholder.' },
+    { id: 'ouroboros.forge', label: 'Forge Loop', kind: 'service', stratum: 'ouroboros', level: 'L4', state: 'not_wired', riskTier: 'R3', summary: 'Reliability loop. Static placeholder.' },
+    { id: 'rivers.ledger', label: 'Evidence Rivers', kind: 'store', stratum: 'rivers', level: 'L2', state: 'not_wired', riskTier: 'R2', summary: 'Receipt/evidence plane. Static placeholder.' },
+  ],
+  edges: [
+    { from: 'apex.throne', to: 'brains.council', kind: 'control' },
+    { from: 'brains.council', to: 'ouroboros.forge', kind: 'control' },
+    { from: 'ouroboros.forge', to: 'rivers.ledger', kind: 'evidence' },
+  ],
+};
+
+const staticTransport: GraphTransport = {
+  async fetchGraph() {
+    return STATIC_GRAPH;
+  },
+};
 
 import {
   BookOpen,
@@ -180,6 +208,7 @@ export default function App() {
 
   const tabLabels: Record<string, { label: string; icon: any }> = {
     deck: { label: 'World Tree UI (2D ➔ 3D Continuity)', icon: TreeDeciduous },
+    worldtree: { label: 'World Tree (v2 Package)', icon: TreeDeciduous },
     hermes: { label: 'Hermes Agent Dashboard', icon: Bot },
     vps_init: { label: 'VPS Hub Initiation (vps3573819)', icon: Server },
     docs: { label: 'Docs Forge (νKG-Crystal)', icon: BookOpen },
@@ -460,6 +489,14 @@ export default function App() {
                   vitals={vitals}
                   onNavigateTab={setActiveTab}
                   onExecuteCommand={handleRunCustomCommand}
+                />
+              )}
+
+              {activeTab === 'worldtree' && (
+                <WorldTree
+                  transport={staticTransport}
+                  initialChapterId="overture"
+                  vitals={{ source: 'unavailable' }}
                 />
               )}
 

@@ -1,0 +1,65 @@
+/* GENERATED from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand-edit. */
+:root {
+  --wt-color-void: #0A0A0B;
+  --wt-color-void-deep: #050506;
+  --wt-color-surface: #141416;
+  --wt-color-elevated: #1A1A1D;
+  --wt-color-line: #26262C;
+  --wt-color-line-strong: #3A3A42;
+  --wt-color-gold: #D4AF37;
+  --wt-color-gold-dim: #8A7020;
+  --wt-color-gold-bloom: #E6C96A;
+  --wt-color-ivory: #EDEBE4;
+  --wt-color-muted: #8A8A86;
+  --wt-color-signal: #4AAE8C;
+  --wt-color-ember: #D96C4A;
+  --wt-color-arcane: #8C78E8;
+  --wt-color-emerald: #3FA67A;
+  --wt-space-1: 4px;
+  --wt-space-2: 8px;
+  --wt-space-3: 12px;
+  --wt-space-4: 16px;
+  --wt-space-5: 24px;
+  --wt-space-6: 32px;
+  --wt-space-7: 48px;
+  --wt-space-8: 64px;
+  --wt-space-9: 96px;
+  --wt-radius-none: 0px;
+  --wt-radius-tight: 2px;
+  --wt-motion-fast: 160ms;
+  --wt-motion-base: 260ms;
+  --wt-motion-slow: 420ms;
+  --wt-motion-ease-snap: 0.2, 0.9, 0.2, 1;
+  --wt-motion-ease-camera: 0.25, 0.1, 0.25, 1;
+  --wt-motion-ease-state: 0.4, 0, 0.2, 1;
+  --wt-depth-perspective: 1600px;
+  --wt-depth-perspective-origin-x: 50%;
+  --wt-depth-perspective-origin-y: 42%;
+  --wt-depth-z-sky: -600px;
+  --wt-depth-z-canopy: -240px;
+  --wt-depth-z-brains: -120px;
+  --wt-depth-z-trunk: 0px;
+  --wt-depth-z-orbit: 90px;
+  --wt-depth-z-glyph: 140px;
+  --wt-depth-z-fore: 320px;
+  --wt-depth-tilt: 12deg;
+  --wt-depth-lift: 0.05;
+  --wt-font-display: 'Cinzel', Georgia, serif;
+  --wt-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --wt-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Deprecated aliases (DTCG $deprecated). Remove at 2.0. */
+:root {
+  --luxora-gold: var(--wt-color-gold);
+  --ink-deep: var(--wt-color-void);
+}
+
+/* GENERATED chapter sentinel positions (source: tokens/tokens.json chapters[]). */
+.wt-sentinel[data-chapter="0"] { top: 0%; }
+.wt-sentinel[data-chapter="1"] { top: 6%; }
+.wt-sentinel[data-chapter="2"] { top: 20%; }
+.wt-sentinel[data-chapter="3"] { top: 36%; }
+.wt-sentinel[data-chapter="4"] { top: 54%; }
+.wt-sentinel[data-chapter="5"] { top: 72%; }
+.wt-sentinel[data-chapter="6"] { top: 90%; }

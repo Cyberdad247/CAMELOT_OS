@@ -11,17 +11,19 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./tokens/build/tokens.css",
-    "./worldtree.css": "./src/worldtree.css"
+    "./worldtree.css": "./dist/worldtree.css"
   },
   "files": ["dist", "tokens/build", "src/worldtree.css"],
-  "sideEffects": ["*.css", "./tokens/build/tokens.css", "./src/worldtree.css"],
+  "sideEffects": ["*.css", "./tokens/build/tokens.css", "./dist/worldtree.css", "./src/worldtree.css"],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').cpSync('src/worldtree.css','dist/worldtree.css')\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/check-tokens.mjs",
-    "check:no-mock": "node scripts/check-no-mock-data.mjs"
+    "check:no-mock": "node scripts/check-no-mock-data.mjs",
+    "check:contract": "node scripts/check-package-contract.mjs",
+    "verify": "node scripts/check-tokens.mjs && node scripts/check-no-mock-data.mjs && node scripts/check-package-contract.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
