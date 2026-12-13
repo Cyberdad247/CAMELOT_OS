@@ -1,0 +1,36 @@
+{
+  "name": "@camelot/worldtree",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens/build/tokens.css",
+    "./worldtree.css": "./src/worldtree.css"
+  },
+  "files": ["dist", "tokens/build", "src/worldtree.css"],
+  "sideEffects": ["*.css", "./tokens/build/tokens.css", "./src/worldtree.css"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/check-tokens.mjs",
+    "check:no-mock": "node scripts/check-no-mock-data.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "^5.3.3",
+    "vitest": "^2.1.8"
+  }
+}

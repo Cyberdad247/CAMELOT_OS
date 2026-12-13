@@ -7,6 +7,7 @@ const VPS_HUB_IP = process.env.NEXT_PUBLIC_HUB_IP || '162.35.107.134';
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  transpilePackages: ['@camelot/worldtree'],
   // The shared voice runtime lives in the separate 02_FORGE pnpm workspace,
   // outside this app's root, so Next must be told to compile it. Paired with the
   // webpack alias below, the tsconfig `paths` entry, and the vitest alias.
@@ -45,6 +46,14 @@ const nextConfig = {
       __dirname,
       'src/lib/voice-first-runtime/index.ts',
     );
+
+    // @camelot/worldtree ships ESM source with .js specifiers that map to .ts.
+    config.resolve.extensionAlias = {
+      ...(config.resolve.extensionAlias ?? {}),
+      '.js': ['.ts', '.tsx', '.js', '.jsx'],
+      '.mjs': ['.mts', '.mjs'],
+      '.cjs': ['.cts', '.cjs'],
+    };
 
     if (!isServer) {
       config.resolve.fallback = {

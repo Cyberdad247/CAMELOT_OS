@@ -1,0 +1,123 @@
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { CHAPTERS, chapterById } from './chapters.js';
+import type { GraphTransport, VitalsSnapshot } from './data/transport.js';
+import { useChapterObserver } from './hooks/useChapterObserver.js';
+import { useReducedMotion } from './hooks/useReducedMotion.js';
+import { useTransport } from './hooks/useTransport.js';
+import { ChapterRail } from './rail/ChapterRail.js';
+import { ChapterSentinels } from './stage/ChapterSentinels.js';
+import { TreeStage } from './stage/TreeStage.js';
+
+export interface WorldTreeProps {
+  readonly transport: GraphTransport;
+  readonly vitals?: VitalsSnapshot;
+  readonly initialChapterId?: string;
+  readonly className?: string;
+}
+
+function chapterIndexFromId(id: string | undefined): number {
+  if (!id) return 0;
+  const found = chapterById(id);
+  return found ? found.index : 0;
+}
+
+export function WorldTree({ transport, vitals, initialChapterId, className }: WorldTreeProps) {
+  // Hooks first — never after an early return (Camelot HUD law).
+  const [activeChapter, setActiveChapter] = useState<number>(() =>
+    chapterIndexFromId(initialChapterId),
+  );
+  const { graph, status, error } = useTransport(transport);
+  const reducedMotion = useReducedMotion();
+
+  const sentinel0 = useRef<HTMLDivElement | null>(null);
+  const sentinel1 = useRef<HTMLDivElement | null>(null);
+  const sentinel2 = useRef<HTMLDivElement | null>(null);
+  const sentinel3 = useRef<HTMLDivElement | null>(null);
+  const sentinel4 = useRef<HTMLDivElement | null>(null);
+  const sentinel5 = useRef<HTMLDivElement | null>(null);
+  const sentinel6 = useRef<HTMLDivElement | null>(null);
+
+  const sentinels = useMemo(
+    () => [sentinel0, sentinel1, sentinel2, sentinel3, sentinel4, sentinel5, sentinel6],
+    [],
+  );
+
+  const onChapter = useCallback((index: number) => {
+    setActiveChapter((prev) => (prev === index ? prev : index));
+  }, []);
+
+  useChapterObserver(sentinels, onChapter);
+
+  const onSelectChapter = useCallback(
+    (index: number) => {
+      setActiveChapter(index);
+      const chapter = CHAPTERS[index];
+      if (!chapter) return;
+      const el = document.getElementById(`wt-chapter-${chapter.id}`);
+      if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    },
+    [reducedMotion],
+  );
+
+  const rootClass = ['wt-root', reducedMotion ? 'is-reduced-motion' : '', className ?? '']
+    .filter(Boolean)
+    .join(' ');
+
+  const vitalsLabel =
+    vitals?.source === 'live' || vitals?.source === 'snapshot'
+      ? `RAM ${vitals.ramMb ?? '—'} / ${vitals.ramCeilingMb ?? '—'} MB · CPU ${vitals.cpuPct ?? '—'}% · ${vitals.net ?? '—'}`
+      : vitals?.source === 'simulated'
+        ? 'SIMULATED VITALS (not live)'
+        : 'VITALS: NOT WIRED';
+
+  return (
+    <div className={rootClass} data-active-chapter={activeChapter}>
+      <a className="wt-skip-link" href="#wt-rail">
+        Skip to chapter rail
+      </a>
+
+      <header className="wt-hud" aria-label="World Tree HUD">
+        <div className="wt-hud-brand">
+          <span className="wt-hud-sigil" aria-hidden="true">
+            ◈
+          </span>
+          <span className="wt-hud-name">Camelot World Tree</span>
+        </div>
+        <div className="wt-hud-vitals" aria-label="Vitals">
+          <span className={`wt-vitals-source source-${vitals?.source ?? 'unavailable'}`}>
+            {(vitals?.source ?? 'unavailable').toUpperCase()}
+          </span>
+          <span className="wt-vitals-text">{vitalsLabel}</span>
+        </div>
+        <div className="wt-hud-status">
+          <span className={`wt-status-pill status-${status}`}>{status}</span>
+        </div>
+      </header>
+
+      <div className="wt-layout">
+        <div className="wt-stage-wrap">
+          <ChapterSentinels refs={sentinels} />
+          <TreeStage activeChapter={activeChapter} />
+        </div>
+        <ChapterRail
+          activeChapter={activeChapter}
+          graph={graph}
+          onSelectChapter={onSelectChapter}
+        />
+      </div>
+
+      <footer className="wt-footer" aria-label="Receipt ticker">
+        <span className="wt-footer-left">NOT WIRED · no receipt stream</span>
+        <span className="wt-footer-right">
+          Chapter {CHAPTERS[activeChapter]?.numeral ?? 'I'} / VII
+        </span>
+      </footer>
+
+      {status === 'error' ? (
+        <output className="wt-error" aria-live="polite">
+          Transport error: {error ?? 'unknown'}.
+        </output>
+      ) : null}
+    </div>
+  );
+}

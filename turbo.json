@@ -3,7 +3,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+      "inputs": ["src/**", "tokens/**", "scripts/**", "package.json", "tsconfig.json"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "tokens/build/**"]
     },
     "typecheck": {
       "dependsOn": ["^build"]
@@ -13,7 +14,7 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "tests/**", "package.json", "tsconfig.json", "vitest.config.*"],
+      "inputs": ["src/**", "tests/**", "tokens/**", "scripts/**", "package.json", "tsconfig.json", "vitest.config.*"],
       "outputs": []
     },
     "dev": {

@@ -23,6 +23,8 @@
       "**/.agent/cartridges/**",
       "**/cartridges/**",
       "**/scratch/**",
+      "**/tokens/build/**",
+      "**/*.generated.ts",
       "01_KERNEL/**",
       "02_FORGE/**",
       "03_VAULT/**",

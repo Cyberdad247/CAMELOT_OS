@@ -52,7 +52,12 @@ export default defineConfig({
     postcss: { plugins: [] },
   },
   test: {
-    include: ['apps/*/src/**/*.test.ts', 'packages/*/src/**/*.test.ts'],
+    include: [
+      'apps/*/src/**/*.test.{ts,tsx}',
+      'apps/*/src/**/*.spec.{ts,tsx}',
+      'packages/*/src/**/*.test.{ts,tsx}',
+      'packages/*/src/**/*.spec.{ts,tsx}',
+    ],
     // The pwa's two voice suites boot the real route module and the shared
     // runtime, so they need a generous hook timeout rather than the 5 s default.
     hookTimeout: 60_000,

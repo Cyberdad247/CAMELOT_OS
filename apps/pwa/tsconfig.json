@@ -16,7 +16,10 @@
     "incremental": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@camelot/voice-first-runtime": ["./src/lib/voice-first-runtime/index.ts"]
+      "@camelot/voice-first-runtime": ["./src/lib/voice-first-runtime/index.ts"],
+      "@camelot/worldtree": ["../../packages/worldtree/src/index.ts"],
+      "@camelot/worldtree/tokens.css": ["../../packages/worldtree/tokens/build/tokens.css"],
+      "@camelot/worldtree/worldtree.css": ["../../packages/worldtree/src/worldtree.css"]
     },
     "plugins": [
       {
