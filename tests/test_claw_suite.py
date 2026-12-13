@@ -5,7 +5,9 @@ from control_plane.switchboard import TERMINAL_REGISTRY
 
 from control_plane import runic_router
 
-CLAW_KNIGHTS = {
+# Council claw knights: registered in both the FOUNDRY roster and the
+# switchboard terminal registry (asserted by the roster test below).
+COUNCIL_CLAW_KNIGHTS = {
     "sir_openclaw",
     "sir_rustclaw",
     "sir_hermes",
@@ -15,11 +17,14 @@ CLAW_KNIGHTS = {
 
 
 def test_claw_suite_manifest_is_guarded_and_shopify_lanes_are_split():
-    from control_plane.claw_suite import build_claw_suite_manifest, is_forbidden_openclaw_intent
+    from control_plane.claw_suite import CLAW_KNIGHTS, build_claw_suite_manifest, is_forbidden_openclaw_intent
 
     manifest = build_claw_suite_manifest()
 
-    assert set(manifest["knights"]) == CLAW_KNIGHTS
+    # Manifest is the source of truth (it gained manifest-only lisa_knight
+    # in 52931694); the council five must always be present.
+    assert set(manifest["knights"]) == set(CLAW_KNIGHTS)
+    assert COUNCIL_CLAW_KNIGHTS <= set(manifest["knights"])
     assert manifest["ukg_state"]["state"] == "FORGED_GUARDED"
     assert manifest["safety"]["evasion_allowed"] is False
     assert is_forbidden_openclaw_intent("bypass Cloudflare and Datadome") is True
@@ -36,7 +41,7 @@ def test_claw_suite_manifest_is_guarded_and_shopify_lanes_are_split():
 def test_claw_knights_are_registered_in_roster_and_switchboard():
     roster = load_roster()
 
-    for knight_id in CLAW_KNIGHTS:
+    for knight_id in COUNCIL_CLAW_KNIGHTS:
         assert knight_id in roster
         assert knight_id in TERMINAL_REGISTRY
 

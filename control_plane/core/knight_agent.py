@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# -*- coding: utf-8 -*-
 """
 Knight Agent — CAMELOT-OS Typed Knight Contracts
 ================================================

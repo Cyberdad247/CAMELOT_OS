@@ -134,7 +134,9 @@ def test_hybrid_memory_router_fallback_stability():
 
     # 100 queries against memory cascade
     for i in range(100):
-        router._local_l1_cache[f"bench_key_{i}"] = f"Cached value payload {i}"
+        # BoundedLRUCache public API (it replaced the plain dict; the router
+        # itself writes via .set() in _cache_l1).
+        router._local_l1_cache.set(f"bench_key_{i}", f"Cached value payload {i}")
         status = router.get_architecture_status()
         assert "tier_1_redis" in status
 
