@@ -24,7 +24,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import os
 import sys
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -98,7 +97,7 @@ class WorldTreeVKGManager:
         cat_groups: Dict[str, List[Dict[str, Any]]] = {c: [] for c in categories}
         cat_groups["SPECIALIZED_SUBSTRATES"] = []
 
-        for nid, meta in notebooks.items():
+        for _nid, meta in notebooks.items():
             cat = meta.get("category", "SPECIALIZED_SUBSTRATES")
             if cat not in cat_groups:
                 cat_groups[cat] = []
@@ -107,7 +106,7 @@ class WorldTreeVKGManager:
         lines = [
             "# 🌐 CAMELOT-OS WORLDTREE MASTER NAVIGATIONAL ATLAS",
             f"**Anchor Root:** `WORLD_TREE` (`{WORLDTREE_UUID}`)",
-            f"**Arch-Librarian & Memory Governor:** `LADY_MNEMOSYNE_Ω` (`0xA0A4BFB9E8474C38BE397AEE398F0795`)",
+            "**Arch-Librarian & Memory Governor:** `LADY_MNEMOSYNE_Ω` (`0xA0A4BFB9E8474C38BE397AEE398F0795`)",
             f"**VPS Hub Control Plane:** `KVM563` (`{VPS_IP}` / `{VPS_TS_IP}`)",
             f"**Total Managed CloudBrains:** `{len(notebooks)}` across `{len(categories)}` Taxonomy Clusters",
             f"**Synchronized At:** `{now}`",

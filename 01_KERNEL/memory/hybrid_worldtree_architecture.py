@@ -59,7 +59,7 @@ except ImportError:
     _QDRANT_AVAILABLE = False
 
 try:
-    from notebooklm_client import query_notebook, push_note
+    from notebooklm_client import push_note, query_notebook
 
     _NLM_AVAILABLE = True
 except ImportError:
@@ -92,6 +92,29 @@ def _tier4_cloud_status() -> str:
     if any(p.exists() for p in session_paths):
         return "AUTH_PRESENT_UNVERIFIED"
     return "AUTH_MISSING"
+
+
+def _sweep_stale_tissue_tmp(directory: Path, max_age_seconds: float = 3600.0) -> int:
+    """Delete stale ``.*.tmp`` atomic-write orphans in *directory* (top level).
+
+    Tissue writers use mkstemp prefix ``.`` suffix ``.tmp``; a killed process
+    orphans the temp file (observed: 41 files / 35 stale in open_notebook).
+    Only files matching ``.*.tmp`` older than max_age are removed, so a
+    concurrent live writer's fresh temp file is never touched.
+    Returns the number of files deleted.
+    """
+    if not directory.exists():
+        return 0
+    now = time.time()
+    deleted = 0
+    for f in directory.glob(".*.tmp"):
+        try:
+            if f.is_file() and now - f.stat().st_mtime > max_age_seconds:
+                f.unlink()
+                deleted += 1
+        except OSError:
+            continue
+    return deleted
 
 
 class BoundedLRUCache:
@@ -174,6 +197,12 @@ class HybridMemoryRouter:
             else CAMELOT_ROOT / "03_VAULT" / "runtime_state" / "open_notebook"
         )
         self.open_notebook_dir.mkdir(parents=True, exist_ok=True)
+        # Sweep orphaned atomic-write temp files from killed processes
+        # (mkstemp .*.tmp litter otherwise accumulates unboundedly).
+        try:
+            _sweep_stale_tissue_tmp(self.open_notebook_dir)
+        except Exception:
+            pass
         # Tier 2 local MemCastle DB: enabled by default for production root,
         # or whenever explicitly passed (preserving isolation for tmp_path tests).
         if memcastle_db is not None:

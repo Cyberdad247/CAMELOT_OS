@@ -38,7 +38,7 @@ sys.path.append(str(CAMELOT_ROOT / "01_KERNEL"))
 
 try:
     from notebooklm import NotebookLMClient
-    from notebooklm.exceptions import AuthError, NotebookNotFoundError, SourceAddError
+    from notebooklm.exceptions import AuthError, SourceAddError
     NOTEBOOKLM_AVAILABLE = True
 except ImportError:
     NotebookLMClient = None
@@ -272,31 +272,48 @@ async def list_notebooks_async() -> List[Dict[str, Any]]:
             return []
 
 
-async def query_notebook_async(knight_id: str, question: str) -> Optional[str]:
-    """Query a notebook via chat (async)."""
-    async with _open_client() as client:
-        if not client:
-            return None
+async def query_notebook_async(knight_id: str, question: str, attempts: int = 3) -> Optional[str]:
+    """Query a notebook via chat (async), with fresh-client retries.
+
+    Root-notebook chat intermittently fails with an empty-message exception
+    (SDK cannot decode that row's chat-settings slot). A fresh client
+    session per attempt usually clears it where same-session retry does
+    not, so each attempt re-opens the client instead of re-asking on a
+    poisoned session.
+    """
+    try:
+        from memory.cloudbrain_connector import KNIGHT_NOTEBOOKS
+    except ImportError:
+        KNIGHT_NOTEBOOKS = {}
+    notebook_id = KNIGHT_NOTEBOOKS.get(knight_id.upper())
+    if not notebook_id and _NOTEBOOK_UUID_RE.match(knight_id):
+        notebook_id = knight_id.lower()
+    if not notebook_id:
+        return None
+
+    last_exc: Optional[Exception] = None
+    for attempt in range(1, attempts + 1):
         try:
-            from memory.cloudbrain_connector import KNIGHT_NOTEBOOKS
-        except ImportError:
-            KNIGHT_NOTEBOOKS = {}
-        notebook_id = KNIGHT_NOTEBOOKS.get(knight_id.upper())
-        if not notebook_id and _NOTEBOOK_UUID_RE.match(knight_id):
-            notebook_id = knight_id.lower()
-        if not notebook_id:
-            return None
-        nb = await _find_notebook_by_id(client, notebook_id)
-        if not nb:
-            return None
-        try:
-            result = await client.chat.ask(nb.id, question)
-            if hasattr(result, "answer"):
-                return str(result.answer)
-            return str(result)
+            async with _open_client() as client:
+                if not client:
+                    return None
+                nb = await _find_notebook_by_id(client, notebook_id)
+                if not nb:
+                    return None
+                result = await client.chat.ask(nb.id, question)
+                if hasattr(result, "answer"):
+                    return str(result.answer)
+                return str(result)
         except Exception as e:
-            LOG.error(f"[NLM] Chat query failed for {knight_id}: {e}")
-            return None
+            last_exc = e
+            LOG.warning(
+                "[NLM] Chat query attempt %d/%d failed for %s: %s(%r)",
+                attempt, attempts, knight_id, type(e).__name__, e,
+            )
+            if attempt < attempts:
+                await asyncio.sleep(0.5 * attempt)
+    LOG.error(f"[NLM] Chat query failed for {knight_id} after {attempts} attempts: {last_exc!r}")
+    return None
 
 
 # ── Public synchronous API ─────────────────────────────────────────────────
