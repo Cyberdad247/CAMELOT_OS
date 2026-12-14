@@ -1,8 +1,7 @@
-/* @camelot/worldtree — plain CSS only. No Tailwind utilities.
+﻿/* @camelot/worldtree â€” plain CSS only. No Tailwind utilities.
  * Tokens: import ../tokens/build/tokens.css from the host or via package export.
  */
-
-.wt-root {
+  .wt-root {
   --wt-bg: var(--wt-color-void, var(--wt-void));
   --wt-fg: var(--wt-color-ivory, var(--wt-text));
   --wt-muted: var(--wt-color-muted, var(--wt-text-muted));
@@ -502,10 +501,6 @@
    JS observer remains the state source for rail/active chapter.
    Reduced-motion disables animation via the G7 guard above. */
 @supports (animation-timeline: scroll()) {
-  .wt-stage-wrap {
-    scroll-timeline: --wt-descent block;
-  }
-
   .wt-stage {
     perspective: 1200px;
     transform-style: preserve-3d;
@@ -514,7 +509,7 @@
   .wt-stage-surface {
     transform-origin: 50% 0%;
     animation-name: wt-camera-descent;
-    animation-timeline: --wt-descent;
+    animation-timeline: scroll(root block);
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-range: 0% 100%;
