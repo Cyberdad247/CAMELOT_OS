@@ -498,9 +498,81 @@
   }
 }
 
+/* P1 scaffold: scroll-driven camera morph (native scroll-timeline).
+   JS observer remains the state source for rail/active chapter.
+   Reduced-motion disables animation via the G7 guard above. */
+@supports (animation-timeline: scroll()) {
+  .wt-stage-wrap {
+    scroll-timeline: --wt-descent block;
+  }
+
+  .wt-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .wt-stage-surface {
+    transform-origin: 50% 0%;
+    animation-name: wt-camera-descent;
+    animation-timeline: --wt-descent;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: 0% 100%;
+    will-change: transform;
+  }
+
+  @keyframes wt-camera-descent {
+    0% {
+      transform: rotateX(0deg) translateY(0px) scale(1);
+    }
+    10% {
+      transform: rotateX(18deg) translateY(-2%) scale(0.99);
+    }
+    35% {
+      transform: rotateX(28deg) translateY(-8%) scale(0.98);
+    }
+    60% {
+      transform: rotateX(32deg) translateY(-14%) scale(0.97);
+    }
+    85% {
+      transform: rotateX(24deg) translateY(-10%) scale(0.985);
+    }
+    100% {
+      transform: rotateX(0deg) translateY(0px) scale(1);
+    }
+  }
+
+  /* Chapter reveal (view timeline). */
+  .wt-chapter {
+    view-timeline-name: --wt-chapter;
+    view-timeline-axis: block;
+    animation-name: wt-chapter-reveal;
+    animation-timeline: --wt-chapter;
+    animation-range: entry 10% cover 35%;
+    animation-fill-mode: both;
+  }
+
+  @keyframes wt-chapter-reveal {
+    from {
+      opacity: 0.35;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+  }
+}
+
 /* G12: fallback for engines without scroll-timeline - JS observer drives state. */
 @supports not (animation-timeline: scroll()) {
   .wt-stage-wrap {
-    /* no scroll-timeline; behavior unchanged by JS observer */
+    /* no scroll-timeline; JS observer + static layout remain authoritative */
+  }
+  .wt-stage-surface,
+  .wt-chapter {
+    animation: none;
+    transform: none;
+    opacity: 1;
   }
 }
