@@ -23,7 +23,8 @@
     "tokens:check": "node scripts/check-tokens.mjs",
     "check:no-mock": "node scripts/check-no-mock-data.mjs",
     "check:contract": "node scripts/check-package-contract.mjs",
-    "verify": "node scripts/check-tokens.mjs && node scripts/check-no-mock-data.mjs && node scripts/check-package-contract.mjs"
+    "check:static": "node verify/check-static-gates.mjs",
+    "verify": "node scripts/check-tokens.mjs && node scripts/check-no-mock-data.mjs && node scripts/check-package-contract.mjs && node verify/check-static-gates.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
