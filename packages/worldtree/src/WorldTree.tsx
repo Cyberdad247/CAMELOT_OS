@@ -71,6 +71,24 @@ export function WorldTree({ transport, vitals, initialChapterId, className }: Wo
     [reducedMotion],
   );
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === ']' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        onSelectChapter(Math.min(CHAPTERS.length - 1, activeChapter + 1));
+      } else if (e.key === '[' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        onSelectChapter(Math.max(0, activeChapter - 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeChapter, onSelectChapter]);
+
   const rootClass = ['wt-root', reducedMotion ? 'is-reduced-motion' : '', className ?? '']
     .filter(Boolean)
     .join(' ');

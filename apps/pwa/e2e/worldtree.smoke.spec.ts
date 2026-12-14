@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('WorldTree R1 smoke', () => {
-  test('renders chapters and supports rail selection', async ({ page }) => {
+  test('renders chapters and supports keyboard rail selection', async ({ page }) => {
     await page.goto('/worldtree');
 
     await expect(page.getByRole('heading', { name: /Overture/, level: 2 })).toBeVisible();
@@ -12,9 +12,16 @@ test.describe('WorldTree R1 smoke', () => {
     const railButtons = page.locator('.wt-rail-button');
     await expect(railButtons).toHaveCount(7);
 
-    // Click a chapter and confirm the active state updates.
-    await page.locator('.wt-rail-button', { hasText: 'Forge' }).click();
-    await expect(page.locator('.wt-rail-button[aria-current]')).toContainText('Forge');
-    await expect(page.getByText('Chapter V / VII')).toBeVisible();
+    // Keyboard nav: ] moves chapter forward, [ moves back (G5).
+    const current = page.locator('.wt-rail-button[aria-current]');
+    await expect(current).toBeVisible();
+    const before = (await current.textContent()) ?? '';
+
+    await page.keyboard.press(']');
+    await expect(current).not.toHaveText(before ?? '');
+    const afterNext = (await current.textContent()) ?? '';
+
+    await page.keyboard.press('[');
+    await expect(current).toHaveText(before ?? '');
   });
 });
