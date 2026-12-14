@@ -275,10 +275,11 @@ async def list_notebooks_async() -> List[Dict[str, Any]]:
 async def query_notebook_async(knight_id: str, question: str, attempts: int = 3) -> Optional[str]:
     """Query a notebook via chat (async), with fresh-client retries.
 
-    Root-notebook chat intermittently fails with an empty-message exception
-    (SDK cannot decode that row's chat-settings slot). A fresh client
-    session per attempt usually clears it where same-session retry does
-    not, so each attempt re-opens the client instead of re-asking on a
+    Root-notebook chat intermittently fails (empty/unparseable answer
+    stream, server rejection/quota frames, or the post-ask
+    conversation-id lookup returning nothing). A fresh client session
+    per attempt usually clears it where same-session retry does not,
+    so each attempt re-opens the client instead of re-asking on a
     poisoned session.
     """
     try:
