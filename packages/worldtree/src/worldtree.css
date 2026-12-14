@@ -497,3 +497,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* G12: fallback for engines without scroll-timeline - JS observer drives state. */
+@supports not (animation-timeline: scroll()) {
+  .wt-stage-wrap {
+    /* no scroll-timeline; behavior unchanged by JS observer */
+  }
+}
