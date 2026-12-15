@@ -648,3 +648,30 @@
 .wt-stage {
   position: relative;
 }
+
+/* P1 active/stratum emphasis */
+.wt-chapter {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.wt-chapter.is-active {
+  opacity: 1;
+}
+.wt-chapter:not(.is-active) {
+  opacity: 0.82;
+}
+.wt-chapter.stratum-apex {
+  border-left: 2px solid color-mix(in srgb, var(--wt-gold) 55%, transparent);
+  padding-left: 14px;
+}
+.wt-chapter.stratum-brains {
+  border-left: 2px solid color-mix(in srgb, var(--wt-arcane) 55%, transparent);
+  padding-left: 14px;
+}
+.wt-chapter.stratum-ouroboros {
+  border-left: 2px solid color-mix(in srgb, var(--wt-ember) 55%, transparent);
+  padding-left: 14px;
+}
+.wt-chapter.stratum-rivers {
+  border-left: 2px solid color-mix(in srgb, var(--wt-emerald) 55%, transparent);
+  padding-left: 14px;
+}
