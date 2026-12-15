@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+﻿import { expect, test } from '@playwright/test';
 
 test.describe('WorldTree R1 smoke', () => {
   test('renders chapters and supports keyboard rail selection', async ({ page }) => {
@@ -14,6 +14,8 @@ test.describe('WorldTree R1 smoke', () => {
     await expect(page.getByRole('navigation', { name: 'Chapters' })).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Chapter rail' })).toBeVisible();
     await expect(page.locator('.wt-rail-button[aria-current="step"]')).toHaveCount(1);
+    await expect(page.getByRole('complementary', { name: 'Inspector' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Approve \(NOT WIRED\)/ })).toBeVisible();
 
     // Keyboard nav: ] moves chapter forward, [ moves back (G5).
     const current = page.locator('.wt-rail-button[aria-current="step"]');
