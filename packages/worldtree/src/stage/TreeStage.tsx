@@ -25,6 +25,15 @@ export function TreeStage({ activeChapter, children }: TreeStageProps) {
           </div>
           <div className="wt-branches wt-layer" aria-hidden="true" />
           <div className="wt-roots wt-layer" aria-hidden="true" />
+          <div className="wt-altitude-ruler" aria-hidden="true">
+            <span className="wt-altitude-label">L7</span>
+            <span className="wt-altitude-line" />
+            <span className="wt-altitude-label">L5</span>
+            <span className="wt-altitude-line" />
+            <span className="wt-altitude-label">L3</span>
+            <span className="wt-altitude-line" />
+            <span className="wt-altitude-label">L0</span>
+          </div>
           <div className="wt-stage-content">
             {CHAPTERS.map((chapter: Chapter, i: number) => (
               <section

@@ -557,6 +557,53 @@
       transform: translateY(0px);
     }
   }
+
+  /* Per-layer recede (Plane 1/2/3 feel) */
+  .wt-sky {
+    animation: wt-layer-sky linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+  }
+  .wt-canopy {
+    animation: wt-layer-canopy linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+  }
+  .wt-roots {
+    animation: wt-layer-roots linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 60% 100%;
+  }
+  @keyframes wt-layer-sky {
+    from {
+      transform: translateY(0px);
+      opacity: 0.9;
+    }
+    to {
+      transform: translateY(-40px);
+      opacity: 0.55;
+    }
+  }
+  @keyframes wt-layer-canopy {
+    from {
+      transform: translateY(0px) scale(1);
+      opacity: 0.95;
+    }
+    to {
+      transform: translateY(-18px) scale(0.98);
+      opacity: 0.75;
+    }
+  }
+  @keyframes wt-layer-roots {
+    from {
+      opacity: 0.4;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+  }
 }
 
 /* G12: fallback for engines without scroll-timeline - JS observer drives state. */
@@ -570,4 +617,34 @@
     transform: none;
     opacity: 1;
   }
+}
+
+/* P1 altitude ruler */
+.wt-altitude-ruler {
+  position: absolute;
+  left: 10px;
+  top: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  color: var(--wt-text-muted);
+  font-family: var(--wt-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  opacity: 0.75;
+}
+.wt-altitude-line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(var(--wt-line), transparent);
+  margin: 4px 0 4px 6px;
+}
+.wt-altitude-label {
+  letter-spacing: .08em;
+}
+
+.wt-stage {
+  position: relative;
 }
