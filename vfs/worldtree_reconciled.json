@@ -273,7 +273,7 @@
     },
     "CYBERTRONIA": {
       "id": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
-      "role": "Primary Windows Orchestrator & World Tree Root Host (100.118.224.52)",
+      "role": "Living Edge Node & Local VFS Cache (thin node under VPS Hub) — 100.118.224.52",
       "model": "Host Substrate / Bifrost Bridge",
       "verified": true,
       "isomorphic_vfs_path": "vfs/worldtree/cybertronia/"

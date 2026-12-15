@@ -32,7 +32,7 @@ export const TAILSCALE_MESH_NODES: MeshNode[] = [
     id: 'cybertronia',
     name: 'cybertronia',
     tailscaleIp: '100.118.224.52',
-    role: 'Primary Windows Orchestrator & Local VFS Factory',
+    role: 'Living Edge Node & Local VFS Cache (thin node under VPS Hub)',
     os: 'Windows 11 Pro / AMD64',
     status: 'ONLINE',
     latencyMs: 1.2,

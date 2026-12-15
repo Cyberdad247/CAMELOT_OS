@@ -1,8 +1,8 @@
 {
-  "bundle_sha256": "fa8fae4e3908ee6d8490acbd9e6f02ee496858f478e517e05a385a720add60a0",
-  "current": "gen-0003",
-  "previous": "gen-0002",
+  "bundle_sha256": "19da8362e375ec33ed46f9cdc73f6be8e0b31deff2f3113bd3707cb77bd6818b",
+  "current": "gen-0004",
+  "previous": "gen-0003",
   "schema_version": "1.0.0",
-  "source_hub_sha": "6febe005dd9c",
-  "updated_utc": "2026-12-09T03:43:16.982596+00:00"
+  "source_hub_sha": "offline-local",
+  "updated_utc": "2026-12-13T21:02:00.767498+00:00"
 }

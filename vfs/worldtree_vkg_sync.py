@@ -6,7 +6,7 @@ WorldTree Navigational CloudBrain & VPS Open-Notebook VKG Bridge
 Operator: King Arthur (VaShawn O. Head / Vizion)
 Governing Knights: MERLIN_OMEGA · LADY_MNEMOSYNE_Ω · HERMES_PRIME · SIR_BORIS
 WorldTree Home Node: a0a4bfb9-e847-4c38-be39-7aee398f0795
-VPS Control Plane:  KVM563 (162.35.107.134 / 100.71.218.75)
+VPS Control Plane:  KVM563 (162.35.107.134 / 100.110.180.18)
 
 Dual-Plane Architecture:
   1. Cloud Navigational Plane (Google NotebookLM):
@@ -39,7 +39,7 @@ sys.path.insert(0, str(REPO_ROOT / "vfs"))
 
 WORLDTREE_UUID = "a0a4bfb9-e847-4c38-be39-7aee398f0795"
 VPS_IP = "162.35.107.134"
-VPS_TS_IP = "100.71.218.75"
+VPS_TS_IP = "100.110.180.18"
 
 MANIFEST_PATH = REPO_ROOT / "01_KERNEL" / "memory" / "NOTEBOOK_MANIFEST.json"
 LOCAL_VKG_DIR = REPO_ROOT / "03_VAULT" / "runtime_state" / "open_notebook" / "vkg_crystals"

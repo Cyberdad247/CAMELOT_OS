@@ -1,0 +1,559 @@
+{
+  "captured_at": 1797012103.1270776,
+  "total_ms": 26788,
+  "summary": {
+    "status": "GREEN",
+    "required_ok": 4,
+    "required_total": 4,
+    "optional_ok": 35,
+    "optional_total": 37,
+    "results": [
+      {
+        "name": "Offline Bootstrap",
+        "ok": true,
+        "required": false,
+        "detail": "Offline bundle gen-0004 verified (19 files, cap=4096MB, sha=cf0662de847f)",
+        "ms": 45
+      },
+      {
+        "name": "VFS Preflight    :stage-0",
+        "ok": true,
+        "required": false,
+        "detail": "VFS_PREFLIGHT GO: 8 check(s) catalog_hash=0e353379 halt=continue strict_mode=False",
+        "ms": 2634
+      },
+      {
+        "name": "EXCALIBUR Pre-Flight",
+        "ok": true,
+        "required": false,
+        "detail": "EXCALIBUR GO (cybertronia-win) \u2014 AMD64/12c \u00b7 RAM 537/7895MB \u00b7 disk 123694MB free",
+        "ms": 263
+      },
+      {
+        "name": "Excalibur Sentinel",
+        "ok": true,
+        "required": false,
+        "detail": "Excalibur Sentinel  \u2014 WarpGate KP-EXCALIBUR_MOBILE-56820318 (120Hz Adreno 840)",
+        "ms": 24
+      },
+      {
+        "name": "Excalibur Cmd :3010",
+        "ok": true,
+        "required": false,
+        "detail": "Excalibur Command Center online on :3010 (S26 URL: https://cybertronia.tailcd0c29.ts.net:3010)",
+        "ms": 114
+      },
+      {
+        "name": "Tailscale Sentinel",
+        "ok": true,
+        "required": false,
+        "detail": "Always-On Mesh Sentinel  \u2014 Active Path: OUT_OF_BAND_WARP_GATE_RENDEZVOUS; adb repair dispatched pid=9064",
+        "ms": 9154
+      },
+      {
+        "name": "VPS Hub Link",
+        "ok": true,
+        "required": false,
+        "detail": "VPS Hub LINK ONLINE mode=VPS_FOREFRONT forefront=vps_hub_kvm563 tunnel=tailscale-wireguard reachable=true action=HEARTBEAT_NOMINAL bifrost=ONLINE mesh=ONLINE ssh=ONLINE",
+        "ms": 271
+      },
+      {
+        "name": "VPS Fabric Watchdog",
+        "ok": true,
+        "required": false,
+        "detail": "watchdog opt-in disabled (set CAMELOT_VPS_WATCHDOG=1)",
+        "ms": 0
+      },
+      {
+        "name": "CLIProxyAPI   :8080",
+        "ok": true,
+        "required": true,
+        "detail": "CLIProxyAPI already running on :8080 (auth-protected)",
+        "ms": 42
+      },
+      {
+        "name": "OpenCodex    :10100",
+        "ok": true,
+        "required": false,
+        "detail": "OpenCodex already running on 127.0.0.1:10100",
+        "ms": 101
+      },
+      {
+        "name": "Defense Grid",
+        "ok": true,
+        "required": true,
+        "detail": "Defense Grid online (PID 5752)",
+        "ms": 10
+      },
+      {
+        "name": "Kinetic Edge  :3001",
+        "ok": true,
+        "required": true,
+        "detail": "Kinetic Edge stdio-MCP ready (pmcp-server.exe; tcp :3001 pending Phase 1 cut)",
+        "ms": 2585
+      },
+      {
+        "name": "Kinetic ADB Watchdog",
+        "ok": true,
+        "required": false,
+        "detail": "Kinetic ADB watchdog active (0 devices connected, status=IDLE)",
+        "ms": 2989
+      },
+      {
+        "name": "OmniVoice     :3002",
+        "ok": true,
+        "required": false,
+        "detail": "OmniVoice Router already running on :3002",
+        "ms": 1
+      },
+      {
+        "name": "Kitten TTS    :8300",
+        "ok": false,
+        "required": false,
+        "detail": "Kitten TTS spawned PID=23512 but :8300 not responding (aiohttp required)",
+        "ms": 9610
+      },
+      {
+        "name": "Titan Omega  [Omega]",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Sir Octavian  :8400",
+        "ok": true,
+        "required": false,
+        "detail": "Sir Octavian already running on :8400",
+        "ms": 1
+      },
+      {
+        "name": "Morgana Bridge :8001",
+        "ok": true,
+        "required": true,
+        "detail": "Morgana Bridge already running (health=200 protected=200 unauth=401)",
+        "ms": 78
+      },
+      {
+        "name": "Bifrost Sidecar:8011",
+        "ok": true,
+        "required": false,
+        "detail": "Bifrost Go Sidecar already running (health=200 protected=200 unauth=401)",
+        "ms": 96
+      },
+      {
+        "name": "WorldTree Watcher :rust",
+        "ok": true,
+        "required": false,
+        "detail": "Native Rust Watcher already running PID=21580 (<8.0MB RSS)",
+        "ms": 1
+      },
+      {
+        "name": "Glass Fabric Karen",
+        "ok": true,
+        "required": false,
+        "detail": "Glass Fabric KAREN already running PID=1596",
+        "ms": 2
+      },
+      {
+        "name": "OmniRoute    :20128",
+        "ok": true,
+        "required": false,
+        "detail": "OmniRoute already running on :20128",
+        "ms": 1
+      },
+      {
+        "name": "Hermes OmniRoute",
+        "ok": true,
+        "required": false,
+        "detail": "Hermes orchestrator assigned through OmniRoute (6 zero-cost engines, 16 free terminals)",
+        "ms": 56
+      },
+      {
+        "name": "VPS Hermes_Prime",
+        "ok": true,
+        "required": false,
+        "detail": "VPS Hermes_Prime CONFIGURED for HERMES_PRIME via camelot hermes; Bifrost 100.110.180.18:3001, mesh 100.110.180.18:8095",
+        "ms": 2
+      },
+      {
+        "name": "Heimdall Bifrost Governance",
+        "ok": true,
+        "required": false,
+        "detail": "Heimdall governing Bifrost with 7 nano-knights",
+        "ms": 40
+      },
+      {
+        "name": "Local LT Memory:8200",
+        "ok": true,
+        "required": false,
+        "detail": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+        "ms": 0
+      },
+      {
+        "name": "Cloud Brain  Auth",
+        "ok": true,
+        "required": false,
+        "detail": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+        "ms": 0
+      },
+      {
+        "name": "Cloud Brain   (RPC)",
+        "ok": true,
+        "required": false,
+        "detail": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+        "ms": 0
+      },
+      {
+        "name": "Symbiotic Maintenance",
+        "ok": true,
+        "required": false,
+        "detail": "skipped via AWAKEN_SKIP",
+        "ms": 0
+      },
+      {
+        "name": "Codex Integration",
+        "ok": true,
+        "required": false,
+        "detail": "Codex integration artifact present",
+        "ms": 0
+      },
+      {
+        "name": "Nano Swarm Runtime",
+        "ok": true,
+        "required": false,
+        "detail": "PRODUCTION_READY nodes=4/4 verify=VERIFIED formal_gate=READY",
+        "ms": 49
+      },
+      {
+        "name": "Clawdbot  :18789",
+        "ok": false,
+        "required": false,
+        "detail": "Clawdbot gateway DARK on :18789 \u2014 run: camelot scripts start-gateway",
+        "ms": 1001
+      },
+      {
+        "name": "Sir Pi   [PI_AGENT]",
+        "ok": true,
+        "required": false,
+        "detail": "Sir Pi v0.73.0 ready \u2014 camelot@http://127.0.0.1:8080/v1 (5 models) | CLIProxy :8080 LIVE",
+        "ms": 30
+      },
+      {
+        "name": "Knight Config Sync",
+        "ok": true,
+        "required": false,
+        "detail": "Knight config snapshot OK (10 active cartridges, 43 Excalibur agents, 0 terminals)",
+        "ms": 4113
+      },
+      {
+        "name": "Repo Context Graph",
+        "ok": true,
+        "required": false,
+        "detail": "graft graph in sync with HEAD (cheap check: graph 10.9h vs commit 27.5h)",
+        "ms": 470
+      },
+      {
+        "name": "Vizion Telemetry",
+        "ok": true,
+        "required": false,
+        "detail": "PID 26932 - terminal TUI active",
+        "ms": 8338
+      },
+      {
+        "name": "Sovereign Harness",
+        "ok": true,
+        "required": false,
+        "detail": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+        "ms": 0
+      },
+      {
+        "name": "Bio-Swarm (Nano)",
+        "ok": true,
+        "required": false,
+        "detail": "PID 22904 - Bio-Swarm Cells Active - release=PASS",
+        "ms": 8331
+      },
+      {
+        "name": "Pydantic AI Knight",
+        "ok": true,
+        "required": false,
+        "detail": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+        "ms": 0
+      },
+      {
+        "name": "Edge PWA      :3000",
+        "ok": true,
+        "required": false,
+        "detail": "PID 25588 - Edge PWA Active on :3000",
+        "ms": 8257
+      },
+      {
+        "name": "Lukas Node Diagnostic",
+        "ok": true,
+        "required": false,
+        "detail": "LUKAS_\u03a9  DRIFT_DETECTED \u2014 knights=22/22 posted (tissues=111, ports=9/9) | arch=590 dirs/5348 files sha=fec7d673b03c42a5 | \u0394dirs=+0 \u0394files=+1 (+0/-0)",
+        "ms": 3216
+      }
+    ]
+  },
+  "results": {
+    "Titan Omega  [Omega]": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "Symbiotic Maintenance": {
+      "ok": true,
+      "msg": "skipped via AWAKEN_SKIP",
+      "ms": 0
+    },
+    "VFS Preflight    :stage-0": {
+      "ok": true,
+      "msg": "VFS_PREFLIGHT GO: 8 check(s) catalog_hash=0e353379 halt=continue strict_mode=False",
+      "ms": 2634
+    },
+    "EXCALIBUR Pre-Flight": {
+      "ok": true,
+      "msg": "EXCALIBUR GO (cybertronia-win) \u2014 AMD64/12c \u00b7 RAM 537/7895MB \u00b7 disk 123694MB free",
+      "ms": 263
+    },
+    "Excalibur Sentinel": {
+      "ok": true,
+      "msg": "Excalibur Sentinel  \u2014 WarpGate KP-EXCALIBUR_MOBILE-56820318 (120Hz Adreno 840)",
+      "ms": 24
+    },
+    "Excalibur Cmd :3010": {
+      "ok": true,
+      "msg": "Excalibur Command Center online on :3010 (S26 URL: https://cybertronia.tailcd0c29.ts.net:3010)",
+      "ms": 114
+    },
+    "VPS Hub Link": {
+      "ok": true,
+      "msg": "VPS Hub LINK ONLINE mode=VPS_FOREFRONT forefront=vps_hub_kvm563 tunnel=tailscale-wireguard reachable=true action=HEARTBEAT_NOMINAL bifrost=ONLINE mesh=ONLINE ssh=ONLINE",
+      "ms": 271
+    },
+    "CLIProxyAPI   :8080": {
+      "ok": true,
+      "msg": "CLIProxyAPI already running on :8080 (auth-protected)",
+      "ms": 42
+    },
+    "Defense Grid": {
+      "ok": true,
+      "msg": "Defense Grid online (PID 5752)",
+      "ms": 10
+    },
+    "Kinetic Edge  :3001": {
+      "ok": true,
+      "msg": "Kinetic Edge stdio-MCP ready (pmcp-server.exe; tcp :3001 pending Phase 1 cut)",
+      "ms": 2585
+    },
+    "Morgana Bridge :8001": {
+      "ok": true,
+      "msg": "Morgana Bridge already running (health=200 protected=200 unauth=401)",
+      "ms": 78
+    },
+    "Bifrost Sidecar:8011": {
+      "ok": true,
+      "msg": "Bifrost Go Sidecar already running (health=200 protected=200 unauth=401)",
+      "ms": 96
+    },
+    "Local LT Memory:8200": {
+      "ok": true,
+      "msg": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+      "ms": 0
+    },
+    "Cloud Brain  Auth": {
+      "ok": true,
+      "msg": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+      "ms": 0
+    },
+    "Cloud Brain   (RPC)": {
+      "ok": true,
+      "msg": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+      "ms": 0
+    },
+    "Sovereign Harness": {
+      "ok": true,
+      "msg": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+      "ms": 0
+    },
+    "Pydantic AI Knight": {
+      "ok": true,
+      "msg": "deferred: VPS forefront reachable (kinetic-only Cybertronia)",
+      "ms": 0
+    },
+    "Offline Bootstrap": {
+      "ok": true,
+      "msg": "Offline bundle gen-0004 verified (19 files, cap=4096MB, sha=cf0662de847f)",
+      "ms": 45
+    },
+    "Tailscale Sentinel": {
+      "ok": true,
+      "msg": "Always-On Mesh Sentinel  \u2014 Active Path: OUT_OF_BAND_WARP_GATE_RENDEZVOUS; adb repair dispatched pid=9064",
+      "ms": 9154
+    },
+    "VPS Fabric Watchdog": {
+      "ok": true,
+      "msg": "watchdog opt-in disabled (set CAMELOT_VPS_WATCHDOG=1)",
+      "ms": 0
+    },
+    "OpenCodex    :10100": {
+      "ok": true,
+      "msg": "OpenCodex already running on 127.0.0.1:10100",
+      "ms": 101
+    },
+    "Kinetic ADB Watchdog": {
+      "ok": true,
+      "msg": "Kinetic ADB watchdog active (0 devices connected, status=IDLE)",
+      "ms": 2989
+    },
+    "OmniVoice     :3002": {
+      "ok": true,
+      "msg": "OmniVoice Router already running on :3002",
+      "ms": 1
+    },
+    "Kitten TTS    :8300": {
+      "ok": false,
+      "msg": "Kitten TTS spawned PID=23512 but :8300 not responding (aiohttp required)",
+      "ms": 9610
+    },
+    "Sir Octavian  :8400": {
+      "ok": true,
+      "msg": "Sir Octavian already running on :8400",
+      "ms": 1
+    },
+    "WorldTree Watcher :rust": {
+      "ok": true,
+      "msg": "Native Rust Watcher already running PID=21580 (<8.0MB RSS)",
+      "ms": 1
+    },
+    "Glass Fabric Karen": {
+      "ok": true,
+      "msg": "Glass Fabric KAREN already running PID=1596",
+      "ms": 2
+    },
+    "OmniRoute    :20128": {
+      "ok": true,
+      "msg": "OmniRoute already running on :20128",
+      "ms": 1
+    },
+    "Hermes OmniRoute": {
+      "ok": true,
+      "msg": "Hermes orchestrator assigned through OmniRoute (6 zero-cost engines, 16 free terminals)",
+      "ms": 56
+    },
+    "VPS Hermes_Prime": {
+      "ok": true,
+      "msg": "VPS Hermes_Prime CONFIGURED for HERMES_PRIME via camelot hermes; Bifrost 100.110.180.18:3001, mesh 100.110.180.18:8095",
+      "ms": 2
+    },
+    "Heimdall Bifrost Governance": {
+      "ok": true,
+      "msg": "Heimdall governing Bifrost with 7 nano-knights",
+      "ms": 40
+    },
+    "Codex Integration": {
+      "ok": true,
+      "msg": "Codex integration artifact present",
+      "ms": 0
+    },
+    "Nano Swarm Runtime": {
+      "ok": true,
+      "msg": "PRODUCTION_READY nodes=4/4 verify=VERIFIED formal_gate=READY",
+      "ms": 49
+    },
+    "Clawdbot  :18789": {
+      "ok": false,
+      "msg": "Clawdbot gateway DARK on :18789 \u2014 run: camelot scripts start-gateway",
+      "ms": 1001
+    },
+    "Sir Pi   [PI_AGENT]": {
+      "ok": true,
+      "msg": "Sir Pi v0.73.0 ready \u2014 camelot@http://127.0.0.1:8080/v1 (5 models) | CLIProxy :8080 LIVE",
+      "ms": 30
+    },
+    "Knight Config Sync": {
+      "ok": true,
+      "msg": "Knight config snapshot OK (10 active cartridges, 43 Excalibur agents, 0 terminals)",
+      "ms": 4113
+    },
+    "Repo Context Graph": {
+      "ok": true,
+      "msg": "graft graph in sync with HEAD (cheap check: graph 10.9h vs commit 27.5h)",
+      "ms": 470
+    },
+    "Vizion Telemetry": {
+      "ok": true,
+      "msg": "PID 26932 - terminal TUI active",
+      "ms": 8338
+    },
+    "Bio-Swarm (Nano)": {
+      "ok": true,
+      "msg": "PID 22904 - Bio-Swarm Cells Active - release=PASS",
+      "ms": 8331
+    },
+    "Edge PWA      :3000": {
+      "ok": true,
+      "msg": "PID 25588 - Edge PWA Active on :3000",
+      "ms": 8257
+    },
+    "Lukas Node Diagnostic": {
+      "ok": true,
+      "msg": "LUKAS_\u03a9  DRIFT_DETECTED \u2014 knights=22/22 posted (tissues=111, ports=9/9) | arch=590 dirs/5348 files sha=fec7d673b03c42a5 | \u0394dirs=+0 \u0394files=+1 (+0/-0)",
+      "ms": 3216
+    }
+  },
+  "ports": [
+    {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 3000,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 3002,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8001,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8011,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8200,
+      "open": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8300,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 8400,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 10100,
+      "open": true
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 20128,
+      "open": true
+    }
+  ]
+}

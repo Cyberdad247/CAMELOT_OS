@@ -38,6 +38,7 @@ from .lukas_node_diagnostic import boot_lukas_node_diagnostic
 from .nano_swarm_runtime import boot_nano_swarm_runtime
 from .orchestration_state import summarize_boot_results
 from .symbiotic_maintenance import boot_symbiotic_maintenance
+from .thin_node_profile import EDGE_SKIP_TOKENS, ensure_thin_node_env
 from .vps_hermes_prime import boot_vps_hermes_prime, write_vps_hermes_prime_status
 
 _C = {
@@ -2142,12 +2143,12 @@ def run_boot(
     effective_skip: set[str] = set(skip or set())
     if profile == "living-node":
         effective_skip.update(_LIVING_NODE_SKIP_TOKENS)
+        effective_skip.update(EDGE_SKIP_TOKENS)
     if offline:
         effective_skip.update(_OFFLINE_SKIP_TOKENS)
     skip_tokens = _skipped_phases(effective_skip)
     if profile == "living-node" or offline:
-        os.environ.setdefault("GOMAXPROCS", "2")
-        os.environ.setdefault("GOMEMLIMIT", "384MiB")
+        ensure_thin_node_env()
     # Load local LT env overrides before integration_brain is imported so module-level
     # constants pick up localhost:8200 URLs instead of the Modal cloud endpoints
     lt_env = home / "03_VAULT" / "training" / "configs" / ".env.lt_local"

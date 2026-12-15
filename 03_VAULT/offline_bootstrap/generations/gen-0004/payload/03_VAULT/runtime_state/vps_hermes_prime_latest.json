@@ -1,0 +1,102 @@
+{
+  "status": "CONFIGURED",
+  "node_id": "vps_hub_kvm563",
+  "host_server": "KVM563",
+  "vm_id": "vps3573819",
+  "hostname": "vps3573819.trouble-free.net",
+  "public_ip": "162.35.107.134",
+  "tailscale_ip": "100.110.180.18",
+  "assigned_knight": "HERMES_PRIME",
+  "hermes_prime_uuid": "28f89cb6-5048-4b5d-9e94-376082d24744",
+  "global_startup_command": "awaken",
+  "global_cli_command": "camelot hermes",
+  "services": {
+    "ssh": {
+      "name": "VPS SSH",
+      "host": "162.35.107.134",
+      "port": 22,
+      "surface": "remote_admin",
+      "state": "CONFIGURED"
+    },
+    "bifrost_gateway": {
+      "name": "Bifrost Gateway",
+      "host": "100.110.180.18",
+      "port": 3001,
+      "surface": "bifrost_bridge",
+      "state": "CONFIGURED",
+      "url": "http://100.110.180.18:3001"
+    },
+    "mesh_bridge": {
+      "name": "Hermes Mesh Bridge",
+      "host": "100.110.180.18",
+      "port": 8095,
+      "surface": "hermes_api",
+      "state": "CONFIGURED",
+      "url": "http://100.110.180.18:8095"
+    }
+  },
+  "inference_links": {
+    "cliproxy_sie": {
+      "selector": "cliproxy:default",
+      "backend": "cliproxy",
+      "model_tag": "auto-fallback",
+      "service": "CLIProxyAPI",
+      "local_base_url": "http://127.0.0.1:8080/v1",
+      "bifrost_gateway": "http://100.110.180.18:3001",
+      "mesh_bridge": "http://100.110.180.18:8095",
+      "bifrost_bridge": {
+        "name": "Bifrost Bridge",
+        "module": "control_plane/dispatch/bifrost.py",
+        "gateway_url": "http://100.110.180.18:3001",
+        "mesh_bridge_url": "http://100.110.180.18:8095",
+        "governed_surface": "bifrost_bridge",
+        "co_governors": [
+          "HERMES_PRIME",
+          "SIR_HEIMDALL"
+        ],
+        "auth": {
+          "token_header": "x-camelot-token",
+          "lease_header": "X-Camelot-Lease-ID",
+          "secret_values_serialized": false
+        }
+      },
+      "vps_public_ip": "162.35.107.134",
+      "vps_node": "vps_hub_kvm563",
+      "governing_knight": "HERMES_PRIME",
+      "hermes_prime_uuid": "28f89cb6-5048-4b5d-9e94-376082d24744",
+      "co_guardian": "SIR_HEIMDALL",
+      "air_gapped": false,
+      "loopback_only_upstream": true,
+      "credential_env": "CLIPROXY_API_KEY",
+      "secret_values_serialized": false
+    },
+    "vllm_deepseek_flash": {
+      "selector": "vllm:deepseek-ai/DeepSeek-V4.1-Flash",
+      "backend": "vllm",
+      "model_tag": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "inference_scope": "bifrost_hub",
+      "manifest_alias": "deepseek-flash",
+      "service": "vLLM",
+      "local_base_url": "http://127.0.0.1:8000/v1",
+      "bifrost_route": "/bifrost/models/deepseek-flash",
+      "bifrost_gateway": "http://100.110.180.18:3001",
+      "mesh_bridge": "http://100.110.180.18:8095",
+      "vps_public_ip": "162.35.107.134",
+      "vps_node": "vps_hub_kvm563",
+      "governing_knight": "HERMES_PRIME",
+      "hermes_prime_uuid": "28f89cb6-5048-4b5d-9e94-376082d24744",
+      "co_guardian": "SIR_HEIMDALL",
+      "air_gapped": false,
+      "secret_values_serialized": false
+    }
+  },
+  "auth": {
+    "token_header": "x-camelot-token",
+    "lease_header": "X-Camelot-Lease-ID",
+    "secret_values_serialized": false
+  },
+  "secret_values_serialized": false,
+  "generated_utc": "2026-12-11T18:01:22.633533+00:00",
+  "probe_live": false,
+  "summary": "HERMES_PRIME configured on KVM563 / vps3573819 with Bifrost :3001 and mesh :8095; use `camelot hermes --probe-live` for live checks"
+}

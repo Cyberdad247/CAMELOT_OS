@@ -1,0 +1,105 @@
+{
+  "bundle_sha256": "19da8362e375ec33ed46f9cdc73f6be8e0b31deff2f3113bd3707cb77bd6818b",
+  "created_utc": "2026-12-13T21:02:00.765855+00:00",
+  "file_count": 19,
+  "files": {
+    "03_VAULT/runtime_state/boot_snapshot.json": {
+      "bytes": 16436,
+      "sha256": "d370179ce23fae354b8ae8e7f21f885584831472832991623ed8587d6abee182"
+    },
+    "03_VAULT/runtime_state/open_notebook/sir_helios_tissue.json": {
+      "bytes": 1121,
+      "sha256": "e3db2b3255e23e542f45542e3529fb2df04b71873a855b97ae6020277f78f57b"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_ba5314cd8f25273d.json": {
+      "bytes": 1553,
+      "sha256": "cdc673b25a998ca3621c6b8f598637a792ba5d165d5c622eacce7fb98ae7038f"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_d7920fb6b6e2d948.json": {
+      "bytes": 3747,
+      "sha256": "04f98282c8000118a072bf75389e0e71e023322d0de2bb7f9f7c865716e978f9"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_e5bc5f4f84395d38.json": {
+      "bytes": 2578,
+      "sha256": "34e57342edf975a1438739e22ec6db724c82f02aa5505fe5f4cdba41bc84b7b9"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_ee4217e9aa8a5ca3.json": {
+      "bytes": 1220,
+      "sha256": "c015c409f22b6fcd9e0e17296a28bd20d04dcf3aad4fc034e5d19ce8bd4069ad"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_fa1f4d84588dced1.json": {
+      "bytes": 10446,
+      "sha256": "9cd179870cda338724aeaa7cf39d94e264c96c58a6674bd74e508e685c1ae373"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_fbbe77e96c578026.json": {
+      "bytes": 21184,
+      "sha256": "1155988fb8163074adc5876f7f3b18be4b169699a4bc9149dfb9e267ab6106f6"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_fc21ce4f88724b8d.json": {
+      "bytes": 12666,
+      "sha256": "e152de5075c9d852ef406c4b4b828516acd12d4b11de97d2c723565b26b9c7ee"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_feeeceba15f6bd85.json": {
+      "bytes": 1223,
+      "sha256": "21829b6200c0825a7ad15959839ed0e3f2db4315d759a889f9ea3b74938a5c70"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_ff12c98f167309de.json": {
+      "bytes": 1223,
+      "sha256": "2dae203484fed63838f5025c4fa82ae3ead6edaf12fcb9655add5c83f86f7c68"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_omega_cli_nexus_expansion.json": {
+      "bytes": 1770,
+      "sha256": "f1c070cf2733a769ccd79ad96a1f05a9ac7f0508b905f17e7829160ebd86ba4b"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_omega_mark39_reya_nexus.json": {
+      "bytes": 411,
+      "sha256": "9bca3fc115903d27a006846635b746f994a1904bd912e8e3148f6b1767461ddf"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_crystals/vkg_reya_nexus_pending.json": {
+      "bytes": 342,
+      "sha256": "a8648631c397d8e70a6ef545e411628aaf65f69be9435cbeeb302bebfef6cbf5"
+    },
+    "03_VAULT/runtime_state/open_notebook/vkg_nav_index.json": {
+      "bytes": 31549,
+      "sha256": "8f497c2702b08c3991a2b5b1c7a1a876078069be2a7c517c93eb2ba1b07aaa9c"
+    },
+    "03_VAULT/runtime_state/vps_hermes_prime_latest.json": {
+      "bytes": 3561,
+      "sha256": "2b307124a27e84643c0bfd67e5304c95feb861717830eea02dc3254780195a7b"
+    },
+    "03_VAULT/runtime_state/vps_hub_mesh_topology.json": {
+      "bytes": 2960,
+      "sha256": "6fc85ac2b596cf4c4c7b06a573d3553bb824d0e1eecf0266ab50dd5d0e7e0c91"
+    },
+    "03_VAULT/runtime_state/vps_worldtree_tether_manifest.json": {
+      "bytes": 24376,
+      "sha256": "f02be7b69436c8eea31b0b7ae7cd299fcbd1ce4cbb55248cd14a147395e79785"
+    },
+    "03_VAULT/training/configs/sovereign_models.json": {
+      "bytes": 2220,
+      "sha256": "1482f3c4a31ea9b508678bb6599119ade246ea2459b8debbf08fd762aa3ff93a"
+    }
+  },
+  "generation": "gen-0004",
+  "node_id": "cybertronia",
+  "offline_llm_default": {
+    "fallback": "ollama:qwen2.5:3b",
+    "primary": "jev_omega:smollm3-3b-1.58bit",
+    "privacy_airgap": "sir_ghost:ollama-local"
+  },
+  "ram_ceiling_mb": 4096,
+  "schema_version": "1.0.0",
+  "secret_values_serialized": false,
+  "source_hub": {
+    "bifrost_url": "http://100.110.180.18:3001",
+    "edge_bus_url": "http://100.110.180.18:8096",
+    "governor": "HERMES_PRIME",
+    "host_server": "KVM563",
+    "mesh_url": "http://100.110.180.18:8095",
+    "node_id": "vps_hub_kvm563",
+    "public_ip": "162.35.107.134",
+    "tailscale_ip": "100.110.180.18"
+  },
+  "source_hub_sha": "offline-local",
+  "total_bytes": 140586
+}

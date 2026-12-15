@@ -2,7 +2,12 @@
 # SPDX-License-Identifier: MIT
 # -*- coding: utf-8 -*-
 r"""
-Forge Cybertronia Full C: Drive & Camelot-OS WorldTree EntireMap Scaffolding
+Forge Cybertronia Thin-Node EntireMap Snapshot.
+
+Cybertronia is a Living Edge Node (air-gap cache, 4 GB cap) under the
+Camelot-OS vMAX VPS Hub (KVM563). It is not the master orchestrator.
+The Hub owns the control plane, Qdrant, and the only write path to the
+verification ledger and WorldTree CloudBrain.
 """
 
 import hashlib
@@ -17,7 +22,20 @@ if hasattr(sys.stdout, "reconfigure"):
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_DIR = REPO_ROOT / "03_VAULT" / "runtime_state" / "snapshots"
+POINTER_PATH = REPO_ROOT / "03_VAULT" / "offline_bootstrap" / "pointer.json"
+PROBE_PATH = REPO_ROOT / "03_VAULT" / "runtime_state" / "cybertronia_thin_node_probe.json"
 WORLDTREE_HOME_ID = "a0a4bfb9-e847-4c38-be39-7aee398f0795"
+
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from control_plane.infra.mesh_topology import (  # noqa: E402
+    ABSENT_MESH_NODES,
+    HUB_PUBLIC_IP,
+    HUB_TAILSCALE_IP,
+    MESH_NODES,
+)
+
 
 def _max_version() -> str:
     """Read the sovereign max version from the repo VERSION file."""
@@ -27,162 +45,196 @@ def _max_version() -> str:
         return "Living Camelot-OS v1000 MAX Compendium"
 
 
+def _load_pointer() -> dict:
+    """Read the offline bootstrap pointer for snapshot contract fields."""
+    try:
+        data = json.loads(POINTER_PATH.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def _load_probe() -> dict:
+    """Read the last Hub link probe state, if recorded."""
+    try:
+        data = json.loads(PROBE_PATH.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
 def build_cybertronia_entiremap() -> str:
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     max_version = _max_version()
+    pointer = _load_pointer()
+    probe = _load_probe()
+    probe_state = probe.get("sync_state", "UNPROBED")
+    probe_time = probe.get("probe_time_utc", "never")
+
+    generation = pointer.get("current", "unknown")
+    previous = pointer.get("previous", "unknown")
+    bundle_sha256 = pointer.get("bundle_sha256", "unknown")
+    schema_version = pointer.get("schema_version", "unknown")
+    source_hub_sha = pointer.get("source_hub_sha", "unknown")
+    bootstrap_updated = pointer.get("updated_utc", "unknown")
+
+    mesh_rows = []
+    for node in MESH_NODES:
+        if node.id == "cybertronia":
+            role = "Living Edge Node (thin node, air-gap cache, offline outbox) — under VPS Hub"
+        elif node.id == "vps_camelot_hub":
+            role = f"VMAX VPS Hub & Control Plane (KVM563 / public {HUB_PUBLIC_IP}) — MASTER"
+        else:
+            role = node.role
+        mesh_rows.append(
+            f"| **{node.name}** | `{node.ip}` | {role} | **{node.status}** |"
+        )
+    for node in ABSENT_MESH_NODES:
+        mesh_rows.append(
+            f"| **{node.name}** | `{node.ip}` | {node.role} | **{node.status}** |"
+        )
 
     lines = [
-        "# ♜ CYBERTRONIA · CAMELOT-OS WORLDTREE ENTIRE MAP ♜",
+        "# ♜ CYBERTRONIA · CAMELOT-OS WORLDTREE ENTIRE MAP · THIN NODE SNAPSHOT ♜",
         "=" * 88,
-        "**Node Identity:** `cybertronia` (`100.118.224.52` / Primary Windows Orchestrator)",
+        "**Node Identity:** `cybertronia` (`100.118.224.52` / Living Edge Node)",
+        "**Node Role:** Thin node under the Camelot-OS vMAX VPS Hub (`vps-camelot-hub` / KVM563)",
         "**Operating System:** Windows 11 Pro / x86_64",
         "**Authoritative Operator:** King Arthur (VaShawn O. Head / Vizion)",
         f"**Max Camelot-OS Version:** `{max_version}`",
         "**WorldTree Home Anchor:** `a0a4bfb9-e847-4c38-be39-7aee398f0795`",
+        "**RAM Ceiling:** 4,096 MB (Node Cap) · Hub: 8,192 MB (Server Cap)",
+        f"**Sync State:** `{probe_state}` (offline bootstrap + reforge sync + offline outbox)",
         f"**Generated Timestamp:** {now_utc}",
         "=" * 88,
         "",
+        "## 0. THIN NODE SNAPSHOT CONTRACT",
+        "",
+        "| Field | Value |",
+        "|---|---|",
+        "| Role | Living Edge Node — not master |",
+        "| Control plane owner | VPS Hub KVM563 (Bifrost `:3001`, Mesh Bridge `:8095`) |",
+        f"| Hub Tailnet IP | `{HUB_TAILSCALE_IP}` |",
+        f"| Hub Public IP | `{HUB_PUBLIC_IP}` |",
+        f"| Active generation | `{generation}` |",
+        f"| Previous generation | `{previous}` |",
+        f"| Bundle SHA-256 | `{bundle_sha256}` |",
+        f"| Schema version | `{schema_version}` |",
+        f"| Source hub SHA | `{source_hub_sha}` |",
+        f"| Bootstrap updated (UTC) | `{bootstrap_updated}` |",
+        f"| Snapshot generated (UTC) | `{now_utc}` |",
+        f"| Hub link probe time (UTC) | `{probe_time}` |",
+        f"| Hub link state | `{probe_state}` |",
+        "",
+        "---",
+        "",
         "## 1. SOVEREIGN TAILSCALE MESH TOPOLOGY",
+        "",
+        "The Hub is one machine with one tailnet address. Public reachability",
+        "lives in `HUB_PUBLIC_IP`, not in a second hub row.",
         "",
         "| Node Name | Tailscale IP | Role & Operating System | Status |",
         "|---|---|---|---|",
-        "| **cybertronia** (LOCAL) | `100.118.224.52` | Primary Windows Orchestrator & Local VFS Digital Factory | **ONLINE / MASTER** |",
-        "| **vashawns-s26-ultra** | `100.106.246.126` | Excalibur Command Center / Kinetic Mobile Sentinel (Android 16) | **CONNECTED** |",
-        "| **vps3573819** (`KVM563`) | `162.35.107.134` | Camelot-OS Hub & Control Plane / Hermes Prime VPS Node | **ACTIVE GATEWAY** |",
-        "| **fothers-camelot** | `100.121.48.50` | Windows Sovereign Secondary Node / Distributed Build Agent | **MESH PEER** |",
-        "| **lakesha** | `100.100.155.55` | Windows Secondary Node / Lakisha Voice OS Host | **VOICE CLUSTER** |",
-        "| **vps-camelot-hub** | `100.110.180.18` | Camelot-OS Hub & Control Plane (tailnet address) | **ACTIVE GATEWAY** |",
-        "| **macbook-pro-3** | `100.113.101.43` | macOS Workstation / Exit Node (role unconfirmed) | **MESH PEER** |",
-        "| **motorola-moto-g-power** | `100.89.129.105` | Auxiliary Mobile Sentinel & Telemetry Watcher | **AUX SENTINEL** |",
+        *mesh_rows,
+        "",
+        "Source: `control_plane/infra/mesh_topology.py` (single source of truth).",
         "",
         "---",
         "",
-        "## 2. CAMELOT-OS REPOSITORY ROOT TOPOLOGY (`C:\\Users\\vizio\\CAMELOT_OS\\`)",
+        "## 2. THIN NODE SERVICE BOUNDARY",
+        "",
+        "### Stays on Cybertronia (inside 4 GB cap)",
+        "",
+        "- `scripts/stage_offline_bootstrap.py` — atomic `gen-N` / `gen-N-1` bundle boot.",
+        "- `03_VAULT/offline_bootstrap/` — local generation payload and pointer.",
+        "- `03_VAULT/runtime_state/open_notebook/` — Open-Notebook VFS crystals (L3).",
+        "- MemCastle / SQLite-vec local L2 KNN cache.",
+        "- `offline_outbox.jsonl` — bounded events queued for Hub ingest.",
+        "- `control_plane/infra/cybertronia_reforge_sync.py` — delta reforge and outbox flush.",
+        "- Optional local inference only when needed, under `GOMAXPROCS=2` / `GOMEMLIMIT=384MiB`.",
+        "",
+        "### Runs on VPS Hub only (Cybertronia is a client)",
+        "",
+        "- Bifrost Gateway `:3001` and Hermes Mesh Bridge `:8095`.",
+        "- Qdrant `:6333` and the Bifrost Go sidecar `:8011`.",
+        "- Verification ledger writes and WorldTree CloudBrain sync queue.",
+        "- Canonical bundle publishing via `/api/v1/bootstrap/manifest`.",
+        "",
+        "### Not part of the edge runtime",
+        "",
+        "- Android SDK, Java JDK, Ollama weights, PortableAI runtimes, and upstream build repos.",
+        "- Direct NotebookLM writes from this node. Events go to the Hub outbox instead.",
+        "",
+        "---",
+        "",
+        "## 3. CAMELOT-OS REPOSITORY ROOT TOPOLOGY (`C:\\Users\\vizio\\CAMELOT_OS\\`)",
         "",
         "```text",
         "CAMELOT_OS/",
-        "├── 01_KERNEL/                  # Core runtime, agora agent mesh, EXCALIBUR, senses, titan phials",
-        "│   ├── agora/                  # 13-Knight Colony & Agent Roster",
-        "│   ├── core/                   # Aegis shield, mesh network, microvm cages",
-        "│   ├── EXCALIBUR/              # Android 16 Command Center bridge, telemetry, proxy",
-        "│   ├── memory/                 # WorldTree connector, MemPalace L2, Hybrid Router",
-        "│   ├── senses/                 # Multi-modal sensory processing, audio, visual",
-        "│   └── titan/                  # PhialEngine, self-evolution loops, Ouroboros WAL",
-        "├── 02_FORGE/                   # Applications, dashboards, cartridges, kinetic tooling",
-        "│   ├── apps/                   # Omni-Eye Dashboard, Camelot Portal, Kickbox PWA",
-        "│   ├── cartridges/             # Assimilated runnable cartridge definitions",
-        "│   └── portal_core/            # Anya Dashboard & Portal Core React engines",
-        "├── 03_VAULT/                   # Cryptographic ledgers, runtime states, knight knowledge",
-        "│   ├── Knights/                # Knight character sheets, soul equations, sparks",
-        "│   ├── Missions/               # verification_ledger.jsonl & structured mission archives",
-        "│   ├── runtime_state/          # Active manifests, Open-Notebook tissues, mesh topology",
-        "│   └── training/               # CLAUDE.md constitution, configurations, omniroute configs",
-        "├── 04_KINETIC/                 # High-velocity kinetic execution, multivoice, rust squires",
-        "│   ├── huggingface_knight.py   # HuggingFace hub integration and model fetcher",
-        "│   ├── multivoice/             # Multivoice switchboard & audio streaming ingress",
-        "│   └── squires_rs/             # Bare-metal Rust squire scanner binaries",
-        "├── 05_INFRASTRUCTURE/          # Gateways, k8s shims, edge routers, morgana bridge",
-        "├── apps/                       # User interfaces (pwa, bifrost, mcp-query, mobile-node)",
-        "│   ├── bifrost/                # Node.js WebSocket & Express Gateway (:3001)",
-        "│   ├── mobile-node/            # Excalibur mobile node daemon",
-        "│   └── pwa/                    # Next.js 14 Luxury Minimalist Brutalism Voice PWA",
-        "├── bin/                        # Sovereign entrypoints (awaken.py, knight_session.py, camelot.py)",
-        "├── cartridges/                 # V4000 Cartridge Scabbard (8 specialized cartridges)",
-        "│   ├── freellmapi-gateway/     # Free LLM provider gateway & fallback",
-        "│   ├── huginn-agents/          # Multi-agent cognitive reasoning & GoT deliberator",
-        "│   ├── litert-lm-inference/    # On-device real-time speech & LiteRT audio",
-        "│   ├── moa-routing-capture/    # Mixture-of-Agents transcript routing capture",
-        "│   ├── openai-oauth-proxy/     # Zero-key developer proxy & tool runtime",
-        "│   ├── openinterpreter-codex/  # Kinetic local execution & AST code generation",
-        "│   └── system-ui/              # Sovereign Control Surface & Crucible Conductor",
-        "├── control_plane/              # Dispatch, runic routing, CLI, governance, bifrost",
-        "│   ├── cli/                    # Knight HUD, directives, handlers, iron gate",
-        "│   ├── core/                   # Soul router, forge law, AST intercept",
-        "│   ├── dispatch/               # OmniRoute policies, 9Router engine, Bifrost server, Gemini Live",
-        "│   ├── infra/                  # Provenance manager, knight registry, titan audit",
-        "│   └── runes/                  # Runic router, camelot CLI, system triage",
-        "├── docs/                       # Architecture, blueprint, design, verification, SEPTEM REGNA",
-        "│   ├── architecture/           # Source of truth maps, mesh specs, hybrid worldtree",
-        "│   └── SEPTEM_REGNA/           # 7 Sovereign Realms of Camelot (L1 to L7)",
-        "├── squires/                    # CLARITY_CORE v1.0.0 — 8-Squire Codebase Intelligence",
-        "│   └── colony.py               # SCAN, INDEX, GHOST, SWEEP, JUDGE, SENTINEL, MASON",
-        "└── vfs/                        # Virtual File System, WorldTree manifest, Anya glyphs",
-        "    ├── open_notebook/          # Local offline counterpart tissue storage",
-        "    └── worldtree_manifest.json # WorldTree 36-node reconciled taxonomy",
+        "├── 01_KERNEL/                  # Core runtime, memory, senses, titan (code is synced from Hub)",
+        "├── 02_FORGE/                   # Forge apps and tooling (not executed on edge by default)",
+        "├── 03_VAULT/                   # Ledgers, runtime state, offline generation payloads",
+        "│   ├── Missions/               # Verification ledger (written by Hub)",
+        "│   ├── offline_bootstrap/      # gen-N payloads + pointer.json",
+        "│   └── runtime_state/          # Open-Notebook tissues, snapshots, manifests",
+        "├── 04_KINETIC/                 # Kinetic tools (Hub-driven)",
+        "├── apps/                       # pwa, bifrost, mobile-node (Bifrost is a Hub service)",
+        "├── bin/                        # awaken.py, knight_session.py, camelot.py",
+        "├── control_plane/              # Routing, governance, reforge sync client",
+        "├── docs/                       # Architecture, SEPTEM REGNA, thin-node checklist",
+        "├── squires/                    # CLARITY_CORE codebase intelligence",
+        "└── vfs/                        # WorldTree manifest, Open-Notebook tissue storage",
         "```",
         "",
         "---",
         "",
-        "## 3. CYBERTRONIA FULL HOST WORKSPACE MAP (`C:\\Users\\vizio\\`)",
+        "## 4. CYBERTRONIA HOST WORKSPACE MAP (`C:\\Users\\vizio\\`)",
         "",
         "```text",
         "C:\\Users\\vizio\\",
-        "├── .agents/                    # Shared backplane, skills, workflows, MCP configs",
-        "├── .antigravity/               # Antigravity CLI runtime state & configurations",
-        "├── .claude/                    # Claude Code telemetry, credentials, session stores",
-        "├── .gemini/                    # Gemini CLI and Antigravity brain logs & transcripts",
-        "├── .hive/                      # Knight profiles, agent swarms, genesis blueprints",
-        "├── .notebooklm/                # NotebookLM session cookies and client tokens",
-        "├── .omniroute/                 # OmniRoute proxy configurations & model lists",
-        "├── 02_ASSIMILATE/              # Assimilated upstream code repositories & tooling",
-        "├── 02_FORGE/                   # Local forge applications & shadow developments",
-        "├── 99_ARCHIVE/                 # Immutable historical backups and archives",
-        "├── Camelot-OS_v.100000.15/     # Prior milestone release & standalone artifacts",
-        "├── CAMELOT_DefenseGrid_Quarantine/ # Isolated sandbox quarantine zone",
-        "├── CAMELOT_OS/                 # Live active sovereign repository workspace",
-        "├── CLIProxyAPI/                # Upstream CLIProxyAPI provider gateway",
-        "├── Kickbox-audio/              # Lakisha Voice OS & WebRTC audio bridge",
-        "├── Multivoice-router/          # Upstream Multivoice audio routing server",
-        "├── openclaw/                   # Autonomous coding bot & crawler workspace",
-        "├── PortableAI/                 # Standalone offline model runtimes",
-        "└── Projects/                   # Active client & enterprise development repositories",
+        "├── .agents/                    # Shared skills, workflows, MCP configs",
+        "├── .claude/ .gemini/ .hive/    # Agent runtime state and transcripts",
+        "├── .notebooklm/                # NotebookLM session cookies (never bundled)",
+        "├── .omniroute/                 # OmniRoute client configuration",
+        "├── CAMELOT_OS/                 # Live sovereign repository workspace",
+        "├── 02_ASSIMILATE/ 02_FORGE/    # Upstream repos and shadow work (off-edge by default)",
+        "├── 99_ARCHIVE/                 # Immutable historical backups",
+        "└── Projects/                   # Non-edge development repositories",
         "```",
         "",
         "---",
         "",
-        "## 4. CYBERTRONIA SYSTEM ROOT DRIVE MAP (`C:\\`)",
+        "## 5. WORLDTREE INTEGRATION & TETHER INVARIANTS",
         "",
-        "```text",
-        "C:\\",
-        "├── android-sdk/                # Android 16 Build Tools & Excalibur SDK",
-        "├── dev/                        # Developer toolchains, runtimes, and local services",
-        "├── etc/                        # Configuration overlays and Unix-compatibility shims",
-        "├── java/                       # Java Development Kit (JDK 21/23)",
-        "├── opt/                        # Optional vendor tools, Ollama weights, GGUFs",
-        "├── Program Files/              # 64-bit Core System Binaries & Compilers",
-        "├── Program Files (x86)/        # 32-bit Architecture Binaries",
-        "├── Python314/                  # Global Python 3.14 runtime engine",
-        "├── Users/                      # Operator userprofiles (vizio, Public, Default)",
-        "├── var/                        # Dynamic spool, log directories, and caches",
-        "└── Windows/                    # Windows 11 Sovereign Host Operating System",
-        "```",
-        "",
-        "---",
-        "",
-        "## 5. WORLDTREE INTEGRATION & VFS TETHER INVARIANTS",
-        "",
-        "1. **Anya Law Arch-Sovereignty:** All intents originate from King Arthur (`VaShawn O. Head / Vizion`), validated by `ANYA_OMEGA`, translated by `Symbollect`, executed by `Knights`, and synthesized back to King Arthur.",
-        "2. **Zero-Trust Proof-of-Execution:** Every node modification and build verification appends a cryptographically chained entry to `03_VAULT/Missions/verification_ledger.jsonl`.",
-        "3. **Hybrid 4-Tier Memory:** Redis L1 Hot Cache -> Qdrant L2 Semantic Embeddings -> Open-Notebook L3 Local VFS -> WorldTree L4 CloudBrain (Gemini NotebookLM).",
-        "4. **Bifrost Mesh Resilience:** Free Frontier First auto-fallback routing via OmniRoute (`:20128`), 9Router (`:8079`), CLIProxyAPI (`:8080`), and Gemini Live Gateway (`:8765`).",
+        "1. **Anya Law Arch-Sovereignty:** Intents originate from King Arthur (`VaShawn O. Head / Vizion`), pass `ANYA_OMEGA`, and are synthesized back to him.",
+        "2. **Single Writer:** Only the VPS Hub writes the verification ledger and syncs to WorldTree CloudBrain.",
+        "3. **Memory Order:** Redis L1 and Qdrant L2 live on the Hub. Cybertronia keeps Open-Notebook L3 and local MemCastle L2. WorldTree NotebookLM L4 is the memory surface, not the source of truth.",
+        "4. **Sync Order (v701):** local doc/manifest -> ledger -> CloudBrain queue -> sync. The repo is the executable source of truth.",
+        "5. **Offline First:** When the Hub is unreachable, Cybertronia runs from `gen-N` and queues events in `offline_outbox.jsonl`.",
         "",
         "=" * 88,
-        "*END OF CYBERTRONIA WORLDTREE ENTIRE MAP · RECONCILED & RATIFIED*",
+        "*END OF CYBERTRONIA THIN NODE ENTIRE MAP · GENERATED FROM MESH TOPOLOGY*",
         ""
     ]
     return "\n".join(lines)
 
+
 def create_cybertronia_snapshot(version_tag: str = "Living Camelot-OS v1000 MAX Compendium") -> Tuple[str, Path, Path]:
     snapshot_timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     snapshot_id = f"cybertronia_cicd_{snapshot_timestamp}"
-    
+
     content = build_cybertronia_entiremap()
     content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
-    
+    pointer = _load_pointer()
+
     # 1. Write root entiremap.md
     root_out = REPO_ROOT / "entiremap.md"
     root_out.write_text(content, encoding="utf-8")
-    
+
     # 2. Write docs mirror
     docs_out = REPO_ROOT / "docs" / "SEPTEM_REGNA" / "L7_ETHEREAL" / "entiremap.md"
     docs_out.parent.mkdir(parents=True, exist_ok=True)
@@ -201,7 +253,15 @@ def create_cybertronia_snapshot(version_tag: str = "Living Camelot-OS v1000 MAX 
         "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
         "operator": "King_Arthur_Vizion",
         "target_node": "cybertronia (100.118.224.52)",
+        "node_role": "THIN_NODE",
+        "hub_tailscale_ip": HUB_TAILSCALE_IP,
+        "hub_public_ip": HUB_PUBLIC_IP,
         "worldtree_home": WORLDTREE_HOME_ID,
+        "active_generation": pointer.get("current", "unknown"),
+        "bundle_sha256": pointer.get("bundle_sha256", "unknown"),
+        "schema_version": pointer.get("schema_version", "unknown"),
+        "ram_ceiling_mb": 4096,
+        "sync_state": "THIN_NODE",
         "sha256": content_hash,
         "surfaces": [
             "entiremap.md",
@@ -235,6 +295,7 @@ def create_cybertronia_snapshot(version_tag: str = "Living Camelot-OS v1000 MAX 
                 "snapshot_id": snapshot_id,
                 "version_tag": version_tag,
                 "target_node": "cybertronia (100.118.224.52)",
+                "node_role": "THIN_NODE",
                 "worldtree_home": WORLDTREE_HOME_ID,
                 "sha256": content_hash,
                 "surfaces_written": 3,
@@ -246,8 +307,8 @@ def create_cybertronia_snapshot(version_tag: str = "Living Camelot-OS v1000 MAX 
     except Exception as e:
         print(f"[WARN] Provenance logging skipped: {e}")
 
-
     return snapshot_id, root_out, snapshot_meta_path
+
 
 def main():
     version_tag = _max_version()
@@ -255,6 +316,6 @@ def main():
     print(f"[CYBERTRONIA FORGE] Generated Cybertronia EntireMap: {map_path.relative_to(REPO_ROOT)}")
     print(f"[CYBERTRONIA CI/CD] Created Snapshot: {snap_path.relative_to(REPO_ROOT)} (ID: {snapshot_id})")
 
+
 if __name__ == "__main__":
     main()
-

@@ -144,7 +144,7 @@ export const TAILSCALE_MESH_NODES = [
     id: 'cybertronia',
     name: 'cybertronia',
     ip: '100.118.224.52',
-    role: 'Primary Windows Orchestrator & Local VFS Factory',
+    role: 'Living Edge Node & Local VFS Cache (thin node under VPS Hub)',
     status: 'ACTIVE',
   },
   {

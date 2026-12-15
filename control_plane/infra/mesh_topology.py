@@ -84,8 +84,8 @@ MESH_NODES: tuple[MeshNode, ...] = (
         id="cybertronia",
         name="cybertronia",
         ip="100.118.224.52",
-        role="Primary Windows Orchestrator & Local VFS Factory",
-        scarcity="8GB_BOUND",
+        role="Living Edge Node & Local VFS Cache (thin node under VPS Hub)",
+        scarcity="4GB_BOUND",
     ),
     MeshNode(
         id="vashawns_s26_ultra",

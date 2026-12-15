@@ -20,7 +20,7 @@ const INITIAL_NODES: TwinBrainNode[] = [
     id: 'cybertronia',
     name: 'Cybertronia (Local PC)',
     tailscaleIp: '100.118.224.52',
-    role: 'Primary Windows Orchestrator & VFS Engine',
+    role: 'Living Edge Node & Local VFS Cache (thin node under VPS Hub)',
     status: 'ONLINE',
     latencyMs: 1.2,
     crdtHash: 'sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069',

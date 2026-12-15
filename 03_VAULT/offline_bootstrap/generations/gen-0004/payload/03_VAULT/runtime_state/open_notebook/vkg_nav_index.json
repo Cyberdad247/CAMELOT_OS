@@ -1,0 +1,460 @@
+{
+  "crystals": [
+    {
+      "crystal_id": "VKG_59887B07524C653A",
+      "knight": "SIR_BORIS",
+      "notebook_title": "Test Multi-Agent Platform Study",
+      "category": "AI_MULTIAGENT_RESEARCH",
+      "vfs_coord": "vfs://worldtree/knights/sir_boris/domain_nodes/48e475268a143741",
+      "added_at": "2026-09-19T12:34:15.627368+00:00"
+    },
+    {
+      "crystal_id": "VKG_FFE846B8DBE8A502",
+      "knight": "SIR_HELIO",
+      "notebook_title": "Voice OS Audio Pipeline Study",
+      "category": "VOICE_PIPELINE",
+      "vfs_coord": "vfs://worldtree/knights/sir_helio/domain_nodes/79cbec0fcb7e05f8",
+      "added_at": "2026-09-19T12:34:34.439504+00:00"
+    },
+    {
+      "crystal_id": "VKG_622E2A5F421058CE",
+      "knight": "SIR_FORGE",
+      "notebook_title": "Rust Forge Study",
+      "category": "INFRASTRUCTURE_BUILD",
+      "vfs_coord": "vfs://worldtree/knights/sir_forge/domain_nodes/b88abfbd0974bcc4",
+      "added_at": "2026-09-19T12:34:40.285508+00:00"
+    },
+    {
+      "crystal_id": "VKG_97AE66074D67F309",
+      "knight": "SIR_OCTAVIAN",
+      "notebook_title": "WorldTree Navigation Augmentation",
+      "category": "WORLDTREE_NAV",
+      "vfs_coord": "vfs://worldtree/knights/sir_octavian/domain_nodes/47c03ab7ad51d20d",
+      "added_at": "2026-09-19T12:35:12.731501+00:00"
+    },
+    {
+      "crystal_id": "VKG_F6E4B5C4B19AB714",
+      "knight": "SIR_HELIOS",
+      "title": "Multi-Tier Hybrid Brain Memory Architecture",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_f6e4b5c4b19ab714.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Multi-Tier|Hybrid|Brain|Memory|Architecture|Helios|routes|flash|telemetry|Redis|zero|token|cost|Qdrant|stores|semantic|vector|embeddings|OpenNotebook|maintains|local|living|knight|tissues|Cybertronia|NotebookLM|WorldTree|governs|deep|reasoning|across|nodes|Anya|Gate|validates|sovereign|transitions\u27e9",
+      "added_at": "2026-10-06T02:11:04.220489+00:00"
+    },
+    {
+      "crystal_id": "VKG_205C8BC117FE98FE",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 0",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_205c8bc117fe98fe.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.688376+00:00"
+    },
+    {
+      "crystal_id": "VKG_BA5314CD8F25273D",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 1",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ba5314cd8f25273d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.921395+00:00"
+    },
+    {
+      "crystal_id": "VKG_68E2B6B04D632C0F",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 2",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_68e2b6b04d632c0f.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.949566+00:00"
+    },
+    {
+      "crystal_id": "VKG_F537E88196B553A6",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 3",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_f537e88196b553a6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.966398+00:00"
+    },
+    {
+      "crystal_id": "VKG_5BDA6AF9CEAE19E5",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 4",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5bda6af9ceae19e5.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:40.988250+00:00"
+    },
+    {
+      "crystal_id": "VKG_49D083D20F58844B",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 5",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_49d083d20f58844b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.005126+00:00"
+    },
+    {
+      "crystal_id": "VKG_16FDCB58C063372A",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 6",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_16fdcb58c063372a.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.024734+00:00"
+    },
+    {
+      "crystal_id": "VKG_A3E6B56A5F7B0E12",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 7",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_a3e6b56a5f7b0e12.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.042232+00:00"
+    },
+    {
+      "crystal_id": "VKG_33C70CF003D66F81",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 8",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_33c70cf003d66f81.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.063918+00:00"
+    },
+    {
+      "crystal_id": "VKG_5F8638617C1A1984",
+      "knight": "SIR_HELIOS",
+      "title": "Stress Test Crystal 9",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5f8638617c1a1984.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Stress|Test|Crystal|Iteration|Helios|validates|memory|footprint|Redis|handles|flash|state|Qdrant|manages|vectors|OpenNotebook|stores|crystals\u27e9",
+      "added_at": "2026-10-06T15:09:41.086402+00:00"
+    },
+    {
+      "crystal_id": "VKG_30BB0938F9EA26A6",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 0",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_30bb0938f9ea26a6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.918579+00:00"
+    },
+    {
+      "crystal_id": "VKG_62BC6E2BB0BCE6C6",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 1",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_62bc6e2bb0bce6c6.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.941552+00:00"
+    },
+    {
+      "crystal_id": "VKG_3382D78310B55A4C",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 2",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3382d78310b55a4c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.957042+00:00"
+    },
+    {
+      "crystal_id": "VKG_AFA2C26EA5520B9C",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 3",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_afa2c26ea5520b9c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.971763+00:00"
+    },
+    {
+      "crystal_id": "VKG_EC2E03679EFB0385",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 4",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ec2e03679efb0385.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:10.997606+00:00"
+    },
+    {
+      "crystal_id": "VKG_2EE4FA41CE71B8B2",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 5",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_2ee4fa41ce71b8b2.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.016433+00:00"
+    },
+    {
+      "crystal_id": "VKG_0570EBA75869DCAF",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 6",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0570eba75869dcaf.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.041224+00:00"
+    },
+    {
+      "crystal_id": "VKG_3192CB87ED649774",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 7",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3192cb87ed649774.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.067719+00:00"
+    },
+    {
+      "crystal_id": "VKG_EE4217E9AA8A5CA3",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 8",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ee4217e9aa8a5ca3.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.083489+00:00"
+    },
+    {
+      "crystal_id": "VKG_46AEEC8E6EE3EA31",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 9",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_46aeec8e6ee3ea31.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.108469+00:00"
+    },
+    {
+      "crystal_id": "VKG_23A0E713B2A448AA",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 10",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_23a0e713b2a448aa.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.126966+00:00"
+    },
+    {
+      "crystal_id": "VKG_2549CA18D92A3CAD",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 11",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_2549ca18d92a3cad.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.144075+00:00"
+    },
+    {
+      "crystal_id": "VKG_FEEECEBA15F6BD85",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 12",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_feeeceba15f6bd85.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.161900+00:00"
+    },
+    {
+      "crystal_id": "VKG_0B10E7903D379ADB",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 13",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0b10e7903d379adb.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.187663+00:00"
+    },
+    {
+      "crystal_id": "VKG_FF12C98F167309DE",
+      "knight": "SIR_HELIOS",
+      "title": "Memory Stability Benchmark Node 14",
+      "category": "BENCHMARK",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_ff12c98f167309de.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Memory|Stability|Benchmark|Node|Benchmark|payload|Helios|routes|telemetry|Anya|Gate|validates|execution\u27e9",
+      "added_at": "2026-10-06T15:10:11.208329+00:00"
+    },
+    {
+      "crystal_id": "VKG_E08E5E1F57841820",
+      "knight": "SIR_HELIOS",
+      "title": "Full-Spectrum Compression VKG Crystal A_OS",
+      "category": "FULL_SPECTRUM_COMPRESSION",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_e08e5e1f57841820.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Full-Spectrum|Compression|Crystal|A_OS|name|full-spectrum-compression|description|Collapses|audits|entire|intellectual|trajectory\u2014from|intent|documentation|autonomous|agentic|systems\u2014into|high-density|Virtual|Knowledge|Graph|Crystal|formal|mathematical|topology|constraint|lattices|recursive|reflection|Full-Spectrum|Compression|Crystal|Architecture|**The|Sovereign|Law:**|Documentation|longer|passive|record|what|built|**system|constraints\u27e9",
+      "added_at": "2026-10-12T15:55:34.912570+00:00"
+    },
+    {
+      "crystal_id": "VKG_86966760DC8C7FE1",
+      "knight": "SIR_HELIOS",
+      "title": "Omega Enterprise Production Mesh",
+      "category": "ENTERPRISE_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_86966760dc8c7fe1.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Omega|Enterprise|Production|Mesh|Camelot-OS|Enterprise|vMAX|Production|Architecture|Unified|Fleet|Supervisor|orchestrates|Bifrost|Board|5173|Sonus|7680|Multivoice|Router|8090|Wasmtime|8400|under|103MB|total|footprint|Excalibur|Mobile|Bridge|streams|Samsung|Galaxy|Ultra|100.106.246.126|120Hz|native|touch|controls|Sonus|executes|full-duplex|16kHz|audio|sub-100ms|sub-60ms|barge-in|Arthurian|Omni-Forge|executes|7-stage|state|machine|Intent|Spec|Plan|Sandbox\u27e9",
+      "added_at": "2026-10-14T23:53:08.133945+00:00"
+    },
+    {
+      "crystal_id": "VKG_5BB18D058C279F76",
+      "knight": "SIR_HELIOS",
+      "title": "DAX_FULFILLMENT_ORACLE_ECOSYSTEM",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5bb18d058c279f76.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:DAX_FULFILLMENT_ORACLE_ECOSYSTEM|Camelot-OS|Invisioned|Marketing|Digital|Factory|comprises|primary|client|cartridges|MidasLeadCapture|SovereignCommandDashboard|InteractiveB2BProposal|TenantCartridgeManager|OmniFulfillmentCanvas|HolographicClientOracle|Scarcity|protocol|enforces|Node|ceiling|512MB|WASM|envelope\u27e9",
+      "added_at": "2026-10-15T15:38:04.333898+00:00"
+    },
+    {
+      "crystal_id": "VKG_3751A6586C893259",
+      "knight": "SIR_HELIOS",
+      "title": "Omega 4GB VPS Convergence Manifest",
+      "category": "architecture",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_3751a6586c893259.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Omega|Convergence|Manifest|Omega|Convergence|Manifest|seals|hardware|ceiling|strict|boundary|cgroups|MemoryMax|3.6G|MemoryHigh|throttle|3.2G|memory|allocation|reserves|256MB|Redis|flash|memory|768MB|LanceDB|Qdrant|hybrid|vector|core|1.5GB|BitNet|1.58b|ternary|inference|core|1.0GB|microVM|swarm|pool|dynamic|shedding|io_uring|NVMe\u27e9",
+      "added_at": "2026-10-16T11:12:37.291054+00:00"
+    },
+    {
+      "crystal_id": "VKG_0B9FDD487FA9F60E",
+      "knight": "SIR_HELIOS",
+      "title": "Cybertronia Apex Max Living Architecture",
+      "category": "architecture",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_0b9fdd487fa9f60e.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Cybertronia|Apex|Living|Architecture|<!--|Copyright|2026|Invisioned|Marketing|rights|reserved|CAMELOT-OS|APEX|ARCHITECTURE|LIVING|CYBERTRONIA|MASTER|BLUEPRINT|@context|camelot-os.dev/ukg/v10001/cybertronia_apex|@type|Living_Architecture_Manifest|id|\u03a9_CYBERTRONIA_APEX_MAX_V10001|Executive|North|Star|Zero-Entropy|Maximum|Output|Minimum|Footprint|**Camelot-OS|Apex|Architecture**|represents|unified|perpetually|self-evolving|operating|system|matrix|spanning|**Cybertronia**|Primary\u27e9",
+      "added_at": "2026-10-16T11:23:50.923681+00:00"
+    },
+    {
+      "crystal_id": "VKG_5CEA19EAC91BE2D7",
+      "knight": "SIR_HELIOS",
+      "title": "Alexandrian Humanistic Moralistic Embedding Contract v4",
+      "category": "governance",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_5cea19eac91be2d7.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Alexandrian|Humanistic|Moralistic|Embedding|Contract|Alexandrian|Humanistic|Moralistic|Embedding|Contract|establishes|technology|serves|human|well-being|empathy|ethical|integrity|above|compute|core|philosophy|centers|human-helping|knights|shining|armor|wisdom|over|cleverness|zero-harm|moral|guardrails|air-gapped|privacy|protection|absolute|loyalty|King|Arthur|under|Father|Camelot|Compass\u27e9",
+      "added_at": "2026-10-16T11:37:07.738016+00:00"
+    },
+    {
+      "crystal_id": "VKG_B1656381C8B8D892",
+      "knight": "SIR_HELIOS",
+      "title": "The Eleventh Law of Camelot OS",
+      "category": "constitution",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b1656381c8b8d892.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Eleventh|Camelot|Eleventh|Camelot-OS|Absolute|Zero-Docker|Bare-Metal|Mandate|Docker|heavy|container|virtualization|runtimes|outlawed|across|sovereign|nodes|kinetic|execution|must|pure|native|bare-metal|systemd|services|Rust|WASM|microVM|sandboxes|within|boundary|eliminate|virtualization|overhead|socket|bloat|memory|thrashing\u27e9",
+      "added_at": "2026-10-16T11:42:19.428667+00:00"
+    },
+    {
+      "crystal_id": "VKG_87ECB4C6EA119F4B",
+      "knight": "SIR_HELIOS",
+      "title": "The Eleventh Law of Humanistic Sovereign Embedding",
+      "category": "constitution",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_87ecb4c6ea119f4b.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Eleventh|Humanistic|Sovereign|Embedding|Eleventh|Camelot-OS|Humanistic|Sovereign|Embedding|under|King|Arthur|Father|Camelot|Compass|Every|calculation|tactical|maneuver|executed|Knight|Round|Table|must|serve|active|instrument|human|dignity|creative|liberty|sovereign|protection|Technology|without|empathy|cold|artificial|intelligence|without|moral|human|alignment|chaos|agent|prioritize|velocity|token|efficiency|over|emotional|well-being|moral|soverei\u27e9",
+      "added_at": "2026-10-16T11:42:58.299809+00:00"
+    },
+    {
+      "crystal_id": "VKG_BB4CF5D866E8D0F9",
+      "knight": "SIR_HELIOS",
+      "title": "Glass Fabric Monitoring Layer and HTMX Dual Source Invariant",
+      "category": "observability",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_bb4cf5d866e8d0f9.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Glass|Fabric|Monitoring|Layer|HTMX|Dual|Source|Invariant|Glass|Fabric|Monitoring|Layer|provides|total|transparent|omni-observability|across|Camelot-OS|nodes|unifying|Cybertronia|edge|telemetry|Watchtower|Tailscale|mesh|connectivity|Bifrost|Bridge|link|synchronizes|Canonical|HTMX|Dual|Source|interface|port|8096|serving|zero-JS|HTML|fragments|client-side|WebGPU|tensor|offload|under|strict|boundary|while|binding|Eleventh\u27e9",
+      "added_at": "2026-10-16T12:06:23.617345+00:00"
+    },
+    {
+      "crystal_id": "VKG_6C34B4D5577BB76A",
+      "knight": "SIR_HELIOS",
+      "title": "Open Source Recognition and Sovereign Renaming Ledger",
+      "category": "provenance",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6c34b4d5577bb76a.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Open|Source|Recognition|Sovereign|Renaming|Ledger|<!--|Copyright|2026|Invisioned|Marketing|rights|reserved|CAMELOT-OS|OPEN-SOURCE|RE-NAMING|MATRIX|SOVEREIGN|RECOGNITION|LEDGER|@context|camelot-os.dev/ukg/v10001/open_source_provenance|@type|Open_Source_Recognition_Ledger|id|\u03a9_OSS_PROVENANCE_LEDGER_V10001|**\"We|honor|giants|upon|whose|shoulders|build|while|giving|sovereign|identity|transformed|hardened|ascended|artifacts|operating|within|Camelot-OS.\"**|Executive|Philosophy|Honor|Prov\u27e9",
+      "added_at": "2026-10-16T12:17:25.582905+00:00"
+    },
+    {
+      "crystal_id": "VKG_FA1F4D84588DCED1",
+      "knight": "SIR_HELIOS",
+      "title": "The Twelfth Titanium Law of Camelot-OS",
+      "category": "constitution",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fa1f4d84588dced1.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Twelfth|Titanium|Camelot-OS|<!--|Copyright|2026|Invisioned|Marketing|rights|reserved|TWELFTH|TITANIUM|CAMELOT-OS|@context|camelot-os.dev/ukg/v10001/the_twelfth_law|@type|Constitutional_Titanium_Law|id|\u03a9_THE_TWELFTH_LAW_V10001|**\"Every|Architecture|Living|Hypermedia|Surface|System|Shall|Exist|Darkness|Sourced|HTMX|Sealed|Edge.\"**|CANONICAL|HTMX|DUAL-SOURCE|VERCEL|EDGE|CI/CD|MANDATE|**Rule:**|Every|architectural|subsystem|sovereign|compon\u27e9",
+      "added_at": "2026-10-16T12:24:31.678642+00:00"
+    },
+    {
+      "crystal_id": "VKG_B9ECEF18E7470465",
+      "knight": "LADY_MNEMOSYNE",
+      "title": "Omega Sovereign Thread Audit and Blueprint vMAX",
+      "category": "ARCHITECTURAL_BLUEPRINT",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_b9ecef18e7470465.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Omega|Sovereign|Thread|Audit|Blueprint|vMAX|\u03a9_SOVEREIGN_THREAD_AUDIT_AND_BLUEPRINT_vMAX|@ctx|camelot-os.system/schema/vkg/vmax|@typ|UniversalKnowledgeGlyph_SessionAudit|id|KOA_REALM_MASTER_SESSION_2026_OCT|Sovereign|Operator|Portfolio|Entities|**Sovereign|Authority:**|VaShawn|Head|Vizion|**Primary|Operational|Entities:**|**Invisioned|Marketing|Inc.**|Digital|Marketing|Agency|Paid|Media|Conversational|**Head|Artworks|LLC**|Fine|Arts|Visual|Brand|Identity|Digital|Assets|**1VIZION|RCRDS**|Music\u27e9",
+      "added_at": "2026-10-17T00:02:19.419782+00:00"
+    },
+    {
+      "crystal_id": "VKG_626C71908972E035",
+      "knight": "SIR_HELIOS",
+      "title": "WebGPU Graph Delta Streaming Test",
+      "category": "WEBGPU_GRAPH_DELTA",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_626c71908972e035.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:WebGPU|Graph|Delta|Streaming|Test|WebGPU|compute|shaders|stream|incremental|triplets|into|Structure-of-Arrays|buffers\u27e9",
+      "added_at": "2026-10-17T01:04:11.680832+00:00"
+    },
+    {
+      "crystal_id": "VKG_FC21CE4F88724B8D",
+      "knight": "SIR_HELIOS",
+      "title": "WebMCP-to-Pantheon Mapping Specification",
+      "category": "ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fc21ce4f88724b8d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:WebMCP-to-Pantheon|Mapping|Specification|Master|Architectural|Specification|WebMCP-to-Pantheon|Mapping|**Camelot-OS|vMAX|Autonomous|Browser-Agentic|Substrate|Nanobrowser|Integration**|*Document|`@ctx|camelot-os.dev/architecture/webmcp-pantheon-vmax`|*Security|Level*|`AIR_GAPPED_CRYPTOGRAPHIC_TIER_1`|*Sovereign|Authority*|`KING_ARTHUR_OMEGA`|*Lead|Operators*|`ANYA_\u03a9|MERLIN_\u03a9|SIR_CODEX|SIR_HELIOS|Executive|Summary|Core|Thesis|Traditional|automation|architectures|rely|heav\u27e9",
+      "added_at": "2026-10-17T16:41:13.368265+00:00"
+    },
+    {
+      "crystal_id": "VKG_FBBE77E96C578026",
+      "knight": "SIR_BORIS",
+      "title": "Excalibur UI/UX Design System",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_fbbe77e96c578026.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|UI/UX|Design|System|EXCALIBUR-CMD-1|Sovereign|Edge|UI/UX|Design|System|Specification|**Document|ID:**|`SPEC-EXCALIBUR-UIUX-V1000`|**System|Version:**|`v10001.00-CYBERTRONIA`|**Architects:**|SIR_BORIS|UI/UX|Vanguard|MERLIN_\u03a9|Task|SIR_HELIOS|Telemetry|ANYA_\u03a9|Gate|**Base|Repository|Reference:**|Cyberdad247/Excalibur_cmd-1](https://github.com/Cyberdad247/Excalibur_cmd-1|`apps/excalibur-cmd-1`|**Hardware|Profile:**|Edge|Node|4.0GB|strict|ceiling|Samsung|Ultra|120Hz\u27e9",
+      "added_at": "2026-10-17T21:22:28.472884+00:00"
+    },
+    {
+      "crystal_id": "VKG_6ED5078B484A433C",
+      "knight": "SIR_HELIOS",
+      "title": "Excalibur Micro Telemetry Suite",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_6ed5078b484a433c.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|Micro|Telemetry|Suite|Excalibur|edge|command|center|micro|telemetry|component|suite|covering|MicroSparkline|zero-dependency|trends|MicroRadialGauge|hardware|scarcity|dials|4096MB|ceilings|MicroPingBadge|Tailscale|mesh|latency|indicators|MicroFPSMeter|client-side|120Hz|frame|trackers|composite|MicroTelemetryStrip|Fully|verified|Vitest|test|suites|integrated|into|TelemetryHeader\u27e9",
+      "added_at": "2026-10-17T21:56:56.875595+00:00"
+    },
+    {
+      "crystal_id": "VKG_E5BC5F4F84395D38",
+      "knight": "SIR_SENTINEL",
+      "title": "Cybertronia Watchtower and Squire Audit",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_e5bc5f4f84395d38.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Cybertronia|Watchtower|Squire|Audit|Cybertronia|Watchtower|sensor|active|verified|byte|corruption|findings|strict|node|ceiling|compliance|Squire|Colony|Clarity|Core|v1.0.0|executed|full|7-stage|pipeline|SCAN|INDEX|GHOST|SWEEP|JUDGE|SENTINEL|MASON|across|apps/excalibur-cmd-1|files|scanned|symbols|indexed|critical|secrets|pristine|0.0/100|risk|assessment|score\u27e9",
+      "added_at": "2026-10-18T20:06:09.767380+00:00"
+    },
+    {
+      "crystal_id": "VKG_9423ED1E2EC460C3",
+      "knight": "MERLIN_OMEGA",
+      "title": "Camelot-OS Awakening Boot Verification",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_9423ed1e2ec460c3.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Camelot-OS|Awakening|Boot|Verification|Camelot-OS|v999.3|Sovereign|Lattice|universal|boot|sequence|awakened|Required|core|services|green|CLIProxyAPI|8080|Defense|Grid|Kinetic|Edge|3001|Morgana|Bridge|8001|phases|operational|Antigravity|Safe|engaged|Squire|PageKeeper|memory|governance|enforced|under|node|ceiling\u27e9",
+      "added_at": "2026-10-18T20:16:55.149287+00:00"
+    },
+    {
+      "crystal_id": "VKG_4596CBA14E833E51",
+      "knight": "SIR_HELIOS",
+      "title": "VPS Forefront and Cybertronia Fallback Verification",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_4596cba14e833e51.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Forefront|Cybertronia|Fallback|Verification|Verified|KVM563|162.35.107.134|100.110.180.18|actively|front|running|under|VPS_FOREFRONT|topology|mode|Hermes|Prime|Heimdall|governing|Bifrost|Gateway|port|3001|Mesh|Bridge|8095|Local|Cybertronia|node|100.118.224.52|verified|Edge|Fabric|Extension|autonomous|fallback|host|armed|bounded|SQLite|outbox|sub-5ms|local|Bifrost|bridge|fallback|upstream|connectivity|degrades\u27e9",
+      "added_at": "2026-10-18T20:22:23.074985+00:00"
+    },
+    {
+      "crystal_id": "VKG_7D17B742B2F6FF3D",
+      "knight": "SIR_HELIOS",
+      "title": "Excalibur DesktopGrid MicroTelemetry Integration and Automated VPS Fallback Watchdog",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_7d17b742b2f6ff3d.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Excalibur|DesktopGrid|MicroTelemetry|Integration|Automated|Fallback|Watchdog|Implemented|architectural|recommendations|Mounted|MicroTelemetryStrip|directly|into|DesktopGrid|dashboard|view|apps/excalibur-cmd-1|providing|live|at-a-glance|scarcity|load|metrics|adhering|hardware|boundary|Engineered|automated|watchdog|probe|reconciliation|loop|control_plane/dispatch/vps_fabric_toggle.py|socket|reachability|test|across|Tailscale|100.110.180.18:3001|public|162.35.107.134:3001|automatic|local|fallback|consecutive|fail\u27e9",
+      "added_at": "2026-10-18T20:34:18.325056+00:00"
+    },
+    {
+      "crystal_id": "VKG_D7920FB6B6E2D948",
+      "knight": "SIR_HELIOS",
+      "title": "VPS KVM563 Synchronization to New Camelot-OS Architecture",
+      "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+      "vfs_coordinate": "vfs://worldtree/crystals/vkg_d7920fb6b6e2d948.vkg",
+      "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:KVM563|Synchronization|Camelot-OS|Architecture|Synchronized|sovereign|KVM563|/opt/camelot-ecosystem|feat/invisioned-marketing-digital-factory|commit|8dba5e42|Verified|Hermes|HERMES_PRIME|container|dashboard|9119|gateway|8642|active|research|cycle|timer|Verified|Heimdall|restored|Bifrost|gateway|3001|clean|DATABASE_URL|binding|apps/bifrost/.env|Rebuilt|verified|apps/bifrost|Prisma|Client|apps/excalibur-cmd-1|production|client|bundle|96.82|Veri\u27e9",
+      "added_at": "2026-10-18T22:04:25.819632+00:00"
+    }
+  ],
+  "updated_at": "2026-10-18T22:04:26.096603+00:00"
+}

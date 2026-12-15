@@ -13,7 +13,7 @@
    - Holds canonical character sheets, constitutional axioms, and master domain taxonomy maps.
 
 2. **SECONDARY REPOSITORY / LIVING MEMORY**: **Open-Notebook (VPS KVM563 & Local VFS)**
-   - Secondary persistent knowledge plane hosted at KVM563 (`162.35.107.134` / `100.71.218.75`) and mirrored locally at `03_VAULT/runtime_state/open_notebook/vkg_crystals/`.
+   - Secondary persistent knowledge plane hosted at KVM563 (`162.35.107.134` / tailnet `100.110.180.18`) and mirrored locally at `03_VAULT/runtime_state/open_notebook/vkg_crystals/`.
    - **COMPRESSION PROTOCOL**: All knowledge extracted or synchronized from NotebookLM is strictly pushed to Open-Notebook **compressed as machine-actionable VKG (Visual/Viking Knowledge Graph) Crystals** (`v1000-VKG-SINGULARITY`).
    - Every VKG Crystal encapsulates:
      - L0 Dense Abstract
