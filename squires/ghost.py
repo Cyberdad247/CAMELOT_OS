@@ -1,8 +1,11 @@
 """GHOST squire — air-gapped file triage. Finds secrets, TODOs, large files. Zero cloud."""
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Iterable
 
 from .scan import FileRecord
@@ -89,6 +92,65 @@ class GhostReport:
         }
 
 
+def _norm(p) -> str:
+    return os.path.normcase(str(p))
+
+
+def _scan_root(rec: FileRecord) -> Path:
+    """Reconstruct the scan root a record was walked from (path minus rel)."""
+    root = rec.path
+    for _ in Path(rec.rel).parts:
+        root = root.parent
+    return root
+
+
+def _local_only_keys(records: list[FileRecord]) -> set[str]:
+    """Normalized paths that git ignores *and* does not track (local-only).
+
+    Two batched git calls: ``ls-files`` for the tracked set, ``check-ignore
+    --no-index`` for the pattern-matched set. Tracked files stay fully
+    flagged even if a pattern matches (force-added secrets are real repo
+    exposure). filtering only applies when a scan root *is* the repo
+    toplevel — an incidental ancestor repo (e.g. a dotfiles repo containing
+    pytest's tmp dir) must not rewrite another tree's verdicts. Fails open
+    (empty set) otherwise.
+    """
+    if not records:
+        return set()
+    paths = [r.path for r in records]
+    try:
+        roots = {_norm(_scan_root(r)) for r in records}
+        cwd = Path(os.path.commonpath([str(p.parent) for p in paths]))
+        top = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=cwd, capture_output=True, timeout=30,
+        )
+        if top.returncode != 0:
+            return set()
+        repo = Path(top.stdout.decode("utf-8", "surrogateescape").strip())
+        if _norm(repo) not in roots and _norm(repo) != _norm(Path(os.path.commonpath(sorted(roots)))):
+            return set()
+        ls = subprocess.run(
+            ["git", "ls-files", "-z", "--full-name"],
+            cwd=cwd, capture_output=True, timeout=60,
+        )
+        tracked = (
+            {_norm(repo / p) for p in ls.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+            if ls.returncode == 0 else set()
+        )
+        payload = ("\0".join(str(p) for p in paths) + "\0").encode("utf-8", "surrogateescape")
+        ci = subprocess.run(
+            ["git", "check-ignore", "--stdin", "-z", "--no-index"],
+            cwd=cwd, input=payload, capture_output=True, timeout=60,
+        )
+        if ci.returncode not in (0, 1):  # 1 == no path ignored
+            return set()
+        ignored = {_norm(p) for p in ci.stdout.decode("utf-8", "surrogateescape").split("\0") if p}
+        return ignored - tracked
+    except (OSError, subprocess.SubprocessError):
+        return set()
+
+
 def _mask(val: str) -> str:
     if len(val) <= 8:
         return "***"
@@ -97,7 +159,10 @@ def _mask(val: str) -> str:
 
 def triage(records: Iterable[FileRecord]) -> GhostReport:
     report = GhostReport()
+    records = list(records)
+    local_only = _local_only_keys(records)
     for rec in records:
+        is_local_only = _norm(rec.path) in local_only
         # Large file check
         if rec.size > _LARGE_FILE_BYTES:
             report.flags.append(GhostFlag(
@@ -171,12 +236,15 @@ def triage(records: Iterable[FileRecord]) -> GhostReport:
                             severity="warning",
                         ))
                         continue
+                # Gitignored + untracked = local-only by design (credential
+                # stores, runtime state): keep visible for hygiene, but do
+                # not inflate the repo-exposure CRITICAL count.
                 report.flags.append(GhostFlag(
                     kind="secret",
                     file=rec.rel,
                     line=line_no,
-                    detail=f"{name}: {_mask(val)}",
-                    severity="critical",
+                    detail=f"{name}: {_mask(val)}" + (" [gitignored local]" if is_local_only else ""),
+                    severity="info" if is_local_only else "critical",
                 ))
 
         # Scan for task-marker comments.

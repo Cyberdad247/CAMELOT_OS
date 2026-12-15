@@ -129,6 +129,26 @@ def test_fail_on_critical_clean_exits_0(tmp_path):
     assert _run_ghost([str(tmp_path), "--fail-on-critical"]) == 0
 
 
+def test_gitignored_secret_downgraded_not_dropped(tmp_path):
+    """Untracked gitignored files are local-only by design — their secrets must
+    not inflate the CRITICAL count, but stay visible as info for hygiene."""
+    import subprocess
+
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
+    (tmp_path / ".gitignore").write_text("local_secrets.json\n", encoding="utf-8")
+    (tmp_path / "local_secrets.json").write_text(f'api_key = "{OPAQUE_TOKEN}"\n', encoding="utf-8")
+    (tmp_path / "app_config.py").write_text(f'api_key = "{OPAQUE_TOKEN}"\n', encoding="utf-8")
+    report = triage(iter(scan(tmp_path)))
+    ignored_flags = [f for f in report.flags if f.file == "local_secrets.json"]
+    tracked_flags = [f for f in report.flags if f.file == "app_config.py"]
+    assert ignored_flags and all(f.severity != "critical" for f in ignored_flags), (
+        "gitignored local secret must be downgraded, not critical"
+    )
+    assert any(f.severity == "critical" for f in tracked_flags), (
+        "non-ignored secret must stay critical"
+    )
+
+
 def test_default_ghost_exit_0_even_with_criticals(tmp_path):
     (tmp_path / "app_config.py").write_text(f'api_key = "{OPAQUE_TOKEN}"\n', encoding="utf-8")
     assert _run_ghost([str(tmp_path)]) == 0
