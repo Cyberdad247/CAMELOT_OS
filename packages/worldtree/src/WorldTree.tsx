@@ -6,6 +6,7 @@ import { useReducedMotion } from './hooks/useReducedMotion.js';
 import { useTransport } from './hooks/useTransport.js';
 import { ChapterRail } from './rail/ChapterRail.js';
 import { ChapterSentinels } from './stage/ChapterSentinels.js';
+import { Inspector } from './stage/Inspector.js';
 import { TreeStage } from './stage/TreeStage.js';
 
 export interface WorldTreeProps {
@@ -135,6 +136,8 @@ export function WorldTree({ transport, vitals, initialChapterId, className }: Wo
           onSelectChapter={onSelectChapter}
         />
       </div>
+
+      <Inspector activeChapter={activeChapter} graph={graph} />
 
       <footer className="wt-footer" aria-label="Receipt ticker">
         <span className="wt-footer-left">NOT WIRED · no receipt stream</span>

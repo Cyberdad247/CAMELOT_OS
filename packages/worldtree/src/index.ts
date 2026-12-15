@@ -25,6 +25,8 @@ export type { WorldTreeViewModel } from './data/normalize.js';
 
 export { WorldTree } from './WorldTree.js';
 export type { WorldTreeProps } from './WorldTree.js';
+export { Inspector } from './stage/Inspector.js';
+export type { InspectorProps } from './stage/Inspector.js';
 
 export { TreeStage } from './stage/TreeStage.js';
 export type { TreeStageProps } from './stage/TreeStage.js';
