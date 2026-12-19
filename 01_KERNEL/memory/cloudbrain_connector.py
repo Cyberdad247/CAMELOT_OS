@@ -71,6 +71,7 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "SIR_HEIMDALL":        "3205f189-91da-4272-96a9-3641fd642763",
     "SIR_GALAHAD":         "e0110853-14ef-403f-8def-bf3a5123986f",
     "ARTHUR_OMEGA":        "cbb310bd-987e-4b84-bf45-12d37d090bec",
+    "KING_ARTHUR_VIZION":  "cbb310bd-987e-4b84-bf45-12d37d090bec",   # Sovereign alias -> ARTHUR OMEGA notebook
     "SIR_STITCH":          "0fdccdc1-a1d2-48c2-8948-187398bfbeb5",
     "SIR_ALCHEMIST":       "d6bdd57c-84d2-4e24-bb10-ad1fd179fb04",
     "SIR_RUSTCLAW":        "2b3b6ec3-e020-484d-914d-92241a97ea55",
