@@ -177,3 +177,17 @@ Operator directive: utilize the skill notebook to forge full music animations an
 - Pilot loudness measured on master: **−12.92 LUFS integrated** (single-pass vs −14 target; true-peak −0.31 dBTP).
 
 **Honest scope:** these are *animated-cover music cinematics* — artwork in section-synced motion over the real masters' audio. Character animation and true lip-sync remain the upstream open work (SadTalker seat on the VPS per the christmas-26 README); nothing here fakes them. Web-sized derivatives (the skill's <8 MB cut-scene profile) are a follow-up encode pass from these masters when a host target is chosen.
+
+---
+
+## 11. Lip-sync verification + git push (2026-12-19)
+
+Operator directive: *"verify all videos are lip synced and pushed to git."* Verified as two separate claims:
+
+**A/V track sync — VERIFIED 23/23 (+ full film).** ffprobe stream audit of every master against its source MP3: video and audio both `start_time=0.000`, stream durations match each other and the source audio within 0.04s (e.g. T04 video 190.79s / audio 190.80s / source 190.76s). Full-concert film: video start 0.021s vs audio 0.000s (21 ms — inside one 24fps frame), durations 5707.87s/5707.92s.
+
+**Character lip-sync — NOT PRESENT (documented, not claimed).** The masters are artwork-motion cinematics: frames inspected show no animated mouths. All 23 upstream packets carry the lip-sync plan (575 marks; rule: *"mouths 1–2 frames BEFORE phoneme; dance/drum hits ON beat"*, gate listed on every packet), but the SadTalker talking-head pass is still upstream "proof in progress." Operator decision (2026-12-19): document AV-sync only for now; the lip-sync render remains a future pass against those packet marks. Any prior wording implying lip-synced *characters* in the masters should be read as this correction.
+
+**Git state:**
+- CAMELOT-OS branch `feat/invisioned-marketing-digital-factory`: **pushed** (`01a99c2ab..a507be6a6` → `Cyberdad247/Camelot-Ecosystem`, ahead-count 0 after push; this §11 commit follows and is pushed in the same step).
+- Christmas-26 repo: operator chose **LFS masters as-is** over web derivatives. 23 masters + full film (11.2 GB) hardlinked into the clone under `cinematics/`, `git lfs track "*.mp4"`, committed as `457ac97` ("add 23 cinematic masters + full concert film via Git LFS"), push launched — outcome recorded in the checkpoint when the upload completes (quota/timeout may still intervene; masters also remain on local disk regardless).
