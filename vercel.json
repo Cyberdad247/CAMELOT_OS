@@ -2,7 +2,7 @@
   "version": 2,
   "framework": "nextjs",
   "installCommand": "npm install",
-  "buildCommand": "npm --prefix apps/pwa run build",
+  "buildCommand": "npm --prefix packages/worldtree run build && npm --prefix apps/pwa run build",
   "outputDirectory": "apps/pwa/.next",
   "devCommand": "npm --prefix apps/pwa run dev"
 }
