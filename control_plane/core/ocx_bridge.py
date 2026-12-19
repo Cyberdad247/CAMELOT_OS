@@ -1511,9 +1511,15 @@ class OCXBridge:
 
     # ── Health probes ────────────────────────────────────────────────────
 
-    def is_live(self) -> bool:
-        """Check if the opencodex proxy is reachable (GET /healthz)."""
-        result = _http_get(f"{self._base}/healthz", timeout=2.0)
+    def is_live(self, timeout: float = 2.0) -> bool:
+        """Check if the opencodex proxy is reachable (GET /healthz).
+
+        ``timeout`` bounds each HTTP attempt; ``_http_get`` may try httpx then
+        stdlib urllib, so worst-case latency is ~2x ``timeout``. Boot probes
+        pass a short timeout so a slow/unresponsive upstream can never eat
+        the awaken phase budget.
+        """
+        result = _http_get(f"{self._base}/healthz", timeout=timeout)
         return result is not None
 
     def is_ready(self) -> bool:

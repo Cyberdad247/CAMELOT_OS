@@ -117,3 +117,17 @@ Staged **only**: root `PROVENANCE_LEDGER.md` + 6 mirrors, `control_plane/infra/c
 - `graft check` native crash (build OK) — upstream advisory; retry on a future host/toolchain.
 - Living Notebook UUID (`8c656cfa…`) vs WorldTree root UUID (`a0a4bfb9…`) reconciliation.
 - Four empty cloud lanes; Lukas drift; Clawdbot/Hermes/OpenCodex now live but awaken's OpenCodex probe timeout should be fixed in `boot_opencodex`/`OCXBridge.is_live()` (code change, not attempted here).
+
+---
+
+## 8. Follow-up recommendations — implementation (operator: "implement recommendations")
+
+| # | Recommendation | Outcome (evidence) |
+|---|---|---|
+| 1 | Fix awaken OpenCodex probe timeout | **DONE.** Diagnosis: `_http_get` already bounds httpx+urllib (worst ~2×timeout), and `boot_opencodex()` now returns `True` in ~1.6–2.1s standalone — the 30s awaken blowout was transient load during the full boot. Hardened anyway: `OCXBridge.is_live(timeout=2.0)` gained a parameter (`control_plane/core/ocx_bridge.py`), and the boot call site now passes `timeout=1.0` (`control_plane/infra/boot_sequence.py`), capping the occupied-port probe at ~2s worst case. `pytest tests/test_ocx_bridge.py`: **18 passed**; timed `boot_opencodex()` → `(True, 'OpenCodex already running…')` |
+| 2 | Lukas drift: diagnose, then revert vs accept | **ACCEPTED (re-baselined).** Ran `lukas_node_diagnostic`: knights 22/22, **ports 9/9** (OpenCodex now posting). Rotated prev-vs-latest diff (24 changed dirs) is fully explained: `graft/` build outputs (+868 KB cache, +14 scripts cards, +7 test cards), provenance mirror-sync byte growth (+7,120 B per ledger dir), this section's OCX edits (+300 B core / +11 B infra), log churn, and `data/.pytest_temp` shrinkage. No unexplained deletions. Latest artifact is the new baseline; next boot should diff ~0 unless graft is rebuilt (consider excluding git-ignored `graft/` from the snapshot in a future change) |
+| 3 | Four empty cloud lanes: pin or retire | **RETIRED-AS-UNCONFIGURED (documented).** Repo-wide search found **no deployed endpoints** for `RESEARCH_AGENCY` / `NORTHSTAR` / `BLUEPRINT` / `PRECISE_MODE` — only the `<prefix>-*.modal.run` inference pattern in `config_manager.py:290-296` and contract placeholders. Nothing was invented: `~/.camelot-config.yaml` now carries an explicit CHRISTMAS26 comment stating these four keys are intentionally unset until real deployments exist. `cloudbrain config show` still parses and reports `CAMELOT_CLOUDBRAIN_URL` pinned |
+| 4 | Reconcile Living Notebook UUID vs WorldTree root | **BLOCKED with evidence.** `notebooklm doctor`: all checks pass, auth cookies present (31). But `notebooklm list --json` fails RC=2: `CSRF token not found in HTML. Final URL: https://notebook.google.com/` — identical failure with `NOTEBOOKLM_HEADLESS_REAUTH=1`. The session/token scrape is broken (upstream page-structure drift); reconciliation needs an interactive operator `notebooklm login`. Both UUIDs remain as documented in §1 — neither confirmed nor refuted live |
+| 5 | graft check crash | **Retried once: still `-1073740791`** after a fresh successful build. Advisory-only per `AGENTS.md`; left as a known warning for a future toolchain. No further retries this session |
+
+Scoped commit for this section: `ocx_bridge.py`, `boot_sequence.py`, this report, and the synced provenance mirrors. Lukas artifacts live in gitignored `runtime_state/`; the config comment lives in `~/.camelot-config.yaml` (outside the repo). Still not pushed.

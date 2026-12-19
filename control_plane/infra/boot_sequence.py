@@ -1897,7 +1897,7 @@ def boot_opencodex(home: Path) -> tuple[bool, str]:
                 try:
                     from control_plane.core.ocx_bridge import OCXBridge
                     bridge = OCXBridge()
-                    if bridge.is_live():
+                    if bridge.is_live(timeout=1.0):
                         return True, f"OpenCodex already running on {ocx_host}:{ocx_port}"
                 except Exception:
                     pass
