@@ -191,3 +191,15 @@ Operator directive: *"verify all videos are lip synced and pushed to git."* Veri
 **Git state:**
 - CAMELOT-OS branch `feat/invisioned-marketing-digital-factory`: **pushed** (`01a99c2ab..a507be6a6` → `Cyberdad247/Camelot-Ecosystem`, ahead-count 0 after push; this §11 commit follows and is pushed in the same step).
 - Christmas-26 repo: operator chose **LFS masters as-is** over web derivatives. First push uploaded all 24 objects (11 GB @ 14 MB/s) but GitHub rejected the ref update: the single 5.68 GB full-film file exceeds the **2 GB per-file LFS limit** (`422 Size must be ≤ 2147483648`). Recovery: amended the commit to the 23 masters only (`4d1ee87`, pushed ✓), then shipped the full film as **three ≤2 GB byte-parts** (`part1/2/3.mp4` = 1,900,000,000 / 1,900,000,000 / 1,878,410,319 bytes) + `00-christmas26-full-concert.SHA256SUMS.txt` (commit `b7f714d`, **pushed ✓**, remote `main` = `b7f714dc…`). Reassembly verified locally: streaming SHA-256 of part1+part2+part3 = `25b847c2…` = original film hash. **All 26 video files are now on GitHub** (`Cyberdad247/christmas-26-animated-concert:cinematics/`); masters also remain on local disk.
+
+---
+
+## 12. Vercel production deploy (2026-12-19)
+
+Operator directive: *"push to vercel."* Target: the linked `pwa` project (`apps/pwa/.vercel/project.json`, team `invisionedmarketing`).
+
+**Attempt 1 (from `apps/pwa`) failed** at remote `npm install`: `@camelot/worldtree@0.1.0` is a private npm-workspaces package — deploying the subdir alone makes npm hit the public registry (404). **Attempt 2 (repo root)** failed before upload: Vercel CLI `EPERM scandir` on `.pytest_tmp_hermes_commander_red/` (a locked pytest temp dir; ACL denies even owner grant/move — left in place, noted). Local `vercel build` (prebuilt path) aborted twice under host memory pressure (exit 134/0xC0000409; ~1.5 GB free).
+
+**Working path:** root `vercel.json` monorepo config (install at workspace root; build `packages/worldtree` then `apps/pwa`; output `apps/pwa/.next`) + a pruned tracked-files slice (`git archive HEAD`, kept only root manifests + `apps/pwa` + `packages/worldtree` + `02_FORGE/packages/voice-first-runtime`, 5.8 MB) deployed from the slice root.
+
+**Result: READY.** Deployment `dpl_GKTJKf3KfT89qmzXTG59yTMLW4Ce`, production alias **`https://pwa-self-phi.vercel.app`**. Verified live: `GET /christmas-concert` → 200 with all 23 tracks; `POST /api/christmas-concert/codex-notes` → 200 with `source:"fallback"` offline note (correct in cloud — the OpenCodex proxy is localhost-only on Cybertronia; the live lane works when the PWA runs on that host). Note: `kickbox-audio.vercel.app` is aliased to a *different* project (still serves the older build, 404 on the concert route) — domains were not rewired; attach/alias in the Vercel dashboard if that domain should serve this deployment. Deployment Protection (`vercel_authentication`) is enabled on the project; the production alias serves publicly as verified.
