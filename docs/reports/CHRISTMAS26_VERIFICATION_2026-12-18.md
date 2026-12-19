@@ -131,3 +131,26 @@ Staged **only**: root `PROVENANCE_LEDGER.md` + 6 mirrors, `control_plane/infra/c
 | 5 | graft check crash | **Retried once: still `-1073740791`** after a fresh successful build. Advisory-only per `AGENTS.md`; left as a known warning for a future toolchain. No further retries this session |
 
 Scoped commit for this section: `ocx_bridge.py`, `boot_sequence.py`, this report, and the synced provenance mirrors. Lukas artifacts live in gitignored `runtime_state/`; the config comment lives in `~/.camelot-config.yaml` (outside the repo). Still not pushed.
+
+---
+
+## 9. Christmas 26 Animated Concert — integrated into Sovereign PWA (Codex lane)
+
+Operator identified the project as `Cyberdad247/christmas-26-animated-concert` (cloned shallow into `.camelot/staging/repos/christmas-26-animated-concert` @ `de022fe` for analysis; not vendored into history). Repo analysis: 23-song four-act animated concert film site — single-file `index.html`, `concert.html` player, 23 JPEG covers, Python packet generator (`generator/manifest.json` + 23 packets), design bible in `docs/`. Music review complete upstream; character animation/lip-sync remain open there.
+
+**Delivered in CAMELOT-OS** (operator choices: OpenCodex lane in-app; PWA route finish line):
+
+| Piece | Path | Notes |
+|---|---|---|
+| Track/act/cast data | `apps/pwa/src/lib/christmas-concert/data.ts` | Generated deterministically from upstream `generator/manifest.json` (23 tracks, exact titles/durations/casts/skits; durations sum to manifest total 5707.32s) |
+| Cover artwork | `apps/pwa/public/christmas-concert/artwork/01.jpg` … `23.jpg` | Copied from upstream `artwork/` (~4 MB) |
+| OpenCodex helpers | `apps/pwa/src/lib/christmas-concert/codexNotes.ts` | Prompt builder (manifest-facts only), completion parser, offline fallback note |
+| Codex notes endpoint | `apps/pwa/src/app/api/christmas-concert/codex-notes/route.ts` | Server-side proxy to OpenCodex `:10100` (`OPENCODEX_BASE_URL`/`OPENCODEX_MODEL`, default `gpt-6.2-sol`), 8s timeout, any failure → HTTP 200 fallback note with `source` field |
+| Experience UI | `apps/pwa/src/components/christmas-concert/ConcertExperience.tsx` + `src/app/christmas-concert/page.tsx` | `/christmas-concert` route: hero, featured-track panel, shared `<audio>` player with graceful rollout notice, tap-to-generate program notes (AbortController, aria-live), Act I–IV card grids, cast, living-generator section. Obsidian/Luxora-Gold tokens only |
+| Tests | `src/lib/christmas-concert/{data,codexNotes,codexRoute}.test.ts` | **12/12 pass** (data integrity, helpers, route success/fallback/400/404 with mocked fetch) |
+
+**Verification (CI order):** Biome check on new files **clean** (after `--write` format/import fixes) → `typecheck` **exit 0** → scoped tests **12/12** → full PWA suite **72 passed, 15 skipped, 1 pre-existing failure** (bifrost operator-token test, present at baseline before this work: 60 passed then) → production `next build` **exit 0** (first attempt V8-OOM'd at static generation on this memory-pressured host — 2,016 MB free; retry with `NODE_OPTIONS=--max-old-space-size=3072` passed; route table lists `/christmas-concert` static 4.68 kB and the codex-notes API dynamic).
+
+**Live smoke (production server, port 3101, stopped after):** `GET /christmas-concert` → 200 with all 23 tracks rendered; `POST /api/christmas-concert/codex-notes {trackNumber:4}` → 200 `source:"opencodex"`, model `gpt-6.2-sol`, real note generated for *mr.grinch*; `GET /christmas-concert/artwork/04.jpg` → 200 `image/jpeg` (83,434 B).
+
+**Not shipped (by upstream design):** MP3 audio and film/video (127 MB + renders live upstream, YouTube private-first rollout). Play buttons target the manifest filenames and degrade to a clear rollout notice, exactly like the original least-resource site. Character animation and lip-sync remain upstream open work in the christmas-26 repo itself.
