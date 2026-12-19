@@ -1,0 +1,20 @@
+# Root Vercel deploy (monorepo) — keep the upload to tracked source trees.
+.camelot/
+.pytest_tmp*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+**/node_modules/
+**/.next/
+**/.turbo/
+.git/
+tmp/
+logs/
+data/.pytest_temp/
+graft/.cache/
+graft/.graph/
+03_VAULT/runtime_state/
+03_VAULT/offline_bootstrap/
+**/test-results/
+.coverage
+*.log

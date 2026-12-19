@@ -1,4 +1,8 @@
 {
   "version": 2,
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "installCommand": "npm install",
+  "buildCommand": "npm --prefix apps/pwa run build",
+  "outputDirectory": "apps/pwa/.next",
+  "devCommand": "npm --prefix apps/pwa run dev"
 }
