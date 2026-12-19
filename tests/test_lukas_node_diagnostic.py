@@ -76,6 +76,24 @@ def test_lukas_diagnostic_baseline_stable_and_drift_lifecycle(tmp_path: Path, mo
     assert "SIR_HELIOS" in r4["knights"]["missing_knights"]
 
 
+def test_snapshot_excludes_gitignored_graft_cache(tmp_path: Path) -> None:
+    """graft/ is a git-ignored local cache; churn there must not read as drift."""
+    _seed_fake_cybertronia(tmp_path)
+    graft = tmp_path / "graft" / ".cache"
+    graft.mkdir(parents=True)
+    (graft / "blob.bin").write_text("x" * 64, encoding="utf-8")
+
+    snap1 = lnd.snapshot_cybertronia_architecture(tmp_path)
+    assert "graft" not in snap1["directories"]
+    assert not any(key.startswith("graft") for key in snap1["directories"])
+
+    # Growing the cache between boots changes nothing in the snapshot.
+    (graft / "blob2.bin").write_text("y" * 128, encoding="utf-8")
+    snap2 = lnd.snapshot_cybertronia_architecture(tmp_path)
+    assert snap2["totals"] == snap1["totals"]
+    assert snap2["architecture_sha256"] == snap1["architecture_sha256"]
+
+
 def test_boot_lukas_node_diagnostic_phase_contract(tmp_path: Path, monkeypatch) -> None:
     _seed_fake_cybertronia(tmp_path)
     monkeypatch.setattr(lnd, "_probe_local_port", lambda host, port, timeout=0.25: False)

@@ -31,7 +31,10 @@ _SELF_ARTIFACT_NAMES = frozenset({LATEST_ARTIFACT_REL.name, PREV_ARTIFACT_REL.na
                                   f"{LATEST_ARTIFACT_REL.name}.tmp", f"{PREV_ARTIFACT_REL.name}.tmp"})
 _EXCLUDED_DIRS = frozenset({".git", "node_modules", ".venv", ".venv_camelot", "target", "__pycache__",
                             ".next", ".turbo", ".worktrees", ".camelot", "dist", "build",
-                            ".pytest_cache", ".mypy_cache", ".ruff_cache"})
+                            ".pytest_cache", ".mypy_cache", ".ruff_cache",
+                            # graft/ is a git-ignored local cache (467MB+ churn per
+                            # build); counting it made every boot read as drift.
+                            "graft"})
 _GOVERNANCE_ANCHORS = ("AGENTS.md", "GEMINI.md", ".agent/AGENTS.md", "bin/awaken.py",
                        "PROVENANCE_LEDGER.md", "control_plane/infra/boot_sequence.py",
                        "control_plane/infra/lukas_node_diagnostic.py")

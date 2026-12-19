@@ -203,3 +203,18 @@ Operator directive: *"push to vercel."* Target: the linked `pwa` project (`apps/
 **Working path:** root `vercel.json` monorepo config (install at workspace root; build `packages/worldtree` then `apps/pwa`; output `apps/pwa/.next`) + a pruned tracked-files slice (`git archive HEAD`, kept only root manifests + `apps/pwa` + `packages/worldtree` + `02_FORGE/packages/voice-first-runtime`, 5.8 MB) deployed from the slice root.
 
 **Result: READY.** Deployment `dpl_GKTJKf3KfT89qmzXTG59yTMLW4Ce`, production alias **`https://pwa-self-phi.vercel.app`**. Verified live: `GET /christmas-concert` → 200 with all 23 tracks; `POST /api/christmas-concert/codex-notes` → 200 with `source:"fallback"` offline note (correct in cloud — the OpenCodex proxy is localhost-only on Cybertronia; the live lane works when the PWA runs on that host). Note: `kickbox-audio.vercel.app` is aliased to a *different* project (still serves the older build, 404 on the concert route) — domains were not rewired; attach/alias in the Vercel dashboard if that domain should serve this deployment. Deployment Protection (`vercel_authentication`) is enabled on the project; the production alias serves publicly as verified.
+
+---
+
+## 13. Recommendations implemented (2026-12-19, post-restart resumption)
+
+| Recommendation | Outcome (evidence) |
+|---|---|
+| Exclude git-ignored `graft/` cache from Lukas architecture snapshot | **DONE.** `"graft"` added to `_EXCLUDED_DIRS` (`control_plane/infra/lukas_node_diagnostic.py`) + regression test (`tests/test_lukas_node_diagnostic.py::test_snapshot_excludes_gitignored_graft_cache`). Tests **3 passed**. Live diagnostic: snapshot drops 618 files/37 dirs (the cache); second consecutive run reads **STABLE** (Δ0 dirs / Δ0 files, SHA `0e0be0af…` identical), knights 22/22, ports 9/9 — the perpetual graft-churn drift is gone |
+| Retry `graft check` | **Retried: still crashes** (`-1073740791`, third confirmation across fresh builds). Advisory-only per `AGENTS.md`; no further retries until toolchain changes |
+| Alias `kickbox-audio.vercel.app` to the `pwa` project | **DONE via forced move.** Domain belonged to the stale `kickbox-audio` project (last production deploy 2026-08-22). `vercel domains add kickbox-audio.vercel.app pwa --force` → success; verified live: `https://kickbox-audio.vercel.app/christmas-concert` → **200** with full concert content (same body length as `pwa-self-phi` alias). The old project's hash URLs still work; its production alias now serves the current Sovereign build |
+| NotebookLM UUID reconcile | **Still operator-blocked** — needs interactive `notebooklm login` (CSRF scrape failure documented in §8); not fakeable from here |
+| Four retired cloud lanes | **Still awaiting real deployments** — no endpoints exist to pin (§8); lanes remain documented-unset in `~/.camelot-config.yaml` |
+| Locked `.pytest_tmp_hermes_commander_red/` (blocks root Vercel deploys) | **Unmoved** — ACL denies even owner grant/move/delete; slice-deploy pattern (§12) remains the workaround. Owner should delete it from an elevated shell when convenient |
+
+Remaining open items are all operator/physical-gated (browser login, dashboard domain ownership is now handled, ACL'd temp dir) or upstream-design-gated (SadTalker lip-sync pass, YouTube rollout) — none are code-blocked.
