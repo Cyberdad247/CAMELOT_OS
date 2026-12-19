@@ -154,3 +154,26 @@ Operator identified the project as `Cyberdad247/christmas-26-animated-concert` (
 **Live smoke (production server, port 3101, stopped after):** `GET /christmas-concert` → 200 with all 23 tracks rendered; `POST /api/christmas-concert/codex-notes {trackNumber:4}` → 200 `source:"opencodex"`, model `gpt-6.2-sol`, real note generated for *mr.grinch*; `GET /christmas-concert/artwork/04.jpg` → 200 `image/jpeg` (83,434 B).
 
 **Not shipped (by upstream design):** MP3 audio and film/video (127 MB + renders live upstream, YouTube private-first rollout). Play buttons target the manifest filenames and degrade to a clear rollout notice, exactly like the original least-resource site. Character animation and lip-sync remain upstream open work in the christmas-26 repo itself.
+
+---
+
+## 10. Full music animations + cinematic projects forged (ffmpeg-forge skill)
+
+Operator directive: utilize the skill notebook to forge full music animations and cinematic projects, using the Christmas 26 additional files. Skills engaged: `camelot-ffmpeg-forge` (probe → master → verify → contact-sheet QA, 3-stage sequential law) with `camelot-interactive-cinematics` as design context.
+
+**Asset discovery (the additional files):** all 23 MP3s were found on-host at `.camelot/tmp/ovr-nb/christmas26/audio/` (133 MB with `bpm.json`, `tracks.json`, manifest copies) — ffprobe durations match the upstream packets/manifest **exactly** for every track (250.8s … 322.4s …). No Google Drive mount exists on this host; this staging trove is the additional-files source.
+
+**Forge pipeline** (`scripts/forge-christmas-cinematics.ps1`, resumable, sequential):
+1. **Director (scene plan):** per-track zoom timeline generated from each packet's `beat_map` sections (intro gentle push, chorus peaks, bridge pull-back, outro settle; continuous piecewise-linear, golden-point-biased framing per packet anchors).
+2. **Content crop:** `cropdetect` pre-pass strips the black pillarbox baked into the square poster artwork (pilot content: 520×906 @ 252,54 of 1024²).
+3. **Renderer:** FFmpeg 9.0.1 — scale/crop/push-bias → `zoompan` → gold title card (`Christmas 26 - <title>`, first 8s) + credit, 1920×1080@24, H.264 CRF23 (`ultrafast`, host-memory tuned: filter threads 2, x264 lookahead off), AAC loudnorm **−14 LUFS** single-pass, faststart. Sources never overwritten.
+
+**Hard-won build fixes (bisected on-host):** drive-letter colon in `fontfile` breaks this build's filter parser even escaped/quoted → relative font in work-dir cwd; `textfile=` renders nothing on this build → escaped inline `text=`; ASCII apostrophe breaks the quoted parser → U+2019 substitution (track 10 verified visually); PS 5.1 native-stderr trap → `Continue` toggle around ffmpeg with `$LASTEXITCODE` checks; x264 `malloc` failure under host commit pressure → ultrafast + bounded threads.
+
+**Deliverables (on disk, gitignored media — `.camelot/tmp/ovr-nb/christmas26/cinematics/`):**
+- **23 cinematic masters** `<NN>-<slug>.cinematic.mp4` — ffprobe-verified: 23/23 OK (1920×1080@24 H.264 + AAC, durations = manifest ±0.1s, contact sheet each). Total 5.54 GB.
+- **Full-concert film** `00-christmas26-full-concert.cinematic.mp4` — concat stream-copy of all 23 in order: **5707.9s (95:08)**, 5.68 GB, matches manifest music total 5707.32s.
+- `forge-summary.json` (machine-readable inventory) + per-track `.work/<NN>/ffmpeg.log` audit logs.
+- Pilot loudness measured on master: **−12.92 LUFS integrated** (single-pass vs −14 target; true-peak −0.31 dBTP).
+
+**Honest scope:** these are *animated-cover music cinematics* — artwork in section-synced motion over the real masters' audio. Character animation and true lip-sync remain the upstream open work (SadTalker seat on the VPS per the christmas-26 README); nothing here fakes them. Web-sized derivatives (the skill's <8 MB cut-scene profile) are a follow-up encode pass from these masters when a host target is chosen.
