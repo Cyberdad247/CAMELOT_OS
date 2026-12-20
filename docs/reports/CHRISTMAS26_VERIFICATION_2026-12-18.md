@@ -218,3 +218,27 @@ Operator directive: *"push to vercel."* Target: the linked `pwa` project (`apps/
 | Locked `.pytest_tmp_hermes_commander_red/` (blocks root Vercel deploys) | **Unmoved** — ACL denies even owner grant/move/delete; slice-deploy pattern (§12) remains the workaround. Owner should delete it from an elevated shell when convenient |
 
 Remaining open items are all operator/physical-gated (browser login, dashboard domain ownership is now handled, ACL'd temp dir) or upstream-design-gated (SadTalker lip-sync pass, YouTube rollout) — none are code-blocked.
+
+---
+
+## 14. Animated-concert v2 forge (2026-12-20): storyboards + CloudBrain crystal done; generation lane BLOCKED on credentials
+
+Operator directive: fully animate the concert video-by-video in Disney style from posters + storyboards via the knights/CloudBrain, HF video generation "if necessary", Sir Markus + Merlin + Anya leading, 3D-performance aspects woven through.
+
+**Forged and verified:**
+- **Storyboard compiler** `scripts/forge-christmas-storyboards.ps1` — deterministic, offline. All **23 tracks → 184 section-shots, 69 anchor slots** (opening/chorus_peak/closing per track), modes balanced **69 LIP_SYNC / 46 DANCE_CARRIED / 69 REVIEW**, avg section 31.0 s. Outputs in `.camelot/tmp/ovr-nb/christmas26/storyboards/` (gitignored staging).
+- **Honorific seating:** Sir Markus (storyboard/visual director) is **not on the canonical rosters** (`.agent/rosters.md`, EXCALIBUR roster, agora roster all searched — zero hits). Seated per operator directive and labeled operator-designated in every artifact. Merlin Ω = sync architecture; Anya Ω = ingress/egress/crystal; Sir Forge = generation/stitch; Sir Sentinel = QC.
+- **CloudBrain Tier-3 crystal:** `VKG_37A15EFAC0AEC9D7` finalized via Global Law 5 (`vfs://worldtree/crystals/vkg_37a15efac0aec9d7.vkg`, 19 semantic triplets). Tier-4 NotebookLM remains login-blocked (§8) — recorded, not faked.
+- **Scale math (honest):** sections subdivide to ~8–10 s generated clips ⇒ full film ≈ **570–700 clips + 69 keyframes**. Pilot-first (Track 01) gates per-clip latency/cost before batch rollout.
+
+**Generation BLOCKED (verified by job receipts, 2026-12-19/20):**
+
+| Lane | Failure |
+|---|---|
+| Harness default image (`opencode/muse-image-2.0`) ×3 keyframes | `Invalid credential` |
+| Harness video (poster→clip pilot) | `Missing API key` |
+| `openai/gpt-image-2.6-flare` (1 test) | API key rejected |
+| `google/gemini-3.1-flash-lite-image` (1 test) | Free-tier quota **0** (daily), retry ~2 h 48 m from probe |
+| HuggingFace | `HF_TOKEN` not present in env (boolean check only) |
+
+**Unblock paths (any one):** (1) valid provider key placed via secure vault (never in prompts/logs — Sir Ghost custody); (2) an HF token wired to Inference API/Endpoints (the "HF if necessary" lane — currently unnecessary *and* unavailable); (3) Bifrost hub media lane built behind Sir Heimdall (the Bifrost-first-law compliant route for new code); (4) Google quota reset/refill. The moment one lane lands, the pilot sequence is: Track 01 keyframes (3, prompts locked in storyboard JSON) → opening clip → stitch with original audio slice → ffprobe/QC → then track-by-track rollout at measured clip rate.

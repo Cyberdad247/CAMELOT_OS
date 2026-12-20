@@ -1,0 +1,165 @@
+{
+  "crystal_id": "VKG_37A15EFAC0AEC9D7",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "christmas26",
+  "knight": "ANYA_OMEGA",
+  "title": "Christmas 26 Animated Concert v2 - Production Plan",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:Christmas|Animated|Concert|Production|Plan|CHRISTMAS|ANIMATED|CONCERT|Disney-style|fully|animated|production|plan|2026-12-20|ARCHITECTURE|CloudBrain|4-tier|Tier|flash|cache|state/locks|Tier|vector|packet|storyboard|retrieval|Tier|local|crystal|storyboard|JSONs|camelot/tmp/ovr-nb/christmas26/storyboards|tracks|section-shots|anchor|keyframes|Tier|NotebookLM|WorldTree|BLOCKED|pending|operator|interactive|notebooklm|login|CSRF|scrape|failure|documented|verification|repo\u27e9",
+  "anchor_tokens": [
+    "Christmas",
+    "Animated",
+    "Concert",
+    "Production",
+    "Plan",
+    "CHRISTMAS",
+    "ANIMATED",
+    "CONCERT",
+    "Disney-style",
+    "fully",
+    "animated",
+    "production",
+    "plan",
+    "2026-12-20",
+    "ARCHITECTURE",
+    "CloudBrain",
+    "4-tier",
+    "Tier",
+    "flash",
+    "cache",
+    "state/locks",
+    "Tier",
+    "vector",
+    "packet",
+    "storyboard",
+    "retrieval",
+    "Tier",
+    "local",
+    "crystal",
+    "storyboard",
+    "JSONs",
+    "camelot/tmp/ovr-nb/christmas26/storyboards",
+    "tracks",
+    "section-shots",
+    "anchor",
+    "keyframes",
+    "Tier",
+    "NotebookLM",
+    "WorldTree",
+    "BLOCKED",
+    "pending",
+    "operator",
+    "interactive",
+    "notebooklm",
+    "login",
+    "CSRF",
+    "scrape",
+    "failure",
+    "documented",
+    "verification",
+    "repo"
+  ],
+  "sources_count": 4,
+  "manifest_sha256": "0aae1df5c3637dfe4a3b84ecc0ecc2df9e05d7144d48b09a1902977fae42530d",
+  "triplets": [
+    {
+      "head": "CHRISTMAS 26",
+      "relation": "animated",
+      "tail": "CONCERT v2 - Disney-style fully animated production plan 2026-12-20"
+    },
+    {
+      "head": "ARCHITECTURE CloudBrain 4-tier Tier 1 flash cache =",
+      "relation": "run",
+      "tail": "state/locks"
+    },
+    {
+      "head": "Tier 4 NotebookLM WorldTree =",
+      "relation": "blocked",
+      "tail": "pending operator interactive notebooklm login CSRF scrape failure documented in verification report section 8"
+    },
+    {
+      "head": "PIPELINE",
+      "relation": "locked",
+      "tail": "packet beat_map + lip_sync_marks + anchors -> storyboard shot list forge-christmas-storyboards.ps1 -> anchor keyframe image generation per track opening/chorus_peak/closing poster-referenced cast looks from cast.yaml -> per-section video clips subdivided to ~8-10s -> ffmpeg stitch at section boundaries -> re-mux ORIGINAL master audio loudnorm -14 LUFS AV-sync law clips carry no generated audio -> ffprobe duration verify +-0.05s per section + contact-sheet QC Sir Sentinel -> Git LFS masters to christmas-26-animated-concert repo"
+    },
+    {
+      "head": "SCALE MATH 23 tracks 184 section-shots",
+      "relation": "averaging",
+      "tail": "31.0s total film 5707.9s"
+    },
+    {
+      "head": "At ~8-10s per",
+      "relation": "generated",
+      "tail": "clip the full animated film needs roughly 570-700 clips plus 69 anchor keyframes"
+    },
+    {
+      "head": "Pilot-first Track 01",
+      "relation": "completed",
+      "tail": "end-to-end 3 keyframes + opening clip + stitch + sync verify gates the per-clip latency/cost before batch rollout track by track"
+    },
+    {
+      "head": "not on canonical rosters -",
+      "relation": "recorded",
+      "tail": "honestly"
+    },
+    {
+      "head": "HOUSE STYLE Modern Disney/Pixar 3D cinematic render cast.yaml",
+      "relation": "locked",
+      "tail": "2026-12-17"
+    },
+    {
+      "head": "Locked cast looks carried in prompts because reference sheets",
+      "relation": "is_a",
+      "tail": "NOT on disk searched 2026-12-19 only artwork JPGs exist"
+    },
+    {
+      "head": "3D performance aspects",
+      "relation": "retained",
+      "tail": "via hybrid shots character performance reels intercut with 3D-feel stage spectacle gold tree falling snow proscenium"
+    },
+    {
+      "head": "GENERATION LANE STATUS 2026-12-19/20 all",
+      "relation": "verified",
+      "tail": "job receipts harness default image lane opencode/muse-image-2.0 Invalid credential"
+    },
+    {
+      "head": "video lane",
+      "relation": "missing",
+      "tail": "API key"
+    },
+    {
+      "head": "UNBLOCK OPTIONS 1 valid provider key via secure vault 2 HF token for Inference API/Endpoints 3 Bifrost hub media lane",
+      "relation": "wiring",
+      "tail": "Sir Heimdall 4 google quota reset"
+    },
+    {
+      "head": "Until one lands generation",
+      "relation": "is_a",
+      "tail": "BLOCKED"
+    },
+    {
+      "head": "storyboards/crystal/QC tooling",
+      "relation": "is_a",
+      "tail": "complete and ready"
+    },
+    {
+      "head": "SYNC LAW generated clips",
+      "relation": "is_a",
+      "tail": "silent"
+    },
+    {
+      "head": "original audio",
+      "relation": "is_a",
+      "tail": "only soundtrack"
+    },
+    {
+      "head": "mouths 1-2 frames before phoneme",
+      "relation": "is_a",
+      "tail": "QC target for LIP_SYNC shots 69 of 184 dance-carried shots 46 hit choreography on beat wide shots never lip-sync"
+    }
+  ],
+  "triplet_count": 19,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_37a15efac0aec9d7.vkg",
+  "created_at": "2026-12-20T05:12:17.297034+00:00",
+  "finalized_content": "CHRISTMAS 26 ANIMATED CONCERT v2 - Disney-style fully animated production plan (2026-12-20).\n\nARCHITECTURE (CloudBrain 4-tier): Tier 1 flash cache = run state/locks. Tier 2 vector = packet + storyboard retrieval. Tier 3 local VFS = this crystal + storyboard JSONs in .camelot/tmp/ovr-nb/christmas26/storyboards (23 tracks, 184 section-shots, 69 anchor keyframes). Tier 4 NotebookLM WorldTree = BLOCKED pending operator interactive notebooklm login (CSRF scrape failure documented in verification report section 8); not faked.\n\nPIPELINE: locked packet (beat_map + lip_sync_marks + anchors) -> storyboard shot list (forge-christmas-storyboards.ps1) -> anchor keyframe image generation per track (opening/chorus_peak/closing, poster-referenced, cast looks from cast.yaml) -> per-section video clips subdivided to ~8-10s -> ffmpeg stitch at section boundaries -> re-mux ORIGINAL master audio (loudnorm -14 LUFS, AV-sync law: clips carry no generated audio) -> ffprobe duration verify +-0.05s per section + contact-sheet QC (Sir Sentinel) -> Git LFS masters to christmas-26-animated-concert repo.\n\nSCALE MATH: 23 tracks, 184 section-shots averaging 31.0s (total film 5707.9s). At ~8-10s per generated clip the full animated film needs roughly 570-700 clips plus 69 anchor keyframes. Pilot-first: Track 01 completed end-to-end (3 keyframes + opening clip + stitch + sync verify) gates the per-clip latency/cost before batch rollout, track by track.\n\nKNIGHT SEATS: Sir Markus = storyboard/visual director (operator-designated for this production; not on canonical rosters - recorded honestly). Merlin Omega = sync architecture + packet law. Anya Omega = ingress/egress + crystal finalization. Sir Forge = kinetic generation + ffmpeg stitch. Sir Sentinel = QC gate (contact sheets, duration/sync, family-friendly + credit gates from packets). Lady Mnemosyne = WorldTree/VFS registration. Sir Ghost = credential custody (no keys in prompts/logs).\n\nHOUSE STYLE: Modern Disney/Pixar 3D cinematic render (cast.yaml locked 2026-12-17). Locked cast looks carried in prompts because reference sheets are NOT on disk (searched 2026-12-19: only artwork JPGs exist). Vizion Wealth anime exception preserved. 3D performance aspects retained via hybrid shots: character performance reels intercut with 3D-feel stage spectacle (gold tree, falling snow, proscenium).\n\nGENERATION LANE STATUS (2026-12-19/20, all verified by job receipts): harness default image lane (opencode/muse-image-2.0) Invalid credential; openai/gpt-image lane key rejected; google/gemini image lane free-tier quota 0 (retry ~2h48m from probe); video lane Missing API key. No HF_TOKEN present. UNBLOCK OPTIONS: (1) valid provider key via secure vault, (2) HF token for Inference API/Endpoints, (3) Bifrost hub media lane wiring (Sir Heimdall), (4) google quota reset. Until one lands, generation is BLOCKED; storyboards/crystal/QC tooling are complete and ready.\n\nSYNC LAW: generated clips are silent; original audio is the only soundtrack; section boundaries from packet beat_map; mouths 1-2 frames before phoneme is the QC target for LIP_SYNC shots (69 of 184), dance-carried shots (46) hit choreography on beat, wide shots never lip-sync.\n"
+}
