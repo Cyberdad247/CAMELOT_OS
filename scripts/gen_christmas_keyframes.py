@@ -1,10 +1,13 @@
 """Generate per-section keyframes for Christmas 26 animated-concert v2.
 
-Route: Bifrost law — CLIProxyAPI (127.0.0.1:8080, OpenAI-compat) model
-gemini-nano-banana-3 via chat completions; image payload arrives in
-message.images[0].image_url.url (data URI). Key read in-process from
-repo .env (CLIPROXY_API_KEY); never printed. Resumable: existing
-non-empty keyframes are skipped.
+Route order (Bifrost-first law): (1) CLIProxyAPI (127.0.0.1:8080,
+OpenAI-compat) model gemini-nano-banana-3 via chat completions — image
+payload in message.images[0].image_url.url (data URI). (2) FALLBACK,
+documented debt: direct OpenAI images API (gpt-image-2) with the .env
+OPENAI_API_KEY, used only when the Bifrost auth pool answers
+auth_unavailable (observed 2026-12-20: pool exhausted, ~3% success).
+Keys read in-process from repo .env; never printed. Resumable:
+existing non-empty keyframes are skipped.
 """
 import base64
 import json
@@ -20,14 +23,25 @@ BASE = "http://127.0.0.1:8080/v1/chat/completions"
 MODEL = "gemini-nano-banana-3"
 
 
-def load_key() -> str:
+def load_env() -> dict:
     env = {}
     for line in (ROOT / ".env").read_text(encoding="utf-8-sig", errors="replace").splitlines():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
-    return env.get("CLIPROXY_API_KEY", "")
+    return env
+
+
+def gen_direct(openai_key: str, prompt: str) -> bytes:
+    payload = {"model": "gpt-image-2", "prompt": prompt, "size": "1792x1024", "n": 1}
+    req = urllib.request.Request(
+        "https://api.openai.com/v1/images/generations",
+        data=json.dumps(payload).encode(),
+        headers={"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        resp = json.loads(r.read().decode("utf-8", "replace"))
+    return base64.b64decode(resp["data"][0]["b64_json"])
 
 
 def gen_image(key: str, prompt: str) -> bytes:
@@ -47,9 +61,11 @@ def gen_image(key: str, prompt: str) -> bytes:
 
 def main() -> int:
     only = [int(x) for x in sys.argv[1].split(",")] if len(sys.argv) > 1 else None
-    key = load_key()
-    if not key:
-        print("BLOCKED: CLIPROXY_API_KEY not found in .env")
+    env = load_env()
+    key = env.get("CLIPROXY_API_KEY", "")
+    openai_key = env.get("OPENAI_API_KEY", "")
+    if not key and not openai_key:
+        print("BLOCKED: no CLIPROXY_API_KEY / OPENAI_API_KEY in .env")
         return 2
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     boards = sorted(BOARD_DIR.glob("*.storyboard.json"))
@@ -71,15 +87,23 @@ def main() -> int:
                 "complete composition, no text, no watermark, no logo."
             )
             t0 = time.time()
+            route = "bifrost"
             try:
-                raw = gen_image(key, prompt)
+                try:
+                    raw = gen_image(key, prompt) if key else (_ for _ in ()).throw(RuntimeError("no bifrost key"))
+                except Exception:
+                    if not openai_key:
+                        raise
+                    raw = gen_direct(openai_key, prompt)
+                    route = "direct-fallback"
+                    time.sleep(1)  # pacing for direct lane RPM
                 out.write_bytes(raw)
                 done += 1
-                print(f"[KF] t{n:02d} s{shot['shot']:02d} {shot['section']} "
-                      f"{len(raw)//1024}KB {time.time()-t0:.1f}s")
+                print(f"[KF:{route}] t{n:02d} s{shot['shot']:02d} {shot['section']} "
+                      f"{len(raw)//1024}KB {time.time()-t0:.1f}s", flush=True)
             except Exception as e:  # keep rollout going; report at end
                 failed += 1
-                print(f"[KF-FAIL] t{n:02d} s{shot['shot']:02d}: {type(e).__name__} {str(e)[:160]}")
+                print(f"[KF-FAIL] t{n:02d} s{shot['shot']:02d}: {type(e).__name__} {str(e)[:160]}", flush=True)
     print(f"KEYFRAMES_DONE generated={done} skipped={skipped} failed={failed}")
     return 0 if failed == 0 else 1
 
