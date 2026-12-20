@@ -13,6 +13,7 @@
 [CmdletBinding()]
 param(
     [string]$StagingRoot = "C:\Users\vizio\CAMELOT_OS\.camelot\tmp\ovr-nb\christmas26",
+    [string]$ArtworkRoot = "C:\Users\vizio\CAMELOT_OS\apps\pwa\public\christmas-concert\artwork",
     [string]$OnlyCsv = "",
     [switch]$Force,
     [string]$Preset = "veryfast",
@@ -84,7 +85,13 @@ foreach ($bf in (Get-ChildItem $boardDir -Filter "*.storyboard.json" | Sort-Obje
         $i = [int]$shot.shot; $dur = [double]$shot.end_s - [double]$shot.start_s
         $kf = Join-Path $kfDir ("{0:d2}-{1}-s{2:d2}-{3}.jpg" -f $n, $slug, $i, $shot.section)
         $hf = Join-Path $clipDir ("{0:d2}-{1}-s{2:d2}-{3}.mp4" -f $n, $slug, $i, $shot.section)
-        if (-not (Test-Path $kf)) { $report += @{ track = $n; shot = $i; status = "SKIP-NO-KEYFRAME" }; $trackOk = $false; continue }
+        if (-not (Test-Path $kf)) {
+            # Poster fallback: a moderation-blocked shot must never stall the
+            # track — the locked poster art carries the segment (zoompan).
+            $poster = Join-Path $ArtworkRoot ("{0:d2}.jpg" -f $n)
+            if (Test-Path $poster) { Write-Host "[POSTER-FALLBACK] t$n s$i -> $poster"; $kf = $poster }
+            else { $report += @{ track = $n; shot = $i; status = "SKIP-NO-KEYFRAME" }; $trackOk = $false; continue }
+        }
         $remaining = $dur; $segIdx = 0
         if ((Test-Path $hf) -and $dur -gt 6) {
             $hfDur = Probe-Duration $hf
