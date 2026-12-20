@@ -47,7 +47,7 @@ OCX_API_KEY = (os.getenv("OPENCODEX_API_AUTH_TOKEN") or "").strip()
 
 # Fallback to cliproxy when opencodex is not available
 CLIPROXY_URL = os.getenv("CLIPROXY_URL", "http://127.0.0.1:8080/v1")
-CLIPROXY_KEY = (os.getenv("CLIPROXY_KEY") or "").strip()
+CLIPROXY_KEY = (os.getenv("CLIPROXY_KEY") or os.getenv("CLIPROXY_API_KEY") or "").strip()
 OLLAMA_URL = "http://127.0.0.1:11434/v1"
 
 

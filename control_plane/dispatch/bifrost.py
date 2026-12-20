@@ -49,7 +49,7 @@ except ImportError:
 CAMELOT_HOME = Path(os.environ.get("CAMELOT_OS_HOME", Path.home() / "CAMELOT_OS")).resolve()
 
 CLIPROXY_BASE = os.environ.get("CLIPROXY_BASE", "http://127.0.0.1:8080/v1")
-CLIPROXY_KEY  = (os.environ.get("CLIPROXY_KEY") or "").strip()
+CLIPROXY_KEY  = (os.environ.get("CLIPROXY_KEY") or os.environ.get("CLIPROXY_API_KEY") or "").strip()
 OLLAMA_BASE   = os.environ.get("OLLAMA_BASE", "http://127.0.0.1:11434")
 # Agents-A1 (35B MoE agentic LLM, served locally via vLLM or SGLang
 # with an OpenAI-compatible API). API key is empty for local vLLM

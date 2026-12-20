@@ -242,3 +242,21 @@ Operator directive: fully animate the concert video-by-video in Disney style fro
 | HuggingFace | `HF_TOKEN` not present in env (boolean check only) |
 
 **Unblock paths (any one):** (1) valid provider key placed via secure vault (never in prompts/logs — Sir Ghost custody); (2) an HF token wired to Inference API/Endpoints (the "HF if necessary" lane — currently unnecessary *and* unavailable); (3) Bifrost hub media lane built behind Sir Heimdall (the Bifrost-first-law compliant route for new code); (4) Google quota reset/refill. The moment one lane lands, the pilot sequence is: Track 01 keyframes (3, prompts locked in storyboard JSON) → opening clip → stitch with original audio slice → ffprobe/QC → then track-by-track rollout at measured clip rate.
+
+---
+
+## 15. Bifrost bridge unblocks generation (2026-12-20): CLIProxyAPI image lane LIVE; HF motion quota-bound; Track 01 v2 master forged
+
+Operator directive: *utilize the Bifrost bridge for additional models to finalize the project* + *access skills notebook and HuggingFace video generation models*.
+
+**Bifrost recon (all probed live):** hub edge bus `:8096` READY; hub `:4433/:11434` unreachable; local Ollama and `apps/bifrost` (:3001) down. The working model bridge is **CLIProxyAPI `:8080`** (OpenAI-compat, per `control_plane/dispatch/bifrost.py`). **Bug found + fixed:** code read `CLIPROXY_KEY` but `.env` provisions `CLIPROXY_API_KEY` — dispatch silently dispatched unauthenticated (401). Patched both consumers (`dispatch/bifrost.py`, `core/ocx_bridge.py`) to fall back to `CLIPROXY_API_KEY`. Authenticated catalog: **49 models**. Media-relevant: `gemini-nano-banana-3` ✅ works (chat-completions → `message.images[]` data URI), `gemini-3.1-flash-image` ❌ returns an "Antigravity no longer supported" stub text. **No video model exists on the bridge** (catalog-verified).
+
+**Skills/Open Notebook:** `http://localhost:5055` (NotebookKnight API) is **down** — Tier-3 VFS crystals remain the working memory lane (§14); Tier-4 NotebookLM still login-gated (§8).
+
+**HuggingFace motion lane (accessed, measured):** `gradio_client` present; no HF token (env + cache both absent). Public Space `ysharma/wan2-1-fast` (Wan2.1 I2V) `/generate-video` accepted anonymous calls: **pilot clip SUCCESS — 3.0 s, 896×512@24, 62.9 s wall**, frame-strip QC clean (subtle pose/expression motion, no morphing). Second call immediately hit the **anonymous ZeroGPU quota wall** (24 s left vs 150 s/job, reset ~24 h). Alternatives checked: `wavespeed/wan-2-1-i2v-480p-ultra-fast` exposes **0 API endpoints**; `multimodalart/wan2-1-fast-radial-attn-2`, `Bkmrtn/imagetovideo`, `alexcheng0072/wan27-free-video-generator` are all `@spaces.GPU` ZeroGPU → same exhausted pool; `techfreakworm/wan-studio` maintainer asks users not to run inference. **Conclusion: HF anonymous motion ≈ 1 clip/day; a token unlocks daily quota. The lane is wired (`scripts/hf_video_clips.py`, resumable) and ready the moment a token exists.**
+
+**Finalizable v2 architecture (as forged):** Bifrost keyframes per section (Disney cast, ~15–25 s/img) → per-section cinematic camera segments (zoompan push/pull/orbit by packet camera) with HF true-motion inserts at section heads where quota yielded a clip → original-audio mux (sync law) → ffprobe + contact-sheet QC.
+
+**Pilot evidence — Track 01 "Jingle Bell Rock" v2 master:** 8/8 keyframes generated; HF chorus insert (s03) generated; forged via `scripts/forge-christmas-animated-v2.ps1`; **duration 250.8 s vs audio 250.8 s (Δ 0.00 s)**; contact sheet visually verified (consistent ensemble/costuming across sections, credit burned). Master at `.camelot/tmp/ovr-nb/christmas26/cinematics-v2/01-jingle-bell-rock.animated.mp4` (gitignored tmp, per media law).
+
+**Rollout state:** full keyframe batch (tracks 2–23, 176 images) launched background/resumable (`scripts/gen_christmas_keyframes.py`). Remaining after it lands: `forge-christmas-animated-v2.ps1` (all tracks) → LFS push of v2 masters to `christmas-26-animated-concert` (new `cinematics-v2/` dir) → optional HF inserts as quota/token allows → full-film concat. No fake claims: true-motion coverage today = 1 HF clip (Track 01 chorus); everything else is keyframe-cinematic motion, labeled as such.
