@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 
 import { randomUUID, timingSafeEqual } from 'node:crypto';
+import fs from 'node:fs';
 import http from 'node:http';
+import path from 'node:path';
 import express, { type Request } from 'express';
 import rateLimit from 'express-rate-limit';
 import { WebSocket, WebSocketServer } from 'ws';
@@ -145,6 +147,15 @@ app.use(
     getNodes: () => TAILSCALE_MESH_NODES,
   }),
 );
+
+// ── Static Camelot-OS VMAX PWA Ecosystem Shell (Hybrid Approach 1+) ──
+// Serves the Vite-built VMAX PWA bundle directly from Bifrost (:3001) on the
+// same origin as /v1/* and /htmx/*, eliminating Next.js SSR RAM overhead on
+// Cybertronia (8 GB host) and mirroring identically to vps-camelot-hub.
+const VMAX_SHELL_DIST = path.resolve(__dirname, '../../vmax-shell/dist');
+if (fs.existsSync(path.join(VMAX_SHELL_DIST, 'index.html'))) {
+  app.use(express.static(VMAX_SHELL_DIST, { index: 'index.html', maxAge: '1h' }));
+}
 
 // ── Canonical Tailscale Mesh Node Inventory ──
 // Must agree with control_plane/infra/mesh_topology.py. `camelot-relay-modal`

@@ -1,0 +1,9 @@
+{
+  "name": "Camelot-OS VMAX Ecosystem Shell",
+  "short_name": "Camelot VMAX",
+  "description": "Sovereign PWA Ecosystem Shell for Cybertronia + VPS Hub (HTMX, WebGPU, WebLLM, WebMCP)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507"
+}
