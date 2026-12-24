@@ -14,7 +14,15 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "tests/**", "tokens/**", "scripts/**", "package.json", "tsconfig.json", "vitest.config.*"],
+      "inputs": [
+        "src/**",
+        "tests/**",
+        "tokens/**",
+        "scripts/**",
+        "package.json",
+        "tsconfig.json",
+        "vitest.config.*"
+      ],
       "outputs": []
     },
     "dev": {

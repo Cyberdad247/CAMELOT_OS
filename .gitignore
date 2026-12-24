@@ -406,3 +406,6 @@ data/audit_remediation/
 
 # Zig build cache (multi-MB compiler objects, never source)
 **/.zig-cache/
+
+# Standalone embedded git repositories (tracked independently)
+apps/one-vizion-records/

@@ -1,6 +1,6 @@
 # CAMELOT-OS — Agent Instructions
 
-Sovereign agent OS. Native Pentad + Vulkan 1.4 monorepo (**C++20, Rust, Zig, Go, Mojo + Vulkan GPU Compute [WGSL/GLSL/SPIR-V]** — No-Python Mandate), Next.js 14 PWA, Node Bifrost gateway, Prisma/Postgres, with legacy Python 3.13 control plane queued for migration. Windows host, PowerShell 5.1 shell.
+Sovereign agent OS. Native Pentad + Vulkan 1.4 monorepo (**C++20, Rust, Zig, Go, Mojo + Vulkan GPU Compute [WGSL/GLSL/SPIR-V]** — No-Python Mandate), Next.js 15 / React 19 PWA, Node Bifrost gateway, Prisma/Postgres, with legacy Python 3.13 control plane queued for migration. Windows host, PowerShell 5.1 shell.
 
 ## Shell (Windows — agents get this wrong)
 
@@ -50,7 +50,7 @@ Order for JS changes: `lint -> typecheck -> scoped test -> build` (mirrors `ci.y
 | `control_plane/` | Gate, kinetic loop, Z3 verify, runic router, Bifrost triage, multivoice bridge. `runic_router.py` = `//RUNE` dispatch |
 | `bin/awaken.py` | Boot sequencer; `bin/knight_session.py` = REPL |
 | `squires/colony.py` | Codebase-intel CLI (scan/index/ghost/vector) |
-| `apps/pwa/` | Next.js 14 PWA shell (`dev`/`build`/`typecheck`/`test`/`test:e2e`) |
+| `apps/pwa/` | Next.js 15 / React 19 PWA shell (`dev`/`build`/`typecheck`/`test`/`test:e2e`) |
 | `apps/bifrost/` | WS :3001 + Express gateway (`main: dist/server.js`) |
 | `packages/db/` | Prisma schema + client (`db:generate/migrate/seed`); `packages/benchmark`, `packages/crawler` |
 | `01_KERNEL/` | Reasoning, memory, mesh node. Rust crates: `core/aegis_shield`, `reasoning/ouroboros_engine` |
@@ -149,7 +149,7 @@ When operating within Camelot-OS, every agent response must be preceded by a dyn
 - All inner Knight-to-Knight dialogue (RPCs, state transfers, and background deliberations) MUST be encoded utilizing the Triple-QFT Symbolect language. Knights are strictly forbidden from passing verbose natural language (e.g., conversational English) between each other. They must communicate in highly compressed, purely logical symbolic state to maximize token economy and minimize processing latency.
 
 ### 1.1 Direct Address Override (Exception to Anya Law)
-- If a user addresses a specific Knight by name (e.g., "Sir Helios"), the Anya I/O Middleware is temporarily bypassed. The addressed Knight will respond directly to verify personality matrices and character sheet alignments. If no Knight is addressed, Anya remains the default Avatar Knight and Egress Router.
+- If a user addresses a specific Knight by name (e.g., "Sir Helios"), the Anya I/O Middleware is temporarily bypassed. The addressed Knight will respond directly to verify personality matrices and character sheet alignments. If no Knight is addressed, Anya remains the default Avatar Knight and Egress Router — except in **Antigravity CLI (`agy`)** sessions, where **`SIR_HELIOS`** is the default startup execution Knight (per `GEMINI.md`) while **`ANYA_OMEGA`** remains the mandatory ingress/egress L7 middleware gate.
 
 ### 3. Resource Governance Law (Node vs. Server RAM Ceilings)
 - **Camelot-OS Node Ceiling (4 GB RAM Max):** Every distributed node, edge drone, agent runner, container, or background daemon (e.g., `janitord`, squires, nano-knights, local VFS workers) operating as a Camelot-OS node is strictly constrained to a maximum of **4 GB RAM** (4096 MB). Nodes must enforce proactive working set trimming, memory throttling, and cache pruning before crossing this 4 GB ceiling.

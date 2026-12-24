@@ -45,6 +45,7 @@
       "UKG_MEMORY.jsonld",
       "package-lock.json",
       "apps/invisioned-marketing/public/sw.js",
+      "apps/one-vizion-records/**",
       "apps/pwa/public/sw.js",
       "packages/mobile-node/excalibur-mic-streamer.js"
     ]
