@@ -22,6 +22,8 @@ import htmxRouter from './htmx_router';
 import { createOasisRouter } from './oasis_holon_adapter';
 import { createSmsGatewayRouter } from './sms_gateway_adapter';
 import { createFrontierMuseRouter } from './frontier_muse';
+import { createMultiVoicePersonaRouter } from './multivoice_persona_router';
+import { createVpsMaxHubRouter } from './vpsmax_hub';
 import { OperatorAccess } from './operator-auth';
 import { runEcosystemTriage } from './triage';
 
@@ -135,6 +137,14 @@ app.use('/htmx', htmxRouter);
 app.use('/v1/oasis', createOasisRouter());
 app.use('/v1/sms', createSmsGatewayRouter());
 app.use('/v1/muse', createFrontierMuseRouter());
+app.use('/v1/multivoice', createMultiVoicePersonaRouter(requireOperator));
+app.use(
+  '/v1/vpsmax',
+  createVpsMaxHubRouter({
+    requireOperator,
+    getNodes: () => TAILSCALE_MESH_NODES,
+  }),
+);
 
 // ── Canonical Tailscale Mesh Node Inventory ──
 // Must agree with control_plane/infra/mesh_topology.py. `camelot-relay-modal`
