@@ -79,7 +79,7 @@ RuntimeDirectory=camelot/hermes
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
-ProtectHome=yes
+ProtectHome=read-only
 ReadWritePaths=/srv/camelot/hermes
 
 # Scarcity cap (cgroups v2). MemoryHigh sits below MemoryMax so PSI reclaim

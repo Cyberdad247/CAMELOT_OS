@@ -750,7 +750,7 @@ class CanonicalHTMXHandler(http.server.BaseHTTPRequestHandler):
                 k = knights_data[kid]
                 mbti = k.get("mbti", "N/A")
                 arch = k.get("mbti_profile", {}).get("archetype", "Specialist")
-                lang = k.get("primary_language", "Python")
+                lang = k.get("primary_language", "Rust")
                 tier = k.get("skill_tier", "S4 Strategic")
                 is_omega = "OMEGA" in kid
                 badge_color = "#D4AF37" if is_omega else "#38bdf8"

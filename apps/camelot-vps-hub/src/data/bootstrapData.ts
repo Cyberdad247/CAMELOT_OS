@@ -97,9 +97,9 @@ sudo tailscale up --advertise-tags=tag:vps --authkey=$TS_AUTHKEY
 sudo apt install -y caddy
 
 --- PHASE 3: INSTALL CAMELOT NATIVE SERVICES ---
-# Clone Open-Notebook (lfnovo/open-notebook) & Camelot Ecosystem
+# Clone Open-Notebook (Cyberdad247/open-notebook) & Camelot Ecosystem
 cd /opt
-git clone https://github.com/lfnovo/open-notebook.git /opt/open-notebook
+git clone https://github.com/Cyberdad247/open-notebook.git /opt/open-notebook
 git clone https://github.com/Cyberdad247/Camelot-Ecosystem.git
 cd Camelot-Ecosystem
 
@@ -952,11 +952,29 @@ export const CAMELOT_SERVICES: CamelotService[] = [
     port: 8502,
     status: 'active',
     description:
-      'Open source AI research assistant & multi-source notebook grounding engine (https://github.com/lfnovo/open-notebook.git). Powers Twin Quantum Brain deep research, podcast generation & vector retrieval.',
+      'Open source AI research assistant & multi-source notebook grounding engine (https://github.com/Cyberdad247/open-notebook.git). Powers Twin Quantum Brain deep research, podcast generation & vector retrieval.',
     zeroTrustRole: 'Source-Grounded Research & Multi-LLM Synthesizer',
     systemdExec: '/opt/open-notebook/venv/bin/python /opt/open-notebook/app.py --port 8502',
     z3Verified: true,
-    repoUrl: 'https://github.com/lfnovo/open-notebook.git',
+    repoUrl: 'https://github.com/Cyberdad247/open-notebook.git',
+  },
+  {
+    id: 'cloudroom_core',
+    name: 'Cloudroom Core (78+ Knight Sandboxes)',
+    unitName: 'cloudroom-core.service',
+    language: 'Rust',
+    category: 'cognitive_intelligence',
+    allocatedRamMB: 768,
+    cgroupLimitMB: 1024,
+    currentRamMB: 384,
+    port: 8420,
+    status: 'active',
+    description:
+      'Isolated per-Knight Cloudroom sandbox & session teleportation runtime (78+ Knight CLOUDROOM.md/cloudroom.json rooms, Sir Heimdall 100.64.0.0/10 gate, vpsctl CLI, CLIProxyAPI :8080 token compaction).',
+    zeroTrustRole: 'Per-Knight Sandbox & Session Teleportation (Zero Telemetry)',
+    systemdExec: '/usr/local/bin/cloudroom-core --config /etc/camelot/cloudroom.toml',
+    z3Verified: true,
+    repoUrl: 'https://github.com/Cyberdad247/cloudroom-core.git',
   },
   {
     id: 'caddy',

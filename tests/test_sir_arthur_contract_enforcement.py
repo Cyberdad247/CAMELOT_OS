@@ -82,18 +82,23 @@ def test_aegis_armor_and_cryptographic_licensing():
 
 
 def test_polyglot_language_matrix_alignment():
-    """Verify each Knight declares valid runtime languages matching their domain."""
+    """Verify each Knight declares Native Pentad languages (C++20, Rust, Zig, Go, Mojo) with zero Python."""
     from control_plane.governance.sir_arthur_contract_enforcer import sir_arthur_contract_enforcer
 
+    native_pentad = {"C++20", "Rust", "Zig", "Go", "Mojo"}
     report = sir_arthur_contract_enforcer.enforce_all_knights()
     audits = report.knight_audits
 
-    # Sir Arthur governs across Go and Python
-    assert audits["SIR_ARTHUR"]["primary_language"] == "Go"
-    assert "Python" in audits["SIR_ARTHUR"]["languages"]
+    for kid, audit in audits.items():
+        assert "Python" not in audit["languages"], f"Knight {kid} must not declare Python"
+        assert audit["primary_language"] != "Python", f"Knight {kid} primary_language must not be Python"
 
-    # Sir Sentinel is Python
-    assert audits["SIR_SENTINEL"]["primary_language"] == "Python"
+    # Sir Arthur governs across the Native Pentad (primary Go, no Python)
+    assert audits["SIR_ARTHUR"]["primary_language"] == "Go"
+    assert native_pentad.issubset(set(audits["SIR_ARTHUR"]["languages"]))
+
+    # Sir Sentinel enforces security/WAF in Rust
+    assert audits["SIR_SENTINEL"]["primary_language"] == "Rust"
 
     # Sir Octavian is Go
     assert audits["SIR_OCTAVIAN"]["primary_language"] == "Go"
@@ -104,8 +109,8 @@ def test_polyglot_language_matrix_alignment():
     # Sir Link is Go
     assert audits["SIR_LINK"]["primary_language"] == "Go"
 
-    # Anya Omega is Python
-    assert audits["ANYA_OMEGA"]["primary_language"] == "Python"
+    # Anya Omega (L7 Gatekeeper) is Rust
+    assert audits["ANYA_OMEGA"]["primary_language"] == "Rust"
 
 
 def test_runic_router_arthur_enforce_dispatch():

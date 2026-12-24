@@ -57,6 +57,39 @@ EDGE_SKIP_TOKENS: frozenset[str] = frozenset(
     }
 )
 
+# CloudBrain memory cascade ownership for the edge node.
+WORLDTREE_ROOT_UUID = "a0a4bfb9-e847-4c38-be39-7aee398f0795"
+ANYA_NOTEBOOK_UUID = "140101e0-bc2a-41c8-87c0-cd512f130387"
+HUB_OUTBOX_INGEST_PATH = "/api/v1/outbox/ingest"
+
+CLOUDBRAIN_TIERS: tuple[dict[str, str], ...] = (
+    {
+        "tier": "L1_flash_hot_cache",
+        "substrate": "Redis + Go Bifrost sidecar (:8011)",
+        "owner": "hub",
+    },
+    {
+        "tier": "L2_vector_semantic",
+        "substrate": "Qdrant (:6333) on the Hub",
+        "owner": "hub",
+    },
+    {
+        "tier": "L2_local_knn",
+        "substrate": "MemCastle SQLite-vec KNN",
+        "owner": "edge",
+    },
+    {
+        "tier": "L3_living_tissue",
+        "substrate": "Open-Notebook VFS + Graphiti tissue",
+        "owner": "edge",
+    },
+    {
+        "tier": "L4_sovereign_cloudbrain",
+        "substrate": "WorldTree NotebookLM mesh (single writer: Hub)",
+        "owner": "hub",
+    },
+)
+
 
 def ensure_thin_node_env() -> dict[str, str]:
     """Bound Go/BLAS concurrency for the 4 GB node cap. Returns the applied env."""
@@ -82,4 +115,13 @@ def profile_snapshot() -> dict[str, Any]:
         "hub_only_services": list(HUB_ONLY_SERVICES),
         "removed_on_edge": list(REMOVED_ON_EDGE),
         "single_writer": "vps_hub_kvm563",
+        "cloudbrain": {
+            "worldtree_root_uuid": WORLDTREE_ROOT_UUID,
+            "anya_notebook_uuid": ANYA_NOTEBOOK_UUID,
+            "tiers": [dict(tier) for tier in CLOUDBRAIN_TIERS],
+            "hub_outbox_ingest_path": HUB_OUTBOX_INGEST_PATH,
+            "offline_buffer": "03_VAULT/runtime_state/offline_outbox.jsonl",
+            "direct_notebooklm_writes": False,
+            "anya_gate": "control_plane.core.anya_gate.AnyaGate",
+        },
     }

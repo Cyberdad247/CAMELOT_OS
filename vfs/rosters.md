@@ -57,7 +57,7 @@ All Knights tether into the WorldTree Root Node (`a0a4bfb9-e847-4c38-be39-7aee39
 | **FATHER_CAMELOT** | Ancestral Compass, Moral & Ethical Governance Ledger | Sovereign Substrate | `39299131-0ade-4f48-8ad4-a68878a6d3d9` | `Omega_FatherCamelot` |
 | **WORLD_TREE** | Living Knowledge Graph & Root WorldTree Tether | WorldTree Substrate | `a0a4bfb9-e847-4c38-be39-7aee398f0795` | `Omega_WorldTree` |
 | **ALPHA_OMEGA** | Camelot-OS Alpha-Omega Artifacts & Compilation Store | Forge Substrate | `2536aefb-937f-4a04-9142-d1a2f029d8a7` | `Omega_AlphaOmega` |
-| **SIR_HELIOS** | Sovereign Spire Sentinel, High Herald of Telemetry, AntiGravity CLI & Session Keep-Alive Cron Engine | FastMCP / agy (Gemini 3.8 Flash / Pro) | `ab8aa359-2b3b-4bc1-b41f-34979cdc184e` | `Omega_SIR_HELIOS` |
+| **SIR_HELIOS** | Sovereign Spire Sentinel, High Herald of Telemetry, AntiGravity CLI, APK Security & Session Keep-Alive Cron Engine | FastMCP / agy (Gemini 3.8 Flash / Pro) | `ab8aa359-2b3b-4bc1-b41f-34979cdc184e` | `Omega_SIR_HELIOS` |
 | **LADY_MNEMOSYNE_Ω** | Supreme Arch-Librarian, WorldTree Navigational Governor & Active Sync Trigger Loop Sentinel (Per 5 Changes) | Gemini Pro / Flash / WorldTree Graph | `a0a4bfb9-e847-4c38-be39-7aee398f0795` | `Omega_LADY_MNEMOSYNE_Ω` |
 | **ANTIGRAVITY** | NotebookLM + AntiGravity CLI Synergy & MCP Integration | FastMCP / agy | `ab8aa359-2b3b-4bc1-b41f-34979cdc184e` | `Omega_AntiGravity` |
 | **KICKBOX** | KickBox Audio, WebRTC State & Vocal HUD Integration | Next.js 14 / WebRTC | `8531e6d4-6fc4-428f-a754-b9e9592ac7ff` | `Omega_Kickbox` |

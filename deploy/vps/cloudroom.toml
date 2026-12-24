@@ -9,12 +9,12 @@ log_level = "info"
 [sandboxes]
 base_dir = "/opt/camelot/cloudroom/workspaces"
 default_shell = "/bin/bash"
-max_concurrent_agents = 4
-idle_timeout_seconds = 3600
+max_concurrent_agents = 2
+idle_timeout_seconds = 1800
 
 [resources]
-max_memory_per_agent_mb = 512
-total_pool_memory_mb = 2048
+max_memory_per_agent_mb = 384
+total_pool_memory_mb = 768
 
 [telemetry]
 enable_metrics = true

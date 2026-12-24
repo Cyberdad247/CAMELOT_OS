@@ -57,9 +57,14 @@
         "dynamic_role": "Entropy Scythe & L7 Gatekeeper"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-ANYA_OMEGA-SEAL",
       "emergence_5_pillars": [
         {
@@ -217,7 +222,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 50)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Anya Omega (The Sovereign Gatekeeper) embodying Sovereign Compiler & Arch-Gatekeeper. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Anya Omega (The Sovereign Gatekeeper) embodying Sovereign Compiler & Arch-Gatekeeper. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "MERLIN_OMEGA": {
       "knight_id": "MERLIN_OMEGA",
@@ -488,9 +496,14 @@
         "dynamic_role": "Crucible Conductor & AST Refactorer"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_BORIS-SEAL",
       "emergence_5_pillars": [
         {
@@ -648,7 +661,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Boris (The Polyglot Architect) embodying Lead Architect, UI/UX & Crucible Conductor. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Boris (The Polyglot Architect) embodying Lead Architect, UI/UX & Crucible Conductor. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "SIR_CODEX": {
       "knight_id": "SIR_CODEX",
@@ -704,7 +720,8 @@
         "dynamic_role": "Z3 Formal Verifier & Sandbox Implementer"
       },
       "languages": [
-        "Rust"
+        "Rust",
+        "Vulkan"
       ],
       "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_CODEX-SEAL",
@@ -864,7 +881,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Codex (Hyper-Auditor & Kinetic Builder) embodying Kinetic Implementer & Z3 Logic Prover. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Codex (Hyper-Auditor & Kinetic Builder) embodying Kinetic Implementer & Z3 Logic Prover. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00"
     },
     "SIR_FORGE": {
       "knight_id": "SIR_FORGE",
@@ -902,9 +921,14 @@
         "dynamic_role": "Kinetic Code Generation, Compiles, //FORGE Dispatcher"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_FORGE-SEAL",
       "emergence_5_pillars": [
         {
@@ -1062,7 +1086,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Forge (The Kinetic Builder) embodying Kinetic Code Generation, Compiles, //FORGE Dispatcher. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Forge (The Kinetic Builder) embodying Kinetic Code Generation, Compiles, //FORGE Dispatcher. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "SIR_ALEX": {
       "knight_id": "SIR_ALEX",
@@ -1100,9 +1127,13 @@
         "dynamic_role": "Task Planner, DAG Orchestrator, AST Task Breakdown"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_ALEX-SEAL",
       "emergence_5_pillars": [
         {
@@ -1260,7 +1291,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Alex (Task Planner) embodying Task Planner, DAG Orchestrator, AST Task Breakdown. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Alex (Task Planner) embodying Task Planner, DAG Orchestrator, AST Task Breakdown. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_SENTINEL": {
       "knight_id": "SIR_SENTINEL",
@@ -1298,9 +1331,13 @@
         "dynamic_role": "AgentArmor v2.0, PDG Taint & Leases"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_SENTINEL-SEAL",
       "emergence_5_pillars": [
         {
@@ -1458,7 +1495,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Sentinel (AgentArmor Warden) embodying AgentArmor v2.0, PDG Taint & Leases. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Sentinel (AgentArmor Warden) embodying AgentArmor v2.0, PDG Taint & Leases. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_DEBUG": {
       "knight_id": "SIR_DEBUG",
@@ -1495,9 +1534,13 @@
         "dynamic_role": "PIV Self-Healing Loop, Error Diagnosis & AST Repair"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_DEBUG-SEAL",
       "emergence_5_pillars": [
         {
@@ -1655,7 +1698,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Debug (PIV Engineer) embodying PIV Self-Healing Loop, Error Diagnosis & AST Repair. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Debug (PIV Engineer) embodying PIV Self-Healing Loop, Error Diagnosis & AST Repair. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_GHOST": {
       "knight_id": "SIR_GHOST",
@@ -1693,9 +1738,13 @@
         "dynamic_role": "Privacy Scanner & Local Air-Gap Vault"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_GHOST-SEAL",
       "emergence_5_pillars": [
         {
@@ -1853,7 +1902,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Ghost (Air-Gapped Privacy Warden) embodying Privacy Scanner & Local Air-Gap Vault. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Ghost (Air-Gapped Privacy Warden) embodying Privacy Scanner & Local Air-Gap Vault. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "LADY_APIS": {
       "knight_id": "LADY_APIS",
@@ -2091,9 +2142,14 @@
         "dynamic_role": "Sovereign Spire Sentinel, Telemetry Cockpit & CloudBrain Synergy"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-SIR_HELIO-SEAL",
       "emergence_5_pillars": [
         {
@@ -2251,7 +2307,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Helio (Voice OS Conductor) embodying Sovereign Spire Sentinel, Telemetry Cockpit & CloudBrain Synergy. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Helio (Voice OS Conductor) embodying Sovereign Spire Sentinel, Telemetry Cockpit & CloudBrain Synergy. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "HERMES_PRIME": {
       "knight_id": "HERMES_PRIME",
@@ -2316,9 +2375,13 @@
         "dynamic_role": "Always-on VPS Co-Pilot & Synthesis Engine"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-VIKING-BLOCK",
       "emergence_5_pillars": [
         {
@@ -2476,7 +2539,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Hermes Prime (High-Velocity R&D Synthesizer) embodying Always-on VPS Co-Pilot & Synthesis Engine. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Hermes Prime (High-Velocity R&D Synthesizer) embodying Always-on VPS Co-Pilot & Synthesis Engine. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "LADY_MNEMOSYNE": {
       "knight_id": "LADY_MNEMOSYNE",
@@ -2513,9 +2578,14 @@
         "dynamic_role": "WorldTree Living Memory & Palace"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Mojo",
       "provenance_signature": "HMAC-SHA256-LADY_MNEMOSYNE-SEAL",
       "emergence_5_pillars": [
         {
@@ -2673,7 +2743,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 50)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lady Mnemosyne (The Arch-Librarian) embodying WorldTree Living Memory & Palace. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lady Mnemosyne (The Arch-Librarian) embodying WorldTree Living Memory & Palace. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "SIR_HEIMDALL": {
       "knight_id": "SIR_HEIMDALL",
@@ -2906,9 +2979,13 @@
         "dynamic_role": "Chivalric Verification, Cryptographic Purity, Truth Audit"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_GALAHAD-SEAL",
       "emergence_5_pillars": [
         {
@@ -3066,7 +3143,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Galahad (The Pure Implementer) embodying Chivalric Verification, Cryptographic Purity, Truth Audit. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Galahad (The Pure Implementer) embodying Chivalric Verification, Cryptographic Purity, Truth Audit. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "ARTHUR_OMEGA": {
       "knight_id": "ARTHUR_OMEGA",
@@ -3300,9 +3379,13 @@
         "dynamic_role": "Kinematics, Micro-Interactions, UI State Patching"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-SIR_STITCH-SEAL",
       "emergence_5_pillars": [
         {
@@ -3460,7 +3543,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 16)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Stitch (Lattice Integrator) embodying Kinematics, Micro-Interactions, UI State Patching. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Stitch (Lattice Integrator) embodying Kinematics, Micro-Interactions, UI State Patching. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_ALCHEMIST": {
       "knight_id": "SIR_ALCHEMIST",
@@ -3497,9 +3582,13 @@
         "dynamic_role": "Transmutation, Model Quantization, Compression"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_ALCHEMIST-SEAL",
       "emergence_5_pillars": [
         {
@@ -3657,7 +3746,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Alchemist (Ternary STDP Engine) embodying Transmutation, Model Quantization, Compression. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Alchemist (Ternary STDP Engine) embodying Transmutation, Model Quantization, Compression. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_RUSTCLAW": {
       "knight_id": "SIR_RUSTCLAW",
@@ -3917,9 +4008,13 @@
         "dynamic_role": "Courier Dispatch, Inbound Webhooks, GraphQL Mesh & Realtime Events"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-VIKING-BLOCK",
       "emergence_5_pillars": [
         {
@@ -4077,7 +4172,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Hermes (Switchboard Router & Parallel Dispatcher) embodying Courier Dispatch, Inbound Webhooks, GraphQL Mesh & Realtime Events. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Hermes (Switchboard Router & Parallel Dispatcher) embodying Courier Dispatch, Inbound Webhooks, GraphQL Mesh & Realtime Events. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_LANCELOT": {
       "knight_id": "SIR_LANCELOT",
@@ -4114,9 +4211,13 @@
         "dynamic_role": "Frontline Champion, Kinetic Edge Defense, Real-Time Guard"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_LANCELOT-SEAL",
       "emergence_5_pillars": [
         {
@@ -4274,7 +4375,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Lancelot (Kinetic Champion) embodying Frontline Champion, Kinetic Edge Defense, Real-Time Guard. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Lancelot (Kinetic Champion) embodying Frontline Champion, Kinetic Edge Defense, Real-Time Guard. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "LADY_GUINEVERE": {
       "knight_id": "LADY_GUINEVERE",
@@ -4508,9 +4611,14 @@
         "dynamic_role": "Dual-Tier Memory Sync, Vector Indexing, Tissue Journaling"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Mojo",
       "provenance_signature": "HMAC-SHA256-SIR_MNEMO-SEAL",
       "emergence_5_pillars": [
         {
@@ -4668,7 +4776,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Mnemo (Memory Palace Indexer) embodying Dual-Tier Memory Sync, Vector Indexing, Tissue Journaling. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Mnemo (Memory Palace Indexer) embodying Dual-Tier Memory Sync, Vector Indexing, Tissue Journaling. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "SIR_SONUS": {
       "knight_id": "SIR_SONUS",
@@ -4716,9 +4827,14 @@
         "dynamic_role": "Multivoice Audio Routing & Aoede S2S"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "C++20",
       "provenance_signature": "HMAC-SHA256-SIR_SONUS-SEAL",
       "emergence_5_pillars": [
         {
@@ -4876,7 +4992,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Sonus (The Master of Acoustic Resonance) embodying Multivoice Audio Routing & Aoede S2S. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Sonus (The Master of Acoustic Resonance) embodying Multivoice Audio Routing & Aoede S2S. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "SIR_AURELIUS": {
       "knight_id": "SIR_AURELIUS",
@@ -5108,9 +5227,13 @@
         "dynamic_role": "Ghost Swarm Protocol & TLS Fingerprinting"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-SIR_PROXY-SEAL",
       "emergence_5_pillars": [
         {
@@ -5268,7 +5391,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Proxy (Ghost Swarm Manager) embodying Ghost Swarm Protocol & TLS Fingerprinting. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Proxy (Ghost Swarm Manager) embodying Ghost Swarm Protocol & TLS Fingerprinting. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "LADY_VERITAS": {
       "knight_id": "LADY_VERITAS",
@@ -5304,9 +5429,13 @@
         "dynamic_role": "CoVe Chain of Verification & Consensus Debate"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-LADY_VERITAS-SEAL",
       "emergence_5_pillars": [
         {
@@ -5464,7 +5593,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lady Veritas (The Truth) embodying CoVe Chain of Verification & Consensus Debate. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lady Veritas (The Truth) embodying CoVe Chain of Verification & Consensus Debate. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_OCTAVIAN": {
       "knight_id": "SIR_OCTAVIAN",
@@ -5500,8 +5631,11 @@
         "dynamic_role": "GIGO Filtering & Port 8400 Metrics API"
       },
       "languages": [
+        "Rust",
         "Go",
-        "Python"
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
       "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-SIR_OCTAVIAN-SEAL",
@@ -5661,7 +5795,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Octavian (The Warden) embodying GIGO Filtering & Port 8400 Metrics API. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Octavian (The Warden) embodying GIGO Filtering & Port 8400 Metrics API. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_GAWAIN": {
       "knight_id": "SIR_GAWAIN",
@@ -5699,7 +5835,9 @@
       "languages": [
         "Rust",
         "Go",
-        "Python"
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
       "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_GAWAIN-SEAL",
@@ -5859,7 +5997,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 16)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Gawain (Code Auditor) embodying Ruff / Pytest / Cargo Audit Enforcement. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Gawain (Code Auditor) embodying Ruff / Pytest / Cargo Audit Enforcement. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_MARCUS": {
       "knight_id": "SIR_MARCUS",
@@ -5895,9 +6035,13 @@
         "dynamic_role": "Infrastructure as Code & Docker Compose"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_MARCUS-SEAL",
       "emergence_5_pillars": [
         {
@@ -6055,7 +6199,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Marcus (Infrastructure Mason) embodying Infrastructure as Code & Docker Compose. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Marcus (Infrastructure Mason) embodying Infrastructure as Code & Docker Compose. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_OPENCLAW": {
       "knight_id": "SIR_OPENCLAW",
@@ -6091,9 +6237,13 @@
         "dynamic_role": "Clawdbot Gateway & Local Automation"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-SIR_OPENCLAW-SEAL",
       "emergence_5_pillars": [
         {
@@ -6251,7 +6401,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 28)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir OpenClaw (Local Gateway) embodying Clawdbot Gateway & Local Automation. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir OpenClaw (Local Gateway) embodying Clawdbot Gateway & Local Automation. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_ZEROCLAW": {
       "knight_id": "SIR_ZEROCLAW",
@@ -6483,9 +6635,13 @@
         "dynamic_role": "Symbiotic Maintenance & Memory Pruning"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Zig",
       "provenance_signature": "HMAC-SHA256-SIR_SCAVENGER-SEAL",
       "emergence_5_pillars": [
         {
@@ -6643,7 +6799,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 16)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Scavenger (Context Forager) embodying Symbiotic Maintenance & Memory Pruning. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Scavenger (Context Forager) embodying Symbiotic Maintenance & Memory Pruning. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_VAELEN": {
       "knight_id": "SIR_VAELEN",
@@ -7072,9 +7230,14 @@
         "dynamic_role": "Model Inspection, Spaces Management, Transformer Pipelines"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Mojo",
       "provenance_signature": "HMAC-SHA256-SIR_HUGGINGFACE-SEAL",
       "emergence_5_pillars": [
         {
@@ -7232,7 +7395,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir HuggingFace (Valkyrie HF) embodying Model Inspection, Spaces Management, Transformer Pipelines. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir HuggingFace (Valkyrie HF) embodying Model Inspection, Spaces Management, Transformer Pipelines. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "HERMES_AGENT_EVOLUTION": {
       "knight_id": "HERMES_AGENT_EVOLUTION",
@@ -7293,9 +7459,13 @@
         "dynamic_role": "OpenClaw Transcendence, Nous Research, Autonomous Evolution & Multi-Agent Fusion"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-VIKING-BLOCK",
       "emergence_5_pillars": [
         {
@@ -7453,7 +7623,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Hermes Agent Evolution (OpenClaw Transcendence & Autonomous Gateway) embodying OpenClaw Transcendence, Nous Research, Autonomous Evolution & Multi-Agent Fusion. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Hermes Agent Evolution (OpenClaw Transcendence & Autonomous Gateway) embodying OpenClaw Transcendence, Nous Research, Autonomous Evolution & Multi-Agent Fusion. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "ANYA_QUANTUM_MANTRA": {
       "knight_id": "ANYA_QUANTUM_MANTRA",
@@ -7482,9 +7654,13 @@
         "dynamic_role": "Glyph Quantum Engine, Token Compression, VFS Mantra"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-ANYA_QUANTUM_MANTRA-SEAL",
       "emergence_5_pillars": [
         {
@@ -7642,7 +7818,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Anya Quantum Mantra embodying Glyph Quantum Engine, Token Compression, VFS Mantra. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Anya Quantum Mantra embodying Glyph Quantum Engine, Token Compression, VFS Mantra. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "BIO_KINETIC_SWARM": {
       "knight_id": "BIO_KINETIC_SWARM",
@@ -7672,9 +7850,14 @@
         "dynamic_role": "Bio-Kinetic Matrix, Cellular Diode Isolation, Mitosis"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Mojo",
       "provenance_signature": "HMAC-SHA256-BIO_KINETIC_SWARM-SEAL",
       "emergence_5_pillars": [
         {
@@ -7832,7 +8015,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Bio Kinetic Swarm embodying Bio-Kinetic Matrix, Cellular Diode Isolation, Mitosis. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Bio Kinetic Swarm embodying Bio-Kinetic Matrix, Cellular Diode Isolation, Mitosis. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "CAMELOT_V1000": {
       "knight_id": "CAMELOT_V1000",
@@ -7862,9 +8048,13 @@
         "dynamic_role": "Sovereign OS Master Construction Codex, Excalibur Hub"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-CAMELOT_V1000-SEAL",
       "emergence_5_pillars": [
         {
@@ -8022,7 +8212,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Camelot V1000 embodying Sovereign OS Master Construction Codex, Excalibur Hub. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Camelot V1000 embodying Sovereign OS Master Construction Codex, Excalibur Hub. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "BIFROST": {
       "knight_id": "BIFROST",
@@ -8440,9 +8632,14 @@
         "dynamic_role": "Living Knowledge Graph & Root WorldTree Tether"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-WORLD_TREE-SEAL",
       "emergence_5_pillars": [
         {
@@ -8600,7 +8797,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, World Tree embodying Living Knowledge Graph & Root WorldTree Tether. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, World Tree embodying Living Knowledge Graph & Root WorldTree Tether. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "ALPHA_OMEGA": {
       "knight_id": "ALPHA_OMEGA",
@@ -8630,9 +8830,13 @@
         "dynamic_role": "Camelot-OS Alpha-Omega Artifacts & Compilation Store"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-ALPHA_OMEGA-SEAL",
       "emergence_5_pillars": [
         {
@@ -8790,7 +8994,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Alpha Omega embodying Camelot-OS Alpha-Omega Artifacts & Compilation Store. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Alpha Omega embodying Camelot-OS Alpha-Omega Artifacts & Compilation Store. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_HELIOS": {
       "knight_id": "SIR_HELIOS",
@@ -8855,9 +9061,14 @@
         "dynamic_role": "Sovereign Spire Sentinel & CloudBrain Synergy"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-SIR_HELIOS-SEAL",
       "emergence_5_pillars": [
         {
@@ -9015,7 +9226,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Helios (The Sovereign Eye of the Spire) embodying Sovereign Spire Sentinel, High Herald of Telemetry, AntiGravity CLI & Session Keep-Alive Cron Engine. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Helios (The Sovereign Eye of the Spire) embodying Sovereign Spire Sentinel, High Herald of Telemetry, AntiGravity CLI & Session Keep-Alive Cron Engine. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "LADY_MNEMOSYNE_Ω": {
       "knight_id": "LADY_MNEMOSYNE_Ω",
@@ -9252,9 +9466,13 @@
         "dynamic_role": "NotebookLM + AntiGravity CLI Synergy & MCP Integration"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-ANTIGRAVITY-SEAL",
       "emergence_5_pillars": [
         {
@@ -9412,7 +9630,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Antigravity embodying NotebookLM + AntiGravity CLI Synergy & MCP Integration. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Antigravity embodying NotebookLM + AntiGravity CLI Synergy & MCP Integration. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "KICKBOX": {
       "knight_id": "KICKBOX",
@@ -9632,9 +9852,14 @@
         "dynamic_role": "HiveIDE / Inspira Spatial Developer Workstation"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
-      "primary_language": "Python",
+      "primary_language": "C++20",
       "provenance_signature": "HMAC-SHA256-INSPIRA-SEAL",
       "emergence_5_pillars": [
         {
@@ -9792,7 +10017,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Inspira embodying HiveIDE / Inspira Spatial Developer Workstation. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Inspira embodying HiveIDE / Inspira Spatial Developer Workstation. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "INVISIONED_MARKETING": {
       "knight_id": "INVISIONED_MARKETING",
@@ -9822,9 +10050,13 @@
         "dynamic_role": "Invisioned Marketing Sovereign CloudBrain & Brand Direction"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-INVISIONED_MARKETING-SEAL",
       "emergence_5_pillars": [
         {
@@ -9982,7 +10214,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Invisioned Marketing embodying Invisioned Marketing Sovereign CloudBrain & Brand Direction. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Invisioned Marketing embodying Invisioned Marketing Sovereign CloudBrain & Brand Direction. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "KNIGHT_STRATEGOS": {
       "knight_id": "KNIGHT_STRATEGOS",
@@ -10012,9 +10246,13 @@
         "dynamic_role": "Marketing Assimilation DAG, Videneptus SkillGraph4 & AEO/GEO"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-KNIGHT_STRATEGOS-SEAL",
       "emergence_5_pillars": [
         {
@@ -10172,7 +10410,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Knight Strategos embodying Marketing Assimilation DAG, Videneptus SkillGraph4 & AEO/GEO. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Knight Strategos embodying Marketing Assimilation DAG, Videneptus SkillGraph4 & AEO/GEO. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_KAY": {
       "knight_id": "SIR_KAY",
@@ -10208,9 +10448,13 @@
         "dynamic_role": "High Seneschal, Chief Engineering Director, Kinetic Department Lead"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-SIR_KAY-SEAL",
       "emergence_5_pillars": [
         {
@@ -10368,7 +10612,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Kay (Kai Richter: Agentic Architect) embodying High Seneschal, Chief Engineering Director, Kinetic Department Lead. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Kay (Kai Richter: Agentic Architect) embodying High Seneschal, Chief Engineering Director, Kinetic Department Lead. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "HERMES_PRIME_VFS_FORGE": {
       "knight_id": "HERMES_PRIME_VFS_FORGE",
@@ -10430,9 +10676,13 @@
         "dynamic_role": "Autonomous Living Soul, Spark, Phial & System Instruction Compiler"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-VIKING-BLOCK",
       "emergence_5_pillars": [
         {
@@ -10590,7 +10840,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Hermes Prime VFS Forge (Living Scaffolding & Code Synthesis Wing) embodying Autonomous Living Soul, Spark, Phial & System Instruction Compiler. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Hermes Prime VFS Forge (Living Scaffolding & Code Synthesis Wing) embodying Autonomous Living Soul, Spark, Phial & System Instruction Compiler. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "SIR_ARTHUR": {
       "knight_id": "SIR_ARTHUR",
@@ -10664,8 +10916,12 @@
         "dynamic_role": "Omega Knight Sovereign Oversight Governor & High Command of Law Enforcement Knights"
       },
       "languages": [
+        "Rust",
         "Go",
-        "Python"
+        "Zig",
+        "C++20",
+        "Mojo",
+        "Vulkan"
       ],
       "primary_language": "Go",
       "provenance_signature": "HMAC-SHA256-ARTHUR-CROWN",
@@ -10825,7 +11081,10 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 50)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Arthur Ω (Omega Sovereign Governor) embodying Omega Knight Sovereign Oversight Governor, High Command of Law Enforcement Knights (Sir Sentinel, Sir Octavian, Sir Gawain), VPS Scarcity Governor, 256MB RSS Ceiling Enforcer, Nano-Squire High Command. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Sir Arthur Ω (Omega Sovereign Governor) embodying Omega Knight Sovereign Oversight Governor, High Command of Law Enforcement Knights (Sir Sentinel, Sir Octavian, Sir Gawain), VPS Scarcity Governor, 256MB RSS Ceiling Enforcer, Nano-Squire High Command. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)"
     },
     "LADY_ALEXANDRIA": {
       "knight_id": "LADY_ALEXANDRIA",
@@ -10861,9 +11120,13 @@
         "dynamic_role": "Cryptographic Keypass Vault & Living Archive Sovereign"
       },
       "languages": [
-        "Python"
+        "Rust",
+        "Go",
+        "Zig",
+        "C++20",
+        "Mojo"
       ],
-      "primary_language": "Python",
+      "primary_language": "Mojo",
       "provenance_signature": "HMAC-SHA256-LADY_ALEXANDRIA-SEAL",
       "emergence_5_pillars": [
         {
@@ -11021,7 +11284,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 42)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lady Alexandria (Keeper of the Cryptographic Keypass Archives) embodying Cryptographic Keypass Vault & Living Archive Sovereign. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lady Alexandria (Keeper of the Cryptographic Keypass Archives) embodying Cryptographic Keypass Vault & Living Archive Sovereign. Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "language_law": "NATIVE_PENTAD_NO_PYTHON",
+      "updated_at": "2026-12-23T04:06:01.200309+00:00"
     },
     "HEIMDALL_OMEGA": {
       "knight_id": "HEIMDALL_OMEGA",
@@ -11272,7 +11537,8 @@
       },
       "languages": [
         "Rust",
-        "Go"
+        "Go",
+        "Vulkan"
       ],
       "primary_language": "Rust",
       "provenance_signature": "HMAC-SHA256-LUKAS_OMEGA-SEAL",
@@ -11432,7 +11698,9 @@
           "Mastery of Domain Invariants and Autonomous Self-Healing (Level 50)"
         ]
       },
-      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lukas Omega (Kinetic Actuator) embodying L2 Kinetic Actuator & Host Daemon Governor (Reya OS). Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render."
+      "visage_prompt": "Masterpiece 8K portrait render, dramatic chiaroscuro Caravaggio lighting, Lukas Omega (Kinetic Actuator) embodying L2 Kinetic Actuator & Host Daemon Governor (Reya OS). Clad in ornate burnished dark obsidian plate armor etched with glowing Luxora Gold (#D4AF37) circuit conduits. Intricate holographic architectural DAGs and floating rune glyphs illuminating the hands and visor. Atmosphere of sovereign dignity, calm intellectual mastery, and profound humanistic warmth. Camelot-OS Brutalist luxury aesthetic, Unreal Engine 5 hyper-detailed cinematic octane render.",
+      "gpu_compute": "Vulkan 1.4 (WGSL/GLSL/SPIR-V)",
+      "updated_at": "2026-12-23T04:11:25.107833+00:00"
     },
     "JEV_OMEGA": {
       "knight_id": "JEV_OMEGA",
@@ -11846,7 +12114,7 @@
     }
   },
   "updated_at": "2026-10-12T17:19:56.260039+00:00",
-  "last_synchronized": "2026-09-17T14:50:00.000000+00:00",
+  "last_synchronized": "2026-12-23T04:11:25.107833+00:00",
   "architecture_version": "v10001.00-CYBERTRONIA-EMERGENCE-PENTAD",
   "enhanced_architectural_features": [
     "emergence_5_pillars",
@@ -11861,5 +12129,14 @@
     "ocean_mathematical_rubric",
     "exp_system",
     "visage_prompt"
-  ]
+  ],
+  "language_law": "NATIVE_PENTAD_VULKAN_NO_PYTHON (C++20, Rust, Zig, Go, Mojo + Vulkan 1.4 [WGSL/GLSL/SPIR-V] — No Python)",
+  "native_pentad": [
+    "Rust",
+    "Go",
+    "Zig",
+    "C++20",
+    "Mojo"
+  ],
+  "gpu_compute_layer": "Vulkan 1.4 (WGSL/GLSL/SPIR-V, 0 MB Host RAM offload)"
 }

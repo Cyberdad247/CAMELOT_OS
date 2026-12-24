@@ -16,6 +16,8 @@ RestartSec=5s
 MemoryMax=1024M
 MemoryHigh=768M
 CPUQuota=150%
+Environment=CLOUDROOM_TELEMETRY=false
+Environment=DO_NOT_TRACK=1
 
 # Security Sandboxing
 ProtectSystem=strict

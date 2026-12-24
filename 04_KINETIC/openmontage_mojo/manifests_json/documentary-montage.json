@@ -1,0 +1,40 @@
+{
+  "name": "documentary-montage",
+  "version": "1.0",
+  "category": "documentary",
+  "stability": "beta",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "idea",
+      "skill": "pipelines/documentary-montage/idea-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/documentary-montage/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/documentary-montage/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/documentary-montage/edit-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/documentary-montage/compose-director",
+      "human_approval_default": false
+    }
+  ]
+}

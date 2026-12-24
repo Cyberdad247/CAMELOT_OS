@@ -1,6 +1,6 @@
 # CAMELOT-OS — Agent Instructions
 
-Sovereign agent OS. Polyglot monorepo: Python 3.13 control plane, Next.js 14 PWA, Node Bifrost gateway, Rust workspace, Prisma/Postgres. Windows host, PowerShell 5.1 shell.
+Sovereign agent OS. Native Pentad + Vulkan 1.4 monorepo (**C++20, Rust, Zig, Go, Mojo + Vulkan GPU Compute [WGSL/GLSL/SPIR-V]** — No-Python Mandate), Next.js 14 PWA, Node Bifrost gateway, Prisma/Postgres, with legacy Python 3.13 control plane queued for migration. Windows host, PowerShell 5.1 shell.
 
 ## Shell (Windows — agents get this wrong)
 
@@ -171,12 +171,13 @@ Whenever unstructured text, deep research notes, or mission syntheses are finali
    - Generates immutable UKG node `.json` and `.toon` in `03_VAULT/UKG/nodes/VKG_<CID>`.
    - Updates the position-addressed WorldTree navigation index (`vkg_nav_index.json`).
 
-### 6. The Native Pentad Language Law (Mojo, C++, Zig, Go, Rust — Python Expulsion Mandate)
-All new Camelot-OS runtime systems, daemons, supervisors, security gates, and compute kernels MUST be implemented in the **Native Pentad**:
+### 6. The Native Pentad + Vulkan 1.4 Language Law (C++20, Rust, Zig, Go, Mojo, Vulkan — No-Python Mandate)
+All Camelot-OS project languages, runtime systems, daemons, supervisors, security gates, and compute kernels MUST use the **Native Pentad** (**C++20, Rust, Zig, Go, Mojo**) plus **Vulkan 1.4** for GPU compute — **NO Python**:
+- **C++20:** Native OS diagnostics, SIMD fallbacks, BitNet kernels, and real-time audio/DSP hot paths (`04_KINETIC/`, `01_KERNEL/`).
 - **Rust:** Core supervisors, journals, security/command guards, MCP servers, and CLI gates (`crates/`, `01_KERNEL/`, `02_FORGE/kinetic/`).
-- **Go:** Bifrost gateways, Tailscale mesh sidecars, and cross-node session teleportation (`01_KERNEL/senses/bifrost_go_sidecar/`).
 - **Zig:** Ultra-low-RSS (`<4 MB`) OS daemons, disk/OOM guards, and cross-compilation (`04_KINETIC/`, plus `zig c++` for C++20 builds).
-- **C++20:** Native OS diagnostics, SIMD fallbacks, and real-time audio/DSP hot paths (`04_KINETIC/`, `01_KERNEL/`).
+- **Go:** Bifrost gateways, Tailscale mesh sidecars, CloudBrain relays, and cross-node session teleportation (`01_KERNEL/senses/bifrost_go_sidecar/`, `control_plane/go_router/`).
 - **Mojo:** High-density SIMD tensor, vector similarity, and 24D Leech Lattice kernels on Linux/WSL2 (`01_KERNEL/mojo_simd/`).
-- **Python Expulsion Rule:** Strict **0% new `.py` files** in hot-path zones (`01_KERNEL/`, `04_KINETIC/`, `kinetic_edge/`, `crates/`). Legacy Python in `control_plane/` is restricted to thin orchestration glue (`<=200 LOC` for any new shim) and is progressively migrated to native binaries. Enforced by `crates/camelot-lang-gate` in pre-commit and CI.
+- **Vulkan 1.4 (WGSL / GLSL / SPIR-V):** Zero-Host-RAM GPU compute & shader offload (`01_KERNEL/core/vulkan/vulkan_probe.cpp`, `bin/vulkan_probe.exe`, `04_KINETIC/openmontage_vulkan/`). Verified on NVIDIA GeForce RTX 2050 (`7928 MB` VRAM, `0 MB` Host RAM offload).
+- **No-Python / Expulsion Rule (Hard Ban, No LOC Exception):** Strict **0 new `.py` files repo-wide** (no 200-LOC loophole). Existing legacy Python in `control_plane/` is frozen strictly for migration/deletion until fully expelled into Native Pentad + Vulkan binaries. If a task requires lightweight scripting, UI, or glue outside core runtimes, use non-Python alternatives (**TypeScript/Node/Bun**, **PowerShell/POSIX sh**, or **WASM**) — never Python. Enforced by `crates/camelot-lang-gate` in pre-commit and CI. CloudBrain Knight tissues and character sheets declare Native Pentad + Vulkan languages only (zero `Python`).
 

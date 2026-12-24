@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 // GENERATED from Cyberdad247/christmas-26-animated-concert
-// (generator/manifest.json @ de022fe, cloned 2026-12-18 into
-// .camelot/staging/repos/). Titles, durations, casts and skit markers are
-// exact copies of the upstream packets/manifest — never edit by hand;
-// regenerate from the manifest instead.
+// (generator/manifest.json @ 0b9d583, synced 2026-12-20 into
+// .camelot/staging/repos/). Covers all 24 tracks: the 23 originals plus the
+// London Frost encore. Titles, durations, casts and skit markers are exact
+// copies of the upstream manifest — never edit by hand; regenerate from the
+// manifest instead.
 
 export interface ConcertAct {
   n: number;
@@ -24,7 +25,8 @@ export interface ConcertTrack {
   audioFile: string;
   duration: string;
   durationSeconds: number;
-  skitBefore: string;
+  /** Skit marker before the track. Null for the encore (track 24). */
+  skitBefore: string | null;
   artwork: string;
 }
 
@@ -38,12 +40,13 @@ export const CONCERT_TITLE = 'Christmas 26';
 export const CONCERT_SUBTITLE = 'Animated Concert';
 export const CONCERT_SPINE = "dreams don't come true… visions do";
 export const CONCERT_CREDIT = 'Made by Invisioned Marketing Inc.';
-export const CONCERT_RUNTIME_NOTE = 'runtime ~2:03 with skits and cinematic realistic bookends';
+export const CONCERT_RUNTIME_NOTE =
+  '24 tracks · four acts and an encore · runtime ~2:08 with skits and cinematic realistic bookends';
 export const CONCERT_TOTALS = {
-  songs: 23,
-  music: '95:07',
+  songs: 24,
+  music: '99:41',
   skits: 24,
-  filmEstimate: 'music + skits + bookends (~2:03)',
+  filmEstimate: 'music + skits + bookends and encore (~2:08)',
 } as const;
 
 export const CONCERT_ACTS: ConcertAct[] = [
@@ -70,6 +73,12 @@ export const CONCERT_ACTS: ConcertAct[] = [
     title: 'Dawn',
     function: 'Generosity at sunrise, wonder, faith, homecoming. Every chair filled.',
     music: '25:31',
+  },
+  {
+    n: 5,
+    title: 'Encore',
+    function: 'London Frost joins after the four original acts.',
+    music: '4:34',
   },
 ];
 
@@ -428,6 +437,20 @@ export const CONCERT_TRACKS: ConcertTrack[] = [
     durationSeconds: 233.2,
     skitBefore: 'S22',
     artwork: '/christmas-concert/artwork/23.jpg',
+  },
+  {
+    n: 24,
+    title: 'This Christmas',
+    slug: 'this-christmas',
+    cover: true,
+    act: 5,
+    headlineCast: ['london_frost'],
+    composition: 'symmetry',
+    audioFile: '24 - This Christmas.mp3',
+    duration: '4:34',
+    durationSeconds: 273.98,
+    skitBefore: null,
+    artwork: '/christmas-concert/artwork/24.jpg',
   },
 ];
 

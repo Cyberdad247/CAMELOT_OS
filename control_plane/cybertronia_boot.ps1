@@ -27,7 +27,10 @@ $daemons = @(
   @{ Name = "bifrost_sidecar"; Port = 8011; Exe = "$root\01_KERNEL\senses\bifrost_go_sidecar\bifrost_sidecar.exe"; Args = @() },
   @{ Name = "cognitive_service"; Port = 8092; Exe = "python"; Args = @("$root\control_plane\cognitive_service.py") },
   @{ Name = "opencodex";       Port = 10100; Exe = "node"; Args = @("--max-old-space-size=256", "$root\node_modules\@bitkyc08\opencodex\bin\ocx.mjs", "start", "--port", "10100") },
-  @{ Name = "omnivoice";       Port = 3002; Exe = "node"; Args = @("--max-old-space-size=256", "$root\02_FORGE\KINETIC_ARMORY\omnivoice-router\dist\omnivoice-router.js") }
+  @{ Name = "omnivoice";       Port = 3002; Exe = "node"; Args = @("--max-old-space-size=256", "$root\02_FORGE\KINETIC_ARMORY\omnivoice-router\dist\omnivoice-router.js") },
+  @{ Name = "morgana_bridge";  Port = 8001; Exe = "$root\bin\morgana_bridge.exe"; Args = @() },
+  @{ Name = "9router";          Port = 20128; Exe = "node"; Args = @("--max-old-space-size=256", "C:\Users\vizio\AppData\Roaming\npm\node_modules\9router\cli.js", "--host", "127.0.0.1", "--port", "20128", "--no-browser", "--skip-update") },
+  @{ Name = "bitrouter";        Port = 8787;  Exe = "bro";  Args = @("serve", "-c", "C:\Users\vizio\CAMELOT_OS\.camelot\bitrouter\bitrouter.yaml") }
 )
 
 function Test-PortListening {

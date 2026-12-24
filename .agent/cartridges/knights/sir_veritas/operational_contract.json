@@ -1,0 +1,32 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_VERITAS_V10001",
+  "knight_id": "sir_veritas",
+  "knight_name": "SIR_VERITAS",
+  "tier": "TIER_I",
+  "spark_id": "0x781AD05884184BBB845973AF3ED38184",
+  "cloudbrain_uuid": "781ad058-8418-4bbb-8459-73af3ed38184",
+  "memory_rss_ceiling_mb": 48,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.cloudbrain.sync"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "behavioral_contract": "FATHER_CAMELOT",
+  "aegis_armor": {
+    "crate": "01_KERNEL/core/aegis_shield",
+    "spiffe_id": "spiffe://camelot/ns/core/sa/aegis",
+    "mode": "AgentArmor_v2_STRICT",
+    "cmd_guard": "crates/camelot-cmd-guard",
+    "governor": "SIR_SENTINEL"
+  }
+}

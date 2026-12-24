@@ -3,7 +3,7 @@
   "@type": "Sovereign_Operational_Contract",
   "id": "CONTRACT_LADY_MNEMOSYNE_V10001",
   "knight_id": "lady_mnemosyne",
-  "knight_name": "Lady Mnemosyne \u03a9",
+  "knight_name": "Lady Mnemosyne Ω",
   "tier": "TIER_II",
   "spark_id": "0xA0A4BFB9E8474C38BE397AEE398F0795",
   "cloudbrain_uuid": "a0a4bfb9-e847-4c38-be39-7aee398f0795",
@@ -27,5 +27,13 @@
   "expires_at": "2027-11-11T03:33:52.493558+00:00",
   "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
   "witness": "ANYA_OMEGA_L7_GATE",
-  "signature": "0xa0a4bfb9e8474c38deadbeefcafebabebe397aee398f0795"
+  "signature": "0xa0a4bfb9e8474c38deadbeefcafebabebe397aee398f0795",
+  "behavioral_contract": "FATHER_CAMELOT",
+  "aegis_armor": {
+    "crate": "01_KERNEL/core/aegis_shield",
+    "spiffe_id": "spiffe://camelot/ns/core/sa/aegis",
+    "mode": "AgentArmor_v2_STRICT",
+    "cmd_guard": "crates/camelot-cmd-guard",
+    "governor": "SIR_SENTINEL"
+  }
 }

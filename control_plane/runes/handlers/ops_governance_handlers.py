@@ -597,21 +597,32 @@ def _handle_assimilate_repo(param: Any, context: dict) -> dict:
     try:
         from control_plane.infra.repo_assimilation_engine import (
             RepoAssimilationEngine,
+            build_knowledge_compendium_cartridge,
             build_omarchy_default_cartridge,
             build_vps_hub_default_cartridge,
         )
         engine = RepoAssimilationEngine()
         repo_root = Path(__file__).resolve().parent.parent.parent
+        url_lower = url.lower()
+        slug = url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git") or "external-repo"
 
-        if "omarchy" in url.lower():
+        if "omarchy" in url_lower:
             staging_path = repo_root / ".camelot" / "staging" / "repos" / "omarchy"
             local_path = staging_path if staging_path.exists() else (repo_root / "apps" / "omarchy")
             cartridge_id, name, aspects, branch_name = build_omarchy_default_cartridge()
             base_branch = "quattro"
-        else:
+            staging_name = "omarchy"
+        elif "camelot-vps" in url_lower:
             local_path = repo_root / "apps" / "camelot-vps-hub"
             cartridge_id, name, aspects, branch_name = build_vps_hub_default_cartridge()
             base_branch = "main"
+            staging_name = "Camelot-VPS"
+        else:
+            local_path = repo_root / ".camelot" / "staging" / "repos" / slug
+            local_path.mkdir(parents=True, exist_ok=True)
+            cartridge_id, name, aspects, branch_name = build_knowledge_compendium_cartridge(url)
+            base_branch = "main"
+            staging_name = slug
 
         receipt = engine.assimilate(
             repo_url=url,
@@ -624,7 +635,6 @@ def _handle_assimilate_repo(param: Any, context: dict) -> dict:
         )
         merge_info = None
         if should_merge:
-            staging_name = "omarchy" if "omarchy" in url.lower() else "Camelot-VPS"
             staging_path = repo_root / ".camelot" / "staging" / "repos" / staging_name
             merge_target = staging_path if staging_path.exists() else local_path
             merge_info = engine.merge_to_main(local_path=merge_target, branch_name=branch_name, base_branch="main")

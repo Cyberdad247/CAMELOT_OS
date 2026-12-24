@@ -1,0 +1,14 @@
+{
+  "engine": "CAMELOT_ICM_0MB_RUNNER",
+  "bifrost_contract": "v11.0-BIFROST-UNIFIED",
+  "stages": {
+    "01_intake": {
+      "stage": "01_intake",
+      "input_hash": "02baa875909b67f192329b63fbfdc6327ba860a6d1acea3ad0327e93391644d3",
+      "output_hash": "eef96066815f42d30fbbb56069ba6de8387c4b434a6a87cb117919f70f01c3b9",
+      "output_file": "vfs\\cybertronia_reforge\\01_intake\\OUTPUT.md",
+      "completed_at_utc": "2026-12-22T08:27:23.098413+00:00"
+    }
+  },
+  "updated_at_utc": "2026-12-22T08:27:23.115424+00:00"
+}

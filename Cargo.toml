@@ -48,6 +48,7 @@ members = [
     "crates/headartworks-olfactory",
     "crates/hive-ide-cli",
     "crates/omni-forge-cli",
+    "crates/camelot-openmontage",
     "packages/crawler",
     "packages/harness-forge"
 ]

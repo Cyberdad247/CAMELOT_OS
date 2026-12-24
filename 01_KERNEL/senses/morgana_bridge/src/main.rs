@@ -101,11 +101,18 @@ struct OpenVikingMap {
     content: String,
 }
 
+struct CreditsState {
+    allowance: u64,
+    used: u64,
+    free_only: bool,
+}
+
 struct AppState {
     config: VideneptusConfig,
     gateway: GatewayConfig,
     client: reqwest::Client,
     tx: broadcast::Sender<StreamEvent>,
+    credits: std::sync::Arc<std::sync::Mutex<CreditsState>>,
 }
 
 #[derive(Debug, Clone)]
@@ -423,7 +430,14 @@ async fn main() {
         .build()
         .expect("reqwest client");
     let (tx, _) = broadcast::channel(128);
-    let state = Arc::new(AppState { config, gateway, client, tx });
+    let free_only = env_flag("MORGANA_FREE_ONLY", true);
+    let allowance = env_u64("MORGANA_FREE_ALLOWANCE", 0);
+    let credits = std::sync::Arc::new(std::sync::Mutex::new(CreditsState {
+        allowance,
+        used: 0,
+        free_only,
+    }));
+    let state = Arc::new(AppState { config, gateway, client, tx, credits });
 
     let cors = if let Some(origin) = &state.gateway.cors_origin {
         CorsLayer::new()
@@ -452,6 +466,7 @@ async fn main() {
     let app = Router::new()
         .route("/health", get(health))
         .route("/ping", get(ping))
+        .route("/credits", get(credits_status))
         .route("/ws", get(ws_handler))
         .merge(protected_routes)
         .layer(cors)
@@ -463,6 +478,32 @@ async fn main() {
         bind_addr
     );
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await.unwrap();
+}
+
+#[derive(Serialize)]
+struct CreditsResponse {
+    free_only: bool,
+    allowance: u64,
+    used: u64,
+    remaining: u64,
+    paid_allowed: bool,
+}
+
+async fn credits_status(State(state): State<Arc<AppState>>) -> Json<CreditsResponse> {
+    let c = state.credits.lock().unwrap();
+    let remaining = c.allowance.saturating_sub(c.used);
+    let paid_allowed = if c.free_only {
+        c.allowance > 0 && c.used < c.allowance
+    } else {
+        true
+    };
+    Json(CreditsResponse {
+        free_only: c.free_only,
+        allowance: c.allowance,
+        used: c.used,
+        remaining,
+        paid_allowed,
+    })
 }
 
 async fn health(State(state): State<Arc<AppState>>) -> Json<serde_json::Value> {
@@ -647,6 +688,22 @@ async fn ws_handler(
     })
 }
 
+fn paid_allowed(state: &Arc<AppState>) -> bool {
+    let c = state.credits.lock().unwrap();
+    if c.free_only && c.allowance == 0 {
+        return false;
+    }
+    if c.free_only {
+        return c.used < c.allowance;
+    }
+    true
+}
+
+fn consume_paid(state: &Arc<AppState>) {
+    let mut c = state.credits.lock().unwrap();
+    c.used = c.used.saturating_add(1);
+}
+
 async fn dispatch(
     State(state): State<Arc<AppState>>,
     Json(payload): Json<DispatchRequest>,
@@ -719,14 +776,16 @@ async fn dispatch(
                 0.2
             };
 
-        if complexity_score > state.config.trigger_threshold {
+        if complexity_score > state.config.trigger_threshold && paid_allowed(&state) {
+            consume_paid(&state);
             let result = execute_lac_protocol(&state.config).await;
             (
                 "CLOUD".to_string(),
                 format!("MERLIN (LaC): {}", result),
                 "0.12".to_string(),
             )
-        } else if query_lower.contains("research") || query_lower.contains("scrape") {
+        } else if (query_lower.contains("research") || query_lower.contains("scrape")) && paid_allowed(&state) {
+            consume_paid(&state);
             (
                 "CLOUD".to_string(),
                 format!(
@@ -734,6 +793,17 @@ async fn dispatch(
                     payload.intent
                 ),
                 "0.04".to_string(),
+            )
+        } else if !paid_allowed(&state)
+            && (query_lower.contains("research")
+                || query_lower.contains("scrape")
+                || query_lower.contains("architect")
+                || query_lower.contains("design"))
+        {
+            (
+                "LOCAL".to_string(),
+                "MORGANA (Credits): Free-only mode. Paid cloud skipped; using local.".to_string(),
+                "0.00".to_string(),
             )
         } else if query_lower.contains("key") || query_lower.contains("password") {
             (

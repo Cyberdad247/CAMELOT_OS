@@ -1,0 +1,14 @@
+{
+  "engine": "CAMELOT_ICM_0MB_RUNNER",
+  "bifrost_contract": "v11.0-BIFROST-UNIFIED",
+  "stages": {
+    "01_intake": {
+      "stage": "01_intake",
+      "input_hash": "e6693be52c16ef6f64da470d9f453a6aac06a8e73120fd92a0b17a7078c0adbc",
+      "output_hash": "e2d989eb2ffcea919ca97f4c764fefcb5d2fa2d6bec78f6bfd30e143663664f4",
+      "output_file": "vfs\\hermes_vps_reforge\\01_intake\\OUTPUT.md",
+      "completed_at_utc": "2026-12-22T08:40:08.404035+00:00"
+    }
+  },
+  "updated_at_utc": "2026-12-22T08:40:08.412894+00:00"
+}

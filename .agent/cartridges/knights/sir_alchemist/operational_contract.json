@@ -1,0 +1,32 @@
+{
+  "@context": "https://camelot-os.dev/ukg/v10001/contracts/knight",
+  "@type": "Sovereign_Operational_Contract",
+  "id": "CONTRACT_SIR_ALCHEMIST_V10001",
+  "knight_id": "sir_alchemist",
+  "knight_name": "SIR_ALCHEMIST",
+  "tier": "TIER_I",
+  "spark_id": "0xD6BDD57C84D24E24BB10AD1FD179FB04",
+  "cloudbrain_uuid": "d6bdd57c-84d2-4e24-bb10-ad1fd179fb04",
+  "memory_rss_ceiling_mb": 48,
+  "slab_growth_max_mib": 0.12,
+  "capability_allowlist": [
+    "wasm.cloudbrain.sync"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
+  "witness": "ANYA_OMEGA_L7_GATE",
+  "behavioral_contract": "FATHER_CAMELOT",
+  "aegis_armor": {
+    "crate": "01_KERNEL/core/aegis_shield",
+    "spiffe_id": "spiffe://camelot/ns/core/sa/aegis",
+    "mode": "AgentArmor_v2_STRICT",
+    "cmd_guard": "crates/camelot-cmd-guard",
+    "governor": "SIR_SENTINEL"
+  }
+}

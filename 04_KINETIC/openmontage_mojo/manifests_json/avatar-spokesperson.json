@@ -1,0 +1,50 @@
+{
+  "name": "avatar-spokesperson",
+  "version": "2.0",
+  "category": "custom",
+  "stability": "production",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "idea",
+      "skill": "pipelines/avatar-spokesperson/idea-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "pipelines/avatar-spokesperson/script-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/avatar-spokesperson/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/avatar-spokesperson/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/avatar-spokesperson/edit-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/avatar-spokesperson/compose-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "publish",
+      "skill": "pipelines/avatar-spokesperson/publish-director",
+      "human_approval_default": true
+    }
+  ]
+}

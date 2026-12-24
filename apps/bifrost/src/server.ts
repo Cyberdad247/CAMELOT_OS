@@ -23,6 +23,7 @@ import { createOasisRouter } from './oasis_holon_adapter';
 import { createSmsGatewayRouter } from './sms_gateway_adapter';
 import { createFrontierMuseRouter } from './frontier_muse';
 import { OperatorAccess } from './operator-auth';
+import { runEcosystemTriage } from './triage';
 
 // WebSocket carrying the heartbeat flag used by the reaper loop below.
 interface LiveSocket extends WebSocket {
@@ -248,6 +249,19 @@ app.get(['/api/mesh/node/:id', '/api/mesh/nodes/:id'], requireMeshTelemetryAuth,
     return;
   }
   res.status(200).json(node);
+});
+
+// ── Ecosystem & VPS Hub Self-Triage Endpoint ──
+app.get(['/triage', '/api/triage'], requireMeshTelemetryAuth, async (req, res) => {
+  try {
+    const report = await runEcosystemTriage();
+    const httpStatus = req.query.strict === '1' && report.status === 'CRITICAL' ? 503 : 200;
+    res.status(httpStatus).json(report);
+  } catch (error) {
+    res.status(500).json({
+      error: error instanceof Error ? error.message : 'ecosystem triage failed',
+    });
+  }
 });
 
 // ── Broadcast helper: push unified state to every open client ──

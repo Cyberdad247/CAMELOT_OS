@@ -15,6 +15,7 @@ import { hermesChatRouter } from './hermesChat';
 import { hermesKnightRouter } from './hermesKnight';
 import { htmxHybridRouter } from './htmxHybrid';
 import { hubFabricRouter } from './hubFabric';
+import { type MobileEdgeOptions, createMobileEdgeRouter } from './mobileEdge';
 import { excaliburRedAlertRouter, omniRouterBridgeRouter } from './omniRouterBridge';
 import { plannotatorBridgeRouter } from './plannotatorBridge';
 import { qrPillRouter } from './qrPill';
@@ -32,6 +33,7 @@ import { watchtowerBridgeRouter } from './watchtowerBridge';
 export interface ExcaliburApiAppOptions {
   hermes?: VpsHermesOptions;
   cloudbrain?: CloudbrainRouterOptions;
+  mobileEdge?: MobileEdgeOptions;
 }
 
 const ALLOWED_ORIGINS = new Set<string>([
@@ -93,6 +95,7 @@ export function createExcaliburApiApp(options: ExcaliburApiAppOptions = {}): Exp
   app.use('/api/t3code', t3codeBridgeRouter);
   app.use('/api/plannotator', plannotatorBridgeRouter);
   app.use('/api/actions', actionRegistryRouter);
+  app.use('/api/mobile/edge', createMobileEdgeRouter(options.mobileEdge));
   app.use('/api/state', appStateRouter);
   app.use('/api/watchtower', watchtowerBridgeRouter);
   app.use('/api/council', archMageCouncilRouter);

@@ -5,10 +5,12 @@ package main
 import (
 	"context"
 	_ "embed"
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -113,6 +115,57 @@ func detectNode() string {
 		return "unknown"
 	}
 	return h
+}
+
+// registryLane mirrors vfs/router_registry/registry.json entries.
+type registryLane struct {
+	Name     string `json:"name"`
+	Host     string `json:"host"`
+	Port     int    `json:"port"`
+	Required bool   `json:"required"`
+	Owner    string `json:"owner"`
+	Status   string `json:"status"`
+	Fallback bool   `json:"fallback"`
+}
+
+type registryFile struct {
+	Lanes []registryLane `json:"lanes"`
+}
+
+func registryPath() string {
+	// Binary runs with cwd control_plane/go_router; registry is two levels up.
+	candidates := []string{
+		"../../vfs/router_registry/registry.json",
+		"vfs/router_registry/registry.json",
+		"/app/vfs/router_registry/registry.json",
+	}
+	for _, c := range candidates {
+		if _, err := os.Stat(c); err == nil {
+			return c
+		}
+	}
+	return candidates[0]
+}
+
+func loadRegistryLanes() ([]registryLane, error) {
+	data, err := os.ReadFile(registryPath())
+	if err != nil {
+		return nil, err
+	}
+	var rf registryFile
+	if err := json.Unmarshal(data, &rf); err != nil {
+		return nil, err
+	}
+	return rf.Lanes, nil
+}
+
+func tcpOpen(host string, port int) bool {
+	conn, err := net.DialTimeout("tcp", fmt.Sprintf("%s:%d", host, port), 2*time.Second)
+	if err != nil {
+		return false
+	}
+	conn.Close()
+	return true
 }
 
 // sseEvent is one server-sent event: an event name plus a JSON payload.
@@ -254,6 +307,162 @@ func runServer(addr string) error {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Write(out)
+	})
+
+	// GET /alerts — last Watchtower alert lines (persisted).
+	mux.HandleFunc("/alerts", func(w http.ResponseWriter, r *http.Request) {
+		data, err := os.ReadFile("logs/cybertronia/watchtower.log")
+		if err != nil {
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(map[string]any{"alerts": []string{}, "error": err.Error()})
+			return
+		}
+		lines := strings.Split(string(data), "\n")
+		var out []string
+		for i := len(lines) - 1; i >= 0 && len(out) < 50; i-- {
+			if strings.TrimSpace(lines[i]) != "" {
+				out = append([]string{lines[i]}, out...)
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"alerts": out})
+	})
+
+	// GET /lanes — health of every router lane from the shared registry.
+	mux.HandleFunc("/lanes", func(w http.ResponseWriter, r *http.Request) {
+		lanes, err := loadRegistryLanes()
+		if err != nil {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusInternalServerError)
+			w.Write(mustJSON(map[string]interface{}{"error": err.Error()}))
+			return
+		}
+		type laneStatus struct {
+			Name     string `json:"name"`
+			Host     string `json:"host"`
+			Port     int    `json:"port"`
+			Required bool   `json:"required"`
+			Owner    string `json:"owner"`
+			Status   string `json:"status"`
+			Live     bool   `json:"live"`
+		}
+		out := make([]laneStatus, 0, len(lanes))
+		for _, l := range lanes {
+			live := false
+			if l.Host != "n/a" && l.Port > 0 {
+				live = tcpOpen(l.Host, l.Port)
+			}
+			st := "not_installed"
+			if l.Host != "n/a" && l.Port > 0 {
+				if live {
+					st = "LIVE"
+				} else {
+					st = "DARK"
+					if l.Required {
+						os.MkdirAll("logs/cybertronia", 0755)
+						f, _ := os.OpenFile("logs/cybertronia/watchtower.log", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+						if f != nil {
+							fmt.Fprintf(f, "%s DARK required lane: %s (%s:%d)\n", time.Now().Format(time.RFC3339), l.Name, l.Host, l.Port)
+							f.Close()
+						}
+					}
+				}
+			}
+			out = append(out, laneStatus{
+				Name: l.Name, Host: l.Host, Port: l.Port, Required: l.Required,
+				Owner: l.Owner, Status: st, Live: live,
+			})
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(mustJSON(map[string]interface{}{"lanes": out}))
+	})
+
+	// GET /fallback — pick the first live lane in fallback order.
+	mux.HandleFunc("/fallback", func(w http.ResponseWriter, r *http.Request) {
+		lanes, err := loadRegistryLanes()
+		if err != nil {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusInternalServerError)
+			w.Write(mustJSON(map[string]interface{}{"error": err.Error()}))
+			return
+		}
+		byName := map[string]registryLane{}
+		for _, l := range lanes {
+			byName[l.Name] = l
+		}
+		order := []string{"go_router", "cliproxyapi", "morgana_bridge", "bifrost_sidecar"}
+		var active string
+		for _, n := range order {
+			l, ok := byName[n]
+			if !ok {
+				continue
+			}
+			if l.Host == "n/a" || l.Port == 0 {
+				continue
+			}
+			if tcpOpen(l.Host, l.Port) {
+				active = n
+				break
+			}
+		}
+		if active == "" {
+			active = "local"
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Write(mustJSON(map[string]interface{}{
+			"active": active,
+			"order":  order,
+			"free_only_default": true,
+		}))
+	})
+
+	// /route/* — proxy to the first live lane in fallback order, with retry.
+	laneEndpoints := []struct {
+		name string
+		base string
+	}{
+		{"cliproxyapi", "http://127.0.0.1:8080"},
+		{"morgana_bridge", "http://127.0.0.1:8001"},
+		{"bifrost_sidecar", "http://127.0.0.1:8011"},
+		{"9router", "http://127.0.0.1:20128"},
+		{"bitrouter", "http://127.0.0.1:8787"},
+		{"go_router", "http://127.0.0.1:8077"},
+	}
+	mux.HandleFunc("/route/", func(w http.ResponseWriter, r *http.Request) {
+		path := strings.TrimPrefix(r.URL.Path, "/route")
+		if path == "" {
+			path = "/"
+		}
+		body, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+		for _, le := range laneEndpoints {
+			target := le.base + path
+			if r.URL.RawQuery != "" {
+				target += "?" + r.URL.RawQuery
+			}
+			req, err := http.NewRequest(r.Method, target, bytes.NewReader(body))
+			if err != nil {
+				continue
+			}
+			for k, v := range r.Header {
+				req.Header[k] = v
+			}
+			resp, err := http.DefaultClient.Do(req)
+			if err != nil {
+				continue
+			}
+			defer resp.Body.Close()
+			if resp.StatusCode >= 500 {
+				continue
+			}
+			for k, v := range resp.Header {
+				w.Header()[k] = v
+			}
+			w.Header().Set("X-Camelot-Lane", le.name)
+			w.WriteHeader(resp.StatusCode)
+			io.Copy(w, resp.Body)
+			return
+		}
+		http.Error(w, `{"error":"no live lane"}`, http.StatusServiceUnavailable)
 	})
 
 	// GET /healthz — node identity + liveness for the cluster.

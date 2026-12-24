@@ -277,18 +277,26 @@ def cloudbrain_status() -> dict:
         Path.home() / ".notebooklm" / "profiles" / "default" / "storage_state.json",
         Path.home() / ".notebooklm" / "storage_state.json",
     ]
-    auth_exists = any(p.exists() for p in possible_auth_paths)
+    auth_file = next((p for p in possible_auth_paths if p.exists()), None)
+    auth_exists = auth_file is not None and auth_file.stat().st_size > 0
     graphiti_dbs = list(GRAPHITI_VAULT_DIR.glob("*_graphiti.db")) if GRAPHITI_VAULT_DIR.exists() else []
     queue_pending = 0
+    last_sync_error = None
     if SYNC_QUEUE_PATH.exists():
-        queue_pending = sum(
-            1 for ln in SYNC_QUEUE_PATH.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()
-        )
+        lines = [ln for ln in SYNC_QUEUE_PATH.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
+        queue_pending = len(lines)
+        if lines:
+            try:
+                last_sync_error = json.loads(lines[-1]).get("error")
+            except Exception:
+                pass
     return {
         "notebooklm_library_available": NOTEBOOKLM_AVAILABLE,
         "registered_nodes_count": len(KNIGHT_NOTEBOOKS),
         "active_uuid_nodes_count": len(list_all_notebooks()),
         "auth_state_exists": auth_exists,
+        "tier_4_mode": "REMOTE_READY" if (NOTEBOOKLM_AVAILABLE and auth_exists and not last_sync_error) else "OFFLINE_LOCAL_FALLBACK",
+        "last_sync_error": last_sync_error,
         "graphiti_db_files_count": len(graphiti_dbs),
         "sync_queue_pending": queue_pending,
     }

@@ -83,7 +83,7 @@ All Bifrost Bridge and VFS communications traverse the verified Tailscale mesh:
 1. **Anya First & Last Gate**: Zero unverified code commits. All proposals require Anya Gate clearance (`ANYA_IS_THE_GATE`).
 2. **Provenance Ledger Integrity**: Every kinetic change, crystal generation, or file modification MUST be recorded in `PROVENANCE_LEDGER.md`.
 3. **Iron Gate**: Changes > 10 lines or > 50MB require explicit human-in-the-loop (HITL) authorization unless already granted.
-4. **Rule 7 Native Pentad & Zero Hot-Path Bloat**: Strict 0% heavy Python/Node in performance-critical hotpaths; 100% Native Pentad (**Mojo, C++, Zig, Go, Rust**), WASM, and systemd. Enforced by `crates/camelot-lang-gate`.
+4. **Rule 7 Native Pentad + Vulkan 1.4 & Hard No-Python Law**: Strict **0 new `.py` files repo-wide** (no LOC exception) and zero `Python` in project language declarations; 100% Native Pentad (**C++20, Rust, Zig, Go, Mojo**) + **Vulkan 1.4 GPU compute (WGSL/GLSL/SPIR-V)**, or non-Python alternatives (**TypeScript, PowerShell/sh, WASM**) for glue/UI/scripting. Legacy Python is frozen solely for migration/deletion and gated by `crates/camelot-lang-gate`.
 5. **Rule 8 College Sophomore Summary**: Always append a clear "College Sophomore" intuitive summary translating complex distributed concepts into relatable software engineering principles.
 
 ---

@@ -3,7 +3,7 @@
   "@type": "Sovereign_Operational_Contract",
   "id": "CONTRACT_ANYA_OMEGA_V10001",
   "knight_id": "anya_omega",
-  "knight_name": "Anya \u03a9",
+  "knight_name": "Anya Ω",
   "tier": "TIER_I",
   "spark_id": "0x32D389065AE84ECCB77E705D12C89F4A",
   "cloudbrain_uuid": "32d38906-5ae8-4ecc-b77e-705d12c89f4a",
@@ -27,5 +27,13 @@
   "expires_at": "2027-11-11T03:33:52.467603+00:00",
   "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
   "witness": "ANYA_OMEGA_L7_GATE",
-  "signature": "0x32d389065ae84eccdeadbeefcafebabeb77e705d12c89f4a"
+  "signature": "0x32d389065ae84eccdeadbeefcafebabeb77e705d12c89f4a",
+  "behavioral_contract": "FATHER_CAMELOT",
+  "aegis_armor": {
+    "crate": "01_KERNEL/core/aegis_shield",
+    "spiffe_id": "spiffe://camelot/ns/core/sa/aegis",
+    "mode": "AgentArmor_v2_STRICT",
+    "cmd_guard": "crates/camelot-cmd-guard",
+    "governor": "SIR_SENTINEL"
+  }
 }

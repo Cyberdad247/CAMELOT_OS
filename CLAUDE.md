@@ -12,7 +12,8 @@
 - **Skill Registry:** `.claude/skills/` (41 skills) + `.agents/skills/` (23 skills), synced into [`vfs/skills.md`](vfs/skills.md) via `python scripts/sync_skills_markdown.py`
 - **WorldTree Anchor:** Root UUID `a0a4bfb9-e847-4c38-be39-7aee398f0795` · Cybertronia Notebook `6b49cc67-ea71-4bdb-9955-bc12d05d35cf`
 - **Hard Laws:**
-  - **No-Docker Law:** Strictly native bare-metal execution on Windows (`PowerShell 5.1`, `.venv\Scripts\python.exe`). Do not introduce Docker daemons or container stacks.
+  - **No-Docker Law:** Strictly native bare-metal execution on Windows (`PowerShell 5.1`). Do not introduce Docker daemons or container stacks.
+  - **No-Python / Native Pentad + Vulkan Law (Global Law 6):** Strict **0 new `.py` files repo-wide** (no LOC exception). All project languages and new runtime systems MUST use the **Native Pentad** (**C++20, Rust, Zig, Go, Mojo**) + **Vulkan 1.4 (WGSL/GLSL/SPIR-V)** for GPU compute, or non-Python alternatives (**TypeScript, PowerShell/sh, WASM**) for glue/UI/scripting. Legacy Python (`control_plane/`, `.venv\Scripts\python.exe`) is frozen solely for migration/deletion; enforced by `crates/camelot-lang-gate`.
   - **Law 03 RAM Governance:** Node process tree ≤ **4,096 MB** · Sovereign Server ≤ **8,192 MB**. On ≤ 8 GB hosts, `control_plane/worker.py` auto-downshifts Ollama to `3b` models (`qwen2.5-coder:3b` / `qwen2.5:3b`).
   - **Zero Secrets & HITL Gate:** Never store plaintext credentials; pause for explicit `y/N` whenever risk score ≥ 50 or secrets are detected.
   - **Provenance Ledger:** Never edit `PROVENANCE_LEDGER.md` manually—always use `python -m control_plane.camelot_cli ledger update` + `ledger reconcile`.

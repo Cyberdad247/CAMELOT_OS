@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Christmas 26 — Animated Concert',
   description:
-    'A 23-song animated Christmas concert film in four acts, ported into Sovereign with live OpenCodex program notes.',
+    'A 24-track animated Christmas concert film in four acts and an encore, ported into Sovereign with live OpenCodex program notes.',
 };
 
 export default function ChristmasConcertPage() {

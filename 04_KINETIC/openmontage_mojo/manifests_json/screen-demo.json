@@ -1,0 +1,50 @@
+{
+  "name": "screen-demo",
+  "version": "2.1",
+  "category": "screen_recording",
+  "stability": "production",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "idea",
+      "skill": "pipelines/screen-demo/idea-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "pipelines/screen-demo/script-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/screen-demo/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/screen-demo/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/screen-demo/edit-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/screen-demo/compose-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "publish",
+      "skill": "pipelines/screen-demo/publish-director",
+      "human_approval_default": true
+    }
+  ]
+}

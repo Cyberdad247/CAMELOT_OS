@@ -27,5 +27,13 @@
   "expires_at": "2027-11-11T03:33:52.518059+00:00",
   "issuer": "ARTHUR_OMEGA_SOVEREIGN_AUTHORITY",
   "witness": "ANYA_OMEGA_L7_GATE",
-  "signature": "0xe3b8c190f4a2d765deadbeefcafebabee8b1c9f0a3d4e5b6"
+  "signature": "0xe3b8c190f4a2d765deadbeefcafebabee8b1c9f0a3d4e5b6",
+  "behavioral_contract": "FATHER_CAMELOT",
+  "aegis_armor": {
+    "crate": "01_KERNEL/core/aegis_shield",
+    "spiffe_id": "spiffe://camelot/ns/core/sa/aegis",
+    "mode": "AgentArmor_v2_STRICT",
+    "cmd_guard": "crates/camelot-cmd-guard",
+    "governor": "SIR_SENTINEL"
+  }
 }

@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"net/netip"
 	"os"
 	"os/exec"
 	"runtime"
@@ -23,11 +24,147 @@ import (
 const maxConcurrentDispatches = 2
 var dispatchSemaphore = make(chan struct{}, maxConcurrentDispatches)
 
+// Shared HTTP client for connection reuse and minimal GC churn (Law 3)
+var cliproxyHTTPClient = &http.Client{
+	Timeout: 30 * time.Second,
+	Transport: &http.Transport{
+		MaxIdleConns:        16,
+		MaxIdleConnsPerHost: 8,
+		IdleConnTimeout:     30 * time.Second,
+	},
+}
+
 type DispatchRequest struct {
 	ClientID     string            `json:"client_id"`
 	IntentVector string            `json:"intent_vector"`
 	ActionTarget string            `json:"action_target"`
 	Parameters   map[string]string `json:"parameters"`
+}
+
+func isTailscaleOrLoopback(remoteAddr string) bool {
+	tailscaleCGNAT := netip.MustParsePrefix("100.64.0.0/10")
+	host := remoteAddr
+	if ap, err := netip.ParseAddrPort(remoteAddr); err == nil {
+		addr := ap.Addr().Unmap()
+		return addr.IsLoopback() || tailscaleCGNAT.Contains(addr)
+	}
+	if addr, err := netip.ParseAddr(host); err == nil {
+		addr = addr.Unmap()
+		return addr.IsLoopback() || tailscaleCGNAT.Contains(addr)
+	}
+	return false
+}
+
+func heimdallMeshMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if os.Getenv("HEIMDALL_ALLOW_WAN") != "1" && !isTailscaleOrLoopback(r.RemoteAddr) {
+			log.Printf("[HEIMDALL_DENY] Blocked non-tailnet ingress from %s to %s", r.RemoteAddr, r.URL.Path)
+			http.Error(w, "HEIMDALL_DENY: Tailscale CGNAT (100.64.0.0/10) or loopback required.", http.StatusForbidden)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func isAllowedIntent(intent, target string) bool {
+	if strings.TrimSpace(intent) == "" || strings.TrimSpace(target) == "" {
+		return false
+	}
+	const forbidden = ";|&$`><\n\r"
+	return !strings.ContainsAny(intent, forbidden) && !strings.ContainsAny(target, forbidden)
+}
+
+func handleHeimdallMesh(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]interface{}{
+		"guardian":         "SIR_HEIMDALL",
+		"tailscale_cgnat":  "100.64.0.0/10",
+		"hub_tailscale_ip": "100.110.180.18",
+		"enforce_tailnet":  os.Getenv("HEIMDALL_ALLOW_WAN") != "1",
+		"caller_addr":      r.RemoteAddr,
+		"caller_trusted":   isTailscaleOrLoopback(r.RemoteAddr),
+	})
+}
+
+func compactPromptForTokenReduction(raw string) (string, int) {
+	collapsed := strings.Join(strings.Fields(strings.TrimSpace(raw)), " ")
+	if len(raw) == 0 {
+		return collapsed, 0
+	}
+	savedPct := ((len(raw) - len(collapsed)) * 100) / len(raw)
+	if savedPct < 0 {
+		savedPct = 0
+	}
+	return collapsed, savedPct
+}
+
+func handleCliProxyRoute(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if r.Header.Get("Authorization") != getExpectedToken() {
+		http.Error(w, "BIFROST_DENY", http.StatusForbidden)
+		return
+	}
+	var req struct {
+		Prompt    string `json:"prompt"`
+		Model     string `json:"model"`
+		MaxTokens int    `json:"max_tokens"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || strings.TrimSpace(req.Prompt) == "" {
+		http.Error(w, "Invalid request payload", http.StatusBadRequest)
+		return
+	}
+	compacted, savedPct := compactPromptForTokenReduction(req.Prompt)
+	model := req.Model
+	if model == "" {
+		model = "gemini-2.5-flash"
+	}
+	maxTokens := req.MaxTokens
+	if maxTokens <= 0 || maxTokens > 2048 {
+		maxTokens = 512
+	}
+
+	proxyBase := os.Getenv("CLIPROXY_URL")
+	if proxyBase == "" {
+		proxyBase = "http://127.0.0.1:8080"
+	}
+	payload, _ := json.Marshal(map[string]interface{}{
+		"model":      model,
+		"max_tokens": maxTokens,
+		"messages": []map[string]string{
+			{"role": "user", "content": compacted},
+		},
+	})
+	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
+	defer cancel()
+	httpReq, _ := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(proxyBase, "/")+"/v1/chat/completions", strings.NewReader(string(payload)))
+	httpReq.Header.Set("Content-Type", "application/json")
+	if k := os.Getenv("CLIPROXY_KEY"); k != "" {
+		httpReq.Header.Set("Authorization", "Bearer "+k)
+	}
+	resp, err := cliproxyHTTPClient.Do(httpReq)
+	w.Header().Set("Content-Type", "application/json")
+	if err != nil {
+		w.WriteHeader(http.StatusBadGateway)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"status":           "CLIPROXY_UNREACHABLE",
+			"token_savings_pct": savedPct,
+			"error":            err.Error(),
+		})
+		return
+	}
+	defer resp.Body.Close()
+	var body interface{}
+	_ = json.NewDecoder(resp.Body).Decode(&body)
+	w.WriteHeader(resp.StatusCode)
+	json.NewEncoder(w).Encode(map[string]interface{}{
+		"status":            "CLIPROXY_ROUTED",
+		"model":             model,
+		"token_savings_pct": savedPct,
+		"response":          body,
+	})
 }
 
 func getExpectedToken() string {
@@ -58,6 +195,11 @@ func handleHermesDispatch(w http.ResponseWriter, r *http.Request) {
 	var req DispatchRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request payload", http.StatusBadRequest)
+		return
+	}
+	if !isAllowedIntent(req.IntentVector, req.ActionTarget) {
+		log.Printf("[HEIMDALL_DENY] Blocked unsafe intent/target from %s", req.ClientID)
+		http.Error(w, "HEIMDALL_DENY: Invalid or unsafe intent/target.", http.StatusBadRequest)
 		return
 	}
 
@@ -217,6 +359,8 @@ func main() {
 	mux.HandleFunc("/v1/hermes/dispatch", handleHermesDispatch)
 	mux.HandleFunc("/v1/hermes/status", handleStatus)
 	mux.HandleFunc("/v1/hermes/trim", handleTrim)
+	mux.HandleFunc("/v1/heimdall/mesh", handleHeimdallMesh)
+	mux.HandleFunc("/v1/cliproxy/route", handleCliProxyRoute)
 	mux.HandleFunc("/api/sms/inbound", handleSmsWebhook)
 	mux.HandleFunc("/webhook/sms", handleSmsWebhook)
 
@@ -224,9 +368,14 @@ func main() {
 	if port == "" {
 		port = "8095"
 	}
+	bindHost := os.Getenv("VPS_HERMES_BIND_ADDR")
+	if bindHost == "" {
+		bindHost = "127.0.0.1"
+	}
+	listenAddr := bindHost + ":" + port
 
-	fmt.Printf("🚀 Camelot-OS Go Native VPS Hermes Bridge booting on port %s...\n", port)
-	if err := http.ListenAndServe("0.0.0.0:"+port, mux); err != nil {
+	fmt.Printf("🚀 Camelot-OS Go Native VPS Hermes Bridge + Sir Heimdall Gate booting on %s...\n", listenAddr)
+	if err := http.ListenAndServe(listenAddr, heimdallMeshMiddleware(mux)); err != nil {
 		log.Fatalf("Server failed: %v", err)
 	}
 }

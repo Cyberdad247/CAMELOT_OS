@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
-//! Camelot-OS Native Pentad Language Law Gate (Mojo, C++, Zig, Go, Rust).
+//! Camelot-OS Native Pentad + Vulkan 1.4 Language Law Gate (C++20, Rust, Zig, Go, Mojo, Vulkan).
 //!
-//! Enforces Global Law 6:
-//! - Blocks any NEW `.py` files in hot-path zones (`01_KERNEL/`, `04_KINETIC/`,
-//!   `kinetic_edge/`, `crates/`).
-//! - Caps NEW `.py` glue shims in `control_plane/` and `squires/` at 200 LOC.
+//! Enforces Global Law 6 (Hard No-Python Mandate — NO LOC loophole):
+//! - Blocks ANY newly added `.py` file anywhere in the repository (even 1 LOC).
+//! - Directs authors to Native Pentad (C++20, Rust, Zig, Go, Mojo), Vulkan 1.4
+//!   GPU compute (WGSL/GLSL/SPIR-V), or non-Python alternatives (TypeScript,
+//!   PowerShell/sh, WASM).
+//! - Legacy `.py` modifications/deletions (`M`/`D`) remain allowed for migration.
 //! - Zero external dependencies (pure Rust stdlib) for sub-10ms pre-commit checks.
 
 use std::env;
@@ -19,12 +21,8 @@ const FORBIDDEN_PY_ZONES: &[&str] = &[
     "crates/",
 ];
 
-const CAPPED_PY_ZONES: &[&str] = &[
-    "control_plane/",
-    "squires/",
-];
-
-const MAX_NEW_GLUE_LOC: usize = 200;
+const NATIVE_PENTAD_HINT: &str =
+    "Use Native Pentad (C++20, Rust, Zig, Go, Mojo), Vulkan 1.4 (WGSL/GLSL/SPIR-V), or non-Python alternatives (TypeScript, PowerShell/sh, WASM).";
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Violation {
@@ -55,43 +53,34 @@ pub fn evaluate_entry(status: &str, raw_path: &str, line_count: Option<usize>) -
     if !path.ends_with(".py") {
         return None;
     }
-    // Only newly added Python files are blocked/capped; deletions/edits to legacy code pass.
+    // Hard No-Python Mandate (Global Law 6): reject ANY newly added `.py` file
+    // regardless of directory or line count (no 200 LOC loophole).
     let is_added = status.starts_with('A');
     if !is_added {
         return None;
     }
-    // Ignore tests
-    if path.starts_with("tests/") || path.contains("/tests/") {
-        return None;
-    }
+
+    let loc_label = line_count
+        .map(|n| format!(" ({n} LOC)"))
+        .unwrap_or_default();
 
     for zone in FORBIDDEN_PY_ZONES {
         if path.starts_with(zone) {
             return Some(Violation {
                 path,
                 reason: format!(
-                    "Global Law 6 violation: new Python file forbidden in hot-path zone `{zone}`. Use Native Pentad (Mojo, C++, Zig, Go, Rust)."
+                    "Global Law 6 violation: new Python file{loc_label} forbidden in hot-path zone `{zone}`. {NATIVE_PENTAD_HINT}"
                 ),
             });
         }
     }
 
-    for zone in CAPPED_PY_ZONES {
-        if path.starts_with(zone) {
-            if let Some(loc) = line_count {
-                if loc > MAX_NEW_GLUE_LOC {
-                    return Some(Violation {
-                        path,
-                        reason: format!(
-                            "Global Law 6 violation: new Python shim in `{zone}` is {loc} LOC (cap {MAX_NEW_GLUE_LOC} LOC). Migrate heavy logic to Mojo/C++/Zig/Go/Rust."
-                        ),
-                    });
-                }
-            }
-        }
-    }
-
-    None
+    Some(Violation {
+        path,
+        reason: format!(
+            "Global Law 6 violation: new Python file{loc_label} forbidden repo-wide (no LOC exception). {NATIVE_PENTAD_HINT}"
+        ),
+    })
 }
 
 fn count_lines(repo_root: &Path, rel_path: &str) -> Option<usize> {
@@ -134,7 +123,7 @@ fn main() -> ExitCode {
     let repo_root = env::current_dir().unwrap_or_else(|_| Path::new(".").to_path_buf());
 
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        println!("camelot-lang-gate [--check] — Enforce Native Pentad Language Law (Mojo, C++, Zig, Go, Rust)");
+        println!("camelot-lang-gate [--check] — Enforce Hard No-Python Mandate (C++20, Rust, Zig, Go, Mojo + Vulkan 1.4; alt: TS/PS1/sh/WASM)");
         return ExitCode::SUCCESS;
     }
 
@@ -172,30 +161,48 @@ mod tests {
     }
 
     #[test]
-    fn allows_native_pentad_files_everywhere() {
+    fn allows_native_pentad_and_alternatives_everywhere() {
         for p in [
             "01_KERNEL/mojo_simd/leech.mojo",
             "04_KINETIC/camelot-disk-guard/src/main.zig",
             "04_KINETIC/lukas-node-diag/main.cpp",
             "01_KERNEL/senses/bifrost_go_sidecar/teleport.go",
             "crates/camelot-supervisor/src/lib.rs",
+            "control_plane/infra/glue.ts",
+            "scripts/check_health.ps1",
+            "scripts/check_health.sh",
+            "kinetic_edge/module.wasm",
+            "04_KINETIC/openmontage_vulkan/kernel.wgsl",
+            "01_KERNEL/core/vulkan/reduce.comp",
+            "01_KERNEL/core/vulkan/pass.glsl",
+            "01_KERNEL/core/vulkan/kernel.spv",
+            "01_KERNEL/core/vulkan/shader.vert",
+            "01_KERNEL/core/vulkan/shader.frag",
         ] {
             assert_eq!(evaluate_entry("A", p, Some(500)), None);
         }
     }
 
     #[test]
-    fn caps_new_control_plane_python_shims() {
-        assert_eq!(evaluate_entry("A", "control_plane/infra/thin_shim.py", Some(120)), None);
-        let heavy = evaluate_entry("A", "control_plane/infra/heavy_engine.py", Some(260));
-        assert!(heavy.is_some());
-        assert!(heavy.unwrap().reason.contains("260 LOC"));
+    fn blocks_new_python_everywhere_no_loc_exception() {
+        for (p, loc) in [
+            ("control_plane/infra/tiny_shim.py", 1),
+            ("control_plane/infra/thin_shim.py", 120),
+            ("control_plane/infra/heavy_engine.py", 260),
+            ("squires/helper.py", 15),
+            ("scripts/new_tool.py", 20),
+            ("tests/test_new_feature.py", 400),
+        ] {
+            let v = evaluate_entry("A", p, Some(loc));
+            assert!(v.is_some(), "expected rejection for new Python file {p}");
+            assert!(v.unwrap().reason.contains("no LOC exception"));
+        }
     }
 
     #[test]
-    fn ignores_tests_and_legacy_edits() {
-        assert_eq!(evaluate_entry("A", "tests/test_new_feature.py", Some(400)), None);
+    fn allows_legacy_python_edits_and_deletions() {
         assert_eq!(evaluate_entry("M", "01_KERNEL/legacy.py", Some(900)), None);
+        assert_eq!(evaluate_entry("D", "control_plane/old_module.py", None), None);
     }
 
     #[test]

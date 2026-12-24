@@ -30,6 +30,10 @@ type NoteState =
   | { status: 'done'; result: CodexNoteResult }
   | { status: 'failed'; track: number };
 
+// Public concert player: silent previews plus local-file playback. Full masters
+// stay private; this PWA never ships or serves the audio files.
+const CONCERT_PLAYER_URL = 'https://christmas-26-animated-concert.vercel.app/concert.html';
+
 function humanizeCast(slug: string): string {
   return slug.replace(/_/g, ' ');
 }
@@ -37,8 +41,6 @@ function humanizeCast(slug: string): string {
 export function ConcertExperience() {
   const [selectedN, setSelectedN] = useState<number>(1);
   const [noteState, setNoteState] = useState<NoteState>({ status: 'idle' });
-  const [audioNotice, setAudioNotice] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -46,27 +48,6 @@ export function ConcertExperience() {
   }, []);
 
   const selected = resolveTrack(selectedN) ?? tracksForAct(1)[0];
-
-  function selectTrack(track: ConcertTrack): void {
-    setSelectedN(track.n);
-    setAudioNotice(null);
-    if (noteState.status === 'done' && noteState.result.track !== track.n) {
-      setNoteState({ status: 'idle' });
-    }
-  }
-
-  function playTrack(track: ConcertTrack): void {
-    selectTrack(track);
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.src = `/christmas-concert/audio/${encodeURIComponent(track.audioFile)}`;
-    audio.load();
-    void audio.play().catch(() => {
-      setAudioNotice(
-        `“${track.title}” audio lands with the film rollout — the card, artwork and program note are live now.`,
-      );
-    });
-  }
 
   async function generateNote(track: ConcertTrack): Promise<void> {
     abortRef.current?.abort();
@@ -131,17 +112,18 @@ export function ConcertExperience() {
             <p className="mt-2 text-sm leading-relaxed text-stone-400">
               Act {selected.act} · {selected.duration} ·{' '}
               {selected.headlineCast.map(humanizeCast).join(' and ')} · {selected.composition}{' '}
-              staging · after skit {selected.skitBefore}
+              staging · {selected.skitBefore ? `after skit ${selected.skitBefore}` : 'encore'}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => playTrack(selected)}
+              <a
+                href={`${CONCERT_PLAYER_URL}#${selected.n}`}
+                target="_blank"
+                rel="noreferrer"
                 className="rounded bg-gold px-4 py-2 font-semibold text-black transition hover:bg-gold-light"
-                aria-label={`Play ${selected.title}`}
+                aria-label={`Open silent preview for ${selected.title}`}
               >
-                Play
-              </button>
+                Open preview
+              </a>
               <button
                 type="button"
                 onClick={() => void generateNote(selected)}
@@ -153,9 +135,10 @@ export function ConcertExperience() {
                   : 'Generate Codex program note'}
               </button>
             </div>
-            {audioNotice ? (
-              <output className="mt-3 block text-sm text-stone-400">{audioNotice}</output>
-            ) : null}
+            <p className="mt-2 text-xs text-stone-500">
+              Public previews are silent. Full performances stay private and play from local files
+              or authenticated storage.
+            </p>
             <div aria-live="polite" className="mt-4">
               {noteResult ? (
                 <div className="rounded border border-stone-700 bg-smoke-800 p-4">
@@ -170,8 +153,6 @@ export function ConcertExperience() {
             </div>
           </div>
         </div>
-        {/* biome-ignore lint/a11y/useMediaCaption: musical numbers only — no captions track has been published with the (still rolling out) audio */}
-        <audio ref={audioRef} preload="none" className="hidden" aria-label="Concert audio player" />
       </section>
 
       {CONCERT_ACTS.map((act) => (
@@ -182,7 +163,7 @@ export function ConcertExperience() {
         >
           <div className="border-t border-gold/25 pt-8">
             <h2 className="font-serif text-3xl text-gold">
-              Act {['I', 'II', 'III', 'IV'][act.n - 1]} — {act.title}
+              Act {['I', 'II', 'III', 'IV', 'V'][act.n - 1]} — {act.title}
             </h2>
             <p className="mt-1 text-sm text-stone-400">
               {act.function} · music {act.music}
@@ -210,21 +191,22 @@ export function ConcertExperience() {
                 </p>
                 <h3 className="mt-1 font-serif text-xl">{track.title}</h3>
                 <p className="mt-1 text-sm text-stone-400">
-                  {track.duration} · skit {track.skitBefore}
+                  {track.duration} · {track.skitBefore ? `skit ${track.skitBefore}` : 'encore'}
                   {track.cover ? ' · cover version' : ''}
                 </p>
                 <p className="mt-1 text-sm text-stone-500">
                   {track.headlineCast.map(humanizeCast).join(' · ')}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => playTrack(track)}
+                  <a
+                    href={`${CONCERT_PLAYER_URL}#${track.n}`}
+                    target="_blank"
+                    rel="noreferrer"
                     className="rounded bg-gold px-3 py-1.5 text-sm font-semibold text-black transition hover:bg-gold-light"
-                    aria-label={`Play ${track.title}`}
+                    aria-label={`Open silent preview for ${track.title}`}
                   >
-                    Play
-                  </button>
+                    Preview
+                  </a>
                   <button
                     type="button"
                     onClick={() => void generateNote(track)}

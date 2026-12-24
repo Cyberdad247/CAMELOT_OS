@@ -4,6 +4,7 @@ import type { GraphTransport, VitalsSnapshot } from './data/transport.js';
 import { useChapterObserver } from './hooks/useChapterObserver.js';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
 import { useTransport } from './hooks/useTransport.js';
+import { CapabilityMatrix } from './forge/CapabilityMatrix.js';
 import { ChapterRail } from './rail/ChapterRail.js';
 import { ChapterSentinels } from './stage/ChapterSentinels.js';
 import { Inspector } from './stage/Inspector.js';
@@ -138,6 +139,7 @@ export function WorldTree({ transport, vitals, initialChapterId, className }: Wo
       </div>
 
       <Inspector activeChapter={activeChapter} graph={graph} />
+      <CapabilityMatrix />
 
       <footer className="wt-footer" aria-label="Receipt ticker">
         <span className="wt-footer-left">NOT WIRED · no receipt stream</span>

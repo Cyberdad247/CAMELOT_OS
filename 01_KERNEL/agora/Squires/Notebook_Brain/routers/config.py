@@ -66,7 +66,7 @@ def get_latest_version_cached(current_version: str) -> tuple[Optional[str], bool
         logger.info("Checking for latest version from GitHub...")
 
         # Fetch latest version from GitHub with 10-second timeout
-        latest_version = get_version_from_github("https://github.com/lfnovo/open-notebook", "main")
+        latest_version = get_version_from_github("https://github.com/Cyberdad247/open-notebook", "main")
 
         logger.info(f"Latest version from GitHub: {latest_version}, Current version: {current_version}")
 

@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from control_plane.infra.tinyfish_adapter import sanitize_untrusted_web
+from control_plane.infra.tinyfish_policy import sanitize_untrusted_web
 
 _STAGE_DIR_RE = re.compile(r"^(\d{2})_(.+)$")
 _SECRET_RE = re.compile(

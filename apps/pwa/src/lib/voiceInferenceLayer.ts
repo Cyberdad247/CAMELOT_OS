@@ -99,7 +99,9 @@ export type InferenceBackend =
   | 'LOCAL_OLLAMA'
   | 'VPS_OMNIROUTE'
   | 'GEMINI_LIVE_S2S'
-  | 'CLIPROXY_GATEWAY';
+  | 'CLIPROXY_GATEWAY'
+  | 'NINEROUTER_GATEWAY'
+  | 'BITROUTER_GATEWAY';
 
 export interface InferenceBackendConfig {
   id: InferenceBackend;
@@ -108,6 +110,7 @@ export interface InferenceBackendConfig {
   latencyExpectation: string;
   airGapped: boolean;
   model: string;
+  freeOnly?: boolean;
 }
 
 export const INFERENCE_BACKENDS: Record<InferenceBackend, InferenceBackendConfig> = {
@@ -143,6 +146,25 @@ export const INFERENCE_BACKENDS: Record<InferenceBackend, InferenceBackendConfig
     latencyExpectation: '50-90ms',
     airGapped: false,
     model: 'gpt-4o',
+    freeOnly: true,
+  },
+  NINEROUTER_GATEWAY: {
+    id: 'NINEROUTER_GATEWAY',
+    name: '9Router Free Provider Gateway',
+    endpoint: 'http://127.0.0.1:20128/v1',
+    latencyExpectation: '40-80ms',
+    airGapped: false,
+    model: 'kr/claude-sonnet-4.5',
+    freeOnly: true,
+  },
+  BITROUTER_GATEWAY: {
+    id: 'BITROUTER_GATEWAY',
+    name: 'BitRouter LLM Gateway',
+    endpoint: 'http://127.0.0.1:8787/v1',
+    latencyExpectation: '30-60ms',
+    airGapped: false,
+    model: 'auto',
+    freeOnly: true,
   },
 };
 

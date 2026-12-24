@@ -194,14 +194,14 @@ export const BentoGridOverview: React.FC<BentoGridOverviewProps> = ({
 
           {/* Direct GitHub Link */}
           <a
-            href="https://github.com/lfnovo/open-notebook.git"
+            href="https://github.com/Cyberdad247/open-notebook.git"
             target="_blank"
             rel="noreferrer"
             className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-[11px] transition-all"
             title="Open-Notebook GitHub Repository"
           >
             <Github className="w-3 h-3 text-purple-400" />
-            <span>lfnovo/open-notebook</span>
+            <span>Cyberdad247/open-notebook</span>
             <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
           </a>
 

@@ -249,3 +249,42 @@ def test_purge_branches_runic_dispatch():
     assert meta.get("status") == "PURGE_COMPLETED"
     assert meta.get("dry_run") is True
 
+
+def test_assimilate_repo_external_stages_outside_vps_hub(monkeypatch, tmp_path: Path):
+    """External knowledge repos must stage under .camelot/staging/repos/<slug>, never apps/camelot-vps-hub."""
+    from control_plane.runes.handlers import ops_governance_handlers
+
+    captured = {}
+
+    class _FakeReceipt:
+        cartridge_id = "knowledge-the-book-of-secret-knowledge-v1"
+        branch = "cartridge/knowledge-the-book-of-secret-knowledge-v1"
+        delivery_id = "deliv-test"
+        anya_first_gate = "PASS"
+        merlin_crucible = "PASS"
+        anya_last_gate = "PASS"
+        merge_status = "STAGED"
+        receipt_signature = "sig-test"
+
+    class _FakeEngine:
+        def assimilate(self, **kwargs):
+            captured.update(kwargs)
+            return _FakeReceipt()
+
+    monkeypatch.setattr(
+        "control_plane.infra.repo_assimilation_engine.RepoAssimilationEngine",
+        lambda: _FakeEngine(),
+    )
+
+    res = ops_governance_handlers._handle_assimilate_repo(
+        "https://github.com/trimstray/the-book-of-secret-knowledge.git",
+        {},
+    )
+    assert res["status"] == "ASSIMILATED"
+    assert res["cartridge_id"] == "knowledge-the-book-of-secret-knowledge-v1"
+    local_path = Path(captured["local_path"])
+    assert "apps" not in local_path.parts
+    assert local_path.parts[-3:] == (".camelot", "staging", "repos") or local_path.parts[-4:] == (".camelot", "staging", "repos", "the-book-of-secret-knowledge")
+    assert local_path.name == "the-book-of-secret-knowledge"
+
+

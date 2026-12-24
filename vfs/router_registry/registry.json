@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "node_ceiling_mb": 4096,
+  "server_ceiling_mb": 8192,
+  "free_only_default": true,
+  "fallback_order": [
+    "primary",
+    "cliproxyapi",
+    "morgana",
+    "local"
+  ],
+  "lanes": [
+    {
+      "name": "go_router",
+      "host": "127.0.0.1",
+      "port": 8077,
+      "required": true,
+      "owner": "local",
+      "status": "LIVE",
+      "fallback": false
+    },
+    {
+      "name": "bifrost_sidecar",
+      "host": "127.0.0.1",
+      "port": 8011,
+      "required": true,
+      "owner": "local",
+      "status": "LIVE",
+      "fallback": false
+    },
+    {
+      "name": "cliproxyapi",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "required": false,
+      "owner": "local",
+      "status": "LIVE",
+      "fallback": true
+    },
+    {
+      "name": "morgana_bridge",
+      "host": "127.0.0.1",
+      "port": 8001,
+      "required": true,
+      "owner": "local",
+      "status": "LIVE",
+      "fallback": true,
+      "free_only": true
+    },
+    {
+      "name": "vps_hermes_mesh",
+      "host": "100.110.180.18",
+      "port": 8095,
+      "required": false,
+      "owner": "vps",
+      "status": "LIVE",
+      "fallback": false
+    },
+    {
+      "name": "vps_bifrost",
+      "host": "100.110.180.18",
+      "port": 3001,
+      "required": false,
+      "owner": "vps",
+      "status": "LIVE",
+      "fallback": false
+    },
+    {
+      "name": "9router",
+      "host": "127.0.0.1",
+      "port": 20128,
+      "required": false,
+      "owner": "local",
+      "status": "LIVE",
+      "fallback": true,
+      "free_only": true
+    },
+        {"name": "bitrouter", "host": "127.0.0.1", "port": 8787, "required": false, "owner": "local", "status": "LIVE", "fallback": true, "free_only": true},
+    {
+      "name": "omniroute",
+      "host": "n/a",
+      "port": 0,
+      "required": false,
+      "owner": "none",
+      "status": "not_installed",
+      "fallback": false
+    },
+    {
+      "name": "atlas_inference",
+      "host": "n/a",
+      "port": 0,
+      "required": false,
+      "owner": "none",
+      "status": "not_installed",
+      "fallback": false
+    }
+  ]
+}

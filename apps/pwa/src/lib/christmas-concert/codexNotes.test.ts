@@ -4,10 +4,11 @@ import { buildCodexMessages, fallbackNote, parseChatCompletion, resolveTrack } f
 import { CONCERT_TRACKS } from './data';
 
 describe('codexNotes helpers', () => {
-  it('resolveTrack accepts 1..23 and rejects everything else', () => {
+  it('resolveTrack accepts 1..24 and rejects everything else', () => {
     expect(resolveTrack(1)?.title).toBe(CONCERT_TRACKS[0].title);
     expect(resolveTrack(23)?.n).toBe(23);
-    for (const bad of [0, 24, -1, 1.5, '1', null, undefined, Number.NaN]) {
+    expect(resolveTrack(24)?.n).toBe(24);
+    for (const bad of [0, 25, -1, 1.5, '1', null, undefined, Number.NaN]) {
       expect(resolveTrack(bad)).toBeUndefined();
     }
   });
@@ -27,6 +28,16 @@ describe('codexNotes helpers', () => {
     expect(note).toContain('Arrival');
     expect(note).toContain('Offline program note');
     expect(note).not.toContain('_');
+  });
+
+  it('encore track 24 has no skit and its fallback note names the Encore act', () => {
+    const encore = CONCERT_TRACKS[23];
+    expect(encore.n).toBe(24);
+    expect(buildCodexMessages(encore)[1].content).toContain('follows no skit');
+    const note = fallbackNote(encore);
+    expect(note).toContain('Encore');
+    expect(note).toContain('as the encore');
+    expect(note).not.toContain('null');
   });
 
   it('parseChatCompletion extracts trimmed assistant content or null', () => {

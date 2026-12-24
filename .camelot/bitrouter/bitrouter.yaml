@@ -1,0 +1,4 @@
+# Camelot-OS BitRouter daemon on cybertronia (tailnet-exposed via tailscale serve)
+server:
+  listen: 127.0.0.1:8787
+  log_level: info

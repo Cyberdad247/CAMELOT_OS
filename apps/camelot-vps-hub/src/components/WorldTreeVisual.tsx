@@ -435,7 +435,7 @@ export const WorldTreeVisual: React.FC<WorldTreeVisualProps> = ({
               OPEN-NOTEBOOK
             </h3>
             <span className="text-[9px] font-mono text-purple-300 block font-medium">
-              lfnovo/open-notebook
+              Cyberdad247/open-notebook
             </span>
             <span className="text-[8px] px-1.5 py-0.2 rounded bg-purple-950/90 text-cyan-300 border border-purple-800">
               PORT 8502 // ACTIVE

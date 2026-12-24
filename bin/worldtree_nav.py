@@ -5,7 +5,7 @@ r"""
 [S6-08] worldtree_nav — World Tree Navigational CloudBrain & Lady Mnemosyne Ω CLI
 ==================================================================================
 Prime Directive: Operates the World Tree as the central Navigational CloudBrain
-to all 294 Google NotebookLM nodes, governed by Lady Mnemosyne Ω (The Arch-Librarian
+to all Google NotebookLM nodes, governed by Lady Mnemosyne Ω (The Arch-Librarian
 and Memory Governor), dynamically linked to VPS-hosted Open-Notebook for finalized
 VKG crystals and living tissue synchronization.
 
@@ -111,8 +111,9 @@ async def push_atlas_to_worldtree():
 
     if ok:
         logger.info("[SUCCESS] Master Navigational Atlas successfully pushed into live WORLD_TREE CloudBrain!")
+        total_nbs = len(worldtree_vkg_sync.manifest.get("notebooks", {}))
         print(f"\n🌐 Master Navigational Atlas is now active inside WORLD_TREE ({WORLDTREE_UUID}).")
-        print(f"🏛️ Lady Mnemosyne Ω ({MNEMOSYNE_SPARK_ID}) has grounded Gemini across all 294 notebooks!")
+        print(f"🏛️ Lady Mnemosyne Ω ({MNEMOSYNE_SPARK_ID}) has grounded Gemini across all {total_nbs} notebooks!")
     else:
         logger.error("[FAILED] Failed to push Navigational Atlas to WORLD_TREE.")
 
@@ -292,7 +293,7 @@ def show_tether():
 def main():
     parser = argparse.ArgumentParser(description="World Tree Navigational CloudBrain & Lady Mnemosyne Ω CLI")
     parser.add_argument("--status", action="store_true", help="Display World Tree and Lady Mnemosyne status")
-    parser.add_argument("--sweep", "--audit", action="store_true", help="Execute Lady Mnemosyne Memory Sweep across 294 nodes")
+    parser.add_argument("--sweep", "--audit", action="store_true", help="Execute Lady Mnemosyne Memory Sweep across all manifest nodes")
     parser.add_argument("--summon", action="store_true", help="Display Lady Mnemosyne Ω Sovereign Invocation & Matrix")
     parser.add_argument("--tether", action="store_true", help="Display Lady Mnemosyne dynamic tether manifest")
     parser.add_argument("--push-atlas", action="store_true", help="Push Navigational Atlas to live WORLD_TREE node")

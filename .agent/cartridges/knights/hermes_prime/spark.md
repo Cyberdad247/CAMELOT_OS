@@ -1,0 +1,5 @@
+# SPARK.MD :: HERMES_PRIME
+
+- **Spark ID:** 0x28F89CB650484B5D9E94376082D24744
+- **CloudBrain Tether:** 28f89cb6-5048-4b5d-9e94-376082d24744
+- **QFT Anchor:** |🧠⊗(⚡💬)⟩ ⟨Omega:HERMES_PRIME⟩

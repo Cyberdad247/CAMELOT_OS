@@ -1,0 +1,46 @@
+{
+  "crystal_id": "VKG_6D34570F960717D4",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "SOVEREIGN_ROUND_TABLE",
+  "knight": "LADY_MNEMOSYNE",
+  "title": "WORLDTREE_CLOUDBRAIN_ARCHITECT_VMAX_INTEGRATION",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:WORLDTREE_CLOUDBRAIN_ARCHITECT_VMAX_INTEGRATION|Registered|worldtree-cloudbrain-architect|agent|under|LADY_MNEMOSYNE|Squire|pipeline|SQUIRE_TRIAGE|SQUIRE_ARCHIVIST|SQUIRE_COURIER|Verified|canonical|//CLOUDBRAIN_SYNC|entrypoint|control_plane/cloudbrain/helios_sync.py|checks|passed|documented|control_plane/__init__.py|shadowing|control_plane.cloudbrain.cloudbrain_sync\u27e9",
+  "anchor_tokens": [
+    "WORLDTREE_CLOUDBRAIN_ARCHITECT_VMAX_INTEGRATION",
+    "Registered",
+    "worldtree-cloudbrain-architect",
+    "agent",
+    "under",
+    "LADY_MNEMOSYNE",
+    "Squire",
+    "pipeline",
+    "SQUIRE_TRIAGE",
+    "SQUIRE_ARCHIVIST",
+    "SQUIRE_COURIER",
+    "Verified",
+    "canonical",
+    "//CLOUDBRAIN_SYNC",
+    "entrypoint",
+    "control_plane/cloudbrain/helios_sync.py",
+    "checks",
+    "passed",
+    "documented",
+    "control_plane/__init__.py",
+    "shadowing",
+    "control_plane.cloudbrain.cloudbrain_sync"
+  ],
+  "sources_count": 4,
+  "manifest_sha256": "d73268e2cb555a69d54d5d8a0b79035221f1893b5fd276f3c1806f818a7e90ac",
+  "triplets": [
+    {
+      "head": "Verified canonical //CLOUDBRAIN_SYNC entrypoint control_plane/cloudbrain/helios_sync.py 8/8 checks passed and",
+      "relation": "documented",
+      "tail": "control_plane/__init__.py shadowing of control_plane.cloudbrain.cloudbrain_sync"
+    }
+  ],
+  "triplet_count": 1,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_6d34570f960717d4.vkg",
+  "created_at": "2026-12-23T23:05:00.948905+00:00",
+  "finalized_content": "Registered worldtree-cloudbrain-architect agent under LADY_MNEMOSYNE and her Squire pipeline (SQUIRE_TRIAGE, SQUIRE_ARCHIVIST, SQUIRE_COURIER). Verified canonical //CLOUDBRAIN_SYNC entrypoint control_plane/cloudbrain/helios_sync.py (8/8 checks passed) and documented control_plane/__init__.py shadowing of control_plane.cloudbrain.cloudbrain_sync."
+}

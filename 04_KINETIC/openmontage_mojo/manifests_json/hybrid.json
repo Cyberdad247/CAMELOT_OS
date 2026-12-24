@@ -1,0 +1,50 @@
+{
+  "name": "hybrid",
+  "version": "2.0",
+  "category": "hybrid",
+  "stability": "production",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "idea",
+      "skill": "pipelines/hybrid/idea-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "pipelines/hybrid/script-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/hybrid/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/hybrid/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/hybrid/edit-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/hybrid/compose-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "publish",
+      "skill": "pipelines/hybrid/publish-director",
+      "human_approval_default": true
+    }
+  ]
+}

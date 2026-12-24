@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "typecheck": "npx --no-install prisma generate && node ../../node_modules/typescript/lib/tsc.js --noEmit",
     "test": "npx --no-install prisma generate && node ../../node_modules/vitest/vitest.mjs run",
+    "triage": "tsx src/triage.ts",
     "prisma:generate": "npx --no-install prisma generate"
   },
   "dependencies": {

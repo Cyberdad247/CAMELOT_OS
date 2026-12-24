@@ -8,7 +8,7 @@
 **WorldTree Home Anchor:** `a0a4bfb9-e847-4c38-be39-7aee398f0795`
 **RAM Ceiling:** 4,096 MB (Node Cap) · Hub: 8,192 MB (Server Cap)
 **Sync State:** `SYNCED` (offline bootstrap + reforge sync + offline outbox)
-**Generated Timestamp:** 2026-12-15 15:42:54 UTC
+**Generated Timestamp:** 2026-12-22 10:03:57 UTC
 ========================================================================================
 
 ## 0. THIN NODE SNAPSHOT CONTRACT
@@ -25,7 +25,7 @@
 | Schema version | `1.0.0` |
 | Source hub SHA | `offline-local` |
 | Bootstrap updated (UTC) | `2026-12-13T21:02:00.767498+00:00` |
-| Snapshot generated (UTC) | `2026-12-15 15:42:54 UTC` |
+| Snapshot generated (UTC) | `2026-12-22 10:03:57 UTC` |
 | Hub link probe time (UTC) | `2026-12-15T04:29:10.237364+00:00` |
 | Hub link state | `SYNCED` |
 

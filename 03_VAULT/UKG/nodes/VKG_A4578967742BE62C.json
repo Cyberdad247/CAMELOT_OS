@@ -1,0 +1,50 @@
+{
+  "crystal_id": "VKG_A4578967742BE62C",
+  "schema_version": "v1000-VKG-SINGULARITY",
+  "anya_seal": "ANYA_IS_THE_GATE",
+  "category": "CAMELOT_SYSTEMS_ARCHITECTURE",
+  "knight": "HERMES_PRIME",
+  "title": "VPS_HUB_FULL_CLOUDBRAIN_ARCHITECTURE_VMAX",
+  "glyph": "|\ud83e\udde0\u2297(\u26a1\ud83d\udcac)\u27e9 \u27e8Omega:VPS_HUB_FULL_CLOUDBRAIN_ARCHITECTURE_VMAX|KVM563|100.110.180.18|integrated|vpsctl|Heimdall|Tailscale|CGNAT|100.64.0.0/10|gate|8095|CLIProxyAPI|8080|token|compaction|cloudroom-core|8420|768MB|pool|1024M|cgroup|personalized|Knight|Cloudrooms|Cyberdad247/open-notebook|8502\u27e9",
+  "anchor_tokens": [
+    "VPS_HUB_FULL_CLOUDBRAIN_ARCHITECTURE_VMAX",
+    "KVM563",
+    "100.110.180.18",
+    "integrated",
+    "vpsctl",
+    "Heimdall",
+    "Tailscale",
+    "CGNAT",
+    "100.64.0.0/10",
+    "gate",
+    "8095",
+    "CLIProxyAPI",
+    "8080",
+    "token",
+    "compaction",
+    "cloudroom-core",
+    "8420",
+    "768MB",
+    "pool",
+    "1024M",
+    "cgroup",
+    "personalized",
+    "Knight",
+    "Cloudrooms",
+    "Cyberdad247/open-notebook",
+    "8502"
+  ],
+  "sources_count": 5,
+  "manifest_sha256": "0fd0a68bcdf7817856ca7f1fc72692a7a4587a6b15502a22cf2370ef8e9ae7c8",
+  "triplets": [
+    {
+      "head": "VPS Hub KVM563 100.110.180.18",
+      "relation": "integrated",
+      "tail": "vpsctl Go CLI Sir Heimdall Tailscale CGNAT 100.64.0.0/10 gate 8095 CLIProxyAPI 8080 token compaction cloudroom-core 8420 768MB pool / 1024M cgroup 20 personalized Knight Cloudrooms and Cyberdad247/open-notebook 8502"
+    }
+  ],
+  "triplet_count": 1,
+  "vfs_coordinate": "vfs://worldtree/crystals/vkg_a4578967742be62c.vkg",
+  "created_at": "2026-12-24T09:00:06.916919+00:00",
+  "finalized_content": "VPS Hub KVM563 (100.110.180.18) integrated with vpsctl Go CLI, Sir Heimdall Tailscale CGNAT 100.64.0.0/10 gate (:8095), CLIProxyAPI (:8080) token compaction, cloudroom-core (:8420, 768MB pool / 1024M cgroup, 20 personalized Knight Cloudrooms), and Cyberdad247/open-notebook (:8502)."
+}

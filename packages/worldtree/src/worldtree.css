@@ -747,3 +747,13 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* P0.5 capability matrix */
+.wt-capability-matrix{margin:20px;border:1px solid var(--wt-line);background:var(--wt-surface);padding:16px;max-width:980px;}
+.wt-cap-table{margin-top:12px;display:grid;gap:6px;}
+.wt-cap-row{display:grid;grid-template-columns:minmax(160px,240px) 140px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--wt-line);font-size:13px;}
+.wt-cap-head{color:var(--wt-text-muted);font-family:var(--wt-font-mono,ui-monospace,monospace);font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
+.wt-cap-status{font-family:var(--wt-font-mono,ui-monospace,monospace);font-size:11px;}
+.wt-cap-status.status-not_wired{color:var(--wt-text-muted);}
+.wt-cap-status.status-planned{color:var(--wt-gold);}
+.wt-cap-status.status-denied{color:var(--wt-ember);}

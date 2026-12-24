@@ -22,7 +22,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -83,6 +83,8 @@ def _utcnow() -> str:
 def ensure_graphiti_tables(conn: sqlite3.Connection) -> None:
     """Ensure entities and temporal_facts tables exist in sir_helios_graphiti.db."""
     c = conn.cursor()
+    c.execute("PRAGMA journal_mode=WAL;")
+    c.execute("PRAGMA synchronous=NORMAL;")
     c.execute(
         """
         CREATE TABLE IF NOT EXISTS entities (
@@ -118,12 +120,15 @@ def record_temporal_fact(
     object_val: str,
     source: str = "SIR_HELIOS",
     confidence: float = 1.0,
+    conn: Optional[sqlite3.Connection] = None,
 ) -> int:
     """Record a temporal fact triplet into Sir Helios's Graphiti partition."""
-    _GRAPHITI_DB.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(_GRAPHITI_DB))
-    try:
+    owns_conn = conn is None
+    if owns_conn:
+        _GRAPHITI_DB.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(_GRAPHITI_DB))
         ensure_graphiti_tables(conn)
+    try:
         c = conn.cursor()
         # Check if identical fact already exists
         c.execute(
@@ -134,26 +139,36 @@ def record_temporal_fact(
         if row:
             return row[0]
 
+        now = _utcnow()
         c.execute(
             """
             INSERT INTO temporal_facts (subject, predicate, object, confidence, source, valid_at, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
-            (subject, predicate, object_val, confidence, source, _utcnow(), _utcnow()),
+            (subject, predicate, object_val, confidence, source, now, now),
         )
-        conn.commit()
+        if owns_conn:
+            conn.commit()
         return c.lastrowid
     finally:
-        conn.close()
+        if owns_conn:
+            conn.close()
 
 
 def sync_all_milestone_facts() -> int:
-    """Ingest all 6 enterprise milestone facts into sir_helios_graphiti.db."""
+    """Ingest all 6 enterprise milestone facts into sir_helios_graphiti.db in one transaction."""
+    _GRAPHITI_DB.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(_GRAPHITI_DB))
     ingested_count = 0
-    for fact in ENTERPRISE_MILESTONE_FACTS:
-        fid = record_temporal_fact(fact["subject"], fact["predicate"], fact["object"])
-        ingested_count += 1
-        logger.info("Recorded temporal fact [%d]: (%s, %s, %s)", fid, fact["subject"], fact["predicate"], fact["object"][:40])
+    try:
+        ensure_graphiti_tables(conn)
+        for fact in ENTERPRISE_MILESTONE_FACTS:
+            fid = record_temporal_fact(fact["subject"], fact["predicate"], fact["object"], conn=conn)
+            ingested_count += 1
+            logger.info("Recorded temporal fact [%d]: (%s, %s, %s)", fid, fact["subject"], fact["predicate"], fact["object"][:40])
+        conn.commit()
+    finally:
+        conn.close()
     return ingested_count
 
 
@@ -209,6 +224,28 @@ def mint_vkg_crystal() -> Dict[str, Any]:
         "Tailscale WireGuard mesh verifies all 8 nodes with sub-second RTT latencies and Global Law 03 memory compliance."
     )
 
+    try:
+        if str(_REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(_REPO_ROOT))
+        from scripts.finalize_open_notebook_crystal import finalize_open_notebook_crystal
+
+        res = finalize_open_notebook_crystal(
+            knight_id="SIR_HELIOS",
+            title="Omega Enterprise Production Mesh",
+            text=prose_summary,
+            category="ENTERPRISE_ARCHITECTURE",
+            sources_count=6,
+        )
+        crystal_id = res.get("crystal_id") or "VKG_OMEGA_ENTERPRISE_PRODUCTION_MESH"
+        logger.info("Minted VKG Crystal in-process: %s", crystal_id)
+        return {
+            "crystal_id": crystal_id,
+            "status": "CRYSTAL_FORGED",
+            "mode": "in_process",
+        }
+    except Exception:
+        pass
+
     cmd = [
         sys.executable,
         str(_CRYSTAL_SCRIPT),
@@ -229,6 +266,7 @@ def mint_vkg_crystal() -> Dict[str, Any]:
         return {
             "crystal_id": crystal_id,
             "status": "CRYSTAL_FORGED",
+            "mode": "subprocess",
             "stdout": out[:300],
         }
     except Exception as exc:

@@ -1,0 +1,25 @@
+{
+  "name": "framework-smoke",
+  "version": "1.0",
+  "category": "custom",
+  "stability": "beta",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": false,
+    "custom_playbooks": false,
+    "custom_skills": false,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "research",
+      "skill": "",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "",
+      "human_approval_default": true
+    }
+  ]
+}

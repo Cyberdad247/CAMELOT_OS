@@ -1628,6 +1628,7 @@ knights:
     - Keep Session Alive Cron Job (NotebookLM & Google OAuth session keepalive pulses)
     - Automated Token & Cookie Expiration Monitoring
     - AntiGravity CLI & FastMCP Synergy
+    - AntiGravity Android APK Security Patching, Rebuild & S26 Deployment
     - Sovereign Spire Telemetry Cockpit
     aliases:
     - ANTIGRAVITY

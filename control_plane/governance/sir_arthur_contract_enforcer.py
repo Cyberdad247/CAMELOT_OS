@@ -11,7 +11,7 @@ Exercises Arch-Sovereign Omega Knight oversight authority (SIR_ARTHUR_Ω) to:
    (Graph-of-Thought System-2 reasoning, Dirac Symbolect state machines, TTC <= 32K,
    and Monitor-Generate-Verify autonomous loops with learning rate eta=0.10).
 3. Validate Persona-Based Aspects trinity (soul.md, phial-engine.md, spark.md)
-   across the polyglot language stack (Go, Python, Rust, TypeScript/WASM).
+   across the Native Pentad + Vulkan 1.4 language stack (C++20, Rust, Zig, Go, Mojo, Vulkan — no Python).
 4. Verify Aegis Shield Armor bounds (hitl_threshold_lines=10, spiffe://camelot trust URI,
    zero-trust mutate blocking, and 4GB node / 8GB server / 256MB VPS ceilings).
 5. Verify Cryptographic Licensing and deterministic 32-hex Spark ID integrity.

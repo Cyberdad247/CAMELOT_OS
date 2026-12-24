@@ -1,0 +1,55 @@
+{
+  "name": "cinematic",
+  "version": "2.0",
+  "category": "cinematic",
+  "stability": "production",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "research",
+      "skill": "pipelines/cinematic/research-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "proposal",
+      "skill": "pipelines/cinematic/proposal-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "pipelines/cinematic/script-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/cinematic/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/cinematic/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/cinematic/edit-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/cinematic/compose-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "publish",
+      "skill": "pipelines/cinematic/publish-director",
+      "human_approval_default": true
+    }
+  ]
+}

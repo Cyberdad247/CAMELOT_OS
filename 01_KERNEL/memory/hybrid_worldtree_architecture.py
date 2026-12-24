@@ -410,6 +410,15 @@ class HybridMemoryRouter:
 
     def get_architecture_status(self) -> Dict[str, Any]:
         memcastle_ready = bool(_MEMCASTLE_AVAILABLE and self.memcastle_db and self.memcastle_db.exists())
+
+        def _probe(host, port):
+            try:
+                import socket
+                with socket.create_connection((host, port), timeout=1.0):
+                    return "ONLINE"
+            except Exception:
+                return "OFFLINE"
+
         return {
             "camelot_root": str(CAMELOT_ROOT),
             "open_notebook_dir": str(self.open_notebook_dir),
@@ -420,7 +429,11 @@ class HybridMemoryRouter:
             "tier_2_memcastle": "ONLINE" if memcastle_ready else "OFFLINE",
             "tier_2_qdrant": "ONLINE" if self.qdrant_client else "MEMCASTLE_LOCAL_FALLBACK",
             "tier_3_open_notebook": "ONLINE" if self.open_notebook_dir.exists() else "MISSING",
+            "tier_4_bifrost_first": _probe("127.0.0.1", 8011),
+            "tier_4_vps_second": _probe("100.110.180.18", 3001),
+            "tier_4_local_fallback": "ONLINE",
             "tier_4_worldtree_cloud": _tier4_cloud_status(),
+            "cloudbrain_fallback_order": ["bifrost", "vps", "local"],
             "estimated_token_reduction": "85-95%",
             "scarcity_profile": "<4GB Node RAM / <=64MB L1 Cap",
         }

@@ -838,6 +838,86 @@ el('hermes-chat-form')?.addEventListener('submit', (evt) => {
   void sendHermesChat();
 });
 
+async function refreshMobileEdge() {
+  const pill = el('mobile-edge-pill');
+  const deviceLine = el('mobile-edge-device');
+  const host = el('mobile-edge-apps');
+  try {
+    const resp = await fetch('/api/mobile/edge/status', { cache: 'no-store' });
+    const data = await resp.json();
+    const online = Boolean(data.ok && data.connected);
+    if (pill) {
+      pill.textContent = online ? 'ONLINE' : data.error || 'OFFLINE';
+      pill.style.borderColor = online ? '#22C55E' : '#EF4444';
+      pill.style.color = online ? '#86EFAC' : '#FCA5A5';
+    }
+    if (deviceLine) {
+      if (online && data.device) {
+        const model = data.device.model || data.device.serial;
+        const android = data.device.android ? ` · Android ${data.device.android}` : '';
+        deviceLine.textContent = `${model}${android} · ${data.serial}`;
+      } else {
+        deviceLine.textContent = `S26 edge offline: ${data.error || resp.status}`;
+      }
+    }
+    if (host) {
+      host.innerHTML = '';
+      for (const app of data.apps || []) {
+        const row = document.createElement('div');
+        row.className = 'gate-row';
+        const left = document.createElement('span');
+        const dot = document.createElement('span');
+        dot.className = app.installed ? 'dot-ok' : 'dot-warn';
+        dot.textContent = app.installed ? '●' : '○';
+        const version = app.installed ? app.versionName || 'installed' : 'not installed';
+        left.append(dot, document.createTextNode(` ${app.label} · ${version}`));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill';
+        btn.textContent = app.id === 'jarvis' ? 'ASSIST' : 'OPEN';
+        btn.disabled = !online || !app.installed;
+        btn.addEventListener('click', () =>
+          void launchMobileEdgeApp(app.id, app.id === 'jarvis' ? 'assist' : 'launch'),
+        );
+        row.append(left, btn);
+        host.appendChild(row);
+      }
+    }
+    return data;
+  } catch (err) {
+    if (pill) {
+      pill.textContent = 'OFFLINE';
+      pill.style.borderColor = '#EF4444';
+      pill.style.color = '#FCA5A5';
+    }
+    if (deviceLine) deviceLine.textContent = `S26 edge error: ${String(err)}`;
+    return null;
+  }
+}
+
+async function launchMobileEdgeApp(appId, action) {
+  const deviceLine = el('mobile-edge-device');
+  try {
+    const resp = await fetch('/api/mobile/edge/launch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ app: appId, action }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) {
+      if (deviceLine) deviceLine.textContent = `Launch failed: ${data.error || resp.status}`;
+      return data;
+    }
+    if (deviceLine) {
+      deviceLine.textContent = `Sent ${action} to ${data.package} on ${data.serial || 'S26'}`;
+    }
+    return data;
+  } catch (err) {
+    if (deviceLine) deviceLine.textContent = `Launch error: ${String(err)}`;
+    return null;
+  }
+}
+
 renderNodeRail();
 void probeGpuCapabilities();
 startBifrostHologram();
@@ -847,6 +927,7 @@ void refreshSirMuse();
 void refreshHermesKnight();
 void refreshHermesChatStatus();
 void refreshHubFabric();
+void refreshMobileEdge();
 void refreshSignOffInbox();
 connectAgUiStream();
 mountPersonaCopilot();
@@ -855,6 +936,7 @@ setInterval(() => {
 }, 15_000);
 
 el('btn-probe-wt')?.addEventListener('click', () => void refreshWatchtower('POST'));
+el('btn-mobile-refresh')?.addEventListener('click', () => void refreshMobileEdge());
 el('btn-s26-qr')?.addEventListener('click', () => void mintS26QrPill());
 el('btn-qr-close')?.addEventListener('click', () => el('qr-modal')?.classList.remove('open'));
 el('btn-muse-handshake')?.addEventListener('click', () => {

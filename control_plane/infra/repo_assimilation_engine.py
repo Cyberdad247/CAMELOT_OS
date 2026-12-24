@@ -718,6 +718,30 @@ def build_omarchy_default_cartridge() -> Tuple[str, str, List[CartridgeAspect], 
     return cartridge_id, name, aspects, branch_name
 
 
+def build_knowledge_compendium_cartridge(repo_url: str) -> Tuple[str, str, List[CartridgeAspect], str]:
+    """Return a staged REFERENCE_ONLY cartridge for external knowledge/compendium repos."""
+    slug = repo_url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git").lower()
+    safe_slug = "".join(ch if ch.isalnum() or ch in ("-", "_") else "-" for ch in slug).strip("-") or "external-repo"
+    cartridge_id = f"knowledge-{safe_slug}-v1"
+    name = f"Knowledge Compendium Cartridge ({safe_slug})"
+    branch_name = f"cartridge/{cartridge_id}"
+    aspects = [
+        CartridgeAspect(
+            id="aspect_anya_ghost_sanitize",
+            name="Anya L7 & Sir Ghost Air-Gap Sanitization",
+            subsystem="security_reference_only",
+            description="Marks external CLI/security snippets REFERENCE_ONLY; blocks unsafe execution via camelot-cmd-guard",
+        ),
+        CartridgeAspect(
+            id="aspect_mnemosyne_graphify_crystal",
+            name="Lady Mnemosyne Graphify & VKG Crystal Indexing",
+            subsystem="worldtree_memory",
+            description="Extracts (head, relation, tail) triplets into MemCastle Tier-2 KNN and VKG/UKG crystals",
+        ),
+    ]
+    return cartridge_id, name, aspects, branch_name
+
+
 
 def main():
     parser = argparse.ArgumentParser(description="Camelot-OS GitHub Repository Assimilation Engine")

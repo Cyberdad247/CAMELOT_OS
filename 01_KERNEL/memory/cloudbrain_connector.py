@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -88,6 +89,8 @@ KNIGHT_NOTEBOOKS: Dict[str, str] = {
     "SIR_MNEMO":           "8bf3f24e-da2e-45b9-8719-162fcd02a80d",
     # Living System / Project Notebooks
     "LADY_MNEMOSYNE":      "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # World Tree
+    "LADY_M":              "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # Lady M alias -> World Tree (Lady M / Mnemosyne)
+    "LORD_ARCHIVIST":       "a0a4bfb9-e847-4c38-be39-7aee398f0795",   # Lord Archivist = Lady M (Strategic Orchestrator / Archivist)
     "ANYA_QUANTUM_MANTRA": "140101e0-bc2a-41c8-87c0-cd512f130387",   # Anya Omega: Sovereign Compiler (Verified Live)
     "CAMELOT_V1000":       "8c656cfa-a189-409e-a72d-07692a47f17e",   # Camelot-OS v.1000
     "CAMELOT_MASTER":      "c5544902-cfb4-4864-b28e-1838b69b9814",   # The Camelot-OS Master Construction Codex
@@ -166,6 +169,8 @@ NOTEBOOK_DOMAIN_TAGS: Dict[str, List[str]] = {
     "SKILLS":              ["skills", "knights_of_skill", "merlin_knight_forge", "headartworks_instillation", "uiux_vanguard_matrix", "specialized_substrates", "curriculum"],
     "KNIGHTS_OF_SKILL":    ["skills", "knights_of_skill", "merlin_knight_forge", "headartworks_instillation", "uiux_vanguard_matrix", "specialized_substrates", "curriculum"],
     "LADY_MNEMOSYNE":      ["memory", "vfs", "mnemosyne", "sweep", "brief", "open_viking", "crdt", "data_layer"],
+    "LADY_M":              ["memory", "mnemosyne", "archivist", "strategic_orchestrator", "skill_evolution", "distillation"],
+    "LORD_ARCHIVIST":       ["archivist", "memory", "distillation", "skill_evolution", "gep_scan", "learnings", "condensation"],
     "ANYA_QUANTUM_MANTRA": ["glyph", "quantum", "vfs", "token", "compression"],
     "CAMELOT_V1000":       ["sovereign", "os", "broadcast", "excalibur", "system", "twin_brain"],
     "BIO_KINETIC_SWARM":   ["bio_kinetic", "cellular_swarm", "tissue_isolation", "neural_pulse", "mitosis", "lady_apis"],
@@ -333,8 +338,10 @@ class CloudBrainConnector:
             "mempalace_wing": self.mempalace_wing,
             "open_viking_node": self.open_viking_tether,
             "open_notebook_local": str(self.open_notebook_path),
-            "tether_active": True,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "tether_active": True,
+        "cloudbrain_fallback_order": ["bifrost", "vps", "local"],
+        "cloudbrain_reachability": self.cloudbrain_reachability(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     def _sync_open_notebook_local(self, artifact_type: str, title: str, content_str: str) -> None:
@@ -433,8 +440,54 @@ class CloudBrainConnector:
         logging.warning(f"[CLOUD_BRAIN] No active backend for {self.knight_id}. Local Open-Notebook saved.")
         return False
 
+    def cloudbrain_reachability(self) -> Dict[str, str]:
+        """Probe Bifrost (first), VPS (second), local (final) fallback endpoints."""
+        import socket
+        def _probe(host, port):
+            try:
+                with socket.create_connection((host, port), timeout=1.0):
+                    return "ONLINE"
+            except Exception:
+                return "OFFLINE"
+        return {
+            "bifrost_first": _probe("127.0.0.1", 8011),
+            "vps_second": _probe("100.110.180.18", 3001),
+            "local_fallback": "ONLINE",
+        }
+
+    def cloudbrain_query(self, query: str) -> Optional[str]:
+        """Query using CloudBrain fallback order: Bifrost -> VPS -> local tissue.
+
+        If Bifrost or VPS is reachable, try the cloud brain (NotebookLM).
+        If both are down, fall back to local open-notebook tissue.
+        """
+        reach = self.cloudbrain_reachability()
+        cloud_ok = reach.get("bifrost_first") == "ONLINE" or reach.get("vps_second") == "ONLINE"
+        if cloud_ok:
+            res = self.query_notebook(query)
+            if res:
+                return res
+        # Final fallback: local tissue
+        if self.open_notebook_path.exists():
+            try:
+                tissues = json.loads(self.open_notebook_path.read_text(encoding="utf-8"))
+                for entry in tissues:
+                    content = entry.get("content", "")
+                    title = entry.get("title", "")
+                    if any(w.lower() in (content + " " + title).lower() for w in query.split()):
+                        return f"[{self.knight_id} Local Open-Notebook]: {title}\n{content}"
+                if tissues:
+                    latest = tissues[0]
+                    return f"[{self.knight_id} Local Open-Notebook Latest]: {latest.get('title')}\n{latest.get('content')}"
+            except Exception as e:
+                logging.warning(f"[LOCAL_FALLBACK] Open-Notebook read failed: {e}")
+        return None
+
     def query_notebook(self, query: str) -> Optional[str]:
-        """Query the Knight's NotebookLM node via SDK priority chain, falling back to World Tree Home."""
+        """Query the Knight's NotebookLM node via SDK priority chain, falling back to World Tree Home.
+
+        CloudBrain fallback order: Bifrost (first) -> VPS (second) -> local tissue (final).
+        """
         if not self.notebook_id:
             return None
 

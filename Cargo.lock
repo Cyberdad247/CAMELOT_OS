@@ -491,6 +491,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "camelot-openmontage"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+]
+
+[[package]]
 name = "camelot-pqcrypto"
 version = "400.1.0"
 dependencies = [

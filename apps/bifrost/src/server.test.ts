@@ -50,6 +50,14 @@ describe('Bifrost WebSocket gateway', () => {
     expect(response.status).toBe(503);
   });
 
+  it('rejects anonymous ecosystem triage requests', async () => {
+    const response = await fetch(
+      `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/triage`,
+    );
+
+    expect(response.status).toBe(503);
+  });
+
   it('serves the upstream health contract', async () => {
     const response = await fetch(`${url.replace(/^ws/, 'http')}/health`);
     const body = (await response.json()) as {

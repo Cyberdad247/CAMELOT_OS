@@ -29,6 +29,12 @@ function humanizeCast(slug: string): string {
   return slug.replace(/_/g, ' ');
 }
 
+function skitSentence(track: ConcertTrack): string {
+  return track.skitBefore
+    ? `It follows backstage skit ${track.skitBefore}.`
+    : 'It is the encore and follows no skit.';
+}
+
 export function buildCodexMessages(track: ConcertTrack): CodexChatMessage[] {
   const act = CONCERT_ACTS.find((entry) => entry.n === track.act);
   return [
@@ -40,7 +46,7 @@ export function buildCodexMessages(track: ConcertTrack): CodexChatMessage[] {
     },
     {
       role: 'user',
-      content: `Track ${track.n}: "${track.title}" (${track.duration}). Act ${track.act}${act ? ` — ${act.title}: ${act.function}` : ''}. Headline cast: ${track.headlineCast.map(humanizeCast).join(', ')}. Staging composition: ${track.composition}. It follows backstage skit ${track.skitBefore}. Write the program note now.`,
+      content: `Track ${track.n}: "${track.title}" (${track.duration}). Act ${track.act}${act ? ` — ${act.title}: ${act.function}` : ''}. Headline cast: ${track.headlineCast.map(humanizeCast).join(', ')}. Staging composition: ${track.composition}. ${skitSentence(track)} Write the program note now.`,
     },
   ];
 }
@@ -67,5 +73,8 @@ export function fallbackNote(track: ConcertTrack): string {
   const actLine = act
     ? `It sits in Act ${act.n}, ${act.title} — ${act.function}`
     : `It sits in Act ${track.act}.`;
-  return `"${track.title}" (${track.duration}) is performed by ${cast} with ${track.composition} staging, arriving after backstage skit ${track.skitBefore}. ${actLine} (Offline program note — the Codex lane is unreachable right now.)`;
+  const arrival = track.skitBefore
+    ? `arriving after backstage skit ${track.skitBefore}`
+    : 'as the encore';
+  return `"${track.title}" (${track.duration}) is performed by ${cast} with ${track.composition} staging, ${arrival}. ${actLine} (Offline program note — the Codex lane is unreachable right now.)`;
 }

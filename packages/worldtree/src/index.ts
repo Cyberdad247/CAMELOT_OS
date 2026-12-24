@@ -27,6 +27,10 @@ export { WorldTree } from './WorldTree.js';
 export type { WorldTreeProps } from './WorldTree.js';
 export { Inspector } from './stage/Inspector.js';
 export type { InspectorProps } from './stage/Inspector.js';
+export { CapabilityMatrix } from './forge/CapabilityMatrix.js';
+export type { CapabilityRow } from './forge/CapabilityMatrix.js';
+export { createHttpTransport } from './data/httpTransport.js';
+export type { HttpTransportOptions } from './data/httpTransport.js';
 
 export { TreeStage } from './stage/TreeStage.js';
 export type { TreeStageProps } from './stage/TreeStage.js';

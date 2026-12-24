@@ -1,0 +1,37 @@
+{
+  "schema": "camelot.cloudroom.knight/v1",
+  "room_id": "cloudroom-lady_alexandria",
+  "knight_id": "lady_alexandria",
+  "knight_name": "Lady Alexandria Ω",
+  "tier": "TIER_II",
+  "spark_id": "0x09ALEXANDRIA00000000000000000009",
+  "cloudbrain_uuid": "422a184b-93e7-4dfd-8a12-75d2268b6c60",
+  "harness": "camelot-cloudroom-v1",
+  "cloudroom_endpoint": "http://100.110.180.18:8420",
+  "workspace_dir": ".agent/cartridges/knights/lady_alexandria/workspace",
+  "memory_ceiling_mb": 24,
+  "idle_timeout_seconds": 1800,
+  "telemetry_disabled": true,
+  "cmd_guard": "crates/camelot-cmd-guard",
+  "supervisor": "crates/camelot-supervisor",
+  "artifacts": {
+    "soul": "soul.md",
+    "spark": "spark.md",
+    "phial_engine": "PHIAL-ENGINE.md",
+    "operational_contract": "operational_contract.json"
+  },
+  "capability_allowlist": [
+    "wasm.pqc.encapsulate",
+    "wasm.pqc.sign",
+    "wasm.key.derive",
+    "wasm.vault.airgap",
+    "wasm.entropy.sample"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ]
+}

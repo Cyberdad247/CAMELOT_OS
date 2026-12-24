@@ -36,7 +36,10 @@ Status: code-side items are done. Host service moves stay for the operator.
 
 - [x] Listed as `REMOVED_ON_EDGE` in `thin_node_profile.py`.
 - [ ] Operator: move or delete Android SDK, Java JDK, Ollama weights, and PortableAI from the edge runtime path.
-- [ ] Operator: disable direct NotebookLM writes from the edge. Send events to `POST /api/v1/outbox/ingest`.
+- [x] Direct NotebookLM writes disabled in code: `control_plane/infra/cybertronia_cloudbrain.py` sends events to the Hub outbox `POST /api/v1/outbox/ingest` and buffers them in `offline_outbox.jsonl` on failure.
+- [x] CloudBrain tier ownership recorded in `thin_node_profile.CLOUDBRAIN_TIERS` (L1/L2 vector/L4 on Hub, L2 MemCastle/L3 tissue on edge).
+- [x] Anya gate sync: `sync_with_anya()` passes the intent through `AnyaGate` and writes `03_VAULT/runtime_state/cybertronia_anya_sync.json`.
+- [ ] Operator: disable direct NotebookLM writes on the host runtime if any local job still calls them.
 
 ## 5. State and memory rules
 

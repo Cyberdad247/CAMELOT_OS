@@ -1,0 +1,50 @@
+{
+  "name": "localization-dub",
+  "version": "2.0",
+  "category": "custom",
+  "stability": "beta",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "idea",
+      "skill": "pipelines/localization-dub/idea-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "pipelines/localization-dub/script-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/localization-dub/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/localization-dub/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/localization-dub/edit-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/localization-dub/compose-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "publish",
+      "skill": "pipelines/localization-dub/publish-director",
+      "human_approval_default": true
+    }
+  ]
+}

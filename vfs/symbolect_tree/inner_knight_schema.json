@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "description": "Inner knight communication schema for token reduction via Symbolect",
+  "fields": {
+    "from": "knight id",
+    "to": "knight id or broadcast",
+    "rune": "rune name",
+    "intent": "compressed intent (symbolect)",
+    "payload": "compact JSON payload",
+    "evidence": "confirmed|planned|aspirational|rejected"
+  },
+  "example": {
+    "from": "sir_hephaestus",
+    "to": "sir_mnemo",
+    "rune": "//CONTEXT",
+    "intent": "|HEP⊗(CTX→RECALL)⟩",
+    "payload": {"query": "router lanes"},
+    "evidence": "confirmed"
+  }
+}

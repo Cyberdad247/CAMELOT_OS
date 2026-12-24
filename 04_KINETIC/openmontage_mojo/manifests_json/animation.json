@@ -1,0 +1,55 @@
+{
+  "name": "animation",
+  "version": "2.0",
+  "category": "animation",
+  "stability": "production",
+  "default_checkpoint_policy": "guided",
+  "extensions": {
+    "custom_scripts": true,
+    "custom_playbooks": true,
+    "custom_skills": true,
+    "custom_tools": false
+  },
+  "stages": [
+    {
+      "name": "research",
+      "skill": "pipelines/animation/research-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "proposal",
+      "skill": "pipelines/animation/proposal-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "script",
+      "skill": "pipelines/animation/script-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "scene_plan",
+      "skill": "pipelines/animation/scene-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "assets",
+      "skill": "pipelines/animation/asset-director",
+      "human_approval_default": true
+    },
+    {
+      "name": "edit",
+      "skill": "pipelines/animation/edit-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "compose",
+      "skill": "pipelines/animation/compose-director",
+      "human_approval_default": false
+    },
+    {
+      "name": "publish",
+      "skill": "pipelines/animation/publish-director",
+      "human_approval_default": true
+    }
+  ]
+}

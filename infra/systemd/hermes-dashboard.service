@@ -1,0 +1,53 @@
+# infra/systemd/hermes-dashboard.service
+#
+# Hermes Agent web dashboard on the VPS hub. Companion to hermes-agent.service:
+# `hermes serve` is headless (no browser UI), so the dashboard is a separate
+# process on 127.0.0.1:9119 that nginx fronts via `location /`.
+#
+# Install:
+#   cp infra/systemd/hermes-dashboard.service /etc/systemd/system/
+#   systemctl daemon-reload
+#   systemctl enable --now hermes-dashboard
+#
+# Requires: hermes-agent.service (backend on :8642) and camelot-workers.slice.
+
+[Unit]
+Description=Camelot Hermes Agent Web Dashboard (native)
+Documentation=https://hermes-agent.nousresearch.com/docs/reference/cli-commands
+After=network-online.target tailscaled.service
+Wants=network-online.target
+ConditionPathExists=/usr/local/bin/hermes
+
+[Service]
+Type=simple
+Slice=camelot-workers.slice
+User=camelot
+Group=camelot
+WorkingDirectory=/srv/camelot/hermes
+Environment=HERMES_HOME=/srv/camelot/hermes
+EnvironmentFile=-/etc/camelot/hermes.env
+ExecStart=/usr/local/bin/hermes dashboard --host 127.0.0.1 --port 9119 --skip-build --no-open
+Restart=on-failure
+RestartSec=5s
+StateDirectory=camelot/hermes
+RuntimeDirectory=camelot/hermes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/srv/camelot/hermes
+
+MemoryHigh=512M
+MemoryMax=1G
+TasksMax=256
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hermes-dashboard
+
+IPAddressDeny=any
+IPAddressAllow=localhost
+IPAddressAllow=100.64.0.0/10
+
+[Install]
+WantedBy=multi-user.target

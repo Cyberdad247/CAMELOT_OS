@@ -107,7 +107,7 @@ def _classify_queue_event(event: dict[str, Any]) -> dict[str, Any]:
     if "cyk0xb" in lowered or "null result data" in lowered:
         classification = "notebooklm_rpc_null_result"
         recommendation = "Retry after NotebookLM auth refresh; if note create fails again, preserve snapshot as text source."
-    elif "auth" in lowered or "login" in lowered or "credential" in lowered:
+    elif "auth" in lowered or "login" in lowered or "credential" in lowered or "csrf" in lowered:
         classification = "notebooklm_auth"
         recommendation = "Run notebooklm login in an interactive terminal and retry queue flush."
     elif "timeout" in lowered:
@@ -184,6 +184,13 @@ def _compute_findings(auth: dict[str, Any], queue: list[dict[str, Any]]) -> tupl
         })
 
     classified = [_classify_queue_event(event) for event in queue]
+    auth_errors = [item for item in classified if item["classification"] == "notebooklm_auth"]
+    if auth_errors:
+        findings.append({
+            "severity": "P0",
+            "title": "NotebookLM queue contains auth/CSRF failures",
+            "detail": f"{len(auth_errors)} queued event(s) failed auth/CSRF; run `.venv\\Scripts\\notebooklm login` and flush.",
+        })
     rpc_null = [item for item in classified if item["classification"] == "notebooklm_rpc_null_result"]
     if rpc_null:
         findings.append({

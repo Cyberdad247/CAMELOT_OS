@@ -1,0 +1,45 @@
+{
+  "schema": "camelot.cloudroom.knight/v1",
+  "room_id": "cloudroom-sir_codex",
+  "knight_id": "sir_codex",
+  "knight_name": "Sir Codex",
+  "tier": "TIER_III",
+  "spark_id": "0xE3B8C190F4A2D765E8B1C9F0A3D4E5B6",
+  "cloudbrain_uuid": "8c656cfa-a189-409e-a72d-07692a47f17e",
+  "harness": "camelot-cloudroom-v1",
+  "cloudroom_endpoint": "http://100.110.180.18:8420",
+  "workspace_dir": ".agent/cartridges/knights/sir_codex/workspace",
+  "memory_ceiling_mb": 36,
+  "idle_timeout_seconds": 1800,
+  "telemetry_disabled": true,
+  "cmd_guard": "crates/camelot-cmd-guard",
+  "supervisor": "crates/camelot-supervisor",
+  "artifacts": {
+    "soul": "soul.md",
+    "spark": "spark.md",
+    "phial_engine": "PHIAL-ENGINE.md",
+    "operational_contract": "operational_contract.json"
+  },
+  "capability_allowlist": [
+    "wasm.wasm.compile",
+    "wasm.rust.optimize",
+    "wasm.hotpath.execute",
+    "wasm.simd.accelerate",
+    "wasm.pill.package"
+  ],
+  "explicit_denylist": [
+    "ambient_authority",
+    "unbounded_disk_write",
+    "unverified_network_egress",
+    "root_credential_read",
+    "raw_cloud_inference_leakage"
+  ],
+  "behavioral_contract": "FATHER_CAMELOT",
+  "aegis_armor": {
+    "crate": "01_KERNEL/core/aegis_shield",
+    "spiffe_id": "spiffe://camelot/ns/core/sa/aegis",
+    "mode": "AgentArmor_v2_STRICT",
+    "cmd_guard": "crates/camelot-cmd-guard",
+    "governor": "SIR_SENTINEL"
+  }
+}

@@ -1,3 +1,4 @@
+| 2070 | **[AUTO] Edit: `control_plane/go_router/main.go`** | SIR_BORIS | ✅ AUTO | Claude Code hook — 2026-12-22 10:46 UTC |
 | 2069 | **Antigravity APK Linked to Bifrost Bridge (clients:1) + Router Stand-ins + Self-test 5/5** | SIR_HELIOS | DONE & VERIFIED LIVE | Root causes of bridge clients:0: (1) camelot-host :3001 had no OPERATOR_SESSION_TOKEN so WS upgrades got 401, (2) phone app never opened a WebSocket, only /health probes, (3) phone Tailscale split-tunnel allowlist excluded com.agy/com.agy.dev so app traffic bypassed the VPN. Fixes: added both apps to Tailscale split tunneling (VPN Uids now include 10336/10342, uid route via tun1); installed random 48-hex operator token as systemd drop-in on camelot-host (mode 600) and in gitignored APK secrets as CAMELOT_BIFROST_OPERATOR_TOKEN; new BifrostBridgeLink.java RFC6455 client (token header, pong, reconnect, logs/bifrost-link.json) started from CoreServerService; cleartext allow for 100.110.180.18; probe timeout 800ms->4000ms; DEV self-test delayed 12s and now counts reachable with per-endpoint http_status/rtt_ms/error (old code read missing ok key, always 0/5); fixed link header-block parser bug that stalled handshakes until the bridge reaped idle sockets (~60s). Rebuilt with project keystore: dist/antigravity-dev.apk SHA-256 5200e69e0a845107a2c58999997b607794c63388266679af919a3b413804a984 (103,502,085 B) and dist/antigravity.apk SHA-256 045eaa053144379c487d212b6e44ecdea37594fb4084cd07c3209ca5fb0c3890 (103,497,989 B); installed both on S26 R3GL2009ZCH, pulled release APK hash matches. Live: bridge /health clients:1, phone bifrost-link.json connected:true STATE_UPDATE, DEV gateway-selftest.json endpointOk:5/5. Real Strata/Haru/9Router services are not installed on this host, so repo local_llm_daemon.py stand-ins serve /v1/chat/completions on :8085/:8998/:8079; gateway chat returns HTTP 200 for Qwen3.8-Flash-Next, Haru-4B, hermes-3-llama-3.1-8b, 9router/auto with synthetic local-inference replies. Report docs/reports/antigravity_openrouter_gateway.md; not committed or pushed. - 2026-12-16 evening UTC |
 | 2068 | **Antigravity APK — Omni-Router + 9Router Models Integrated** | SIR_HELIOS | ✅ INTEGRATED, REBUILT & INSTALLED (backends offline) | Extended apps/bifrost/antigravityGateway.mjs to serve OpenRouter free models plus Omni-Router models (higurashi-ai/Haru-4B -> HARU_VOICE_URL :8998; Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, Qwen4-35B-A3B-Strata -> STRATA_API_URL :8085) and 9Router models (hermes-3-llama-3.1-8b, 9router/auto -> NINE_ROUTER_URL from .env.local :8079), with optional backend keys; updated config/camelot_mesh.env GATEWAY_MODELS to 20 models (14 live free + 4 Omni + 2 9Router; removed stale meta/muse-ember-1.1:free) and synced OPENROUTER_FREE_MODELS; rebuilt with project keystore antigravity-release.p12 alias antigravity: dist/antigravity-dev.apk SHA-256 a0855b2a7b109e3edbe1eceaeb5876017d7dd55aa7efe73be0e40fef5799a908 (103,497,989 bytes) and dist/antigravity.apk SHA-256 00657faf80bfa7f8fcc943418b98188d92d0415582caf859de87e6bfedc8befc (103,493,893 bytes); installed both on S26 R3GL2009ZCH with adb install -r Success and verified pulled APK hashes match; on-device files/etc/camelot-mesh.json lists the router models; gateway /health reports totalModels=20 (free=14, omni=4, nine=2); no OpenRouter key in APKs; current limitation: Strata :8085, Haru :8998 and 9Router :8079 are offline so those chat routes return HTTP 502 until started; UI model selector not viewed; updated docs/reports/antigravity_openrouter_gateway.md; not committed or pushed. — 2026-12-16 12:36 UTC
 | 2067 | **OpenMontage Mojo Manifest Loader + Vulkan Serialized Reserve** | SIR_HELIOS | ✅ IMPLEMENTED & TESTED (Mojo 1.2.0 + Vulkan RTX 2050) | Implemented the gaps listed in openmontage_assimilation_feedback.md section 6: (1) Added scripts/export_openmontage_manifests.py to export the 13 upstream pipeline_defs/*.yaml manifests to normalized JSON fixtures in 04_KINETIC/openmontage_mojo/manifests_json/ (name, version, category, stability, default_checkpoint_policy, fail-closed extension flags, stages), (2) Added Manifest struct and parse_manifest_json/load_manifest_json to openmontage_core.mojo using std.python Python interop with the stdlib json module; missing keys raise, missing extensions load as false; mojo run and mojo build passed 49/49 assertions (13/13 manifests load and validate, animation stage order/gates match), (3) Added batch_main to 04_KINETIC/openmontage_vulkan/openmontage_cost.wgsl: serialized in-order reservation that commits each OK/warn reserve to the running budget and writes the post-reservation snapshot; run_vulkan.py on NVIDIA GeForce RTX 2050 passed 18/18 assertions including 4x0.45 under 0.90 usable giving OK,OK,CAP,CAP for batch_main vs OK,OK,OK,OK for parallel gate_main, (4) Updated Mojo/Vulkan READMEs, docs/reports/openmontage_assimilation_feedback.md, and Symbolect anchor. AGPL-3.0-only; no upstream code copied; no commits. — 2026-12-16 03:55 UTC
@@ -9685,3 +9686,150 @@ line 2] | HYDRATED |
 | 2026-12-20T05:29:51.972109+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
 | 2026-12-20T05:29:53.440935+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
 | 2026-12-20T05:29:53.444155+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-20T11:29:53.096406+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-20T11:29:53.097909+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-20T11:29:54.589617+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-20T11:29:54.591037+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-20T17:30:03.135754+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-20T17:30:03.137545+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-20T17:30:04.843303+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-20T17:30:04.847377+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-21T05:29:52.971025+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-21T05:29:52.972827+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-21T05:29:54.677101+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-21T05:29:54.678213+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-21T11:29:52.367663+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-21T11:29:52.369076+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-21T11:29:54.027532+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-21T11:29:54.028316+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-21T17:29:56.889510+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-21T17:29:56.890845+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-21T17:29:58.223285+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-21T17:29:58.223807+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-21T23:30:05.699984+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-21T23:30:05.702783+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-21T23:30:07.188569+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-21T23:30:07.189651+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-22T05:30:09.706358+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-22T05:30:09.708873+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-22T05:30:11.320084+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-22T05:30:11.321498+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-22T07:24:38.123220+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_boris] | HYDRATED |
+| 2026-12-22T07:30:29.609169+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent 'Omega_SYNC audit current system of camelot-os upon world tree' to Cloud Brain] | HYDRATED |
+| 2026-12-22T07:30:29.610490+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: Omega_SYNC audit current system of camelot-os upon world tree] | HYDRATED |
+| 2026-12-22T07:30:49.986663+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: Omega_SYNC audit current system of camelot-os upon world tree, Complexity: 9] | HYDRATED |
+| 2026-12-22T07:30:49.987489+00:00 | HYDRATION_MGR | HYDRATE [Intent: Omega_SYNC audit current system of camelot-os upon world tree, Tiers: L0_LOCAL_RAW,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-22T07:30:57.229987+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent 'Omega_EVOLVE evolve camelot-os system upon world tree' to Cloud Brain] | HYDRATED |
+| 2026-12-22T07:30:57.230754+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: Omega_EVOLVE evolve camelot-os system upon world tree] | HYDRATED |
+| 2026-12-22T07:30:57.243702+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: Omega_EVOLVE evolve camelot-os system upon world tree, Complexity: 9] | HYDRATED |
+| 2026-12-22T07:30:57.244126+00:00 | HYDRATION_MGR | HYDRATE [Intent: Omega_EVOLVE evolve camelot-os system upon world tree, Tiers: L0_LOCAL_RAW,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-22T03:10:12.669308 | Merlin_Omega | Omega_XRAY | SUCCESS (ORACLE) |
+| 2026-12-22T08:10:23.052061+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-22T11:30:20.799850+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-22T11:30:20.803602+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-22T11:30:22.304995+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-22T11:30:22.307421+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-22T17:29:56.540526+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-22T17:29:56.603341+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-22T17:29:58.314786+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-22T17:29:58.315370+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-22T23:29:55.043393+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-22T23:29:55.045797+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-22T23:29:56.568376+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-22T23:29:56.569631+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T02:05:26.726103+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:05:26.787702+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:05:26.816477+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:05:26.837591+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:05:26.859016+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:05:26.877318+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:07:05.828042+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:07:05.877268+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:07:05.909340+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:07:05.942774+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:07:05.970761+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T02:07:05.998812+00:00 | HYDRATION_MGR | STORE [Tier: L1, Intent: soul_route_sir_ouroboros] | HYDRATED |
+| 2026-12-23T04:06:33.334801+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//ARTHUR_ENFORCE audit_and_enforce' to Cloud Brain] | HYDRATED |
+| 2026-12-23T04:06:33.336589+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //ARTHUR_ENFORCE audit_and_enforce] | HYDRATED |
+| 2026-12-23T04:06:33.370152+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //ARTHUR_ENFORCE audit_and_enforce, Complexity: 9] | HYDRATED |
+| 2026-12-23T04:06:33.370680+00:00 | HYDRATION_MGR | HYDRATE [Intent: //ARTHUR_ENFORCE audit_and_enforce, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T04:06:34.663075+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent 'Omega_FatherCamelot contract probe' to Cloud Brain] | HYDRATED |
+| 2026-12-23T04:06:34.663685+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: Omega_FatherCamelot contract probe] | HYDRATED |
+| 2026-12-23T04:06:36.703824+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: Omega_FatherCamelot contract probe, Complexity: 9] | HYDRATED |
+| 2026-12-23T04:06:36.704863+00:00 | HYDRATION_MGR | HYDRATE [Intent: Omega_FatherCamelot contract probe, Tiers: L0_LOCAL_RAW,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T04:12:07.543123+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//ARTHUR_ENFORCE audit_and_enforce' to Cloud Brain] | HYDRATED |
+| 2026-12-23T04:12:07.546497+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //ARTHUR_ENFORCE audit_and_enforce] | HYDRATED |
+| 2026-12-23T04:12:07.640545+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //ARTHUR_ENFORCE audit_and_enforce, Complexity: 9] | HYDRATED |
+| 2026-12-23T04:12:07.643559+00:00 | HYDRATION_MGR | HYDRATE [Intent: //ARTHUR_ENFORCE audit_and_enforce, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T05:29:46.747323+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-23T05:29:46.749107+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-23T05:29:48.024738+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-23T05:29:48.025437+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T11:30:18.749175+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-23T11:30:18.752201+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-23T11:30:20.642948+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-23T11:30:20.644258+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T17:29:59.146765+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-23T17:29:59.149777+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-23T17:30:01.063315+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-23T17:30:01.069937+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+| 2026-12-23T23:30:16.356878+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-23T23:30:16.369694+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-23T23:30:18.816378+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-23T23:30:18.820941+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+---
+## [2026-12-23] WorldTree CloudBrain Architect Agent, Lady Mnemosyne Integration, and VPS Hub Cyberdad247/open-notebook Alignment
+- **Actor**: SIR_HELIOS
+- **Scope**:
+  - .claude/agents/worldtree-cloudbrain-architect.md, apps/camelot-vps-hub/src/data/bootstrapData.ts, apps/camelot-vps-hub/src/components/BentoGridOverview.tsx, apps/camelot-vps-hub/src/components/WorldTreeVisual.tsx, 01_KERNEL/agora/Squires/Notebook_Brain/routers/config.py, LADY_MNEMOSYNE(Graphiti+MemCastle+CloudBrain+VKG_6D34570F960717D4)
+- **Verification performed**:
+  - `helios_sync --test: 8/8 PASS; _handle_cloudbrain_sync: CLOUDBRAIN_SYNC_COMPLETE; npm --prefix apps/camelot-vps-hub run lint (tsc --noEmit): PASS; rg lfnovo/open-notebook: 0 matches`
+- **Tag**: WORLDTREE_CLOUDBRAIN_VMAX
+---
+## [2026-12-23] Hardened //ASSIMILATE_REPO External Staging & Cognitive Cartridge Assimilation Prompt
+- **Actor**: ANYA_OMEGA
+- **Scope**:
+  - control_plane/infra/repo_assimilation_engine.py, control_plane/runes/handlers/ops_governance_handlers.py, docs/prompts/cognitive_cartridge_assimilation_prompt.md, tests/control_plane/test_repo_assimilation_engine.py
+- **Verification performed**:
+  - `pytest tests/control_plane/test_repo_assimilation_engine.py -x -q: 10 passed in 12.18s`
+- **Tag**: ASSIMILATION_HARDENING_VMAX
+---
+## [2026-12-23] CloudBrain Hot-Path Optimization: WAL SQLite Batching, In-Process Crystal Minting, Duplicate Removal & Tier-4 Status Telemetry
+- **Actor**: SIR_HELIOS
+- **Scope**:
+  - control_plane/cloudbrain/helios_sync.py, control_plane/mcp/cloudbrain_mcp_server.py, removed control_plane/cloudbrain/cloudbrain_sync.py
+- **Verification performed**:
+  - `helios_sync --test: 8/8 PASS; helios_sync --sync: CLOUDBRAIN_SYNC_COMPLETE (861.04 ms); cloudbrain_status: REMOTE_READY`
+- **Tag**: CLOUDBRAIN_OPT_VMAX
+| 2026-12-24T05:29:59.816457+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-24T05:29:59.826392+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-24T05:30:01.618721+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-24T05:30:01.622406+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+---
+## [2026-12-24] Alpha-Omega Distiller Live Execution: 8 >200-Source NotebookLM Hubs Reforged as Living Camelot-OS Manifest ToC Notes
+- **Actor**: ANYA_OMEGA
+- **Scope**:
+  - 8 NotebookLM Hubs (8c656cfa, 140101e0, face97b5, 71be7c3c, cadfe67e, 03dc365b, a0a4bfb9, e6374819), docs/prompts/living_camelot_manifest_toc_note.md, LADY_MNEMOSYNE(Graphiti)
+- **Verification performed**:
+  - `Live NotebookLM scan: 330 notebooks, 8 >200-source hubs (209-315 sources), 8/8 Studio Notes CREATED with full source ToC`
+- **Tag**: ALPHA_OMEGA_TOC_DISTILL
+---
+## [2026-12-24] vMAX Refinement Sync: Pooled Go HTTP Clients (vpsctl/Hermes+CLIProxyAPI), Mnemosyne P0 CSRF Gate, Agent Frontmatter & 8 Living Hub ToCs Updated
+- **Actor**: ANYA_OMEGA
+- **Scope**:
+  - deploy/vps/vps_hermes_bridge.go, deploy/vps/cmd/vpsctl/main.go, control_plane/infra/cloudbrain_mnemosyne_audit.py, .claude/agents/{sir-helio,merlin,sir-boris}.md, docs/prompts/living_camelot_manifest_toc_note.md, 8 NotebookLM Hubs
+- **Verification performed**:
+  - `go test ./... & go build ./...: PASS (vps_bridge 1.874s, vpsctl 2.502s); cloudbrain_mnemosyne_audit: MNEMOSYNE_READY; 8/8 NotebookLM Living Manifest ToC notes UPDATED`
+- **Tag**: VMAX_REFINEMENT_SYNC
+| 2026-12-24T11:30:16.663326+00:00 | HYDRATION_MGR | L2_CLOUD_PUSH [Pushed intent '//STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks' to Cloud Brain] | HYDRATED |
+| 2026-12-24T11:30:16.667336+00:00 | HYDRATION_MGR | STORE [Tier: L2, Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks] | HYDRATED |
+| 2026-12-24T11:30:18.481935+00:00 | HYDRATION_MGR | L2_CLOUD_MOUNT [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Complexity: 9] | HYDRATED |
+| 2026-12-24T11:30:18.484183+00:00 | HYDRATION_MGR | HYDRATE [Intent: //STATUS Hello could you please actually check the Vulkan GPU pipeline and BitNet kernel thanks, Tiers: L0_LOCAL,L1_MEMCASTLE,L1_LOCAL,L2_CLOUD] | HYDRATED |
+---
+## [2026-12-24] 1VIZION RCRDS Dec 24-25 Mass Viral YouTube Concert UKG Crystal (VKG_672DDB35ED8014E7), 78/78 Aegis & Behavioral Contract Parity, and vpsctl youtube CLI
+- **Actor**: LADY_APIS
+- **Scope**:
+  - 03_VAULT/UKG/nodes/VKG_672DDB35ED8014E7, deploy/vps/cmd/vpsctl/main.go, .agent/cartridges/knights/*/{CLOUDROOM.md,cloudroom.json,operational_contract.json}, 03_VAULT/runtime_state/open_notebook/*_tissue.json, docs/plans/christmas-26-concert-blast/*
+- **Verification performed**:
+  - `78/78 Tissues/Contracts/Cloudrooms Aegis+BC PASS; go test ./... & go build ./... PASS; finalize_open_notebook_crystal VKG_672DDB35ED8014E7 FINALIZED_OK`
+- **Tag**: 1VIZION_DEC24_DEC25_UKG
