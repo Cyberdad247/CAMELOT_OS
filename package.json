@@ -22,6 +22,10 @@
     "db:migrate:dev": "npm run migrate:dev --workspace=@sovereign/db",
     "db:seed": "npm run seed --workspace=@sovereign/db",
     "benchmark": "npm run start --workspace=@sovereign/benchmark",
+    "deploy:preflight": "node scripts/camelot-deploy.mjs preflight",
+    "deploy:build": "node scripts/camelot-deploy.mjs build",
+    "deploy:verify": "node scripts/camelot-deploy.mjs verify",
+    "deploy:all": "node scripts/camelot-deploy.mjs all",
     "mesh:health": "node scripts/check_mesh_health.mjs",
     "omx:camelot": "python scripts/omx-camelot.py"
   },
